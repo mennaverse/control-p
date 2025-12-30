@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDSolidClass" format=3 uid="uid://d11mbugjpnfw3"]
+
+[ext_resource type="Script" uid="uid://5cow84q03m6a" path="res://addons/func_godot/src/fgd/func_godot_fgd_solid_class.gd" id="1_36xcm"]
+[ext_resource type="Script" uid="uid://dukb7pwjgbo80" path="res://entities/door/door.gd" id="2_fn4qm"]
+
+[resource]
+script = ExtResource("1_36xcm")
+build_occlusion = true
+collision_shape_type = 2
+script_class = ExtResource("2_fn4qm")
+classname = "func_door"
+description = "Level door, opens to enter level."
+class_properties = Dictionary[String, Variant]({
+"height": 128.0,
+"key": "",
+"speed": 200.0,
+"starts_open": false,
+"wait": 3.0
+})
+class_property_descriptions = Dictionary[String, Variant]({
+"height": "Movement height",
+"key": "Needed key to open door",
+"speed": "Movement speed",
+"starts_open": "Whether it starts open or not",
+"wait": "Wait time to close"
+})
+auto_apply_to_matching_node_properties = true
+node_class = "StaticBody3D"
+metadata/_custom_type_script = "uid://5cow84q03m6a"

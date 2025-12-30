@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDFile" format=3 uid="uid://c8tyhl6ysf7s8"]
+
+[ext_resource type="Resource" uid="uid://crgpdahjaj" path="res://addons/func_godot/fgd/func_godot_fgd.tres" id="1_t3dar"]
+[ext_resource type="Resource" uid="uid://5kabdcfo01aq" path="res://entities/player_spawner/player_spawner.tres" id="2_7jryi"]
+[ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="2_q4u6f"]
+[ext_resource type="Resource" uid="uid://d11mbugjpnfw3" path="res://entities/door/door.tres" id="3_7jryi"]
+
+[resource]
+script = ExtResource("2_q4u6f")
+fgd_name = "ControlP"
+base_fgd_files = Array[Resource]([ExtResource("1_t3dar")])
+entity_definitions = Array[Resource]([ExtResource("2_7jryi"), ExtResource("3_7jryi")])
+metadata/_custom_type_script = "uid://drlmgulwbjwqu"

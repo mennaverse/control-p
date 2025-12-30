@@ -1,0 +1,211 @@
+class_name PlayerComponent
+extends Node
+
+
+@export_category("References")
+@export var body: CharacterBody3D
+@export var stair_ahead_raycast: RayCast3D
+@export var stair_below_raycast: RayCast3D
+@export var use_raycast: RayCast3D
+@export var camera: CameraComponent
+
+@export_category("Settings")
+@export var max_ground_speed: float = 7.0
+@export var max_air_speed: float = 2.0
+@export var ground_accel: float = 50.0
+@export var air_accel: float = 15.0
+@export var friction: float = 6.0
+@export var jump_force: float = 8.0
+@export var max_step_height: float = 0.6
+
+var snapped_to_stairs: bool = false
+var was_on_floor: float = -INF
+var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+var keys: Array[String] = []
+
+
+func _physics_process(delta: float) -> void:
+	move_with_step(delta)
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("use") and use_raycast.is_colliding():
+		var collider = use_raycast.get_collider()
+		if collider.has_method("use"):
+			collider.use(self)
+
+
+func move_with_step(delta: float) -> void:
+	if body.is_on_floor():
+		was_on_floor = Engine.get_physics_frames()
+	
+	move(delta)
+	_check_snap_down_to_stairs()
+
+
+func move(delta: float) -> void:
+	var wish_dir: Vector3 = _get_wish_dir()
+	
+	if not body.is_on_floor():
+		body.velocity.y -= gravity * delta
+	
+	if not Input.is_action_pressed("jump") and body.is_on_floor():
+		_apply_friction(delta)
+		_accelerate(wish_dir, ground_accel, max_ground_speed, delta)
+	else:
+		_air_accelerate(wish_dir, air_accel, max_air_speed, delta)
+	
+	if Input.is_action_pressed("jump") and body.is_on_floor():
+		body.velocity.y = jump_force
+	
+	if not _check_snap_up_stairs(delta):
+		body.move_and_slide()
+		_check_snap_down_to_stairs()
+
+
+func has_key(key: String) -> bool:
+	return key in keys
+
+
+func _is_surface_too_steep(normal: Vector3) -> bool:
+	return normal.angle_to(Vector3.UP) > body.floor_max_angle
+
+
+func _run_body_test_motion(from: Transform3D, motion: Vector3, result = null) -> bool:
+	if not result:
+		result = PhysicsTestMotionResult3D.new()
+	
+	var params = PhysicsTestMotionParameters3D.new()
+	params.from = from
+	params.motion = motion
+	return PhysicsServer3D.body_test_motion(body.get_rid(), params, result)
+
+
+func _check_snap_down_to_stairs() -> void:
+	var did_snap: bool = false
+	var floor_below: bool = (
+			stair_below_raycast.is_colliding()
+			and not _is_surface_too_steep(stair_below_raycast.get_collision_normal())
+	)
+	var was_on_floor_last_frame = Engine.get_physics_frames() - was_on_floor == 1
+	
+	if (
+			not body.is_on_floor()
+			and body.velocity.y <= 0.0
+			and (was_on_floor_last_frame or snapped_to_stairs)
+			and floor_below
+	):
+		var body_test_result: PhysicsTestMotionResult3D = PhysicsTestMotionResult3D.new()
+		if _run_body_test_motion(
+				body.global_transform,
+				Vector3(0, -max_step_height, 0),
+				body_test_result
+		):
+			var translate_y: float = body_test_result.get_travel().y
+			body.position.y += translate_y
+			body.apply_floor_snap()
+			did_snap = true
+	
+	snapped_to_stairs = did_snap
+
+
+func _check_snap_up_stairs(delta: float) -> bool:
+	if not body.is_on_floor() and not snapped_to_stairs:
+		return false
+	
+	var expected_move_motion: Vector3 = body.velocity * Vector3(1, 0, 1) * delta
+	var step_pos_with_clearance: Transform3D = body.global_transform.translated(
+		expected_move_motion + Vector3(0, max_step_height * 2, 0)
+	)
+	
+	var down_check_result: PhysicsTestMotionResult3D = PhysicsTestMotionResult3D.new()
+	if (
+			_run_body_test_motion(
+				step_pos_with_clearance,
+				Vector3(0, -max_step_height * 2, 0),
+				down_check_result
+			)
+			and down_check_result.get_collider() is StaticBody3D
+	):
+		var step_height: float = ((
+				(step_pos_with_clearance.origin + down_check_result.get_travel())
+				- body.global_position).y
+		)
+		
+		if (
+				step_height > max_step_height
+				or step_height < 0.01
+				or (down_check_result.get_collision_point() - body.global_position).y > max_step_height
+		):
+			return false
+		
+		stair_ahead_raycast.global_position = (
+			down_check_result.get_collision_point()
+			+ Vector3(0, max_step_height, 0)
+			+ expected_move_motion.normalized()
+			* 0.1
+		)
+		stair_ahead_raycast.force_raycast_update()
+		if (
+				stair_ahead_raycast.is_colliding()
+				and not _is_surface_too_steep(stair_ahead_raycast.get_collision_normal())
+		):
+			body.global_position = step_pos_with_clearance.origin + down_check_result.get_travel()
+			body.apply_floor_snap()
+			snapped_to_stairs = true
+			return true
+	
+	return false
+
+
+func _get_wish_dir() -> Vector3:
+	var forward: Vector3 = -body.transform.basis.z
+	var right: Vector3 = body.transform.basis.x
+	
+	var dir: Vector3 = Vector3.ZERO
+	dir += forward * Input.get_axis("move_back", "move_forward")
+	dir += right * Input.get_axis("move_left", "move_right")
+	
+	return dir.normalized()
+
+
+func _accelerate(wish_dir: Vector3, accel: float, max_speed: float, delta: float) -> void:
+	var current_speed: float = body.velocity.dot(wish_dir)
+	var add_speed: float = max_speed - current_speed
+	if add_speed <= 0:
+		return
+	
+	var accel_speed: float = accel * delta * max_speed
+	if accel_speed > add_speed:
+		accel_speed = add_speed
+	
+	body.velocity += wish_dir * accel_speed
+
+
+func _air_accelerate(wish_dir: Vector3, accel: float, max_speed: float, delta: float) -> void:
+	var wish_speed: float = max_speed
+	var current_speed: float = body.velocity.dot(wish_dir)
+	var add_speed: float = wish_speed - current_speed
+	if add_speed <= 0:
+		return
+
+	var accel_speed: float = accel * wish_speed * delta
+	if accel_speed > add_speed:
+		accel_speed = add_speed
+
+	body.velocity += wish_dir * accel_speed
+
+
+func _apply_friction(delta: float) -> void:
+	var speed: float = Vector3(body.velocity.x, 0.0, body.velocity.z).length()
+	if speed < 0.1:
+		body.velocity.x = 0.0
+		body.velocity.z = 0.0
+		return
+
+	var drop: float = speed * friction * delta
+	var new_speed: float = maxf(speed - drop, 0.0)
+	new_speed /= speed
+
+	body.velocity.x *= new_speed
+	body.velocity.z *= new_speed
