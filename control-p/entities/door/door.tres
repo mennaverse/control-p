@@ -11,9 +11,9 @@ script_class = ExtResource("2_fn4qm")
 classname = "func_door"
 description = "Level door, opens to enter level."
 class_properties = Dictionary[String, Variant]({
-"height": 128.0,
+"height": 10.0,
 "key": "",
-"speed": 200.0,
+"speed": 10.0,
 "starts_open": false,
 "wait": 3.0
 })

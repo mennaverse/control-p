@@ -1,38 +1,54 @@
-@tool
-extends Node3D
+extends StaticBody3D
 
 
 const LAYER_WORLD: int = 1 << 0
 
-@export var height: float = 128.0
-@export var speed: float = 200.0
+@export var height: float = 10.0
+@export var speed: float = 10.0
 @export var key: String = ""
 @export var starts_open: bool = false
 @export var wait: float = 3.0
+@export var push_player: bool = true
 
+var area: Area3D
 var _closed_pos: Vector3
 var _open_pos: Vector3
 var _is_open: bool = false
 var _moving: bool = false
+var _overlapping_players: Array[PhysicsBody3D] = []
 
 
-func _ready():
+func _ready() -> void:
+	var col: CollisionShape3D = CollisionShape3D.new()
 	for child in get_children():
 		if child is CollisionShape3D:
-			var body := child.get_parent()
-			if body is PhysicsBody3D:
-				body.collision_layer = LAYER_WORLD
-				body.collision_mask = 0
+			collision_layer = LAYER_WORLD
+			collision_mask = 0
+			col.shape = child.shape.duplicate()
+	
+	area = Area3D.new()
+	area.body_entered.connect(_area_on_body_entered)
+	area.body_exited.connect(_area_on_body_exited)
+	add_child(area)
+	area.add_child(col)
 	
 	_closed_pos = global_position
 	
-	var dir := Vector3.UP
+	var dir: Vector3 = Vector3.UP
 	
 	_open_pos = _closed_pos + dir * height
 	
 	if starts_open:
 		global_position = _open_pos
 		_is_open = true
+
+
+func _process(delta: float) -> void:
+	if _overlapping_players.is_empty():
+		return
+	
+	for player in _overlapping_players:
+		_push_player_out(player, delta)
 
 
 func use(player: PlayerComponent) -> void:
@@ -45,13 +61,13 @@ func use(player: PlayerComponent) -> void:
 		open()
 
 
-func _can_open(player) -> bool:
+func _can_open(player: PlayerComponent) -> bool:
 	if key == "":
 		return true
 	return player.has_key(key)
 
 
-func open():
+func open() -> void:
 	_move_to(_open_pos)
 	_is_open = true
 	
@@ -59,17 +75,54 @@ func open():
 		await get_tree().create_timer(wait).timeout
 		close()
 
-func close():
+
+func close() -> void:
 	_move_to(_closed_pos)
 	_is_open = false
 
-func _move_to(target: Vector3):
+
+func _move_to(target: Vector3) -> void:
 	_moving = true
 	
-	while global_position.distance_to(target) > 1.0:
-		var dir = (target - global_position).normalized()
+	while global_position.distance_to(target) > 0.1:
+		var dir: Vector3 = (target - global_position).normalized()
 		global_position += dir * speed * get_process_delta_time()
 		await get_tree().process_frame
 	
 	global_position = target
 	_moving = false
+
+
+func _get_push_direction(player: Node3D) -> Vector3:
+	var door_forward: Vector3 = global_transform.basis.z.normalized()
+	var to_player: Vector3 = (player.global_position - global_position).normalized()
+	
+	if door_forward.dot(to_player) >= 0:
+		return door_forward
+	
+	return -door_forward
+
+
+func _push_player_out(player: CharacterBody3D, delta: float):
+	var dir = _get_push_direction(player)
+	var push_speed := speed * 1.0
+	
+	player.global_position += dir * push_speed * delta
+
+
+func _is_player_still_inside(player: CharacterBody3D) -> bool:
+	if not area.overlaps_body(player):
+		_overlapping_players.erase(player)
+		return false
+	
+	return true
+
+
+func _area_on_body_entered(body: PhysicsBody3D) -> void:
+	if body.is_in_group("player"):
+		_overlapping_players.append(body)
+
+
+func _area_on_body_exited(body: PhysicsBody3D) -> void:
+	if body.is_in_group("player"):
+		_overlapping_players.erase(body)

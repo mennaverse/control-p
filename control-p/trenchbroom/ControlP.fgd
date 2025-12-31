@@ -38,9 +38,9 @@
 
 @SolidClass color(204 204 204) = func_door : "Level door, opens to enter level." 
 [
-	height(float) : "Movement height" : "128.0"
+	height(float) : "Movement height" : "10.0"
 	key(string) : "Needed key to open door" : ""
-	speed(float) : "Movement speed" : "200.0"
+	speed(float) : "Movement speed" : "10.0"
 	starts_open(choices) : "Whether it starts open or not" : 0 = 
 	[
 		0 : "No"
