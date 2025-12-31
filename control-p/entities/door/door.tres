@@ -7,10 +7,13 @@
 script = ExtResource("1_36xcm")
 build_occlusion = true
 collision_shape_type = 2
+collision_mask = 0
 script_class = ExtResource("2_fn4qm")
 classname = "func_door"
 description = "Level door, opens to enter level."
 class_properties = Dictionary[String, Variant]({
+"can_open": true,
+"dont_open_after_close": false,
 "height": 10.0,
 "key": "",
 "speed": 10.0,
@@ -18,6 +21,8 @@ class_properties = Dictionary[String, Variant]({
 "wait": 3.0
 })
 class_property_descriptions = Dictionary[String, Variant]({
+"can_open": "Whether it can open or not",
+"dont_open_after_close": "So the player can't open after closing",
 "height": "Movement height",
 "key": "Needed key to open door",
 "speed": "Movement speed",

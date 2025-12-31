@@ -9,6 +9,8 @@ const LAYER_WORLD: int = 1 << 0
 @export var starts_open: bool = false
 @export var wait: float = 3.0
 @export var push_player: bool = true
+@export var can_open: bool = true
+@export var dont_open_after_close: bool = false
 
 var area: Area3D
 var _closed_pos: Vector3

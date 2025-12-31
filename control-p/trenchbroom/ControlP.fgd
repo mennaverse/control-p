@@ -47,4 +47,19 @@
 		1 : "Yes"
 	]
 	wait(float) : "Wait time to close" : "3.0"
+	can_open(choices) : "Whether it can open or not" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	dont_open_after_close(choices) : "So the player can't open after closing" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@SolidClass color(204 204 204) = func_level_trigger : "Level Trigger" 
+[
+	level_name_to_load(string) : "Level to load" : ""
 ]

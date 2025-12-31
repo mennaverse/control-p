@@ -14,6 +14,11 @@ config/name="control-p"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Fader="*uid://c33itk3k5rghg"
+LevelManager="*uid://q8yb3sp2sg43"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/func_godot/plugin.cfg")

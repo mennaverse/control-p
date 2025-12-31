@@ -35,6 +35,7 @@ stair_ahead_raycast = NodePath("../StairAheadRayCast3D")
 stair_below_raycast = NodePath("../StairBelowRayCast3D")
 use_raycast = NodePath("../Head/UseRayCast3D")
 camera = NodePath("../CameraComponent")
+has_double_jump = true
 metadata/_custom_type_script = "uid://dhn74bi1v71hq"
 
 [node name="CameraComponent" type="Node" parent="." unique_id=1226102313 node_paths=PackedStringArray("player", "camera")]

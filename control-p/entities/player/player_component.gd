@@ -9,15 +9,19 @@ extends Node
 @export var use_raycast: RayCast3D
 @export var camera: CameraComponent
 
+@export_category("Power UPs")
+@export var has_double_jump: bool = false
+
 @export_category("Settings")
-@export var max_ground_speed: float = 7.0
-@export var max_air_speed: float = 2.0
+@export var max_ground_speed: float = 10.0
+@export var max_air_speed: float = 2.5
 @export var ground_accel: float = 50.0
 @export var air_accel: float = 15.0
 @export var friction: float = 6.0
 @export var jump_force: float = 8.0
 @export var max_step_height: float = 0.6
 
+var can_double_jump: bool = false
 var snapped_to_stairs: bool = false
 var was_on_floor: float = -INF
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -48,6 +52,8 @@ func move(delta: float) -> void:
 	
 	if not body.is_on_floor():
 		body.velocity.y -= gravity * delta
+	elif has_double_jump:
+		can_double_jump = true
 	
 	if not Input.is_action_pressed("jump") and body.is_on_floor():
 		_apply_friction(delta)
@@ -57,6 +63,10 @@ func move(delta: float) -> void:
 	
 	if Input.is_action_pressed("jump") and body.is_on_floor():
 		body.velocity.y = jump_force
+		
+	if Input.is_action_just_pressed("jump") and can_double_jump and not body.is_on_floor():
+		body.velocity.y = jump_force
+		can_double_jump = false
 	
 	if not _check_snap_up_stairs(delta):
 		body.move_and_slide()
