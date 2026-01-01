@@ -87,9 +87,12 @@ func _move_to(target: Vector3) -> void:
 	_moving = true
 	
 	while global_position.distance_to(target) > 0.1:
-		var dir: Vector3 = (target - global_position).normalized()
-		global_position += dir * speed * get_process_delta_time()
-		await get_tree().process_frame
+		if is_inside_tree():
+			var dir: Vector3 = (target - global_position).normalized()
+			global_position += dir * speed * get_process_delta_time()
+			await get_tree().process_frame
+		else:
+			return
 	
 	global_position = target
 	_moving = false

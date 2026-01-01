@@ -12,6 +12,10 @@ extends Node
 @export_category("Power UPs")
 @export var has_double_jump: bool = false
 
+@export_category("Jump Assist")
+@export var coyote_frames: int = 6
+@export var jump_buffer_frames: int = 6
+
 @export_category("Settings")
 @export var max_ground_speed: float = 10.0
 @export var max_air_speed: float = 2.5
@@ -20,19 +24,38 @@ extends Node
 @export var friction: float = 6.0
 @export var jump_force: float = 8.0
 @export var max_step_height: float = 0.6
+@export var landing_impact_threshold: float = 16.0
 
 var can_double_jump: bool = false
 var snapped_to_stairs: bool = false
-var was_on_floor: float = -INF
+var was_on_floor_last_frame: bool = false
+var last_vertical_velocity: float = 0.0
+var was_on_floor: int = 0
+var jump_buffer_until: int = 0
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var keys: Array[String] = []
 
 
+func _ready() -> void:
+	camera.ground_speed = max_ground_speed
+
+
 func _physics_process(delta: float) -> void:
 	move_with_step(delta)
+	
+	if body.is_on_floor() and not was_on_floor_last_frame:
+		_on_landed()
+	
+	was_on_floor_last_frame = body.is_on_floor()
 
 
 func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
+		jump_buffer_until = Engine.get_physics_frames() + jump_buffer_frames
+	
+	if event.is_action_released("jump"):
+		jump_buffer_until = 0
+		
 	if event.is_action_pressed("use") and use_raycast.is_colliding():
 		var collider = use_raycast.get_collider()
 		if collider.has_method("use"):
@@ -50,23 +73,31 @@ func move_with_step(delta: float) -> void:
 func move(delta: float) -> void:
 	var wish_dir: Vector3 = _get_wish_dir()
 	
-	if not body.is_on_floor():
+	var on_floor: bool = body.is_on_floor()
+	var frames_since_floor: int = Engine.get_physics_frames() - was_on_floor
+	var can_coyote_jump: bool = frames_since_floor <= coyote_frames
+	
+	if not on_floor:
 		body.velocity.y -= gravity * delta
 	elif has_double_jump:
 		can_double_jump = true
 	
-	if not Input.is_action_pressed("jump") and body.is_on_floor():
+	if not Input.is_action_pressed("jump") and on_floor:
 		_apply_friction(delta)
 		_accelerate(wish_dir, ground_accel, max_ground_speed, delta)
 	else:
 		_air_accelerate(wish_dir, air_accel, max_air_speed, delta)
 	
-	if Input.is_action_pressed("jump") and body.is_on_floor():
-		body.velocity.y = jump_force
-		
-	if Input.is_action_just_pressed("jump") and can_double_jump and not body.is_on_floor():
-		body.velocity.y = jump_force
-		can_double_jump = false
+	last_vertical_velocity = body.velocity.y
+	
+	var buffered: bool = Engine.get_physics_frames() <= jump_buffer_until
+	
+	if buffered or Input.is_action_pressed("jump"):
+		if on_floor or can_coyote_jump:
+			body.velocity.y = jump_force
+		elif can_double_jump and Input.is_action_just_pressed("jump"):
+			body.velocity.y = jump_force
+			can_double_jump = false
 	
 	if not _check_snap_up_stairs(delta):
 		body.move_and_slide()
@@ -75,6 +106,16 @@ func move(delta: float) -> void:
 
 func has_key(key: String) -> bool:
 	return key in keys
+
+
+func _on_landed() -> void:
+	var fall_speed: float = absf(last_vertical_velocity)
+	
+	if fall_speed < landing_impact_threshold:
+		return
+	
+	camera.add_landing_impact(fall_speed)
+
 
 
 func _is_surface_too_steep(normal: Vector3) -> bool:
@@ -97,7 +138,6 @@ func _check_snap_down_to_stairs() -> void:
 			stair_below_raycast.is_colliding()
 			and not _is_surface_too_steep(stair_below_raycast.get_collision_normal())
 	)
-	var was_on_floor_last_frame = Engine.get_physics_frames() - was_on_floor == 1
 	
 	if (
 			not body.is_on_floor()

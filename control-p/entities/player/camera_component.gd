@@ -3,6 +3,7 @@ extends Node
 
 
 @export_category("References")
+@export var player_component: PlayerComponent
 @export var player: CharacterBody3D
 @export var camera: Camera3D
 
@@ -10,15 +11,55 @@ extends Node
 @export var mouse_sensitivity: float = 0.05
 @export var min_pitch: float = -89.0
 @export var max_pitch: float = 89.0
-@export var auto_strafe_strength: float = 1.0
+
+@export_category("Strafe Tilt")
+@export var strafe_tilt_enabled: bool = true
+@export var auto_strafe_strength: float = 4.0
+@export var strafe_rotation: float = 3.0
+
+@export_category("Head Bob")
+@export var bob_enabled: bool = true
+@export var bob_frequency: float = 8.0
+@export var bob_amplitude: float = 0.1
+@export var bob_return_speed: float = 10.0
+
+@export_category("Dynamic FOV")
+@export var dynamic_fov_enabled: bool = true
+@export var base_fov: float = 80.0
+@export var max_fov: float = 95.0
+@export var fov_lerp_speed: float = 6.0
+@export var ground_speed: float
+
+@export_category("Landing Impact")
+@export var landing_pitch: float = 4.0
+@export var landing_fov_boost: float = 3.0
+@export var landing_return_speed: float = 18.0
 
 var pitch: float = 0.0
 var mouse_x: float = 0.0
+var current_roll: float = 0.0
+var bob_time: float = 0.0
+var camera_origin: Vector3
+var landing_offset: float = 0.0
+var landing_fov_offset: float = 0.0
+var landing_pitch_offset: float = 0.0
 
 
 func _ready() -> void:
 	# TODO: remove
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	camera_origin = camera.position
+	camera.fov = base_fov
+
+
+func _process(delta: float) -> void:
+	if strafe_tilt_enabled:
+		_handle_strafe_tilt(delta)
+	if bob_enabled:
+		_handle_head_bob(delta)
+	if dynamic_fov_enabled:
+		_handle_dynamic_fov(delta)
+	_handle_landing_impact(delta)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -27,11 +68,91 @@ func _unhandled_input(event: InputEvent) -> void:
 		_handle_mouse(event.relative)
 
 
+func add_landing_impact(fall_speed: float) -> void:
+	var strength: float = clampf(fall_speed / 15.0, 0.0, 1.0)
+	landing_pitch_offset -= landing_pitch * strength
+
+
 func _handle_mouse(mouse_delta: Vector2) -> void:
 	var yaw: float = -mouse_delta.x * mouse_sensitivity
 	var pitch_delta: float = -mouse_delta.y * mouse_sensitivity
-
+	
 	player.rotate_y(deg_to_rad(yaw))
-
+	
 	pitch = clamp(pitch + pitch_delta, min_pitch, max_pitch)
 	camera.rotation.x = deg_to_rad(pitch)
+
+
+func _handle_strafe_tilt(delta: float) -> void:
+	var input_dir: int = 0
+	
+	if Input.is_action_pressed("move_left"):
+		input_dir -= 1
+	if Input.is_action_pressed("move_right"):
+		input_dir += 1
+	
+	var target_roll: float = -input_dir * strafe_rotation
+	
+	current_roll = lerpf(
+		current_roll,
+		target_roll,
+		delta * auto_strafe_strength
+	)
+	
+	camera.rotation.z = deg_to_rad(current_roll)
+
+
+func _handle_head_bob(delta: float) -> void:
+	var is_moving: bool = (
+			Input.is_action_pressed("move_forward")
+			or Input.is_action_pressed("move_back")
+			or Input.is_action_pressed("move_left")
+			or Input.is_action_pressed("move_right")
+	) and player.is_on_floor()
+	
+	if is_moving:
+		bob_time += delta * bob_frequency
+		bob_time = fmod(bob_time, PI)
+		
+		var bob_y: float = sin(bob_time) * bob_amplitude
+		
+		camera.position = camera_origin + Vector3(0, bob_y, 0)
+	else:
+		camera.position = camera.position.lerp(
+			camera_origin, delta * bob_return_speed
+		)
+
+
+func _handle_dynamic_fov(delta: float) -> void:
+	var horizontal_speed: float = Vector2(
+		player.velocity.x,
+		player.velocity.z
+	).length()
+	
+	var speed_ratio: float = inverse_lerp(
+		ground_speed,
+		ground_speed * 2.0,
+		horizontal_speed
+	)
+	
+	speed_ratio = clampf(speed_ratio, 0.0, 1.0)
+	
+	var target_fov = lerpf(base_fov, max_fov, speed_ratio)
+	
+	camera.fov = lerp(
+		camera.fov,
+		target_fov,
+		delta * fov_lerp_speed
+	)
+
+
+func _handle_landing_impact(delta: float) -> void:
+	landing_pitch_offset = lerp(
+		landing_pitch_offset,
+		0.0,
+		delta * landing_return_speed
+	)
+	
+	camera.rotation.x = deg_to_rad(
+		pitch + landing_pitch_offset
+	)

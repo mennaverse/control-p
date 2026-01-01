@@ -3,7 +3,16 @@
 [ext_resource type="Script" uid="uid://cagngtmtfm6gg" path="res://autoloads/fader/fader.gd" id="1_vj3iq"]
 [ext_resource type="Texture2D" uid="uid://owo655cwsyvv" path="res://textures/porta.png" id="2_s4gbm"]
 
-[node name="Fader" type="Control" unique_id=131724778]
+[node name="Node" type="Node" unique_id=136088615 node_paths=PackedStringArray("fader")]
+script = ExtResource("1_vj3iq")
+fader = NodePath("CanvasLayer/Fader")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=706883813]
+layer = 1000
+
+[node name="Fader" type="Control" parent="CanvasLayer" unique_id=131724778]
+process_mode = 3
+z_index = 1000
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,9 +21,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 mouse_behavior_recursive = 2
-script = ExtResource("1_vj3iq")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=2000062604]
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Fader" unique_id=2000062604]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,7 +31,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=798486834]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Fader" unique_id=798486834]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

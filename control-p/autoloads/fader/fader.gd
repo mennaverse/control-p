@@ -1,11 +1,13 @@
-extends Control
+extends Node
 
 
 const DURATION: float = 1.0
 
+@export var fader: Control
+
 
 func _ready() -> void:
-	modulate = Color.TRANSPARENT
+	fader.modulate = Color.TRANSPARENT
 
 
 func fade_in() -> void:
@@ -17,9 +19,8 @@ func fade_out() -> void:
 
 
 func _fade(color: Color) -> void:
-	print("fading to: ", color)
 	var tween: PropertyTweener = get_tree().create_tween().tween_property(
-		self,
+		fader,
 		"modulate",
 		color,
 		DURATION,

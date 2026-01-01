@@ -54,7 +54,7 @@ Inimigos (escolher alguns):
 
 * Robô - não defende
 * Robô - defende horizontal ou vertical
-* Orbe voadora - horizontal ou vertical (hitkill)
+* Orbe voador - horizontal ou vertical (hitkill)
 * Sentinela de Moldes - troca defesa lentamente
 * Operário Caído - morre fácil, vem em número
 * a criar mais
