@@ -6,8 +6,11 @@ extends Node3D
 
 
 func _ready() -> void:
+	var new_position: Vector3 = position
+	new_position.y -= scale.y * 0.5
+	
 	var player: CharacterBody3D = player_scene.instantiate()
-	player.position = position
+	player.position = new_position
 	player.rotation.y = deg_to_rad(angle)
 	
 	get_parent().add_child.call_deferred(player)

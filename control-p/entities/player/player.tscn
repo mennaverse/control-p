@@ -69,10 +69,10 @@ player = NodePath("..")
 camera = NodePath("../Head/Camera3D")
 metadata/_custom_type_script = "uid://beglcrjgmeth"
 
-[node name="GunComponent" type="Node" parent="." unique_id=1531585540 node_paths=PackedStringArray("player", "camera", "muzzle")]
+[node name="GunComponent" type="Node" parent="." unique_id=1531585540 node_paths=PackedStringArray("camera", "muzzle", "player")]
 script = ExtResource("4_bls4j")
 bullet_scene = ExtResource("5_fkugw")
-player = NodePath("..")
 camera = NodePath("../Head/Camera3D")
 muzzle = NodePath("../Head/Camera3D/Marker3D")
+player = NodePath("../PlayerComponent")
 metadata/_custom_type_script = "uid://xp8cxc25tkoc"

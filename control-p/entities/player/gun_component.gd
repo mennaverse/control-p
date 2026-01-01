@@ -4,27 +4,28 @@ extends Node
 
 @export_category("References")
 @export var bullet_scene: PackedScene
-@export var player: CharacterBody3D
 @export var camera: Camera3D
 @export var muzzle: Marker3D
+@export var player: PlayerComponent
 
 @export_category("Settings")
 @export var shoot_frequency: float = 0.1
 
-@onready var bullet_pool: BulletPool = BulletPool.new(50, player, bullet_scene)
 var current_side: GameEnums.BulletSides = GameEnums.BulletSides.HORIZONTAL
 var is_shooting: bool = false
 var shoot_timer: float = 0.0
 
+@onready var bullet_pool: BulletPool = BulletPool.new(50, player.body, bullet_scene)
+
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("shoot_horizontal"):
-		is_shooting = true
 		current_side = GameEnums.BulletSides.HORIZONTAL
+		is_shooting = true
 	
 	if event.is_action_pressed("shoot_vertical"):
-		is_shooting = true
 		current_side = GameEnums.BulletSides.VERTICAL
+		is_shooting = true
 
 
 func _process(delta: float) -> void:
@@ -45,7 +46,6 @@ func shoot() -> void:
 	var muzzle_pos: Vector3 = muzzle.global_position
 	var target: Vector3 = get_aim_direction()
 	
-	#var shoot_dir: Vector3 = (target - muzzle_pos).normalized()
 	var bullet: Bullet = bullet_pool.get_bullet()
 	
 	bullet.global_position = muzzle_pos

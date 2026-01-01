@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://blhs2c57o2td7" path="res://entities/bullet/bullet.gd" id="1_78c8h"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_78c8h"]
-size = Vector3(0.7, 0.1, 1)
+size = Vector3(0.7, 0.05, 1)
 
 [node name="Bullet" type="Node3D" unique_id=1626849158 node_paths=PackedStringArray("life_time_timer")]
 top_level = true

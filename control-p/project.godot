@@ -23,6 +23,7 @@ GameEnums="*uid://cddav720e30ea"
 [display]
 
 window/stretch/mode="canvas_items"
+window/stretch/aspect="ignore"
 
 [editor_plugins]
 
