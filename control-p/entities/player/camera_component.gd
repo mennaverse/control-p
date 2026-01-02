@@ -139,7 +139,7 @@ func _handle_dynamic_fov(delta: float) -> void:
 	
 	var target_fov = lerpf(base_fov, max_fov, speed_ratio)
 	
-	camera.fov = lerp(
+	camera.fov = lerpf(
 		camera.fov,
 		target_fov,
 		delta * fov_lerp_speed

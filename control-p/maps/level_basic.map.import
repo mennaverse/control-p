@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="Resource"
+uid="uid://dddrlk01jug6q"
+path="res://.godot/imported/level_basic.map-8d9aabe21be9c3d90e6b59059d396d82.tres"
+
+[deps]
+
+source_file="res://maps/level_basic.map"
+dest_files=["res://.godot/imported/level_basic.map-8d9aabe21be9c3d90e6b59059d396d82.tres"]
+
+[params]
+

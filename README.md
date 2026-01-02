@@ -66,8 +66,7 @@ Bosses (ajustar ordem melhor):
 Os bosses são os Dogmas da Produção:
 
 
-
-Boss - Frase - Tipo de melhoria - Qual melhoria - Fraqueza
+Boss          - Frase                              - ext     - Qual melhoria           - Fraqueza
 
 * Fornalha    - "Tudo deve ser purificado"         - Munição - Inflamável              -
 * Fluxo       - "Nada deve parar"                  - Munição - Condutor                - Densidade (rompe fluxo)
