@@ -34,6 +34,9 @@ target_position = Vector3(0, -0.6, 0)
 [node name="StairBelowRayCast3D" type="RayCast3D" parent="." unique_id=818843690]
 target_position = Vector3(0, -0.8, 0)
 
+[node name="Bullets" type="Node3D" parent="." unique_id=1059712655]
+top_level = true
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1133603211]
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=427900618]
@@ -69,10 +72,11 @@ player = NodePath("..")
 camera = NodePath("../Head/Camera3D")
 metadata/_custom_type_script = "uid://beglcrjgmeth"
 
-[node name="GunComponent" type="Node" parent="." unique_id=1531585540 node_paths=PackedStringArray("camera", "muzzle", "player")]
+[node name="GunComponent" type="Node" parent="." unique_id=1531585540 node_paths=PackedStringArray("camera", "muzzle", "player", "bullets_node")]
 script = ExtResource("4_bls4j")
 bullet_scene = ExtResource("5_fkugw")
 camera = NodePath("../Head/Camera3D")
 muzzle = NodePath("../Head/Camera3D/Marker3D")
 player = NodePath("../PlayerComponent")
+bullets_node = NodePath("../Bullets")
 metadata/_custom_type_script = "uid://xp8cxc25tkoc"

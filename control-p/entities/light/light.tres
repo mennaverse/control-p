@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDBaseClass" format=3 uid="uid://d0u7fk4ri57k6"]
+
+[ext_resource type="Script" uid="uid://ck575aqs1sbrb" path="res://addons/func_godot/src/fgd/func_godot_fgd_base_class.gd" id="1_rtvmv"]
+
+[resource]
+script = ExtResource("1_rtvmv")
+classname = "light"
+description = "Light"
+class_properties = Dictionary[String, Variant]({
+"angle": 0.0,
+"light_color": Color(1, 0.6901961, 0.4, 1),
+"light_energy": 11.0
+})
+class_property_descriptions = Dictionary[String, Variant]({
+"angle": "Angle from light to wall",
+"light_energy": "Light's energy"
+})
+auto_apply_to_matching_node_properties = true
+metadata/_custom_type_script = "uid://ck575aqs1sbrb"

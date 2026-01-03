@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://di75gjmjrulny"]
+
+[ext_resource type="Texture2D" uid="uid://dflytd6rrpind" path="res://textures/floor_lava.png" id="1_h8dvh"]
+
+[resource]
+albedo_texture = ExtResource("1_h8dvh")
+metallic_specular = 0.0
+texture_filter = 2

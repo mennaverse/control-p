@@ -7,6 +7,7 @@ extends Node
 @export var camera: Camera3D
 @export var muzzle: Marker3D
 @export var player: PlayerComponent
+@export var bullets_node: Node3D
 
 @export_category("Settings")
 @export var shoot_frequency: float = 0.1
@@ -15,31 +16,45 @@ var current_side: GameEnums.BulletSides = GameEnums.BulletSides.HORIZONTAL
 var is_shooting: bool = false
 var shoot_timer: float = 0.0
 
-@onready var bullet_pool: BulletPool = BulletPool.new(50, player.body, bullet_scene)
+@onready var bullet_pool: BulletPool = BulletPool.new(50, bullets_node, bullet_scene)
 
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("shoot_horizontal"):
 		current_side = GameEnums.BulletSides.HORIZONTAL
-		is_shooting = true
-	
-	if event.is_action_pressed("shoot_vertical"):
+		_start_shooting()
+	elif event.is_action_pressed("shoot_vertical"):
 		current_side = GameEnums.BulletSides.VERTICAL
-		is_shooting = true
+		_start_shooting()
+	
+	if (
+			event.is_action_released("shoot_horizontal")
+			or event.is_action_released("shoot_vertical")
+	):
+		if not (
+				Input.is_action_pressed("shoot_horizontal")
+				or Input.is_action_pressed("shoot_vertical")
+		):
+			is_shooting = false
 
 
 func _process(delta: float) -> void:
-	if is_shooting:
-		shoot_timer += delta
-		if shoot_timer > shoot_frequency:
-			shoot()
-			shoot_timer = 0
-		
-		if (
-				Input.is_action_just_released("shoot_horizontal")
-				or Input.is_action_just_released("shoot_vertical")
-		):
-			is_shooting = false
+	if not is_shooting:
+		return
+	
+	shoot_timer += delta
+	if shoot_timer > shoot_frequency:
+		shoot()
+		shoot_timer = 0.0
+
+
+func _start_shooting() -> void:
+	is_shooting = true
+	await get_tree().process_frame
+	
+	shoot()
+	
+	shoot_timer = 0.0
 
 
 func shoot() -> void:
@@ -87,7 +102,6 @@ class BulletPool extends RefCounted:
 	
 	func _instantiate_bullet() -> Bullet:
 		var bullet = bullet_scene.instantiate()
-		bullet.hide()
 		parent.add_child.call_deferred(bullet)
 		bullets.append(bullet)
 		return bullet

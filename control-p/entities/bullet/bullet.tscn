@@ -5,12 +5,21 @@
 [sub_resource type="BoxMesh" id="BoxMesh_78c8h"]
 size = Vector3(0.7, 0.05, 1)
 
-[node name="Bullet" type="Node3D" unique_id=1626849158 node_paths=PackedStringArray("life_time_timer")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_78c8h"]
+size = Vector3(0.7, 0.05, 1)
+
+[node name="Bullet" type="Node3D" unique_id=1626849158 node_paths=PackedStringArray("area", "life_time_timer")]
 top_level = true
 script = ExtResource("1_78c8h")
+area = NodePath("Area3D")
 life_time_timer = NodePath("LifeTimeTimer")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=974921925]
 mesh = SubResource("BoxMesh_78c8h")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1071831415]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1293357058]
+shape = SubResource("BoxShape3D_78c8h")
 
 [node name="LifeTimeTimer" type="Timer" parent="." unique_id=694972777]

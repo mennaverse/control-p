@@ -38,15 +38,6 @@
 
 @SolidClass color(204 204 204) = func_door : "Level door, opens to enter level." 
 [
-	height(float) : "Movement height" : "10.0"
-	key(string) : "Needed key to open door" : ""
-	speed(float) : "Movement speed" : "10.0"
-	starts_open(choices) : "Whether it starts open or not" : 0 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
-	wait(float) : "Wait time to close" : "3.0"
 	can_open(choices) : "Whether it can open or not" : 1 = 
 	[
 		0 : "No"
@@ -57,9 +48,45 @@
 		0 : "No"
 		1 : "Yes"
 	]
+	height(float) : "Movement height" : "10.0"
+	key(string) : "Needed key to open door" : ""
+	speed(float) : "Movement speed" : "10.0"
+	starts_open(choices) : "Whether it starts open or not" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	wait(float) : "Wait time to close" : "3.0"
 ]
 
 @SolidClass color(204 204 204) = func_level_trigger : "Level Trigger" 
 [
 	level_name_to_load(string) : "Level to load" : ""
 ]
+
+@SolidClass color(204 204 204) = func_illusory_wall : "Illusionary wall, it disappears when the user shoots or uses it." 
+[
+	can_break(choices) : "Whether the player can break the illusory wall" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	hits_to_break(integer) : "Hits to break the wall" : 1
+	transparency_seconds(float) : "Time until the object is fully transparent" : "1.0"
+]
+
+@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = light
+[
+	light_energy(float) : "Light's energy" : "11.0"
+	angle(float) : "Angle from light to wall" : "0.0"
+	light_color(color255) : "" : "255 176 102"
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(light) = light_torch : "Light, from a torch" 
+[
+	omni_range(float) : "" : "256.0"
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(light) = light_spot : "Light, from a spot" []
+
+@SolidClass color(204 204 204) base(func_illusionary) = func_lava : "Lava, liquid that damages the player" []

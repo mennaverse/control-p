@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDPointClass" format=3 uid="uid://bdaxaplnhandr"]
+
+[ext_resource type="Resource" uid="uid://d0u7fk4ri57k6" path="res://entities/light/light.tres" id="1_gh0om"]
+[ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_wj2n2"]
+[ext_resource type="PackedScene" uid="uid://15kcsdyah05" path="res://entities/light_torch/light_torch.tscn" id="2_gh0om"]
+[ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="2_q101l"]
+
+[resource]
+script = ExtResource("2_q101l")
+scene_file = ExtResource("2_gh0om")
+classname = "light_torch"
+description = "Light, from a torch"
+base_classes = Array[Resource]([ExtResource("1_gh0om")])
+class_properties = Dictionary[String, Variant]({
+"omni_range": 256.0
+})
+auto_apply_to_matching_node_properties = true
+metadata/_custom_type_script = "uid://cxsqwtsqd8w33"

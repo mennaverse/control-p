@@ -3,6 +3,7 @@ extends Node3D
 
 
 @export_category("References")
+@export var area: Area3D
 @export var life_time_timer: Timer
 
 @export_category("Settings")
@@ -16,10 +17,14 @@ var velocity: Vector3
 
 
 func _ready() -> void:
+	area.area_entered.connect(_on_area_entered)
+	area.body_entered.connect(_on_body_entered)
 	life_time_timer.timeout.connect(_on_timeout)
+	hide()
 
 
 func fire(direction: Vector3, side: GameEnums.BulletSides) -> void:
+	area.set_deferred("monitoring", true)
 	current_side = side
 	velocity = direction * speed
 	life_time_timer.start(life_time)
@@ -31,11 +36,44 @@ func _physics_process(delta: float) -> void:
 	if visible:
 		global_position += velocity * delta
 
+
 func set_rotation_to_side() -> void:
 	if current_side == GameEnums.BulletSides.VERTICAL:
 		rotation.z = deg_to_rad(vertical_angle)
 	elif current_side == GameEnums.BulletSides.HORIZONTAL:
 		rotation.z = deg_to_rad(horizontal_angle)
 
-func _on_timeout() -> void:
+
+func _disappear() -> void:
+	area.set_deferred("monitoring", false)
 	hide()
+
+
+func _find_child_and_get_shot(node: Node3D) -> void:
+	for child in node.get_children():
+		if child is Node:
+			if child.has_method("shot"):
+				child.shot(self)
+				_disappear()
+
+
+func _on_area_entered(_area: Area3D) -> void:
+	_disappear()
+	
+	if _area.has_method("shot"):
+		_area.shot(self)
+	else:
+		_find_child_and_get_shot(_area)
+
+
+func _on_body_entered(body: Node3D) -> void:
+	_disappear()
+	
+	if body.has_method("shot"):
+		body.shot(self)
+	else:
+		_find_child_and_get_shot(body)
+
+
+func _on_timeout() -> void:
+	_disappear()

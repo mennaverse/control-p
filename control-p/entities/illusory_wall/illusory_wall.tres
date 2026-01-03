@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDSolidClass" format=3 uid="uid://blio55bsskgm0"]
+
+[ext_resource type="Script" uid="uid://5cow84q03m6a" path="res://addons/func_godot/src/fgd/func_godot_fgd_solid_class.gd" id="1_3y80i"]
+[ext_resource type="Script" uid="uid://bsfbtu1ygo8yx" path="res://entities/illusory_wall/illusory_wall.gd" id="2_3dtjh"]
+
+[resource]
+script = ExtResource("1_3y80i")
+build_occlusion = true
+collision_shape_type = 2
+script_class = ExtResource("2_3dtjh")
+classname = "func_illusory_wall"
+description = "Illusionary wall, it disappears when the user shoots or uses it."
+class_properties = Dictionary[String, Variant]({
+"can_break": true,
+"hits_to_break": 1,
+"transparency_seconds": 1.0
+})
+class_property_descriptions = Dictionary[String, Variant]({
+"can_break": "Whether the player can break the illusory wall",
+"hits_to_break": "Hits to break the wall",
+"transparency_seconds": "Time until the object is fully transparent"
+})
+auto_apply_to_matching_node_properties = true
+node_class = "StaticBody3D"
+metadata/_custom_type_script = "uid://5cow84q03m6a"

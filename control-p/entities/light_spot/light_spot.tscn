@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://cc810ecbgy1hi"]
+
+[node name="LightSpot" type="SpotLight3D" unique_id=175295420]
+light_bake_mode = 1

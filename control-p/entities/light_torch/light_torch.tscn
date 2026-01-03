@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://15kcsdyah05"]
+
+[ext_resource type="Script" uid="uid://dxr16lc1smgit" path="res://entities/light_torch/light_torch.gd" id="1_38ggj"]
+
+[node name="LightTorch" type="OmniLight3D" unique_id=1169578996 node_paths=PackedStringArray("light")]
+light_color = Color(0.83137256, 0.654902, 0, 1)
+light_bake_mode = 1
+omni_range = 242.466
+script = ExtResource("1_38ggj")
+light = NodePath(".")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=200748315]
+light_color = Color(1, 0.41568628, 0, 1)
+light_energy = 5.0
+light_bake_mode = 1

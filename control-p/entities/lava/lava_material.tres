@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://by61w8718upc0"]
+
+[ext_resource type="Texture2D" uid="uid://dflytd6rrpind" path="res://textures/floor_lava.png" id="1_igooy"]
+
+[resource]
+cull_mode = 2
+albedo_texture = ExtResource("1_igooy")
+emission_enabled = true
+emission = Color(0.88952714, 0.41439107, 0.16158628, 1)
+emission_texture = ExtResource("1_igooy")
+stencil_flags = 2

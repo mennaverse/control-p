@@ -5,10 +5,15 @@
 [ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="2_q4u6f"]
 [ext_resource type="Resource" uid="uid://d11mbugjpnfw3" path="res://entities/door/door.tres" id="3_7jryi"]
 [ext_resource type="Resource" uid="uid://db343pwvw67n3" path="res://entities/level_trigger/level_trigger.tres" id="4_1tkxg"]
+[ext_resource type="Resource" uid="uid://blio55bsskgm0" path="res://entities/illusory_wall/illusory_wall.tres" id="5_13pck"]
+[ext_resource type="Resource" uid="uid://bdaxaplnhandr" path="res://entities/light_torch/light_torch.tres" id="6_4ul8r"]
+[ext_resource type="Resource" uid="uid://d0u7fk4ri57k6" path="res://entities/light/light.tres" id="6_7i1la"]
+[ext_resource type="Resource" uid="uid://draprr0kwr2tn" path="res://entities/light_spot/light_spot.tres" id="7_uir43"]
+[ext_resource type="Resource" uid="uid://c7sccc0htxkjs" path="res://entities/lava/lava.tres" id="9_lcloc"]
 
 [resource]
 script = ExtResource("2_q4u6f")
 fgd_name = "ControlP"
 base_fgd_files = Array[Resource]([ExtResource("1_t3dar")])
-entity_definitions = Array[Resource]([ExtResource("2_7jryi"), ExtResource("3_7jryi"), ExtResource("4_1tkxg")])
+entity_definitions = Array[Resource]([ExtResource("2_7jryi"), ExtResource("3_7jryi"), ExtResource("4_1tkxg"), ExtResource("5_13pck"), ExtResource("6_7i1la"), ExtResource("6_4ul8r"), ExtResource("7_uir43"), ExtResource("9_lcloc")])
 metadata/_custom_type_script = "uid://drlmgulwbjwqu"
