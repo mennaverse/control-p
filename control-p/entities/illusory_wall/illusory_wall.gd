@@ -1,4 +1,3 @@
-@tool
 class_name IllusoryWall
 extends StaticBody3D
 
@@ -16,7 +15,6 @@ var geometry: GeometryInstance3D
 func _ready() -> void:
 	for child in get_children():
 		if child is GeometryInstance3D:
-			child.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 			geometry = child
 			break
 

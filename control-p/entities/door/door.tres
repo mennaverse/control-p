@@ -5,6 +5,9 @@
 
 [resource]
 script = ExtResource("1_36xcm")
+global_illumination_mode = 0
+use_in_baked_light = false
+shadow_casting_setting = 0
 build_occlusion = true
 collision_shape_type = 2
 collision_mask = 0
