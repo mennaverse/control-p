@@ -2812,52 +2812,52 @@ shape = SubResource("ConcavePolygonShape3D_8tqkk")
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 4.5, 2.078125, 0)
 angle = 90.0
 
-[node name="entity_55_light_torch" parent="FuncGodotMap" unique_id=319728034 instance=ExtResource("10_23lvj")]
+[node name="entity_55_light_torch" parent="FuncGodotMap" unique_id=90653430 instance=ExtResource("10_23lvj")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -6.5, 8.5, 6.5)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 11.0
 
-[node name="entity_56_light_torch" parent="FuncGodotMap" unique_id=1183760162 instance=ExtResource("10_23lvj")]
+[node name="entity_56_light_torch" parent="FuncGodotMap" unique_id=395654016 instance=ExtResource("10_23lvj")]
 transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, -6.5, 8.5, -6.5)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 11.0
 
-[node name="entity_57_light_torch" parent="FuncGodotMap" unique_id=1874461505 instance=ExtResource("10_23lvj")]
+[node name="entity_57_light_torch" parent="FuncGodotMap" unique_id=1507315207 instance=ExtResource("10_23lvj")]
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -14.5, 7.5, 8.5)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 11.0
 
-[node name="entity_58_light_torch" parent="FuncGodotMap" unique_id=289867264 instance=ExtResource("10_23lvj")]
+[node name="entity_58_light_torch" parent="FuncGodotMap" unique_id=911279796 instance=ExtResource("10_23lvj")]
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -40, 2.5, 7)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 11.0
 
-[node name="entity_59_light_torch" parent="FuncGodotMap" unique_id=808919652 instance=ExtResource("10_23lvj")]
+[node name="entity_59_light_torch" parent="FuncGodotMap" unique_id=1173547320 instance=ExtResource("10_23lvj")]
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -52, 0.5, 8.5)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 11.0
 
-[node name="entity_60_light_torch" parent="FuncGodotMap" unique_id=1477751495 instance=ExtResource("10_23lvj")]
+[node name="entity_60_light_torch" parent="FuncGodotMap" unique_id=1374378013 instance=ExtResource("10_23lvj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -53, 0.5, -8.5)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 11.0
 
-[node name="entity_61_light_torch" parent="FuncGodotMap" unique_id=2064139086 instance=ExtResource("10_23lvj")]
+[node name="entity_61_light_torch" parent="FuncGodotMap" unique_id=640243915 instance=ExtResource("10_23lvj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -28, 4.5, -8.5)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 11.0
 
-[node name="entity_62_light_torch" parent="FuncGodotMap" unique_id=1294390274 instance=ExtResource("10_23lvj")]
+[node name="entity_62_light_torch" parent="FuncGodotMap" unique_id=130760744 instance=ExtResource("10_23lvj")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -69, 0.5, 11.5)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 11.0
 
-[node name="entity_63_light_torch" parent="FuncGodotMap" unique_id=1961722732 instance=ExtResource("10_23lvj")]
+[node name="entity_63_light_torch" parent="FuncGodotMap" unique_id=735367829 instance=ExtResource("10_23lvj")]
 transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, -71.5, -2.5, -11.5)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 11.0
 
-[node name="entity_64_light_torch" parent="FuncGodotMap" unique_id=1846097110 instance=ExtResource("10_23lvj")]
+[node name="entity_64_light_torch" parent="FuncGodotMap" unique_id=1058094582 instance=ExtResource("10_23lvj")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -85, -2.5, 33.5)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 11.0
@@ -2949,52 +2949,52 @@ shape = SubResource("ConvexPolygonShape3D_8mvsg")
 [node name="entity_67_brush_4_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_67_func_lava" unique_id=1827290312]
 shape = SubResource("ConvexPolygonShape3D_hbhcn")
 
-[node name="entity_68_light_torch" parent="FuncGodotMap" unique_id=602453007 instance=ExtResource("10_23lvj")]
+[node name="entity_68_light_torch" parent="FuncGodotMap" unique_id=958011540 instance=ExtResource("10_23lvj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.5, 12.5, 0)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 11.0
 
-[node name="entity_69_light_torch" parent="FuncGodotMap" unique_id=157013247 instance=ExtResource("10_23lvj")]
+[node name="entity_69_light_torch" parent="FuncGodotMap" unique_id=2142012024 instance=ExtResource("10_23lvj")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -75.5, 0.5, 83.5)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 11.0
 
-[node name="entity_70_light_torch" parent="FuncGodotMap" unique_id=1180721823 instance=ExtResource("10_23lvj")]
+[node name="entity_70_light_torch" parent="FuncGodotMap" unique_id=2145404724 instance=ExtResource("10_23lvj")]
 transform = Transform3D(0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, 0.50000006, -78.75, 1.5, 66.25)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 25.0
 
-[node name="entity_71_light_torch" parent="FuncGodotMap" unique_id=1064124823 instance=ExtResource("10_23lvj")]
+[node name="entity_71_light_torch" parent="FuncGodotMap" unique_id=676921524 instance=ExtResource("10_23lvj")]
 transform = Transform3D(0.9659258, 0, 0.25881916, 0, 1, 0, -0.25881916, 0, 0.9659258, -96.75, 1.5, 81.25)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 25.0
 
-[node name="entity_72_light_torch" parent="FuncGodotMap" unique_id=142211445 instance=ExtResource("10_23lvj")]
+[node name="entity_72_light_torch" parent="FuncGodotMap" unique_id=1361621550 instance=ExtResource("10_23lvj")]
 transform = Transform3D(0.8660253, 0, -0.5000002, 0, 1, 0, 0.5000002, 0, 0.8660253, -122, 1.5, 81.5)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 25.0
 
-[node name="entity_73_light_torch" parent="FuncGodotMap" unique_id=567203763 instance=ExtResource("10_23lvj")]
+[node name="entity_73_light_torch" parent="FuncGodotMap" unique_id=1103779932 instance=ExtResource("10_23lvj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -124.5, -0.5, 56.5)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 25.0
 
-[node name="entity_74_light_torch" parent="FuncGodotMap" unique_id=1758259288 instance=ExtResource("10_23lvj")]
+[node name="entity_74_light_torch" parent="FuncGodotMap" unique_id=1410148209 instance=ExtResource("10_23lvj")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -137.5, 6.5, 49.5)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 25.0
 
-[node name="entity_75_light_torch" parent="FuncGodotMap" unique_id=998536117 instance=ExtResource("10_23lvj")]
+[node name="entity_75_light_torch" parent="FuncGodotMap" unique_id=1169117995 instance=ExtResource("10_23lvj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -125.5, 6.5, 41.5)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 25.0
 
-[node name="entity_76_light_torch" parent="FuncGodotMap" unique_id=739761044 instance=ExtResource("10_23lvj")]
+[node name="entity_76_light_torch" parent="FuncGodotMap" unique_id=805597234 instance=ExtResource("10_23lvj")]
 transform = Transform3D(-0.5000002, 0, 0.86602527, 0, 1, 0, -0.86602527, 0, -0.5000002, -77.75, -0.5, 46.75)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 25.0
 
-[node name="entity_77_light_torch" parent="FuncGodotMap" unique_id=692851907 instance=ExtResource("10_23lvj")]
+[node name="entity_77_light_torch" parent="FuncGodotMap" unique_id=1770060688 instance=ExtResource("10_23lvj")]
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -111.5, 0.5, 27)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 11.0
@@ -3011,7 +3011,7 @@ mesh = SubResource("ArrayMesh_lq8fh")
 [node name="entity_78_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_78_func_illusory_wall" unique_id=1884691298]
 shape = SubResource("ConcavePolygonShape3D_261yg")
 
-[node name="entity_79_light_torch" parent="FuncGodotMap" unique_id=443528811 instance=ExtResource("10_23lvj")]
+[node name="entity_79_light_torch" parent="FuncGodotMap" unique_id=187779177 instance=ExtResource("10_23lvj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -99.5, 2.5, 41.5)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 25.0
@@ -3037,32 +3037,32 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -276
 [node name="entity_86_light_spot" parent="FuncGodotMap" unique_id=1674556567 instance=ExtResource("9_s8kqn")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -293.5, -25.5, 81.5)
 
-[node name="entity_87_light_torch" parent="FuncGodotMap" unique_id=1928984457 instance=ExtResource("10_23lvj")]
+[node name="entity_87_light_torch" parent="FuncGodotMap" unique_id=1283389897 instance=ExtResource("10_23lvj")]
 transform = Transform3D(1.3907092e-07, 0, 1, 0, 1, 0, -1, 0, 1.3907092e-07, -203.5, -17.25, 46.75)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 25.0
 
-[node name="entity_88_light_torch" parent="FuncGodotMap" unique_id=649948562 instance=ExtResource("10_23lvj")]
+[node name="entity_88_light_torch" parent="FuncGodotMap" unique_id=854308956 instance=ExtResource("10_23lvj")]
 transform = Transform3D(0.9659258, 0, 0.25881916, 0, 1, 0, -0.25881916, 0, 0.9659258, -195.5, -17.25, 78.75)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 25.0
 
-[node name="entity_89_light_torch" parent="FuncGodotMap" unique_id=100115 instance=ExtResource("10_23lvj")]
+[node name="entity_89_light_torch" parent="FuncGodotMap" unique_id=584590151 instance=ExtResource("10_23lvj")]
 transform = Transform3D(1.3907092e-07, 0, 1, 0, 1, 0, -1, 0, 1.3907092e-07, -203.5, -17.25, 87.75)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 25.0
 
-[node name="entity_90_light_torch" parent="FuncGodotMap" unique_id=1068868005 instance=ExtResource("10_23lvj")]
+[node name="entity_90_light_torch" parent="FuncGodotMap" unique_id=687310331 instance=ExtResource("10_23lvj")]
 transform = Transform3D(-0.9659257, 0, 0.25881943, 0, 1, 0, -0.25881943, 0, -0.9659257, -181.5, -11.25, 58.75)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 25.0
 
-[node name="entity_91_light_torch" parent="FuncGodotMap" unique_id=63353449 instance=ExtResource("10_23lvj")]
+[node name="entity_91_light_torch" parent="FuncGodotMap" unique_id=633051787 instance=ExtResource("10_23lvj")]
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -162.5, -5.25, 74.5)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 25.0
 
-[node name="entity_92_light_torch" parent="FuncGodotMap" unique_id=1097645801 instance=ExtResource("10_23lvj")]
+[node name="entity_92_light_torch" parent="FuncGodotMap" unique_id=2062921055 instance=ExtResource("10_23lvj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -146, 1, 59.5)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 25.0
@@ -3094,12 +3094,12 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -90,
 [node name="entity_101_light_spot" parent="FuncGodotMap" unique_id=625883568 instance=ExtResource("9_s8kqn")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -112, -11.5, 22)
 
-[node name="entity_102_light_torch" parent="FuncGodotMap" unique_id=237780959 instance=ExtResource("10_23lvj")]
+[node name="entity_102_light_torch" parent="FuncGodotMap" unique_id=315880881 instance=ExtResource("10_23lvj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -138.25, -8.25, 20.5)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 11.0
 
-[node name="entity_103_light_torch" parent="FuncGodotMap" unique_id=1986479075 instance=ExtResource("10_23lvj")]
+[node name="entity_103_light_torch" parent="FuncGodotMap" unique_id=1986003477 instance=ExtResource("10_23lvj")]
 transform = Transform3D(0.9659258, 0, 0.25881916, 0, 1, 0, -0.25881916, 0, 0.9659258, -195.5, -17.25, 78.75)
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 25.0
