@@ -1,4 +1,7 @@
 [gd_scene format=3 uid="uid://cc810ecbgy1hi"]
 
-[node name="LightSpot" type="SpotLight3D" unique_id=175295420]
+[node name="LightSpot" type="OmniLight3D" unique_id=1169578996]
+light_color = Color(1, 0.41568628, 0, 1)
+light_energy = 11.0
 light_bake_mode = 1
+omni_range = 256.0

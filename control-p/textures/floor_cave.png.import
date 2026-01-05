@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddxdpvds5nxu0"
-path.s3tc="res://.godot/imported/floor_cave.png-77a477e93f3ab15c5f6903df7a42e476.s3tc.ctex"
+path="res://.godot/imported/floor_cave.png-77a477e93f3ab15c5f6903df7a42e476.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://textures/floor_cave.png"
-dest_files=["res://.godot/imported/floor_cave.png-77a477e93f3ab15c5f6903df7a42e476.s3tc.ctex"]
+dest_files=["res://.godot/imported/floor_cave.png-77a477e93f3ab15c5f6903df7a42e476.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=3
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

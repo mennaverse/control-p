@@ -77,9 +77,9 @@
 
 @BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = light
 [
-	light_energy(float) : "Light's energy" : "11.0"
 	angle(float) : "Angle from light to wall" : "0.0"
 	light_color(color255) : "" : "255 176 102"
+	light_energy(float) : "Light's energy" : "11.0"
 ]
 
 @PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(light) = light_torch : "Light, from a torch" 
