@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDPointClass" format=3 uid="uid://dxwg5jdy3q5hm"]
+
+[ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_d22ad"]
+[ext_resource type="PackedScene" uid="uid://cjflj48l7bpap" path="res://entities/key/key.tscn" id="2_5bxi6"]
+[ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="2_huj7x"]
+
+[resource]
+script = ExtResource("2_huj7x")
+scene_file = ExtResource("2_5bxi6")
+classname = "key"
+description = "Key, used to open doors. Must have a unique name, as it's used to determine if the player has the key"
+class_properties = Dictionary[String, Variant]({
+"key_color": Color(0.85150903, 0.74121755, 0.036885098, 1),
+"key_name": ""
+})
+auto_apply_to_matching_node_properties = true
+metadata/_custom_type_script = "uid://cxsqwtsqd8w33"

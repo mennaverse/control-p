@@ -1,0 +1,8 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://dr5mkmhdpu2xc"]
+
+[resource]
+lifetime_randomness = 0.6
+emission_shape_scale = Vector3(0.2, 0.135, 0.15)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+gravity = Vector3(0, 0, 0)

@@ -10,10 +10,13 @@
 [ext_resource type="Resource" uid="uid://d0u7fk4ri57k6" path="res://entities/light/light.tres" id="6_7i1la"]
 [ext_resource type="Resource" uid="uid://draprr0kwr2tn" path="res://entities/light_spot/light_spot.tres" id="7_uir43"]
 [ext_resource type="Resource" uid="uid://c7sccc0htxkjs" path="res://entities/lava/lava.tres" id="9_lcloc"]
+[ext_resource type="Resource" uid="uid://bl0hdgnhghv4m" path="res://entities/height_booster/height_booster.tres" id="10_ai4s6"]
+[ext_resource type="Resource" uid="uid://cw6nwuc3n310x" path="res://entities/secret_trigger/secret_trigger.tres" id="11_05h4m"]
+[ext_resource type="Resource" uid="uid://dxwg5jdy3q5hm" path="res://entities/key/key.tres" id="12_hyfvf"]
 
 [resource]
 script = ExtResource("2_q4u6f")
 fgd_name = "ControlP"
 base_fgd_files = Array[Resource]([ExtResource("1_t3dar")])
-entity_definitions = Array[Resource]([ExtResource("2_7jryi"), ExtResource("3_7jryi"), ExtResource("4_1tkxg"), ExtResource("5_13pck"), ExtResource("6_7i1la"), ExtResource("6_4ul8r"), ExtResource("7_uir43"), ExtResource("9_lcloc")])
+entity_definitions = Array[Resource]([ExtResource("2_7jryi"), ExtResource("3_7jryi"), ExtResource("4_1tkxg"), ExtResource("5_13pck"), ExtResource("6_7i1la"), ExtResource("6_4ul8r"), ExtResource("7_uir43"), ExtResource("9_lcloc"), ExtResource("10_ai4s6"), ExtResource("11_05h4m"), ExtResource("12_hyfvf")])
 metadata/_custom_type_script = "uid://drlmgulwbjwqu"

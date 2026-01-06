@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://xjg2o2ot54ma"]
 
+[ext_resource type="Script" uid="uid://2cvcyg53oyc4" path="res://entities/player/player.gd" id="1_8fjmc"]
 [ext_resource type="Script" uid="uid://dhn74bi1v71hq" path="res://entities/player/player_component.gd" id="1_cqmt1"]
 [ext_resource type="Texture2D" uid="uid://cxvbda4fm8rfj" path="res://entities/player/gun.png" id="1_sglur"]
 [ext_resource type="Script" uid="uid://beglcrjgmeth" path="res://entities/player/camera_component.gd" id="2_abrql"]
@@ -8,7 +9,9 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5lq1w"]
 
-[node name="Player" type="CharacterBody3D" unique_id=100168762 groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=100168762 node_paths=PackedStringArray("player") groups=["player"]]
+script = ExtResource("1_8fjmc")
+player = NodePath("PlayerComponent")
 
 [node name="Head" type="Node3D" parent="." unique_id=2011579999]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://baj2itel1n3ct"]
+
+[ext_resource type="Texture2D" uid="uid://cp8m2dlow6ea3" path="res://textures/wooden_fence.png" id="1_4ybow"]
+
+[resource]
+albedo_texture = ExtResource("1_4ybow")
+metallic_specular = 0.0
+texture_filter = 2

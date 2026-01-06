@@ -90,3 +90,17 @@
 @PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(light) = light_spot : "Light, from a spot" []
 
 @SolidClass color(204 204 204) base(func_illusionary) = func_lava : "Lava, liquid that damages the player" []
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = height_booster : "Height booster, a jump pad with another name." 
+[
+	launch_speed(float) : "Speed that the player will be thrown" : "18.0"
+	angles(string) : "" : "0.0 0.0 0.0"
+]
+
+@SolidClass color(204 204 204) = func_secret_trigger : "Secret Trigger, the game counts how many secrets there are through this trigger." []
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = key : "Key, used to open doors. Must have a unique name, as it's used to determine if the player has the key" 
+[
+	key_color(color255) : "" : "217 189 9"
+	key_name(string) : "" : ""
+]

@@ -1,8 +1,6 @@
 extends StaticBody3D
 
 
-const LAYER_WORLD: int = 1 << 0
-
 @export var height: float = 10.0
 @export var speed: float = 10.0
 @export var key: String = ""
@@ -24,9 +22,9 @@ func _ready() -> void:
 	var col: CollisionShape3D = CollisionShape3D.new()
 	for child in get_children():
 		if child is CollisionShape3D:
-			collision_layer = LAYER_WORLD
-			collision_mask = 0
 			col.shape = child.shape.duplicate()
+		if child is MeshInstance3D:
+			child.ignore_occlusion_culling = true
 	
 	area = Area3D.new()
 	area.body_entered.connect(_area_on_body_entered)
@@ -54,7 +52,11 @@ func _process(delta: float) -> void:
 
 
 func use(player: PlayerComponent) -> void:
-	if _moving or not _can_open(player):
+	if _moving:
+		return
+	
+	if not _can_open(player):
+		# TODO: Give visual feedback "cannot open this door yet"
 		return
 	
 	if _is_open:
