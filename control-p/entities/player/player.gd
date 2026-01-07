@@ -1,7 +1,13 @@
+class_name Player
 extends CharacterBody3D
 
 
+signal upgraded_bullet(type: GameEnums.BulletTypes)
+
+
+@export var health: HealthComponent
 @export var player: PlayerComponent
+@export var gun: GunComponent
 
 
 func get_key(key: String) -> void:
@@ -15,3 +21,45 @@ func get_thrown_up(force: float) -> void:
 
 func get_thrown(force_vec: Vector3) -> void:
 	velocity = force_vec
+
+
+func has_bullet_type(type: GameEnums.BulletTypes) -> bool:
+	return gun.has_ammo_type[type]
+
+
+func pickup_upgrade(upgrade: Node3D) -> void:
+	if upgrade is UpgradeBullet:
+		gun.has_ammo_type[upgrade.bullet_type] = true
+		gun.current_ammo = upgrade.bullet_type
+		gun.current_ammo_index = GameEnums.BulletTypes.values().find(upgrade.bullet_type)
+		upgraded_bullet.emit(upgrade.bullet_type)
+	elif upgrade is UpgradeBody:
+		pass
+
+
+func pickup_ammo(type: GameEnums.BulletTypes, amount: int) -> bool:
+	var can_collect: bool = true
+	
+	if gun.remaining_amount_ammo[type] == gun.max_amount_ammo[type]:
+		can_collect = false
+		return can_collect
+	
+	gun.remaining_amount_ammo[type] += amount
+	gun.remaining_amount_ammo[type] = mini(
+			gun.remaining_amount_ammo[type],
+			gun.max_amount_ammo[type]
+	)
+	
+	return can_collect
+
+
+func take_damage(amount: int) -> void:
+	health.take_damage(amount)
+
+
+func start_taking_damage(amount: int, every_x_seconds: float) -> void:
+	health.start_take_damage_slowly(amount, every_x_seconds)
+
+
+func stop_taking_damage() -> void:
+	health.stop_take_damage_slowly()

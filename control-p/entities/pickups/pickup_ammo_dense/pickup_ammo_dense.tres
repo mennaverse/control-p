@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDPointClass" format=3 uid="uid://tdcnd0557qy6"]
+
+[ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_27w7h"]
+[ext_resource type="PackedScene" uid="uid://b2b3twebr3gh3" path="res://entities/pickups/pickup_ammo_dense/pickup_ammo_dense.tscn" id="2_x2ol2"]
+[ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="3_vjkeo"]
+
+[resource]
+script = ExtResource("3_vjkeo")
+scene_file = ExtResource("2_x2ol2")
+classname = "pickup_ammo_dense"
+description = "Dense ammo pickup"
+class_properties = Dictionary[String, Variant]({
+"bullet_amount": 8
+})
+class_property_descriptions = Dictionary[String, Variant]({
+"bullet_amount": "Amount of bullets to replenish in the player's ammo"
+})
+auto_apply_to_matching_node_properties = true
+metadata/_custom_type_script = "uid://cxsqwtsqd8w33"

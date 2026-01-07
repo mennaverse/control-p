@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cyfeyko1c22c5"]
+
+[ext_resource type="Script" uid="uid://byj8iorjtaaj" path="res://entities/pickups/pickup_ammo.gd" id="1_kycty"]
+[ext_resource type="PackedScene" uid="uid://b4d47x6sgyxvm" path="res://models/pickups/ammo_electric.gltf" id="2_rhys2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n0r5i"]
+size = Vector3(0.970459, 1.0488281, 1.4775391)
+
+[node name="PickupAmmoElectric" type="Area3D" unique_id=971417580 node_paths=PackedStringArray("collision")]
+script = ExtResource("1_kycty")
+collision = NodePath("CollisionShape3D")
+bullet_type = 3
+bullet_amount = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=618875107]
+shape = SubResource("BoxShape3D_n0r5i")
+
+[node name="blockbench_export" parent="." unique_id=2000807262 instance=ExtResource("2_rhys2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -0.49, 0)

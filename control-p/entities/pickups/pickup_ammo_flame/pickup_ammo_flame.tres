@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDPointClass" format=3 uid="uid://0q1k6e31helo"]
+
+[ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_shwre"]
+[ext_resource type="PackedScene" uid="uid://dy1wfb5bhhfpw" path="res://entities/pickups/pickup_ammo_flame/pickup_ammo_flame.tscn" id="2_y1ggo"]
+[ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="3_fj021"]
+
+[resource]
+script = ExtResource("3_fj021")
+scene_file = ExtResource("2_y1ggo")
+classname = "pickup_ammo_flame"
+description = "Flame ammo pickup"
+class_properties = Dictionary[String, Variant]({
+"bullet_amount": 10
+})
+class_property_descriptions = Dictionary[String, Variant]({
+"bullet_amount": "Amount of bullets to replenish in the player's ammo"
+})
+auto_apply_to_matching_node_properties = true
+metadata/_custom_type_script = "uid://cxsqwtsqd8w33"

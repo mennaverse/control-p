@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://bu1byuyakgcqj"]
 
 [ext_resource type="Script" uid="uid://blhs2c57o2td7" path="res://entities/bullet/bullet.gd" id="1_78c8h"]
+[ext_resource type="Material" uid="uid://c56mthsuun81r" path="res://entities/bullet/ammo_normal_material.tres" id="2_25cl0"]
+[ext_resource type="Material" uid="uid://dhq43smif1fq0" path="res://entities/bullet/ammo_flame_material.tres" id="3_b4ffb"]
+[ext_resource type="Material" uid="uid://cvl5im3h0sllg" path="res://entities/bullet/ammo_dense_material.tres" id="4_h0hdh"]
+[ext_resource type="Material" uid="uid://bojpxn4txyuk1" path="res://entities/bullet/ammo_electric_material.tres" id="5_b4ffb"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_78c8h"]
 size = Vector3(0.7, 0.05, 1)
@@ -8,11 +12,18 @@ size = Vector3(0.7, 0.05, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_78c8h"]
 size = Vector3(0.7, 0.05, 1)
 
-[node name="Bullet" type="Node3D" unique_id=1626849158 node_paths=PackedStringArray("area", "life_time_timer")]
+[node name="Bullet" type="Node3D" unique_id=1626849158 node_paths=PackedStringArray("area", "mesh", "life_time_timer")]
 top_level = true
 script = ExtResource("1_78c8h")
 area = NodePath("Area3D")
+mesh = NodePath("MeshInstance3D")
 life_time_timer = NodePath("LifeTimeTimer")
+materials = Dictionary[int, StandardMaterial3D]({
+0: ExtResource("2_25cl0"),
+1: ExtResource("3_b4ffb"),
+2: ExtResource("4_h0hdh"),
+3: ExtResource("5_b4ffb")
+})
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=974921925]
 mesh = SubResource("BoxMesh_78c8h")

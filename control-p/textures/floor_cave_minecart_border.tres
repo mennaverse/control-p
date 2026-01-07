@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cuqgo4qkqhy8b"]
+
+[ext_resource type="Texture2D" uid="uid://bsy1v3eubbo7e" path="res://textures/floor_cave_minecart_border.png" id="1_dlrih"]
+
+[resource]
+transparency = 1
+albedo_texture = ExtResource("1_dlrih")
+metallic_specular = 0.0
+texture_filter = 2

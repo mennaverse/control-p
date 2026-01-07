@@ -4,7 +4,7 @@
 [ext_resource type="Resource" uid="uid://hdn0b2d4bglk" path="res://maps/map_settings.tres" id="2_uic35"]
 [ext_resource type="Material" uid="uid://cx2xds03sgvr2" path="res://textures/porta.tres" id="3_7qyhn"]
 [ext_resource type="Material" uid="uid://cef040mmtkjhp" path="res://textures/glass.tres" id="5_h38bk"]
-[ext_resource type="Script" uid="uid://rihgj54v0h14" path="res://entities/level_trigger/level_trigger.gd" id="6_xxvjo"]
+[ext_resource type="Script" uid="uid://rihgj54v0h14" path="res://entities/triggers/level_trigger/level_trigger.gd" id="6_xxvjo"]
 [ext_resource type="PackedScene" uid="uid://c13bxokk0rbsg" path="res://entities/player_spawner/player_spawner.tscn" id="7_ao5h8"]
 [ext_resource type="Script" uid="uid://dukb7pwjgbo80" path="res://entities/door/door.gd" id="8_fqyt5"]
 

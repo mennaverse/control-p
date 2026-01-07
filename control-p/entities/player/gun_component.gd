@@ -2,6 +2,14 @@ class_name GunComponent
 extends Node
 
 
+const AMMO_INPUT_MAP: Dictionary[String, GameEnums.BulletTypes] = {
+	"ammo_normal": GameEnums.BulletTypes.NORMAL,
+	"ammo_flame": GameEnums.BulletTypes.FLAME,
+	"ammo_dense": GameEnums.BulletTypes.DENSE,
+	"ammo_electric": GameEnums.BulletTypes.ELECTRIC,
+}
+
+
 @export_category("References")
 @export var bullet_scene: PackedScene
 @export var camera: Camera3D
@@ -10,16 +18,40 @@ extends Node
 @export var bullets_node: Node3D
 
 @export_category("Settings")
-@export var shoot_frequency: float = 0.1
+@export var infinite_ammo: bool = false
+@export var shoot_frequency: float = 0.2
+@export var has_ammo_type: Dictionary[GameEnums.BulletTypes, bool] = {
+	GameEnums.BulletTypes.NORMAL: true,
+	GameEnums.BulletTypes.FLAME: false,
+	GameEnums.BulletTypes.DENSE: false,
+	GameEnums.BulletTypes.ELECTRIC: false,
+}
+@export var default_amount_ammo: Dictionary[GameEnums.BulletTypes, int] = {
+	GameEnums.BulletTypes.NORMAL: 50,
+	GameEnums.BulletTypes.FLAME: 25,
+	GameEnums.BulletTypes.DENSE: 25,
+	GameEnums.BulletTypes.ELECTRIC: 25,
+}
+@export var max_amount_ammo: Dictionary[GameEnums.BulletTypes, int] = {
+	GameEnums.BulletTypes.NORMAL: 75,
+	GameEnums.BulletTypes.FLAME: 25,
+	GameEnums.BulletTypes.DENSE: 25,
+	GameEnums.BulletTypes.ELECTRIC: 25,
+}
 
 var current_side: GameEnums.BulletSides = GameEnums.BulletSides.HORIZONTAL
+var current_ammo: GameEnums.BulletTypes = GameEnums.BulletTypes.NORMAL
+var current_ammo_index: int = 0
 var is_shooting: bool = false
 var shoot_timer: float = 0.0
 
 @onready var bullet_pool: BulletPool = BulletPool.new(50, bullets_node, bullet_scene)
+@onready var remaining_amount_ammo: Dictionary[GameEnums.BulletTypes, int] = default_amount_ammo
 
 
 func _input(event: InputEvent) -> void:
+	_handle_ammo_input(event)
+	
 	if event.is_action_pressed("shoot_horizontal"):
 		current_side = GameEnums.BulletSides.HORIZONTAL
 		_start_shooting()
@@ -40,6 +72,7 @@ func _input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	if not is_shooting:
+		# TODO: play no ammo sound
 		return
 	
 	shoot_timer += delta
@@ -49,6 +82,10 @@ func _process(delta: float) -> void:
 
 
 func _start_shooting() -> void:
+	if not has_ammo_type[current_ammo]:
+		# TODO: play sound of no have that ammo type
+		return
+	
 	is_shooting = true
 	await get_tree().process_frame
 	
@@ -58,18 +95,26 @@ func _start_shooting() -> void:
 
 
 func shoot() -> void:
+	if remaining_amount_ammo[current_ammo] <= 0:
+		# TODO: play sound no ammo for this type
+		return
+	
+	if not infinite_ammo:
+		remaining_amount_ammo[current_ammo] -= 1
+		remaining_amount_ammo[current_ammo] = maxi(remaining_amount_ammo[current_ammo], 0)
+	
 	var muzzle_pos: Vector3 = muzzle.global_position
-	var target: Vector3 = get_aim_direction()
+	var target: Vector3 = _get_aim_direction()
 	
 	var bullet: Bullet = bullet_pool.get_bullet()
 	
 	bullet.global_position = muzzle_pos
 	bullet.global_transform.basis = Basis.looking_at(target)
 	
-	bullet.fire(target, current_side)
+	bullet.fire(target, current_side, current_ammo)
 
 
-func get_aim_direction() -> Vector3:
+func _get_aim_direction() -> Vector3:
 	var viewport: Viewport = get_viewport()
 	var center: Vector2 = viewport.get_visible_rect().size * 0.5
 	
@@ -77,6 +122,29 @@ func get_aim_direction() -> Vector3:
 	
 	return dir.normalized()
 
+
+func _handle_ammo_input(event: InputEvent) -> void:
+	var last_bullet_type: GameEnums.BulletTypes = current_ammo
+	var last_bullet_type_index: int = current_ammo_index
+	
+	if event.is_action_pressed("ammo_previous"):
+		current_ammo_index -= 1
+		if current_ammo_index < 0:
+			current_ammo_index = GameEnums.BulletTypes.size() - 1
+		current_ammo = GameEnums.BulletTypes.values()[current_ammo_index]
+	elif event.is_action_pressed("ammo_next"):
+		current_ammo_index = (current_ammo_index + 1) % GameEnums.BulletTypes.size()
+		current_ammo = GameEnums.BulletTypes.values()[current_ammo_index]
+	
+	for action in AMMO_INPUT_MAP.keys():
+		if event.is_action_pressed(action):
+			current_ammo = AMMO_INPUT_MAP[action]
+			current_ammo_index = GameEnums.BulletTypes.values().find(current_ammo)
+			break
+	
+	if not has_ammo_type[current_ammo]:
+		current_ammo = last_bullet_type
+		current_ammo_index = last_bullet_type_index
 
 class BulletPool extends RefCounted:
 	var parent: Node

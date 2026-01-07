@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://ird5j3i4kn66"]
 
 [ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="1_2fqsw"]
-[ext_resource type="LightmapGIData" uid="uid://dy7r21tl64mw4" path="res://levels/level_furnace.lmbake" id="1_pm2sv"]
 [ext_resource type="Resource" uid="uid://bkhxcqsquw1yg" path="res://addons/func_godot/func_godot_default_map_settings.tres" id="2_mb8b2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tp60d"]
@@ -31,7 +30,6 @@ quality = 0
 bounces = 0
 interior = true
 use_denoiser = false
-light_data = ExtResource("1_pm2sv")
 
 [node name="FuncGodotMap" type="Node3D" parent="." unique_id=888946268]
 script = ExtResource("1_2fqsw")

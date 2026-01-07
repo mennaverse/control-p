@@ -93,8 +93,8 @@
 
 @PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = height_booster : "Height booster, a jump pad with another name." 
 [
-	launch_speed(float) : "Speed that the player will be thrown" : "18.0"
 	angles(string) : "" : "0.0 0.0 0.0"
+	launch_speed(float) : "Speed that the player will be thrown" : "18.0"
 ]
 
 @SolidClass color(204 204 204) = func_secret_trigger : "Secret Trigger, the game counts how many secrets there are through this trigger." []
@@ -103,4 +103,24 @@
 [
 	key_color(color255) : "" : "217 189 9"
 	key_name(string) : "" : ""
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = pickup_ammo_normal : "Normal ammo pickup" 
+[
+	bullet_amount(integer) : "Amount of bullets to replenish in the player's ammo" : 25
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = pickup_ammo_dense : "Dense ammo pickup" 
+[
+	bullet_amount(integer) : "Amount of bullets to replenish in the player's ammo" : 8
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = pickup_ammo_flame : "Flame ammo pickup" 
+[
+	bullet_amount(integer) : "Amount of bullets to replenish in the player's ammo" : 10
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = pickup_ammo_electric : "Electric ammo pickup" 
+[
+	bullet_amount(integer) : "Amount of bullets to replenish in the player's ammo" : 5
 ]

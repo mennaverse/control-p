@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://co62luul1mphb" path="res://entities/key/key.gd" id="1_b860a"]
 [ext_resource type="Material" uid="uid://bsho86ep8hs2v" path="res://entities/key/key_base_material.tres" id="2_3u2ct"]
-[ext_resource type="PackedScene" uid="uid://c3r2o0fiaqsrc" path="res://models/key.gltf" id="2_yymwm"]
+[ext_resource type="PackedScene" uid="uid://c3r2o0fiaqsrc" path="res://models/keys/key.gltf" id="2_yymwm"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3u2ct"]
 size = Vector3(1.5, 1, 1.5)

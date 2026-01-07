@@ -4,14 +4,18 @@
 [ext_resource type="Script" uid="uid://dhn74bi1v71hq" path="res://entities/player/player_component.gd" id="1_cqmt1"]
 [ext_resource type="Texture2D" uid="uid://cxvbda4fm8rfj" path="res://entities/player/gun.png" id="1_sglur"]
 [ext_resource type="Script" uid="uid://beglcrjgmeth" path="res://entities/player/camera_component.gd" id="2_abrql"]
+[ext_resource type="Texture2D" uid="uid://dnhg6bmp5pg56" path="res://textures/crosshair.png" id="2_qiwj3"]
 [ext_resource type="Script" uid="uid://xp8cxc25tkoc" path="res://entities/player/gun_component.gd" id="4_bls4j"]
 [ext_resource type="PackedScene" uid="uid://bu1byuyakgcqj" path="res://entities/bullet/bullet.tscn" id="5_fkugw"]
+[ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://entities/player/health_component.gd" id="8_26q78"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5lq1w"]
 
-[node name="Player" type="CharacterBody3D" unique_id=100168762 node_paths=PackedStringArray("player") groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=100168762 node_paths=PackedStringArray("health", "player", "gun") groups=["player"]]
 script = ExtResource("1_8fjmc")
+health = NodePath("HealthComponent")
 player = NodePath("PlayerComponent")
+gun = NodePath("GunComponent")
 
 [node name="Head" type="Node3D" parent="." unique_id=2011579999]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -51,6 +55,19 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 mouse_behavior_recursive = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Control" unique_id=1427273790]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Crosshair" type="Sprite2D" parent="CanvasLayer/Control/CenterContainer" unique_id=2012746524]
+texture = ExtResource("2_qiwj3")
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Control" unique_id=1417088979]
 position = Vector2(995.00006, 495)
@@ -106,3 +123,7 @@ muzzle = NodePath("../Head/Camera3D/Marker3D")
 player = NodePath("../PlayerComponent")
 bullets_node = NodePath("../Bullets")
 metadata/_custom_type_script = "uid://xp8cxc25tkoc"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1821594427]
+script = ExtResource("8_26q78")
+metadata/_custom_type_script = "uid://cnm06yi74ecaa"

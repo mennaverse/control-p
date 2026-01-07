@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://daupm3lsm6exe"]
+
+[ext_resource type="Script" uid="uid://dujpx5ow6nrpu" path="res://entities/upgrades/upgrade_bullet.gd" id="1_kv1xi"]
+[ext_resource type="PackedScene" uid="uid://crjuv2tllqkk1" path="res://models/upgrades/upgrade_flame.gltf" id="2_p51ve"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kv1xi"]
+size = Vector3(1.5, 2.5, 1.5)
+
+[node name="UpgradeFlame" type="Area3D" unique_id=896917846]
+script = ExtResource("1_kv1xi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=355709868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3240247, 0)
+shape = SubResource("BoxShape3D_kv1xi")
+
+[node name="blockbench_export" parent="." unique_id=219475082 instance=ExtResource("2_p51ve")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)

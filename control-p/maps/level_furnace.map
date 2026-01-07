@@ -1137,12 +1137,12 @@
 "classname" "func_geo"
 // brush 0
 {
-( 1216 -4112 -368 ) ( 1216 -4141.538461538461 -368 ) ( 1216 -4141.538461538461 -432 ) floor_cave 0 0 0 1 1
-( 1216 -4141.538461538461 -368 ) ( 1376 -4304 -368 ) ( 1376 -4304 -432 ) floor_cave 0 0 0 1 1
+( 1216 -4112 -368 ) ( 1216 -4144 -368 ) ( 1216 -4144 -432 ) floor_cave 0 0 0 1 1
+( 1216 -4144 -368 ) ( 1376 -4304 -368 ) ( 1376 -4304 -432 ) floor_cave 0 0 0 1 1
 ( 1376 -4304 -368 ) ( 1408 -4304 -368 ) ( 1408 -4304 -432 ) floor_cave 0 0 0 1 1
 ( 1376 -4304 -432 ) ( 1408 -4304 -432 ) ( 1216 -4112 -432 ) floor_cave 0 0 0 1 1
 ( 1216 -4112 -368 ) ( 1408 -4304 -368 ) ( 1376 -4304 -368 ) floor_cave 0 0 0 1 1
-( 1408 -4304 -432 ) ( 1408 -4304 -368 ) ( 1216 -4112 -368 ) floor_cave 0 0 0 1 1
+( 1216 -4112 -368 ) ( 1216 -4112 -432 ) ( 1408 -4304 -432 ) floor_cave 0 0 0 1 1
 }
 }
 // entity 47
@@ -1254,6 +1254,332 @@
 }
 }
 // entity 52
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "Minecart Path"
+"_tb_id" "44"
+"_tb_linked_group_id" "{7d70271e-003d-4ac0-a469-3690c209bfbf}"
+}
+// entity 53
+{
+"classname" "func_illusionary"
+"_tb_group" "44"
+// brush 0
+{
+( 304 -4144.519946946879 -1263.1458014443815 ) ( 304 -4144 -1264 ) ( 304 -3776 -1040 ) floor_cave_minecart 16 0 0 1 1
+( 368 -4144.519946946879 -1263.1458014443815 ) ( 368 -4144 -1264 ) ( 304 -4144 -1264 ) floor_cave_minecart 16 0 0 1 1
+( 368 -4144.519946946879 -1263.1458014443815 ) ( 304 -4144.519946946879 -1263.1458014443815 ) ( 304 -3775.519946946888 -1039.1458014443947 ) floor_cave_minecart 16 0 0 1 1
+( 368 -4144 -1264 ) ( 368 -3776 -1040 ) ( 304 -3776 -1040 ) floor_cave_minecart 16 0 0 1 1
+( 368 -3776 -1040 ) ( 368 -3775.519946946888 -1039.1458014443947 ) ( 304 -3775.519946946888 -1039.1458014443947 ) floor_cave_minecart 16 0 0 1 1
+( 368 -4144.519946946879 -1263.1458014443815 ) ( 368 -3775.519946946888 -1039.1458014443947 ) ( 368 -3776 -1040 ) floor_cave_minecart 16 0 0 1 1
+}
+// brush 1
+{
+( 304 -3568 -1039 ) ( 304 -3776 -1039 ) ( 304 -3776 -1040 ) floor_cave_minecart 16 0 0 1 1
+( 304 -3776 -1039 ) ( 368 -3776 -1039 ) ( 368 -3776 -1040 ) floor_cave_minecart 16 0 0 1 1
+( 368 -3776 -1040 ) ( 368 -3568 -1040 ) ( 304 -3568 -1040 ) floor_cave_minecart 16 0 0 1 1
+( 304 -3568 -1039 ) ( 368 -3568 -1039 ) ( 368 -3776 -1039 ) floor_cave_minecart 16 0 0 1 1
+( 368 -3568 -1040 ) ( 368 -3568 -1039 ) ( 304 -3568 -1039 ) floor_cave_minecart 16 0 0 1 1
+( 368 -3776 -1039 ) ( 368 -3568 -1039 ) ( 368 -3568 -1040 ) floor_cave_minecart 16 0 0 1 1
+}
+// brush 2
+{
+( -448 -3504 -1039 ) ( -448 -3568 -1039 ) ( -448 -3568 -1040 ) floor_cave_minecart 16 0 90 1 1
+( -448 -3568 -1039 ) ( 304 -3568 -1039 ) ( 304 -3568 -1040 ) floor_cave_minecart 16 0 90 1 1
+( 304 -3568 -1040 ) ( 304 -3504 -1040 ) ( -448 -3504 -1040 ) floor_cave_minecart 16 0 90 1 1
+( -448 -3504 -1039 ) ( 304 -3504 -1039 ) ( 304 -3568 -1039 ) floor_cave_minecart 16 0 90 1 1
+( 304 -3504 -1040 ) ( 304 -3504 -1039 ) ( -448 -3504 -1039 ) floor_cave_minecart 16 0 90 1 1
+( 304 -3568 -1039 ) ( 304 -3504 -1039 ) ( 304 -3504 -1040 ) floor_cave_minecart 16 0 90 1 1
+}
+// brush 3
+{
+( 304 -3504 -1039 ) ( 304 -3568 -1039 ) ( 304 -3568 -1040 ) floor_cave_minecart_border 0 0 0 1 1
+( 304 -3568 -1039 ) ( 368 -3568 -1039 ) ( 368 -3568 -1040 ) floor_cave_minecart_border 0 0 0 1 1
+( 368 -3568 -1040 ) ( 368 -3504 -1040 ) ( 304 -3504 -1040 ) floor_cave_minecart_border 0 0 0 1 1
+( 304 -3504 -1039 ) ( 368 -3504 -1039 ) ( 368 -3568 -1039 ) floor_cave_minecart_border 0 0 0 1 1
+( 368 -3504 -1040 ) ( 368 -3504 -1039 ) ( 304 -3504 -1039 ) floor_cave_minecart_border 0 0 0 1 1
+( 368 -3568 -1039 ) ( 368 -3504 -1039 ) ( 368 -3504 -1040 ) floor_cave_minecart_border 0 0 0 1 1
+}
+// brush 4
+{
+( -512 -3504 -1039 ) ( -512 -3568 -1039 ) ( -512 -3568 -1040 ) floor_cave_minecart_border 0 0 0 1 1
+( -512 -3568 -1039 ) ( -448 -3568 -1039 ) ( -448 -3568 -1040 ) floor_cave_minecart_border 0 0 0 1 1
+( -448 -3568 -1040 ) ( -448 -3504 -1040 ) ( -512 -3504 -1040 ) floor_cave_minecart_border 0 0 0 1 1
+( -512 -3504 -1039 ) ( -448 -3504 -1039 ) ( -448 -3568 -1039 ) floor_cave_minecart_border 0 0 0 1 1
+( -448 -3504 -1040 ) ( -448 -3504 -1039 ) ( -512 -3504 -1039 ) floor_cave_minecart_border 0 0 0 1 1
+( -448 -3568 -1039 ) ( -448 -3504 -1039 ) ( -448 -3504 -1040 ) floor_cave_minecart_border 0 0 0 1 1
+}
+// brush 5
+{
+( -512 -3568 -1039 ) ( -512 -3776 -1039 ) ( -512 -3776 -1040 ) floor_cave_minecart 0 0 0 1 1
+( -512 -3776 -1039 ) ( -448 -3776 -1039 ) ( -448 -3776 -1040 ) floor_cave_minecart 0 0 0 1 1
+( -448 -3776 -1040 ) ( -448 -3568 -1040 ) ( -512 -3568 -1040 ) floor_cave_minecart 0 0 0 1 1
+( -512 -3568 -1039 ) ( -448 -3568 -1039 ) ( -448 -3776 -1039 ) floor_cave_minecart 0 0 0 1 1
+( -448 -3568 -1040 ) ( -448 -3568 -1039 ) ( -512 -3568 -1039 ) floor_cave_minecart 0 0 0 1 1
+( -448 -3776 -1039 ) ( -448 -3568 -1039 ) ( -448 -3568 -1040 ) floor_cave_minecart 0 0 0 1 1
+}
+}
+// entity 54
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "Minecart Path"
+"_tb_id" "45"
+"_tb_linked_group_id" "{83277e09-e034-4942-98a0-9bff48c83550}"
+"_tb_transformation" "-1 -1.2246467991473532e-16 0 -144.00000000000045 1.2246467991473532e-16 -1 0 -7920 0 0 1 224 0 0 0 1"
+}
+// entity 55
+{
+"classname" "func_illusionary"
+"_tb_group" "45"
+// brush 0
+{
+( -512 -3775.4800530531215 -1039.1458014443815 ) ( -512 -4144.480053053112 -815.1458014443947 ) ( -512 -4144 -816 ) floor_cave_minecart 0 0 0 1 1
+( -512 -4144 -816 ) ( -512 -4144.480053053112 -815.1458014443947 ) ( -448 -4144.480053053112 -815.1458014443947 ) floor_cave_minecart 0 0 0 1 1
+( -512 -3776 -1040 ) ( -512 -4144 -816 ) ( -448 -4144 -816 ) floor_cave_minecart 0 0 0 1 1
+( -512 -3775.4800530531215 -1039.1458014443815 ) ( -448 -3775.4800530531215 -1039.1458014443815 ) ( -448 -4144.480053053112 -815.1458014443947 ) floor_cave_minecart 0 0 0 1 1
+( -512 -3775.4800530531215 -1039.1458014443815 ) ( -512 -3776 -1040 ) ( -448 -3776 -1040 ) floor_cave_minecart 0 0 0 1 1
+( -448 -3775.4800530531215 -1039.1458014443815 ) ( -448 -3776 -1040 ) ( -448 -4144 -816 ) floor_cave_minecart 0 0 0 1 1
+}
+// brush 1
+{
+( -512 -4144 -815 ) ( -512 -4352 -815 ) ( -512 -4352 -816 ) floor_cave_minecart 0 0 0 1 1
+( -512 -4352 -816 ) ( -512 -4352 -815 ) ( -448 -4352 -815 ) floor_cave_minecart 0 0 0 1 1
+( -512 -4144 -816 ) ( -512 -4352 -816 ) ( -448 -4352 -816 ) floor_cave_minecart 0 0 0 1 1
+( -448 -4352 -815 ) ( -512 -4352 -815 ) ( -512 -4144 -815 ) floor_cave_minecart 0 0 0 1 1
+( -448 -4144 -815 ) ( -512 -4144 -815 ) ( -512 -4144 -816 ) floor_cave_minecart 0 0 0 1 1
+( -448 -4352 -815 ) ( -448 -4144 -815 ) ( -448 -4144 -816 ) floor_cave_minecart 0 0 0 1 1
+}
+// brush 2
+{
+( -448 -4352 -815 ) ( -448 -4416 -815 ) ( -448 -4416 -816 ) floor_cave_minecart 0 0 90 1 1
+( -448 -4416 -816 ) ( -448 -4416 -815 ) ( 304 -4416 -815 ) floor_cave_minecart 0 0 90 1 1
+( -448 -4352 -816 ) ( -448 -4416 -816 ) ( 304 -4416 -816 ) floor_cave_minecart 0 0 90 1 1
+( 304 -4416 -815 ) ( -448 -4416 -815 ) ( -448 -4352 -815 ) floor_cave_minecart 0 0 90 1 1
+( 304 -4352 -815 ) ( -448 -4352 -815 ) ( -448 -4352 -816 ) floor_cave_minecart 0 0 90 1 1
+( 304 -4416 -815 ) ( 304 -4352 -815 ) ( 304 -4352 -816 ) floor_cave_minecart 0 0 90 1 1
+}
+// brush 3
+{
+( -512 -4352 -815 ) ( -512 -4416 -815 ) ( -512 -4416 -816 ) floor_cave_minecart_border 0 0 0 1 1
+( -512 -4416 -816 ) ( -512 -4416 -815 ) ( -448 -4416 -815 ) floor_cave_minecart_border 0 0 0 1 1
+( -512 -4352 -816 ) ( -512 -4416 -816 ) ( -448 -4416 -816 ) floor_cave_minecart_border 0 0 0 1 1
+( -448 -4416 -815 ) ( -512 -4416 -815 ) ( -512 -4352 -815 ) floor_cave_minecart_border 0 0 0 1 1
+( -448 -4352 -815 ) ( -512 -4352 -815 ) ( -512 -4352 -816 ) floor_cave_minecart_border 0 0 0 1 1
+( -448 -4416 -815 ) ( -448 -4352 -815 ) ( -448 -4352 -816 ) floor_cave_minecart_border 0 0 0 1 1
+}
+// brush 4
+{
+( 304 -4352 -815 ) ( 304 -4416 -815 ) ( 304 -4416 -816 ) floor_cave_minecart_border 0 0 0 1 1
+( 304 -4416 -816 ) ( 304 -4416 -815 ) ( 368 -4416 -815 ) floor_cave_minecart_border 0 0 0 1 1
+( 304 -4352 -816 ) ( 304 -4416 -816 ) ( 368 -4416 -816 ) floor_cave_minecart_border 0 0 0 1 1
+( 368 -4416 -815 ) ( 304 -4416 -815 ) ( 304 -4352 -815 ) floor_cave_minecart_border 0 0 0 1 1
+( 368 -4352 -815 ) ( 304 -4352 -815 ) ( 304 -4352 -816 ) floor_cave_minecart_border 0 0 0 1 1
+( 368 -4416 -815 ) ( 368 -4352 -815 ) ( 368 -4352 -816 ) floor_cave_minecart_border 0 0 0 1 1
+}
+// brush 5
+{
+( 304 -4144 -815 ) ( 304 -4352 -815 ) ( 304 -4352 -816 ) floor_cave_minecart 0 0 0 1 1
+( 304 -4352 -816 ) ( 304 -4352 -815 ) ( 368 -4352 -815 ) floor_cave_minecart 0 0 0 1 1
+( 304 -4144 -816 ) ( 304 -4352 -816 ) ( 368 -4352 -816 ) floor_cave_minecart 0 0 0 1 1
+( 368 -4352 -815 ) ( 304 -4352 -815 ) ( 304 -4144 -815 ) floor_cave_minecart 0 0 0 1 1
+( 368 -4144 -815 ) ( 304 -4144 -815 ) ( 304 -4144 -816 ) floor_cave_minecart 0 0 0 1 1
+( 368 -4352 -815 ) ( 368 -4144 -815 ) ( 368 -4144 -816 ) floor_cave_minecart 0 0 0 1 1
+}
+}
+// entity 56
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "Minecart Path"
+"_tb_id" "46"
+"_tb_linked_group_id" "{67248fd9-f3f1-4124-b597-b9973e019cb0}"
+"_tb_transformation" "1 0 0 0 0 1 0 0 0 0 1 448 0 0 0 1"
+}
+// entity 57
+{
+"classname" "func_illusionary"
+"_tb_group" "46"
+// brush 0
+{
+( 304 -4144.519946946879 -815.1458014443815 ) ( 304 -4144 -816 ) ( 304 -3776 -592 ) floor_cave_minecart 16 0 0 1 1
+( 368 -4144.519946946879 -815.1458014443815 ) ( 368 -4144 -816 ) ( 304 -4144 -816 ) floor_cave_minecart 16 0 0 1 1
+( 368 -4144.519946946879 -815.1458014443815 ) ( 304 -4144.519946946879 -815.1458014443815 ) ( 304 -3775.519946946888 -591.1458014443947 ) floor_cave_minecart 16 0 0 1 1
+( 368 -4144 -816 ) ( 368 -3776 -592 ) ( 304 -3776 -592 ) floor_cave_minecart 16 0 0 1 1
+( 368 -3776 -592 ) ( 368 -3775.519946946888 -591.1458014443947 ) ( 304 -3775.519946946888 -591.1458014443947 ) floor_cave_minecart 16 0 0 1 1
+( 368 -4144.519946946879 -815.1458014443815 ) ( 368 -3775.519946946888 -591.1458014443947 ) ( 368 -3776 -592 ) floor_cave_minecart 16 0 0 1 1
+}
+// brush 1
+{
+( 304 -3568 -591 ) ( 304 -3776 -591 ) ( 304 -3776 -592 ) floor_cave_minecart 16 0 0 1 1
+( 304 -3776 -591 ) ( 368 -3776 -591 ) ( 368 -3776 -592 ) floor_cave_minecart 16 0 0 1 1
+( 368 -3776 -592 ) ( 368 -3568 -592 ) ( 304 -3568 -592 ) floor_cave_minecart 16 0 0 1 1
+( 304 -3568 -591 ) ( 368 -3568 -591 ) ( 368 -3776 -591 ) floor_cave_minecart 16 0 0 1 1
+( 368 -3568 -592 ) ( 368 -3568 -591 ) ( 304 -3568 -591 ) floor_cave_minecart 16 0 0 1 1
+( 368 -3776 -591 ) ( 368 -3568 -591 ) ( 368 -3568 -592 ) floor_cave_minecart 16 0 0 1 1
+}
+// brush 2
+{
+( -448 -3504 -591 ) ( -448 -3568 -591 ) ( -448 -3568 -592 ) floor_cave_minecart 16 0 90 1 1
+( -448 -3568 -591 ) ( 304 -3568 -591 ) ( 304 -3568 -592 ) floor_cave_minecart 16 0 90 1 1
+( 304 -3568 -592 ) ( 304 -3504 -592 ) ( -448 -3504 -592 ) floor_cave_minecart 16 0 90 1 1
+( -448 -3504 -591 ) ( 304 -3504 -591 ) ( 304 -3568 -591 ) floor_cave_minecart 16 0 90 1 1
+( 304 -3504 -592 ) ( 304 -3504 -591 ) ( -448 -3504 -591 ) floor_cave_minecart 16 0 90 1 1
+( 304 -3568 -591 ) ( 304 -3504 -591 ) ( 304 -3504 -592 ) floor_cave_minecart 16 0 90 1 1
+}
+// brush 3
+{
+( 304 -3504 -591 ) ( 304 -3568 -591 ) ( 304 -3568 -592 ) floor_cave_minecart_border 0 0 0 1 1
+( 304 -3568 -591 ) ( 368 -3568 -591 ) ( 368 -3568 -592 ) floor_cave_minecart_border 0 0 0 1 1
+( 368 -3568 -592 ) ( 368 -3504 -592 ) ( 304 -3504 -592 ) floor_cave_minecart_border 0 0 0 1 1
+( 304 -3504 -591 ) ( 368 -3504 -591 ) ( 368 -3568 -591 ) floor_cave_minecart_border 0 0 0 1 1
+( 368 -3504 -592 ) ( 368 -3504 -591 ) ( 304 -3504 -591 ) floor_cave_minecart_border 0 0 0 1 1
+( 368 -3568 -591 ) ( 368 -3504 -591 ) ( 368 -3504 -592 ) floor_cave_minecart_border 0 0 0 1 1
+}
+// brush 4
+{
+( -512 -3504 -591 ) ( -512 -3568 -591 ) ( -512 -3568 -592 ) floor_cave_minecart_border 0 0 0 1 1
+( -512 -3568 -591 ) ( -448 -3568 -591 ) ( -448 -3568 -592 ) floor_cave_minecart_border 0 0 0 1 1
+( -448 -3568 -592 ) ( -448 -3504 -592 ) ( -512 -3504 -592 ) floor_cave_minecart_border 0 0 0 1 1
+( -512 -3504 -591 ) ( -448 -3504 -591 ) ( -448 -3568 -591 ) floor_cave_minecart_border 0 0 0 1 1
+( -448 -3504 -592 ) ( -448 -3504 -591 ) ( -512 -3504 -591 ) floor_cave_minecart_border 0 0 0 1 1
+( -448 -3568 -591 ) ( -448 -3504 -591 ) ( -448 -3504 -592 ) floor_cave_minecart_border 0 0 0 1 1
+}
+// brush 5
+{
+( -512 -3568 -591 ) ( -512 -3776 -591 ) ( -512 -3776 -592 ) floor_cave_minecart 0 0 0 1 1
+( -512 -3776 -591 ) ( -448 -3776 -591 ) ( -448 -3776 -592 ) floor_cave_minecart 0 0 0 1 1
+( -448 -3776 -592 ) ( -448 -3568 -592 ) ( -512 -3568 -592 ) floor_cave_minecart 0 0 0 1 1
+( -512 -3568 -591 ) ( -448 -3568 -591 ) ( -448 -3776 -591 ) floor_cave_minecart 0 0 0 1 1
+( -448 -3568 -592 ) ( -448 -3568 -591 ) ( -512 -3568 -591 ) floor_cave_minecart 0 0 0 1 1
+( -448 -3776 -591 ) ( -448 -3568 -591 ) ( -448 -3568 -592 ) floor_cave_minecart 0 0 0 1 1
+}
+}
+// entity 58
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "Minecart Path"
+"_tb_id" "47"
+"_tb_linked_group_id" "{0718260a-3752-44ea-bdce-308631cb6622}"
+"_tb_transformation" "-1 -1.2246467991473532e-16 0 -144.00000000000045 1.2246467991473532e-16 -1 0 -7920 0 0 1 672 0 0 0 1"
+}
+// entity 59
+{
+"classname" "func_illusionary"
+"_tb_group" "47"
+// brush 0
+{
+( -512 -3775.4800530531215 -591.1458014443815 ) ( -512 -4144.480053053112 -367.1458014443947 ) ( -512 -4144 -368 ) floor_cave_minecart 0 0 0 1 1
+( -512 -4144 -368 ) ( -512 -4144.480053053112 -367.1458014443947 ) ( -448 -4144.480053053112 -367.1458014443947 ) floor_cave_minecart 0 0 0 1 1
+( -512 -3776 -592 ) ( -512 -4144 -368 ) ( -448 -4144 -368 ) floor_cave_minecart 0 0 0 1 1
+( -512 -3775.4800530531215 -591.1458014443815 ) ( -448 -3775.4800530531215 -591.1458014443815 ) ( -448 -4144.480053053112 -367.1458014443947 ) floor_cave_minecart 0 0 0 1 1
+( -512 -3775.4800530531215 -591.1458014443815 ) ( -512 -3776 -592 ) ( -448 -3776 -592 ) floor_cave_minecart 0 0 0 1 1
+( -448 -3775.4800530531215 -591.1458014443815 ) ( -448 -3776 -592 ) ( -448 -4144 -368 ) floor_cave_minecart 0 0 0 1 1
+}
+// brush 1
+{
+( -512 -4144 -367 ) ( -512 -4352 -367 ) ( -512 -4352 -368 ) floor_cave_minecart 0 0 0 1 1
+( -512 -4352 -368 ) ( -512 -4352 -367 ) ( -448 -4352 -367 ) floor_cave_minecart 0 0 0 1 1
+( -512 -4144 -368 ) ( -512 -4352 -368 ) ( -448 -4352 -368 ) floor_cave_minecart 0 0 0 1 1
+( -448 -4352 -367 ) ( -512 -4352 -367 ) ( -512 -4144 -367 ) floor_cave_minecart 0 0 0 1 1
+( -448 -4144 -367 ) ( -512 -4144 -367 ) ( -512 -4144 -368 ) floor_cave_minecart 0 0 0 1 1
+( -448 -4352 -367 ) ( -448 -4144 -367 ) ( -448 -4144 -368 ) floor_cave_minecart 0 0 0 1 1
+}
+// brush 2
+{
+( -448 -4352 -367 ) ( -448 -4416 -367 ) ( -448 -4416 -368 ) floor_cave_minecart 0 0 90 1 1
+( -448 -4416 -368 ) ( -448 -4416 -367 ) ( 304 -4416 -367 ) floor_cave_minecart 0 0 90 1 1
+( -448 -4352 -368 ) ( -448 -4416 -368 ) ( 304 -4416 -368 ) floor_cave_minecart 0 0 90 1 1
+( 304 -4416 -367 ) ( -448 -4416 -367 ) ( -448 -4352 -367 ) floor_cave_minecart 0 0 90 1 1
+( 304 -4352 -367 ) ( -448 -4352 -367 ) ( -448 -4352 -368 ) floor_cave_minecart 0 0 90 1 1
+( 304 -4416 -367 ) ( 304 -4352 -367 ) ( 304 -4352 -368 ) floor_cave_minecart 0 0 90 1 1
+}
+// brush 3
+{
+( -512 -4352 -367 ) ( -512 -4416 -367 ) ( -512 -4416 -368 ) floor_cave_minecart_border 0 0 0 1 1
+( -512 -4416 -368 ) ( -512 -4416 -367 ) ( -448 -4416 -367 ) floor_cave_minecart_border 0 0 0 1 1
+( -512 -4352 -368 ) ( -512 -4416 -368 ) ( -448 -4416 -368 ) floor_cave_minecart_border 0 0 0 1 1
+( -448 -4416 -367 ) ( -512 -4416 -367 ) ( -512 -4352 -367 ) floor_cave_minecart_border 0 0 0 1 1
+( -448 -4352 -367 ) ( -512 -4352 -367 ) ( -512 -4352 -368 ) floor_cave_minecart_border 0 0 0 1 1
+( -448 -4416 -367 ) ( -448 -4352 -367 ) ( -448 -4352 -368 ) floor_cave_minecart_border 0 0 0 1 1
+}
+// brush 4
+{
+( 304 -4144 -367 ) ( 304 -4352 -367 ) ( 304 -4352 -368 ) floor_cave_minecart 0 0 0 1 1
+( 304 -4352 -368 ) ( 304 -4352 -367 ) ( 368 -4352 -367 ) floor_cave_minecart 0 0 0 1 1
+( 304 -4144 -368 ) ( 304 -4352 -368 ) ( 368 -4352 -368 ) floor_cave_minecart 0 0 0 1 1
+( 368 -4352 -367 ) ( 304 -4352 -367 ) ( 304 -4144 -367 ) floor_cave_minecart 0 0 0 1 1
+( 368 -4144 -367 ) ( 304 -4144 -367 ) ( 304 -4144 -368 ) floor_cave_minecart 0 0 0 1 1
+( 368 -4352 -367 ) ( 368 -4144 -367 ) ( 368 -4144 -368 ) floor_cave_minecart 0 0 0 1 1
+}
+// brush 5
+{
+( 304 -4352 -367 ) ( 304 -4416 -367 ) ( 304 -4416 -368 ) floor_cave_minecart_border 0 0 0 1 1
+( 304 -4416 -368 ) ( 304 -4416 -367 ) ( 368 -4416 -367 ) floor_cave_minecart_border 0 0 0 1 1
+( 304 -4352 -368 ) ( 304 -4416 -368 ) ( 368 -4416 -368 ) floor_cave_minecart_border 0 0 0 1 1
+( 368 -4416 -367 ) ( 304 -4416 -367 ) ( 304 -4352 -367 ) floor_cave_minecart_border 0 0 0 1 1
+( 368 -4352 -367 ) ( 304 -4352 -367 ) ( 304 -4352 -368 ) floor_cave_minecart_border 0 0 0 1 1
+( 368 -4416 -367 ) ( 368 -4352 -367 ) ( 368 -4352 -368 ) floor_cave_minecart_border 0 0 0 1 1
+}
+}
+// entity 60
+{
+"classname" "pickup_ammo_normal"
+"origin" "424 -2120 -152"
+}
+// entity 61
+{
+"classname" "pickup_ammo_normal"
+"origin" "392 -2120 -152"
+}
+// entity 62
+{
+"classname" "pickup_ammo_normal"
+"origin" "360 -2120 -152"
+}
+// entity 63
+{
+"classname" "pickup_ammo_normal"
+"origin" "-32 -1392 -152"
+}
+// entity 64
+{
+"classname" "pickup_ammo_dense"
+"origin" "-144 -1520 -152"
+}
+// entity 65
+{
+"classname" "pickup_ammo_electric"
+"origin" "-48 -1512 -152"
+}
+// entity 66
+{
+"classname" "pickup_ammo_flame"
+"origin" "56 -1512 -152"
+}
+// entity 67
+{
+"classname" "pickup_ammo_dense"
+"origin" "1272 -1240 -72"
+}
+// entity 68
+{
+"classname" "pickup_ammo_electric"
+"origin" "1352 -1240 -72"
+}
+// entity 69
+{
+"classname" "pickup_ammo_flame"
+"origin" "1352 -1320 -72"
+}
+// entity 70
+{
+"classname" "pickup_ammo_normal"
+"origin" "696 -2168 24"
+}
+// entity 71
 {
 "classname" "func_group"
 "_tb_type" "_tb_layer"
@@ -2557,42 +2883,42 @@
 }
 // brush 135
 {
-( 320 -4448 -208 ) ( 320 -4464 -208 ) ( 320 -4448 -1408 ) wall_cave 0 0 0 1 1
-( 416 -4464 -1408 ) ( 320 -4464 -1408 ) ( 416 -4464 -208 ) wall_cave 0 0 0 1 1
-( 416 -4448 -1408 ) ( 320 -4448 -1408 ) ( 416 -4464 -1408 ) wall_cave 0 0 0 1 1
-( 416 -4464 -208 ) ( 320 -4464 -208 ) ( 416 -4448 -208 ) wall_cave 0 0 0 1 1
-( 416 -4448 -208 ) ( 320 -4448 -208 ) ( 416 -4448 -1408 ) wall_cave 0 0 0 1 1
-( 416 -4464 -208 ) ( 416 -4448 -208 ) ( 416 -4464 -1408 ) wall_cave 0 0 0 1 1
+( 384 -4448 -208 ) ( 384 -4464 -208 ) ( 384 -4464 -1408 ) wall_cave 0 0 0 1 1
+( 384 -4464 -208 ) ( 416 -4464 -208 ) ( 416 -4464 -1408 ) wall_cave 0 0 0 1 1
+( 416 -4464 -1408 ) ( 416 -4448 -1408 ) ( 384 -4448 -1408 ) wall_cave 0 0 0 1 1
+( 384 -4448 -208 ) ( 416 -4448 -208 ) ( 416 -4464 -208 ) wall_cave 0 0 0 1 1
+( 416 -4448 -1408 ) ( 416 -4448 -208 ) ( 384 -4448 -208 ) wall_cave 0 0 0 1 1
+( 416 -4464 -208 ) ( 416 -4448 -208 ) ( 416 -4448 -1408 ) wall_cave 0 0 0 1 1
 }
 // brush 136
 {
-( -560 -4464 -1408 ) ( -560 -4448 -1408 ) ( -560 -4464 -208 ) wall_cave 0 0 0 1 1
-( -560 -4464 -208 ) ( 224 -4464 -208 ) ( -560 -4464 -1408 ) wall_cave 0 0 0 1 1
-( -560 -4464 -1408 ) ( 224 -4464 -1408 ) ( -560 -4448 -1408 ) wall_cave 0 0 0 1 1
-( -560 -4448 -208 ) ( 224 -4448 -208 ) ( -560 -4464 -208 ) wall_cave 0 0 0 1 1
-( -560 -4448 -1408 ) ( 224 -4448 -1408 ) ( -560 -4448 -208 ) wall_cave 0 0 0 1 1
-( 224 -4464 -1408 ) ( 224 -4464 -208 ) ( 224 -4448 -1408 ) wall_cave 0 0 0 1 1
+( -560 -4448 -208 ) ( -560 -4464 -208 ) ( -560 -4464 -1408 ) wall_cave 0 0 0 1 1
+( -560 -4464 -208 ) ( 288 -4464 -208 ) ( 288 -4464 -1408 ) wall_cave 0 0 0 1 1
+( 288 -4464 -1408 ) ( 288 -4448 -1408 ) ( -560 -4448 -1408 ) wall_cave 0 0 0 1 1
+( -560 -4448 -208 ) ( 288 -4448 -208 ) ( 288 -4464 -208 ) wall_cave 0 0 0 1 1
+( 288 -4448 -1408 ) ( 288 -4448 -208 ) ( -560 -4448 -208 ) wall_cave 0 0 0 1 1
+( 288 -4464 -208 ) ( 288 -4448 -208 ) ( 288 -4448 -1408 ) wall_cave 0 0 0 1 1
 }
 // brush 137
 {
-( 224 -4464 -208 ) ( 224 -4464 -1120 ) ( 224 -4448 -208 ) wall_cave 0 0 0 1 1
-( 320 -4464 -208 ) ( 320 -4464 -1120 ) ( 224 -4464 -208 ) wall_cave 0 0 0 1 1
-( 320 -4464 -1120 ) ( 320 -4448 -1120 ) ( 224 -4464 -1120 ) wall_cave 0 0 0 1 1
-( 320 -4464 -208 ) ( 224 -4464 -208 ) ( 320 -4448 -208 ) wall_cave 0 0 0 1 1
-( 224 -4448 -208 ) ( 224 -4448 -1120 ) ( 320 -4448 -208 ) wall_cave 0 0 0 1 1
-( 320 -4448 -208 ) ( 320 -4448 -1120 ) ( 320 -4464 -208 ) wall_cave 0 0 0 1 1
+( 288 -4448 -208 ) ( 288 -4464 -208 ) ( 288 -4464 -1120 ) wall_cave 0 0 0 1 1
+( 288 -4464 -208 ) ( 384 -4464 -208 ) ( 384 -4464 -1120 ) wall_cave 0 0 0 1 1
+( 384 -4464 -1120 ) ( 384 -4448 -1120 ) ( 288 -4448 -1120 ) wall_cave 0 0 0 1 1
+( 288 -4448 -208 ) ( 384 -4448 -208 ) ( 384 -4464 -208 ) wall_cave 0 0 0 1 1
+( 384 -4448 -1120 ) ( 384 -4448 -208 ) ( 288 -4448 -208 ) wall_cave 0 0 0 1 1
+( 384 -4464 -208 ) ( 384 -4448 -208 ) ( 384 -4448 -1120 ) wall_cave 0 0 0 1 1
 }
 // brush 138
 {
-( 224 -4448 -1408 ) ( 224 -4448 -1264 ) ( 224 -4464 -1408 ) wall_cave 0 0 0 1 1
-( 224 -4464 -1408 ) ( 224 -4464 -1264 ) ( 320 -4464 -1408 ) wall_cave 0 0 0 1 1
-( 320 -4448 -1408 ) ( 224 -4448 -1408 ) ( 320 -4464 -1408 ) wall_cave 0 0 0 1 1
-( 224 -4448 -1264 ) ( 320 -4448 -1264 ) ( 224 -4464 -1264 ) wall_cave 0 0 0 1 1
-( 320 -4448 -1408 ) ( 320 -4448 -1264 ) ( 224 -4448 -1408 ) wall_cave 0 0 0 1 1
-( 320 -4464 -1408 ) ( 320 -4464 -1264 ) ( 320 -4448 -1408 ) wall_cave 0 0 0 1 1
+( 288 -4448 -1408 ) ( 288 -4448 -1264 ) ( 288 -4464 -1408 ) wall_cave 0 0 0 1 1
+( 288 -4464 -1408 ) ( 288 -4464 -1264 ) ( 384 -4464 -1408 ) wall_cave 0 0 0 1 1
+( 384 -4448 -1408 ) ( 288 -4448 -1408 ) ( 384 -4464 -1408 ) wall_cave 0 0 0 1 1
+( 288 -4448 -1264 ) ( 384 -4448 -1264 ) ( 288 -4464 -1264 ) wall_cave 0 0 0 1 1
+( 384 -4448 -1408 ) ( 384 -4448 -1264 ) ( 288 -4448 -1408 ) wall_cave 0 0 0 1 1
+( 384 -4464 -1408 ) ( 384 -4464 -1264 ) ( 384 -4448 -1408 ) wall_cave 0 0 0 1 1
 }
 }
-// entity 53
+// entity 72
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -2601,7 +2927,7 @@
 "_tb_linked_group_id" "{52dd7d60-e0fd-49de-90fb-430a59056208}"
 "_tb_layer" "11"
 }
-// entity 54
+// entity 73
 {
 "classname" "func_geo"
 "_tb_group" "41"
@@ -2658,7 +2984,7 @@
 ( 672 -1344 0 ) ( 672 -1328 -80 ) ( 672 -1344 -80 ) wall_cave 0 0 0 1 1
 }
 }
-// entity 55
+// entity 74
 {
 "classname" "func_geo"
 "_tb_layer" "11"
@@ -2672,7 +2998,7 @@
 ( -144 -128 288 ) ( -144 -112 288 ) ( -144 -112 16 ) porta 0 0 0 1 1
 }
 }
-// entity 56
+// entity 75
 {
 "classname" "func_geo"
 "_tb_layer" "11"
@@ -2686,7 +3012,7 @@
 ( 160 -128 288 ) ( 160 -112 288 ) ( 160 -112 16 ) porta 0 0 0 1 1
 }
 }
-// entity 57
+// entity 76
 {
 "classname" "func_geo"
 "_tb_layer" "11"
@@ -2753,7 +3079,7 @@
 ( 160 -336 288 ) ( 160 -128 288 ) ( 160 -128 176 ) wall_cave 0 0 0 1 1
 }
 }
-// entity 58
+// entity 77
 {
 "classname" "func_geo"
 "_tb_layer" "11"
@@ -2838,7 +3164,7 @@
 ( 160 -544 -16 ) ( 160 -336 16 ) ( 160 -336 8 ) wall_cave 0 0 0 1 1
 }
 }
-// entity 59
+// entity 78
 {
 "classname" "func_geo"
 "_tb_layer" "11"
@@ -2936,7 +3262,7 @@
 ( -160 -544 -32 ) ( -144 -539.1341701038837 -71.62789432481442 ) ( -144 -747.1341701038691 -103.6278943248126 ) wall_cave 0 0 0 1 1
 }
 }
-// entity 60
+// entity 79
 {
 "classname" "func_geo"
 "_tb_layer" "11"
@@ -3032,7 +3358,7 @@
 ( 160 -960 -80 ) ( 160 -752 -48 ) ( 160 -752 -56 ) wall_cave 0 0 0 1 1
 }
 }
-// entity 61
+// entity 80
 {
 "classname" "func_geo"
 "_tb_layer" "11"
@@ -3154,7 +3480,7 @@
 ( -217.32907273261566 -1207.9445059357934 -184.25913739439065 ) ( -220.12956869716263 -1215.3291213202867 -8.2591373945878 ) ( -156.20074394527182 -1049.6447282566724 16 ) wall_cave 0 0 0 1 1
 }
 }
-// entity 62
+// entity 81
 {
 "classname" "func_geo"
 "_tb_layer" "11"
@@ -3350,7 +3676,7 @@
 ( 468.57142857142856 -1504 -128 ) ( 467.4285714285714 -1440 0 ) ( 467.9024390243902 -1466.5365853658536 -132.6829268292683 ) wall_cave 0 0 0 1 1
 }
 }
-// entity 63
+// entity 82
 {
 "classname" "func_geo"
 "_tb_layer" "11"
@@ -3363,7 +3689,7 @@
 ( 256 -3872 -1040 ) ( 256 -3632 -1040 ) ( 256 -3632 -1056 ) floor_cave 0 0 0 1 1
 }
 }
-// entity 64
+// entity 83
 {
 "classname" "func_geo"
 "_tb_layer" "11"
@@ -3376,7 +3702,7 @@
 ( 256 -4048 -1040 ) ( 256 -4288 -1056 ) ( 256 -4288 -1040 ) floor_cave 0 0 0 1 1
 }
 }
-// entity 65
+// entity 84
 {
 "classname" "func_geo"
 "_tb_layer" "11"
@@ -3389,7 +3715,7 @@
 ( -400 -4048 -1056 ) ( -144 -4288 -1056 ) ( -144 -4288 -1040 ) floor_cave -48 0 0 1 1
 }
 }
-// entity 66
+// entity 85
 {
 "classname" "func_geo"
 "_tb_layer" "11"
@@ -3402,14 +3728,14 @@
 ( -400 -3872 -1056 ) ( -144 -3632 -1040 ) ( -144 -3632 -1056 ) floor_cave -48 0 0 1 1
 }
 }
-// entity 67
+// entity 86
 {
 "classname" "light_torch"
 "origin" "-552 -3560 -952"
 "light_energy" "25"
 "_tb_layer" "11"
 }
-// entity 68
+// entity 87
 {
 "classname" "light_torch"
 "origin" "408 -3560 -952"
@@ -3417,7 +3743,7 @@
 "angle" "180"
 "_tb_layer" "11"
 }
-// entity 69
+// entity 88
 {
 "classname" "light_torch"
 "origin" "408 -4360 -952"
@@ -3425,28 +3751,28 @@
 "angle" "180"
 "_tb_layer" "11"
 }
-// entity 70
+// entity 89
 {
 "classname" "light_torch"
 "origin" "-552 -4360 -952"
 "light_energy" "25"
 "_tb_layer" "11"
 }
-// entity 71
+// entity 90
 {
 "classname" "light_torch"
 "origin" "-552 -4360 -728"
 "light_energy" "25"
 "_tb_layer" "11"
 }
-// entity 72
+// entity 91
 {
 "classname" "light_torch"
 "origin" "-552 -3560 -728"
 "light_energy" "25"
 "_tb_layer" "11"
 }
-// entity 73
+// entity 92
 {
 "classname" "light_torch"
 "origin" "408 -3560 -728"
@@ -3454,7 +3780,7 @@
 "angle" "180"
 "_tb_layer" "11"
 }
-// entity 74
+// entity 93
 {
 "classname" "light_torch"
 "origin" "408 -4360 -728"
@@ -3462,21 +3788,21 @@
 "angle" "180"
 "_tb_layer" "11"
 }
-// entity 75
+// entity 94
 {
 "classname" "light_torch"
 "origin" "-552 -4360 -504"
 "light_energy" "25"
 "_tb_layer" "11"
 }
-// entity 76
+// entity 95
 {
 "classname" "light_torch"
 "origin" "-552 -3560 -504"
 "light_energy" "25"
 "_tb_layer" "11"
 }
-// entity 77
+// entity 96
 {
 "classname" "light_torch"
 "origin" "408 -3560 -504"
@@ -3484,7 +3810,7 @@
 "angle" "180"
 "_tb_layer" "11"
 }
-// entity 78
+// entity 97
 {
 "classname" "light_torch"
 "origin" "408 -4360 -504"
@@ -3492,21 +3818,21 @@
 "angle" "180"
 "_tb_layer" "11"
 }
-// entity 79
+// entity 98
 {
 "classname" "light_torch"
 "origin" "-552 -4360 -280"
 "light_energy" "25"
 "_tb_layer" "11"
 }
-// entity 80
+// entity 99
 {
 "classname" "light_torch"
 "origin" "-552 -3560 -280"
 "light_energy" "25"
 "_tb_layer" "11"
 }
-// entity 81
+// entity 100
 {
 "classname" "light_torch"
 "origin" "408 -3560 -280"
@@ -3514,14 +3840,14 @@
 "angle" "180"
 "_tb_layer" "11"
 }
-// entity 82
+// entity 101
 {
 "classname" "light_torch"
 "origin" "-552 -3560 -1176"
 "light_energy" "25"
 "_tb_layer" "11"
 }
-// entity 83
+// entity 102
 {
 "classname" "light_torch"
 "origin" "408 -3560 -1176"
@@ -3529,7 +3855,7 @@
 "angle" "180"
 "_tb_layer" "11"
 }
-// entity 84
+// entity 103
 {
 "classname" "light_torch"
 "origin" "408 -4360 -1176"
@@ -3537,49 +3863,49 @@
 "angle" "180"
 "_tb_layer" "11"
 }
-// entity 85
+// entity 104
 {
 "classname" "light_torch"
 "origin" "-552 -4360 -1176"
 "light_energy" "25"
 "_tb_layer" "11"
 }
-// entity 86
+// entity 105
 {
 "classname" "light_spot"
 "origin" "-88 -3912 -600"
 "light_energy" "25"
 "_tb_layer" "11"
 }
-// entity 87
+// entity 106
 {
 "classname" "light_spot"
 "origin" "-552 -4440 -1384"
 "light_energy" "40"
 "_tb_layer" "11"
 }
-// entity 88
+// entity 107
 {
 "classname" "light_spot"
 "origin" "-552 -3480 -1384"
 "light_energy" "40"
 "_tb_layer" "11"
 }
-// entity 89
+// entity 108
 {
 "classname" "light_spot"
 "origin" "408 -3480 -1384"
 "light_energy" "40"
 "_tb_layer" "11"
 }
-// entity 90
+// entity 109
 {
 "classname" "light_spot"
 "origin" "408 -4440 -1384"
 "light_energy" "40"
 "_tb_layer" "11"
 }
-// entity 91
+// entity 110
 {
 "classname" "light_torch"
 "origin" "328 -4440 -280"
@@ -3587,7 +3913,7 @@
 "angle" "90"
 "_tb_layer" "11"
 }
-// entity 92
+// entity 111
 {
 "classname" "func_group"
 "_tb_type" "_tb_layer"
@@ -3595,84 +3921,84 @@
 "_tb_id" "12"
 "_tb_layer_sort_index" "1"
 }
-// entity 93
+// entity 112
 {
 "classname" "player_spawner"
 "origin" "0 72 33.25"
 "angle" "90"
 "_tb_layer" "12"
 }
-// entity 94
+// entity 113
 {
 "classname" "light_torch"
 "origin" "104 -104 136"
 "angle" "210"
 "_tb_layer" "12"
 }
-// entity 95
+// entity 114
 {
 "classname" "light_torch"
 "origin" "-104 -104 136"
 "angle" "330"
 "_tb_layer" "12"
 }
-// entity 96
+// entity 115
 {
 "classname" "light_torch"
 "origin" "136 -232 120"
 "angle" "180"
 "_tb_layer" "12"
 }
-// entity 97
+// entity 116
 {
 "classname" "light_torch"
 "origin" "112 -640 40"
 "angle" "180"
 "_tb_layer" "12"
 }
-// entity 98
+// entity 117
 {
 "classname" "light_torch"
 "origin" "136 -832 8"
 "angle" "180"
 "_tb_layer" "12"
 }
-// entity 99
+// entity 118
 {
 "classname" "light_torch"
 "origin" "-136 -848 8"
 "angle" "0"
 "_tb_layer" "12"
 }
-// entity 100
+// entity 119
 {
 "classname" "light_torch"
 "origin" "-136 -448 72"
 "angle" "0"
 "_tb_layer" "12"
 }
-// entity 101
+// entity 120
 {
 "classname" "light_torch"
 "origin" "184 -1104 8"
 "angle" "225"
 "_tb_layer" "12"
 }
-// entity 102
+// entity 121
 {
 "classname" "light_torch"
 "origin" "-184 -1144 -40"
 "angle" "-45"
 "_tb_layer" "12"
 }
-// entity 103
+// entity 122
 {
 "classname" "light_torch"
 "origin" "536 -1360 -40"
 "angle" "-90"
 "_tb_layer" "12"
 }
-// entity 104
+// entity 123
 {
 "classname" "func_illusory_wall"
 "_tb_layer" "12"
@@ -3686,7 +4012,7 @@
 ( 448 -2160 -112 ) ( 448 -2176 -160 ) ( 448 -2176 -112 ) floor_cave 0 0 0 1 1
 }
 }
-// entity 105
+// entity 124
 {
 "classname" "func_lava"
 "_tb_layer" "12"
@@ -3817,7 +4143,7 @@
 ( 1216 -3680 -432 ) ( 1216 -4112 -432 ) ( 1216 -3680 -416 ) floor_lava 0 0 0 1 1
 }
 }
-// entity 106
+// entity 125
 {
 "classname" "func_lava"
 "_tb_layer" "12"
@@ -3867,14 +4193,14 @@
 ( -48 -1952 -208 ) ( -48 -1952 -192 ) ( -48 -1680 -208 ) floor_cave 0 0 0 1 1
 }
 }
-// entity 107
+// entity 126
 {
 "classname" "light_torch"
 "origin" "1336 -1208 8"
 "angle" "-90"
 "_tb_layer" "12"
 }
-// entity 108
+// entity 127
 {
 "classname" "light_torch"
 "origin" "1060 -1260 24"
@@ -3882,7 +4208,7 @@
 "light_energy" "25"
 "_tb_layer" "12"
 }
-// entity 109
+// entity 128
 {
 "classname" "light_torch"
 "origin" "1300 -1548 24"
@@ -3890,7 +4216,7 @@
 "light_energy" "25"
 "_tb_layer" "12"
 }
-// entity 110
+// entity 129
 {
 "classname" "light_torch"
 "origin" "1304 -1952 24"
@@ -3898,7 +4224,7 @@
 "light_energy" "25"
 "_tb_layer" "12"
 }
-// entity 111
+// entity 130
 {
 "classname" "light_torch"
 "origin" "904 -1992 -8"
@@ -3906,7 +4232,7 @@
 "light_energy" "25"
 "_tb_layer" "12"
 }
-// entity 112
+// entity 131
 {
 "classname" "light_torch"
 "origin" "792 -2200 104"
@@ -3914,7 +4240,7 @@
 "light_energy" "25"
 "_tb_layer" "12"
 }
-// entity 113
+// entity 132
 {
 "classname" "light_torch"
 "origin" "664 -2008 104"
@@ -3922,7 +4248,7 @@
 "light_energy" "25"
 "_tb_layer" "12"
 }
-// entity 114
+// entity 133
 {
 "classname" "light_torch"
 "origin" "748 -1244 -8"
@@ -3930,14 +4256,14 @@
 "light_energy" "25"
 "_tb_layer" "12"
 }
-// entity 115
+// entity 134
 {
 "classname" "light_torch"
 "origin" "432 -1784 8"
 "angle" "180"
 "_tb_layer" "12"
 }
-// entity 116
+// entity 135
 {
 "classname" "func_illusory_wall"
 "_tb_layer" "12"
@@ -3951,7 +4277,7 @@
 ( 1312 -1472 -80 ) ( 1312 -1472 80 ) ( 1152 -1280 80 ) wall_cave 0 0 0 1 1
 }
 }
-// entity 117
+// entity 136
 {
 "classname" "light_torch"
 "origin" "664 -1592 40"
@@ -3959,56 +4285,56 @@
 "light_energy" "25"
 "_tb_layer" "12"
 }
-// entity 118
+// entity 137
 {
 "classname" "light_spot"
 "origin" "1336 -3896 -408"
 "light_energy" "s"
 "_tb_layer" "12"
 }
-// entity 119
+// entity 138
 {
 "classname" "light_spot"
 "origin" "824 -3896 -408"
 "light_energy" "s"
 "_tb_layer" "12"
 }
-// entity 120
+// entity 139
 {
 "classname" "light_spot"
 "origin" "936 -4424 -408"
 "light_energy" "s"
 "_tb_layer" "12"
 }
-// entity 121
+// entity 140
 {
 "classname" "light_spot"
 "origin" "840 -4680 -408"
 "light_energy" "s"
 "_tb_layer" "12"
 }
-// entity 122
+// entity 141
 {
 "classname" "light_spot"
 "origin" "1064 -4680 -408"
 "light_energy" "s"
 "_tb_layer" "12"
 }
-// entity 123
+// entity 142
 {
 "classname" "light_spot"
 "origin" "1208 -4424 -408"
 "light_energy" "s"
 "_tb_layer" "12"
 }
-// entity 124
+// entity 143
 {
 "classname" "light_spot"
 "origin" "1304 -4696 -408"
 "light_energy" "s"
 "_tb_layer" "12"
 }
-// entity 125
+// entity 144
 {
 "classname" "light_torch"
 "origin" "748 -3256 -276"
@@ -4016,7 +4342,7 @@
 "light_energy" "25"
 "_tb_layer" "12"
 }
-// entity 126
+// entity 145
 {
 "classname" "light_torch"
 "origin" "1260 -3128 -276"
@@ -4024,7 +4350,7 @@
 "light_energy" "25"
 "_tb_layer" "12"
 }
-// entity 127
+// entity 146
 {
 "classname" "light_torch"
 "origin" "1404 -3256 -276"
@@ -4032,7 +4358,7 @@
 "light_energy" "25"
 "_tb_layer" "12"
 }
-// entity 128
+// entity 147
 {
 "classname" "light_torch"
 "origin" "940 -2904 -180"
@@ -4040,7 +4366,7 @@
 "light_energy" "25"
 "_tb_layer" "12"
 }
-// entity 129
+// entity 148
 {
 "classname" "light_torch"
 "origin" "1192 -2600 -84"
@@ -4048,7 +4374,7 @@
 "light_energy" "25"
 "_tb_layer" "12"
 }
-// entity 130
+// entity 149
 {
 "classname" "light_torch"
 "origin" "952 -2336 16"
@@ -4056,68 +4382,69 @@
 "light_energy" "25"
 "_tb_layer" "12"
 }
-// entity 131
+// entity 150
 {
 "classname" "light_spot"
 "origin" "-224 -1752 8"
 "_tb_layer" "12"
 }
-// entity 132
+// entity 151
 {
 "classname" "light_spot"
 "origin" "-216 -1448 -72"
 "_tb_layer" "12"
 }
-// entity 133
+// entity 152
 {
 "classname" "light_spot"
 "origin" "-288 -1808 -184"
 "_tb_layer" "12"
 }
-// entity 134
+// entity 153
 {
 "classname" "light_spot"
 "origin" "-160 -1736 -184"
 "_tb_layer" "12"
 }
-// entity 135
+// entity 154
 {
 "classname" "light_spot"
 "origin" "-160 -1880 -184"
 "_tb_layer" "12"
 }
-// entity 136
+// entity 155
 {
 "classname" "light_spot"
 "origin" "168 -1888 -184"
 "_tb_layer" "12"
 }
-// entity 137
+// entity 156
 {
 "classname" "light_spot"
 "origin" "168 -1736 -184"
 "_tb_layer" "12"
 }
-// entity 138
+// entity 157
 {
 "classname" "light_spot"
 "origin" "152 -1440 -72"
 "_tb_layer" "12"
 }
-// entity 139
+// entity 158
 {
 "classname" "light_spot"
 "origin" "352 -1792 -184"
 "_tb_layer" "12"
 }
-// entity 140
+// entity 159
 {
 "classname" "light_torch"
 "origin" "328 -2212 -132"
 "angle" "0"
+"light_energy" "5"
 "_tb_layer" "12"
 }
-// entity 141
+// entity 160
 {
 "classname" "light_torch"
 "origin" "1260 -3128 -276"
@@ -4125,7 +4452,7 @@
 "light_energy" "25"
 "_tb_layer" "12"
 }
-// entity 142
+// entity 161
 {
 "classname" "height_booster"
 "origin" "1592 -4360 -360"
@@ -4133,13 +4460,13 @@
 "launch_speed" "20"
 "_tb_layer" "12"
 }
-// entity 143
+// entity 162
 {
 "classname" "light_spot"
 "origin" "0 104 200"
 "_tb_layer" "12"
 }
-// entity 144
+// entity 163
 {
 "classname" "func_secret_trigger"
 "_tb_layer" "12"
@@ -4153,28 +4480,28 @@
 ( 448 -2156 -112 ) ( 448 -2156 -111 ) ( 448 -2155.5 -112 ) __TB_empty 0 0 0 1 1
 }
 }
-// entity 145
+// entity 164
 {
 "classname" "func_secret_trigger"
 "_tb_layer" "12"
 // brush 0
 {
-( 1312 -1472 -4 ) ( 1152 -1280 -80 ) ( 1152 -1280 -4 ) __TB_empty 0 0 0 1 1
-( 1152 -1280 -4 ) ( 1155.0728851183892 -1277.4392624013421 -80 ) ( 1155.0728851183892 -1277.4392624013421 -4 ) __TB_empty 0 0 0 1 1
-( 1315.0728851183894 -1469.4392624013421 -80 ) ( 1152 -1280 -80 ) ( 1312 -1472 -80 ) __TB_empty 0 0 0 1 1
-( 1315.0728851183894 -1469.4392624013421 -4 ) ( 1152 -1280 -4 ) ( 1155.0728851183892 -1277.4392624013421 -4 ) __TB_empty 0 0 0 1 1
-( 1315.0728851183894 -1469.4392624013421 -4 ) ( 1312 -1472 -80 ) ( 1312 -1472 -4 ) __TB_empty 0 0 0 1 1
-( 1315.0728851183894 -1469.4392624013421 -4 ) ( 1155.0728851183892 -1277.4392624013421 -80 ) ( 1315.0728851183894 -1469.4392624013421 -80 ) __TB_empty 0 0 0 1 1
+( 1152 -1280 -4 ) ( 1312 -1472 -4 ) ( 1312 -1472 -80 ) __TB_empty 0 0 0 1 1
+( 1156 -1276 -4 ) ( 1152 -1280 -4 ) ( 1152 -1280 -80 ) __TB_empty 0 0 0 1 1
+( 1312 -1472 -80 ) ( 1316 -1468 -80 ) ( 1156 -1276 -80 ) __TB_empty 0 0 0 1 1
+( 1156 -1276 -4 ) ( 1316 -1468 -4 ) ( 1312 -1472 -4 ) __TB_empty 0 0 0 1 1
+( 1312 -1472 -4 ) ( 1316 -1468 -4 ) ( 1316 -1468 -80 ) __TB_empty 0 0 0 1 1
+( 1316 -1468 -80 ) ( 1316 -1468 -4 ) ( 1156 -1276 -4 ) __TB_empty 0 0 0 1 1
 }
 }
-// entity 146
+// entity 165
 {
 "classname" "key"
 "origin" "1588 -4360 -168"
 "key_name" "yellow"
 "_tb_layer" "12"
 }
-// entity 147
+// entity 166
 {
 "classname" "func_door"
 "key" "yellow"
@@ -4190,7 +4517,7 @@
 ( 656 -4304 -208 ) ( 656 -4304 -207 ) ( 656 -4303 -208 ) porta 0 0 0 1 1
 }
 }
-// entity 148
+// entity 167
 {
 "classname" "func_secret_trigger"
 "_tb_layer" "12"
@@ -4222,7 +4549,7 @@
 ( 96 -3616 -1088 ) ( 96 -3472 -1088 ) ( 96 -3472 -1216 ) __TB_empty 0 0 0 1 1
 }
 }
-// entity 149
+// entity 168
 {
 "classname" "func_lava"
 "_tb_layer" "12"

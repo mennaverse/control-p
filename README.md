@@ -37,7 +37,7 @@ Mecânica principal:
 Modificações da munição (munição limitada):
 
 * Inflamável - ignora algumas defesas e causa dano de fogo no inimigo
-* Condutor - tiro ricocheteia
+* Condutor - tiro eletrico
 * Densa - causa mais dano que o normal, ignora defesas, mas possui poucas recargas durante os níveis
 
 

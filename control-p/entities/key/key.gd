@@ -19,7 +19,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	rotate_y(-deg_to_rad(rotate_speed) * delta)
+	if visible:
+		rotate_y(-deg_to_rad(rotate_speed) * delta)
 
 
 func _on_body_entered(body: Node3D) -> void:

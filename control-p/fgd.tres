@@ -4,19 +4,23 @@
 [ext_resource type="Resource" uid="uid://5kabdcfo01aq" path="res://entities/player_spawner/player_spawner.tres" id="2_7jryi"]
 [ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="2_q4u6f"]
 [ext_resource type="Resource" uid="uid://d11mbugjpnfw3" path="res://entities/door/door.tres" id="3_7jryi"]
-[ext_resource type="Resource" uid="uid://db343pwvw67n3" path="res://entities/level_trigger/level_trigger.tres" id="4_1tkxg"]
+[ext_resource type="Resource" uid="uid://db343pwvw67n3" path="res://entities/triggers/level_trigger/level_trigger.tres" id="4_iaery"]
 [ext_resource type="Resource" uid="uid://blio55bsskgm0" path="res://entities/illusory_wall/illusory_wall.tres" id="5_13pck"]
-[ext_resource type="Resource" uid="uid://bdaxaplnhandr" path="res://entities/light_torch/light_torch.tres" id="6_4ul8r"]
-[ext_resource type="Resource" uid="uid://d0u7fk4ri57k6" path="res://entities/light/light.tres" id="6_7i1la"]
-[ext_resource type="Resource" uid="uid://draprr0kwr2tn" path="res://entities/light_spot/light_spot.tres" id="7_uir43"]
+[ext_resource type="Resource" uid="uid://d0u7fk4ri57k6" path="res://entities/lights/light/light.tres" id="6_ygg3c"]
+[ext_resource type="Resource" uid="uid://bdaxaplnhandr" path="res://entities/lights/light_torch/light_torch.tres" id="7_wfl5w"]
+[ext_resource type="Resource" uid="uid://draprr0kwr2tn" path="res://entities/lights/light_spot/light_spot.tres" id="8_rj0yn"]
 [ext_resource type="Resource" uid="uid://c7sccc0htxkjs" path="res://entities/lava/lava.tres" id="9_lcloc"]
 [ext_resource type="Resource" uid="uid://bl0hdgnhghv4m" path="res://entities/height_booster/height_booster.tres" id="10_ai4s6"]
-[ext_resource type="Resource" uid="uid://cw6nwuc3n310x" path="res://entities/secret_trigger/secret_trigger.tres" id="11_05h4m"]
+[ext_resource type="Resource" uid="uid://cw6nwuc3n310x" path="res://entities/triggers/secret_trigger/secret_trigger.tres" id="11_2ylie"]
 [ext_resource type="Resource" uid="uid://dxwg5jdy3q5hm" path="res://entities/key/key.tres" id="12_hyfvf"]
+[ext_resource type="Resource" uid="uid://cjf78hdc753xs" path="res://entities/pickups/pickup_ammo_normal/pickup_ammo_normal.tres" id="13_u7uxy"]
+[ext_resource type="Resource" uid="uid://tdcnd0557qy6" path="res://entities/pickups/pickup_ammo_dense/pickup_ammo_dense.tres" id="14_rj0yn"]
+[ext_resource type="Resource" uid="uid://0q1k6e31helo" path="res://entities/pickups/pickup_ammo_flame/pickup_ammo_flame.tres" id="15_2ylie"]
+[ext_resource type="Resource" uid="uid://bgp0ysqcf1ui4" path="res://entities/pickups/pickup_ammo_electric/pickup_ammo_electric.tres" id="16_u7uxy"]
 
 [resource]
 script = ExtResource("2_q4u6f")
 fgd_name = "ControlP"
 base_fgd_files = Array[Resource]([ExtResource("1_t3dar")])
-entity_definitions = Array[Resource]([ExtResource("2_7jryi"), ExtResource("3_7jryi"), ExtResource("4_1tkxg"), ExtResource("5_13pck"), ExtResource("6_7i1la"), ExtResource("6_4ul8r"), ExtResource("7_uir43"), ExtResource("9_lcloc"), ExtResource("10_ai4s6"), ExtResource("11_05h4m"), ExtResource("12_hyfvf")])
+entity_definitions = Array[Resource]([ExtResource("2_7jryi"), ExtResource("3_7jryi"), ExtResource("4_iaery"), ExtResource("5_13pck"), ExtResource("6_ygg3c"), ExtResource("7_wfl5w"), ExtResource("8_rj0yn"), ExtResource("9_lcloc"), ExtResource("10_ai4s6"), ExtResource("11_2ylie"), ExtResource("12_hyfvf"), ExtResource("13_u7uxy"), ExtResource("14_rj0yn"), ExtResource("15_2ylie"), ExtResource("16_u7uxy")])
 metadata/_custom_type_script = "uid://drlmgulwbjwqu"

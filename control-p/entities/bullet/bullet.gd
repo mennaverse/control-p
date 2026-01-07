@@ -4,14 +4,18 @@ extends Node3D
 
 @export_category("References")
 @export var area: Area3D
+@export var mesh: MeshInstance3D
 @export var life_time_timer: Timer
+@export var materials: Dictionary[GameEnums.BulletTypes, StandardMaterial3D]
 
 @export_category("Settings")
+@export var damage: int = 7
 @export var speed: float = 60.0
 @export var life_time: float = 3.0
 @export var vertical_angle: float = 90.0
 @export var horizontal_angle: float = 0.0
 
+var current_type: GameEnums.BulletTypes = GameEnums.BulletTypes.NORMAL
 var current_side: GameEnums.BulletSides
 var velocity: Vector3
 
@@ -23,9 +27,11 @@ func _ready() -> void:
 	hide()
 
 
-func fire(direction: Vector3, side: GameEnums.BulletSides) -> void:
+func fire(direction: Vector3, side: GameEnums.BulletSides, type: GameEnums.BulletTypes) -> void:
 	area.set_deferred("monitoring", true)
 	current_side = side
+	current_type = type
+	mesh.material_override = materials[type]
 	velocity = direction * speed
 	life_time_timer.start(life_time)
 	set_rotation_to_side()
@@ -58,10 +64,9 @@ func _find_child_and_get_shot(node: Node3D) -> void:
 
 
 func _on_area_entered(_area: Area3D) -> void:
-	_disappear()
-	
 	if _area.has_method("shot"):
 		_area.shot(self)
+		_disappear()
 	else:
 		_find_child_and_get_shot(_area)
 
