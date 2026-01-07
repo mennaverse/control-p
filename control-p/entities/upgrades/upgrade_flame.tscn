@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dujpx5ow6nrpu" path="res://entities/upgrades/upgrade_bullet.gd" id="1_kv1xi"]
 [ext_resource type="PackedScene" uid="uid://crjuv2tllqkk1" path="res://models/upgrades/upgrade_flame.gltf" id="2_p51ve"]
+[ext_resource type="Script" uid="uid://cgkxrb4pfse0x" path="res://shared_components/rotation_component.gd" id="3_p51ve"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kv1xi"]
 size = Vector3(1.5, 2.5, 1.5)
@@ -15,3 +16,7 @@ shape = SubResource("BoxShape3D_kv1xi")
 
 [node name="blockbench_export" parent="." unique_id=219475082 instance=ExtResource("2_p51ve")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="RotationComponent" type="Node" parent="." unique_id=1866127]
+script = ExtResource("3_p51ve")
+metadata/_custom_type_script = "uid://cgkxrb4pfse0x"

@@ -42,7 +42,6 @@ func _set_transparency_from_player() -> void:
 				child.transparency = 0.0
 				if mat is StandardMaterial3D:
 					mat.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
-			
 
 
 func _on_player_upgraded_bullet(type: GameEnums.BulletTypes) -> void:

@@ -30,8 +30,8 @@ func has_bullet_type(type: GameEnums.BulletTypes) -> bool:
 func pickup_upgrade(upgrade: Node3D) -> void:
 	if upgrade is UpgradeBullet:
 		gun.has_ammo_type[upgrade.bullet_type] = true
-		gun.current_ammo = upgrade.bullet_type
-		gun.current_ammo_index = GameEnums.BulletTypes.values().find(upgrade.bullet_type)
+		gun.set_ammo(upgrade.bullet_type)
+		# TODO: play animation for new arm
 		upgraded_bullet.emit(upgrade.bullet_type)
 	elif upgrade is UpgradeBody:
 		pass

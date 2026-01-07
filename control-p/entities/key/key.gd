@@ -4,7 +4,6 @@ extends Area3D
 @export var key_color: Color = Color.YELLOW
 @export var key_name: String = ""
 @export var base_material: StandardMaterial3D
-@export var rotate_speed: float = 100.0
 
 
 func _ready() -> void:
@@ -16,11 +15,6 @@ func _ready() -> void:
 			mesh.material_override = mat
 	
 	body_entered.connect(_on_body_entered)
-
-
-func _process(delta: float) -> void:
-	if visible:
-		rotate_y(-deg_to_rad(rotate_speed) * delta)
 
 
 func _on_body_entered(body: Node3D) -> void:

@@ -16,7 +16,6 @@ extends Node3D
 @export var horizontal_angle: float = 0.0
 
 var current_type: GameEnums.BulletTypes = GameEnums.BulletTypes.NORMAL
-var current_side: GameEnums.BulletSides
 var velocity: Vector3
 
 
@@ -27,27 +26,18 @@ func _ready() -> void:
 	hide()
 
 
-func fire(direction: Vector3, side: GameEnums.BulletSides, type: GameEnums.BulletTypes) -> void:
+func fire(direction: Vector3, type: GameEnums.BulletTypes) -> void:
 	area.set_deferred("monitoring", true)
-	current_side = side
 	current_type = type
 	mesh.material_override = materials[type]
 	velocity = direction * speed
 	life_time_timer.start(life_time)
-	set_rotation_to_side()
 	show()
 
 
 func _physics_process(delta: float) -> void:
 	if visible:
 		global_position += velocity * delta
-
-
-func set_rotation_to_side() -> void:
-	if current_side == GameEnums.BulletSides.VERTICAL:
-		rotation.z = deg_to_rad(vertical_angle)
-	elif current_side == GameEnums.BulletSides.HORIZONTAL:
-		rotation.z = deg_to_rad(horizontal_angle)
 
 
 func _disappear() -> void:
