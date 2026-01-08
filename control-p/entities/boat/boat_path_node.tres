@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDPointClass" format=3 uid="uid://644ixpq1vaia"]
+
+[ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_7y2be"]
+[ext_resource type="PackedScene" uid="uid://bkb37hn82lsrf" path="res://entities/boat/boat_path_node.tscn" id="2_qnqy4"]
+[ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="3_gbedv"]
+
+[resource]
+script = ExtResource("3_gbedv")
+scene_file = ExtResource("2_qnqy4")
+classname = "boat_path_node"
+description = "Boat path node is to determine a boat's path."
+class_properties = Dictionary[String, Variant]({
+"order": 0,
+"path_id": "boat_01",
+"speed": 5.0
+})
+auto_apply_to_matching_node_properties = true
+metadata/_custom_type_script = "uid://cxsqwtsqd8w33"

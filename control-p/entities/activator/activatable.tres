@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDBaseClass" format=3 uid="uid://lvi78ieqmv11"]
+
+[ext_resource type="Script" uid="uid://ck575aqs1sbrb" path="res://addons/func_godot/src/fgd/func_godot_fgd_base_class.gd" id="1_p6a0l"]
+
+[resource]
+script = ExtResource("1_p6a0l")
+classname = "activatable"
+description = "Activatable"
+class_properties = Dictionary[String, Variant]({
+"target_name": ""
+})
+auto_apply_to_matching_node_properties = true
+metadata/_custom_type_script = "uid://ck575aqs1sbrb"

@@ -1,28 +1,18 @@
 [gd_scene format=3 uid="uid://ird5j3i4kn66"]
 
 [ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="1_2fqsw"]
+[ext_resource type="Environment" uid="uid://wqe3h7nimvw6" path="res://levels/shared_env.tres" id="1_3sjwn"]
 [ext_resource type="Resource" uid="uid://bkhxcqsquw1yg" path="res://addons/func_godot/func_godot_default_map_settings.tres" id="2_mb8b2"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tp60d"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_5yd65"]
-sky_material = SubResource("ProceduralSkyMaterial_tp60d")
-
-[sub_resource type="Environment" id="Environment_vaw31"]
-background_mode = 2
-sky = SubResource("Sky_5yd65")
-tonemap_mode = 2
-glow_enabled = true
+[ext_resource type="PackedScene" uid="uid://daupm3lsm6exe" path="res://entities/upgrades/upgrade_flame.tscn" id="26_w5mvh"]
 
 [node name="LevelFurnace" type="Node" unique_id=1278225348]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=604509651]
-environment = SubResource("Environment_vaw31")
+environment = ExtResource("1_3sjwn")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=524838101]
 transform = Transform3D(0.7071067, 3.090862e-08, -0.70710677, 0.70710677, -3.090862e-08, 0.7071067, 0, -1, -4.371139e-08, 0, 0, 0)
+light_cull_mask = 4294443007
 shadow_enabled = true
 
 [node name="LightmapGI" type="LightmapGI" parent="." unique_id=1188472973]
@@ -37,3 +27,6 @@ local_map_file = "uid://by1t73t3k6uq0"
 map_settings = ExtResource("2_mb8b2")
 build_flags = 5
 metadata/_custom_type_script = "uid://cwu5cf7a0awcd"
+
+[node name="UpgradeFlame" parent="." unique_id=896917846 instance=ExtResource("26_w5mvh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87.396095, -9.562075, 6.3329024)

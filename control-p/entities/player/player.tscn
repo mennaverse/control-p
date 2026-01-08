@@ -2,11 +2,14 @@
 
 [ext_resource type="Script" uid="uid://2cvcyg53oyc4" path="res://entities/player/player.gd" id="1_8fjmc"]
 [ext_resource type="Script" uid="uid://dhn74bi1v71hq" path="res://entities/player/player_component.gd" id="1_cqmt1"]
-[ext_resource type="Texture2D" uid="uid://cxvbda4fm8rfj" path="res://entities/player/gun.png" id="1_sglur"]
 [ext_resource type="Script" uid="uid://beglcrjgmeth" path="res://entities/player/camera_component.gd" id="2_abrql"]
 [ext_resource type="Texture2D" uid="uid://dnhg6bmp5pg56" path="res://textures/crosshair.png" id="2_qiwj3"]
+[ext_resource type="Script" uid="uid://btfafnnnacwm5" path="res://entities/player/viewmodel_camera.gd" id="3_bectd"]
+[ext_resource type="PackedScene" uid="uid://bmnxni0lb5abr" path="res://models/upgrades/flame_gun.gltf" id="4_bectd"]
 [ext_resource type="Script" uid="uid://xp8cxc25tkoc" path="res://entities/player/gun_component.gd" id="4_bls4j"]
+[ext_resource type="Script" uid="uid://lf4kuabr4c4n" path="res://models/upgrades/gun.gd" id="5_7thud"]
 [ext_resource type="PackedScene" uid="uid://bu1byuyakgcqj" path="res://entities/bullet/bullet.tscn" id="5_fkugw"]
+[ext_resource type="Environment" uid="uid://wqe3h7nimvw6" path="res://levels/shared_env.tres" id="5_wvtmh"]
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://entities/player/health_component.gd" id="8_26q78"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5lq1w"]
@@ -22,9 +25,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=729960038]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7939906, 0)
+cull_mask = 524287
 
 [node name="Marker3D" type="Marker3D" parent="Head/Camera3D" unique_id=409502245]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36185274, -0.27594566, -0.50262666)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.745622, -0.35379744, -0.98879063)
 
 [node name="UseRayCast3D" type="RayCast3D" parent="Head" unique_id=519932489]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.793645, 0)
@@ -69,12 +73,6 @@ grow_vertical = 2
 [node name="Crosshair" type="Sprite2D" parent="CanvasLayer/Control/CenterContainer" unique_id=2012746524]
 texture = ExtResource("2_qiwj3")
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Control" unique_id=1417088979]
-position = Vector2(995.00006, 495)
-scale = Vector2(5.15625, 5.15625)
-texture = ExtResource("1_sglur")
-hframes = 11
-
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control" unique_id=1610241351]
 layout_mode = 1
 anchors_preset = 2
@@ -98,6 +96,34 @@ layout_mode = 2
 layout_mode = 2
 text = "100"
 
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer" unique_id=371503547]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=1473676589]
+transparent_bg = true
+handle_input_locally = false
+positional_shadow_atlas_size = 4096
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=570673553 node_paths=PackedStringArray("source_camera")]
+cull_mask = 524288
+script = ExtResource("3_bectd")
+source_camera = NodePath("../../../../Head/Camera3D")
+
+[node name="blockbench_export" parent="CanvasLayer/SubViewportContainer/SubViewport/Camera3D" unique_id=436535884 node_paths=PackedStringArray("player") instance=ExtResource("4_bectd")]
+transform = Transform3D(1.8874475e-08, -0.25, -2.1855694e-08, -0.25, -1.8874475e-08, 0, 1.650059e-15, -2.1855694e-08, 0.25, 0.558731, -0.15681297, -0.293939)
+script = ExtResource("5_7thud")
+player = NodePath("../../../../..")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=312025408]
+environment = ExtResource("5_wvtmh")
+
 [node name="PlayerComponent" type="Node" parent="." unique_id=737484975 node_paths=PackedStringArray("body", "stair_ahead_raycast", "stair_below_raycast", "use_raycast", "camera")]
 script = ExtResource("1_cqmt1")
 body = NodePath("..")
@@ -115,13 +141,16 @@ player = NodePath("..")
 camera = NodePath("../Head/Camera3D")
 metadata/_custom_type_script = "uid://beglcrjgmeth"
 
-[node name="GunComponent" type="Node" parent="." unique_id=1531585540 node_paths=PackedStringArray("camera", "muzzle", "player", "bullets_node")]
+[node name="GunComponent" type="Node" parent="." unique_id=1531585540 node_paths=PackedStringArray("camera", "muzzle", "player_node", "player", "bullets_node", "sub_viewport_camera", "gun_model")]
 script = ExtResource("4_bls4j")
 bullet_scene = ExtResource("5_fkugw")
 camera = NodePath("../Head/Camera3D")
 muzzle = NodePath("../Head/Camera3D/Marker3D")
+player_node = NodePath("..")
 player = NodePath("../PlayerComponent")
 bullets_node = NodePath("../Bullets")
+sub_viewport_camera = NodePath("../CanvasLayer/SubViewportContainer/SubViewport/Camera3D")
+gun_model = NodePath("../CanvasLayer/SubViewportContainer/SubViewport/Camera3D/blockbench_export")
 metadata/_custom_type_script = "uid://xp8cxc25tkoc"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1821594427]

@@ -19,4 +19,3 @@ func _process(delta: float) -> void:
 	parent.rotate_y(-deg_to_rad(rotating_speed) * delta)
 	time = fmod(time + delta * floating_speed, TAU)
 	parent.position.y = base_y + sin(time) * floating_amplitude
-	print(time)

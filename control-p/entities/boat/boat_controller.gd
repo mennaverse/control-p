@@ -1,0 +1,110 @@
+class_name BoatController
+extends CharacterBody3D
+
+@export var target_name: String = "boat_01"
+@export var path_id: String = "boat_01"
+@export var can_rotate: bool = true
+@export var rotate_speed: float = 5.0
+
+var current_point_index: int = 0
+var current_speed: float = 5.0
+var path_points: Array[BoatPath] = []
+var is_moving: bool = false
+var reverse: bool = false
+var last_position: Vector3
+var platform_delta: Vector3
+
+
+func _ready() -> void:
+	add_to_group("activatables")
+	
+	last_position = global_position
+	
+	for child in get_tree().get_nodes_in_group("boat_path_nodes"):
+		if child is BoatPathNode:
+			if child.path_id == path_id:
+				var boat_path: BoatPath = BoatPath.new(
+						child.global_position,
+						child.order,
+						child.speed
+				)
+				path_points.append(boat_path)
+	
+	path_points.sort_custom(
+		func(a: BoatPath, b: BoatPath) -> bool:
+			return a.order < b.order
+	)
+
+
+func _process(delta: float) -> void:
+	var prev_pos: Vector3 = global_position
+
+	_move_platform(delta)
+
+	platform_delta = global_position - prev_pos
+
+
+func _move_platform(delta: float) -> void:
+	if not is_moving or path_points.is_empty():
+		return
+	
+	var target: BoatPath = path_points[current_point_index]
+	var dir: Vector3 = target.position - global_position
+	
+	if dir.length() < 0.2:
+		global_position = path_points[current_point_index].position
+		
+		if reverse:
+			current_point_index = maxi(current_point_index - 1, 0)
+		else:
+			current_point_index = (current_point_index + 1) % path_points.size()
+		
+		_check_index_is_limit()
+		current_speed = path_points[current_point_index].speed
+		return
+	
+	velocity = dir.normalized() * current_speed
+	
+	if can_rotate:
+		var target_rot: Transform3D = global_transform.looking_at(global_position + dir)
+		global_transform.basis = global_transform.basis.slerp(
+			target_rot.basis,
+			delta * rotate_speed
+		)
+	
+	move_and_slide()
+
+
+func _activate(activator: Activator) -> void:
+	if activator.parsed_params.is_empty():
+		start(reverse)
+		return
+	
+	start(bool(int(activator.parsed_params[0])))
+
+
+func start(_reverse: bool = false) -> void:
+	if path_points.is_empty():
+		return
+	
+	current_point_index = path_points.size() - 1 if _reverse else 0
+	is_moving = true
+	reverse = _reverse
+
+
+func _check_index_is_limit() -> void:
+	if current_point_index <= 0:
+		reverse = false
+	if current_point_index >= path_points.size() - 1:
+		reverse = true
+
+
+class BoatPath:
+	var position: Vector3 = Vector3.ZERO
+	var order: int = 0
+	var speed: float = 5.0
+	
+	func _init(_position: Vector3, _order: int, _speed: float = 5.0) -> void:
+		position = _position
+		order = _order
+		speed = _speed

@@ -124,3 +124,40 @@
 [
 	bullet_amount(integer) : "Amount of bullets to replenish in the player's ammo" : 5
 ]
+
+@SolidClass color(204 204 204) base(activatable) = func_boat_controller : "A boat controller, will follow a boat_path_node path determined by path_id" 
+[
+	path_id(string) : "" : "boat_01"
+	can_rotate(choices) : "" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	rotate_speed(float) : "" : "5.0"
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = boat_path_node : "Boat path node is to determine a boat's path." 
+[
+	path_id(string) : "" : "boat_01"
+	speed(float) : "" : "5.0"
+	order(integer) : "" : 0
+]
+
+@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = activator
+[
+	targets(string) : "" : ""
+	params(string) : "" : ""
+	one_shot(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	angles(string) : "" : "0.0 0.0 0.0"
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(activator) = activator_lever : "Activation lever, to activate doors, boats, etc." []
+
+@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = activatable
+[
+	target_name(string) : "" : ""
+]

@@ -2,6 +2,7 @@ class_name GunComponent
 extends Node
 
 
+const GUN_CULL_LAYER: int = 1 >> 20
 const AMMO_INPUT_MAP: Dictionary[String, GameEnums.BulletTypes] = {
 	"ammo_normal": GameEnums.BulletTypes.NORMAL,
 	"ammo_flame": GameEnums.BulletTypes.FLAME,
@@ -14,8 +15,11 @@ const AMMO_INPUT_MAP: Dictionary[String, GameEnums.BulletTypes] = {
 @export var bullet_scene: PackedScene
 @export var camera: Camera3D
 @export var muzzle: Marker3D
+@export var player_node: Player
 @export var player: PlayerComponent
 @export var bullets_node: Node3D
+@export var sub_viewport_camera: Camera3D
+@export var gun_model: Node3D
 
 @export_category("Settings")
 @export var infinite_ammo: bool = false
@@ -61,6 +65,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	sub_viewport_camera.global_transform = player_node.global_transform
+	
 	if not is_shooting:
 		# TODO: play no ammo sound
 		return
@@ -127,7 +133,7 @@ func _handle_ammo_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("ammo_next"):
 		_ammo_next()
 	
-	for action in AMMO_INPUT_MAP.keys():
+	for action: String in AMMO_INPUT_MAP.keys():
 		if event.is_action_pressed(action):
 			current_ammo = AMMO_INPUT_MAP[action]
 			current_ammo_index = bullet_types.find(current_ammo)
@@ -138,7 +144,7 @@ func _handle_ammo_input(event: InputEvent) -> void:
 		current_ammo_index = last_bullet_type_index
 
 
-func _ammo_previous():
+func _ammo_previous() -> void:
 	var start_index: int = current_ammo_index
 
 	while true:
@@ -184,7 +190,9 @@ class BulletPool extends RefCounted:
 			_instantiate_bullet()
 	
 	func get_bullet() -> Bullet:
-		var remaining_bullets: Array[Bullet] = bullets.filter(func(b): return not b.visible)
+		var remaining_bullets: Array[Bullet] = bullets.filter(
+			func(b: Bullet) -> bool: return not b.visible
+		)
 		
 		var bullet: Bullet
 		if remaining_bullets.is_empty():
@@ -195,7 +203,7 @@ class BulletPool extends RefCounted:
 		return bullet
 	
 	func _instantiate_bullet() -> Bullet:
-		var bullet = bullet_scene.instantiate()
+		var bullet: Bullet = bullet_scene.instantiate()
 		parent.add_child.call_deferred(bullet)
 		bullets.append(bullet)
 		return bullet

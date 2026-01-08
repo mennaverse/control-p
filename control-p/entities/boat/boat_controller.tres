@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDSolidClass" format=3 uid="uid://dmd7jih7lde2j"]
+
+[ext_resource type="Script" uid="uid://5cow84q03m6a" path="res://addons/func_godot/src/fgd/func_godot_fgd_solid_class.gd" id="1_1eepj"]
+[ext_resource type="Resource" uid="uid://lvi78ieqmv11" path="res://entities/activator/activatable.tres" id="1_yl6r5"]
+[ext_resource type="Script" uid="uid://brn6f7uyx5rl2" path="res://entities/boat/boat_controller.gd" id="2_fq2p3"]
+
+[resource]
+script = ExtResource("1_1eepj")
+script_class = ExtResource("2_fq2p3")
+classname = "func_boat_controller"
+description = "A boat controller, will follow a boat_path_node path determined by path_id"
+base_classes = Array[Resource]([ExtResource("1_yl6r5")])
+class_properties = Dictionary[String, Variant]({
+"can_rotate": false,
+"path_id": "boat_01",
+"rotate_speed": 5.0
+})
+auto_apply_to_matching_node_properties = true
+node_class = "CharacterBody3D"
+metadata/_custom_type_script = "uid://5cow84q03m6a"

@@ -57,7 +57,7 @@ func _input(event: InputEvent) -> void:
 		jump_buffer_until = 0
 		
 	if event.is_action_pressed("use") and use_raycast.is_colliding():
-		var collider = use_raycast.get_collider()
+		var collider: Object = use_raycast.get_collider()
 		if collider.has_method("use"):
 			collider.use(self)
 
@@ -122,11 +122,15 @@ func _is_surface_too_steep(normal: Vector3) -> bool:
 	return normal.angle_to(Vector3.UP) > body.floor_max_angle
 
 
-func _run_body_test_motion(from: Transform3D, motion: Vector3, result = null) -> bool:
+func _run_body_test_motion(
+		from: Transform3D,
+		motion: Vector3,
+		result: PhysicsTestMotionResult3D = null
+) -> bool:
 	if not result:
 		result = PhysicsTestMotionResult3D.new()
 	
-	var params = PhysicsTestMotionParameters3D.new()
+	var params: PhysicsTestMotionParameters3D = PhysicsTestMotionParameters3D.new()
 	params.from = from
 	params.motion = motion
 	return PhysicsServer3D.body_test_motion(body.get_rid(), params, result)

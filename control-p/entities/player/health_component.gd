@@ -11,6 +11,7 @@ var damage_cooldown: float = 0.7
 var taking_damage: bool = false
 var taking_damage_cooldown: float = 0.0
 var taking_damage_amount: int = 7
+var alive: bool = true
 
 @onready var current_health: int = initial_health
 
@@ -19,7 +20,6 @@ func _process(delta: float) -> void:
 	if not taking_damage:
 		return
 	
-	print("current_health: ", current_health)
 	taking_damage_cooldown += delta
 	if taking_damage_cooldown >= damage_cooldown:
 		take_damage(taking_damage_amount)
@@ -41,7 +41,7 @@ func stop_take_damage_slowly() -> void:
 
 
 func take_damage(amount: int) -> void:
-	if infinite_life:
+	if infinite_life or not alive:
 		return
 	
 	current_health -= amount
@@ -60,5 +60,5 @@ func enemy_shot(enemy_bullet: EnemyBullet) -> void:
 
 
 func die() -> void:
+	alive = false
 	died.emit()
-	print("DEAD")

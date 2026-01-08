@@ -110,8 +110,8 @@ func _get_push_direction(player: Node3D) -> Vector3:
 	return -door_forward
 
 
-func _push_player_out(player: CharacterBody3D, delta: float):
-	var dir = _get_push_direction(player)
+func _push_player_out(player: CharacterBody3D, delta: float) -> void:
+	var dir: Vector3 = _get_push_direction(player)
 	var push_speed := speed * 1.0
 	
 	player.global_position += dir * push_speed * delta
