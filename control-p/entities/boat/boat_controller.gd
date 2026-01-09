@@ -1,11 +1,12 @@
 class_name BoatController
-extends CharacterBody3D
+extends StaticBody3D
 
 @export var target_name: String = "boat_01"
 @export var path_id: String = "boat_01"
 @export var can_rotate: bool = true
 @export var rotate_speed: float = 5.0
 
+var carry_area: BoatCarryArea
 var current_point_index: int = 0
 var current_speed: float = 5.0
 var path_points: Array[BoatPath] = []
@@ -38,10 +39,13 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var prev_pos: Vector3 = global_position
-
+	
 	_move_platform(delta)
-
+	
 	platform_delta = global_position - prev_pos
+	
+	if carry_area:
+		carry_area.move_bodies(platform_delta)
 
 
 func _move_platform(delta: float) -> void:
@@ -52,18 +56,16 @@ func _move_platform(delta: float) -> void:
 	var dir: Vector3 = target.position - global_position
 	
 	if dir.length() < 0.2:
-		global_position = path_points[current_point_index].position
-		
 		if reverse:
-			current_point_index = maxi(current_point_index - 1, 0)
+			current_point_index -= 1
 		else:
-			current_point_index = (current_point_index + 1) % path_points.size()
+			current_point_index += 1
 		
 		_check_index_is_limit()
 		current_speed = path_points[current_point_index].speed
 		return
 	
-	velocity = dir.normalized() * current_speed
+	global_position += dir.normalized() * current_speed * delta
 	
 	if can_rotate:
 		var target_rot: Transform3D = global_transform.looking_at(global_position + dir)
@@ -71,8 +73,6 @@ func _move_platform(delta: float) -> void:
 			target_rot.basis,
 			delta * rotate_speed
 		)
-	
-	move_and_slide()
 
 
 func _activate(activator: Activator) -> void:
@@ -93,9 +93,11 @@ func start(_reverse: bool = false) -> void:
 
 
 func _check_index_is_limit() -> void:
-	if current_point_index <= 0:
+	if current_point_index < 0:
+		current_point_index = maxi(current_point_index, 0)
 		reverse = false
-	if current_point_index >= path_points.size() - 1:
+	if current_point_index > path_points.size() - 1:
+		current_point_index = path_points.size() - 1
 		reverse = true
 
 

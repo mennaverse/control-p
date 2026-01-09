@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://7q8620pfveid"]
+
+[ext_resource type="Shader" uid="uid://c5dmnggkj4att" path="res://shaders/post_process_shadow.gdshader" id="1_fyf36"]
+
+[resource]
+shader = ExtResource("1_fyf36")
+shader_parameter/shadow_lift = 0.2000000095
+shader_parameter/contrast = 1.3000000379999999
+shader_parameter/light_steps = 0.0

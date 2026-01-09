@@ -9,3 +9,4 @@
 script = ExtResource("1_dlf23")
 inverse_scale_factor = 16.0
 entity_fgd = ExtResource("2_576s4")
+uv_unwrap_texel_size = 1.0

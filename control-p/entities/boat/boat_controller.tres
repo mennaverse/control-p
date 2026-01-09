@@ -6,6 +6,7 @@
 
 [resource]
 script = ExtResource("1_1eepj")
+global_illumination_mode = 2
 script_class = ExtResource("2_fq2p3")
 classname = "func_boat_controller"
 description = "A boat controller, will follow a boat_path_node path determined by path_id"
@@ -16,5 +17,5 @@ class_properties = Dictionary[String, Variant]({
 "rotate_speed": 5.0
 })
 auto_apply_to_matching_node_properties = true
-node_class = "CharacterBody3D"
+node_class = "StaticBody3D"
 metadata/_custom_type_script = "uid://5cow84q03m6a"

@@ -125,4 +125,5 @@ ammo_electric={
 
 textures/canvas_textures/default_texture_filter=3
 rendering_device/driver.windows="d3d12"
+lightmapping/lightmap_gi/use_bicubic_filter=false
 occlusion_culling/use_occlusion_culling=true

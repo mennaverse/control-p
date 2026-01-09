@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://lf4kuabr4c4n" path="res://models/upgrades/gun.gd" id="5_7thud"]
 [ext_resource type="PackedScene" uid="uid://bu1byuyakgcqj" path="res://entities/bullet/bullet.tscn" id="5_fkugw"]
 [ext_resource type="Environment" uid="uid://wqe3h7nimvw6" path="res://levels/shared_env.tres" id="5_wvtmh"]
+[ext_resource type="Material" uid="uid://7q8620pfveid" path="res://shaders/post_process_shadow.tres" id="7_a1qjk"]
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://entities/player/health_component.gd" id="8_26q78"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5lq1w"]
@@ -123,6 +124,14 @@ player = NodePath("../../../../..")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=312025408]
 environment = ExtResource("5_wvtmh")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1095919470]
+material = ExtResource("7_a1qjk")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="PlayerComponent" type="Node" parent="." unique_id=737484975 node_paths=PackedStringArray("body", "stair_ahead_raycast", "stair_below_raycast", "use_raycast", "camera")]
 script = ExtResource("1_cqmt1")

@@ -8,7 +8,13 @@ ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 sky_material = SubResource("ProceduralSkyMaterial_tp60d")
 
 [resource]
-background_mode = 2
 sky = SubResource("Sky_5yd65")
+ambient_light_source = 2
+ambient_light_color = Color(0.20152658, 0.20152658, 0.20152658, 1)
+ambient_light_energy = 5.0
+reflected_light_source = 1
 tonemap_mode = 2
 glow_enabled = true
+adjustment_enabled = true
+adjustment_contrast = 1.25
+adjustment_saturation = 1.2

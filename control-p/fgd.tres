@@ -22,10 +22,11 @@
 [ext_resource type="Resource" uid="uid://b8e5n15h1x72f" path="res://entities/activator/activator.tres" id="19_ocncl"]
 [ext_resource type="Resource" uid="uid://cyv2llpklcnio" path="res://entities/activator/activators/activator_lever.tres" id="20_sai3d"]
 [ext_resource type="Resource" uid="uid://lvi78ieqmv11" path="res://entities/activator/activatable.tres" id="21_sai3d"]
+[ext_resource type="Resource" uid="uid://d0go0suyqexh3" path="res://entities/boat/boat_carry_area.tres" id="22_f478d"]
 
 [resource]
 script = ExtResource("2_q4u6f")
 fgd_name = "ControlP"
 base_fgd_files = Array[Resource]([ExtResource("1_t3dar")])
-entity_definitions = Array[Resource]([ExtResource("2_7jryi"), ExtResource("3_7jryi"), ExtResource("4_iaery"), ExtResource("5_13pck"), ExtResource("6_ygg3c"), ExtResource("7_wfl5w"), ExtResource("8_rj0yn"), ExtResource("9_lcloc"), ExtResource("10_ai4s6"), ExtResource("11_2ylie"), ExtResource("12_hyfvf"), ExtResource("13_u7uxy"), ExtResource("14_rj0yn"), ExtResource("15_2ylie"), ExtResource("16_u7uxy"), ExtResource("17_u7uxy"), ExtResource("18_rc4ys"), ExtResource("19_ocncl"), ExtResource("20_sai3d"), ExtResource("21_sai3d")])
+entity_definitions = Array[Resource]([ExtResource("2_7jryi"), ExtResource("3_7jryi"), ExtResource("4_iaery"), ExtResource("5_13pck"), ExtResource("6_ygg3c"), ExtResource("7_wfl5w"), ExtResource("8_rj0yn"), ExtResource("9_lcloc"), ExtResource("10_ai4s6"), ExtResource("11_2ylie"), ExtResource("12_hyfvf"), ExtResource("13_u7uxy"), ExtResource("14_rj0yn"), ExtResource("15_2ylie"), ExtResource("16_u7uxy"), ExtResource("17_u7uxy"), ExtResource("18_rc4ys"), ExtResource("19_ocncl"), ExtResource("20_sai3d"), ExtResource("21_sai3d"), ExtResource("22_f478d")])
 metadata/_custom_type_script = "uid://drlmgulwbjwqu"
