@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://draxvusvl5sbu"
-path="res://.godot/imported/ammo_flame.gltf-b03ffa834749aa0a6042379940a0191b.scn"
+uid="uid://ccn0knq486r3o"
+path="res://.godot/imported/ammo_dense.gltf-2f668a55e3aeb509821190a6492801b0.scn"
 
 [deps]
 
-source_file="res://models/pickups/ammo_flame.gltf"
-dest_files=["res://.godot/imported/ammo_flame.gltf-b03ffa834749aa0a6042379940a0191b.scn"]
+source_file="res://models/pickups/ammo_dense/ammo_dense.gltf"
+dest_files=["res://.godot/imported/ammo_dense.gltf-2f668a55e3aeb509821190a6492801b0.scn"]
 
 [params]
 
@@ -34,7 +34,7 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-materials/extract=0
+materials/extract=1
 materials/extract_format=0
 materials/extract_path=""
 _subresources={}

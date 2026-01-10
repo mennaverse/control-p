@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ceqqexvd4t2we"
-path="res://.godot/imported/ammo_normal.gltf-763fbee1e64d312ac95255afb077cab0.scn"
+uid="uid://draxvusvl5sbu"
+path="res://.godot/imported/ammo_flame.gltf-ddca1b2abe51c9d85fc1a2290ecd2da4.scn"
 
 [deps]
 
-source_file="res://models/pickups/ammo_normal.gltf"
-dest_files=["res://.godot/imported/ammo_normal.gltf-763fbee1e64d312ac95255afb077cab0.scn"]
+source_file="res://models/pickups/ammo_flame/ammo_flame.gltf"
+dest_files=["res://.godot/imported/ammo_flame.gltf-ddca1b2abe51c9d85fc1a2290ecd2da4.scn"]
 
 [params]
 
@@ -24,7 +24,7 @@ nodes/use_node_type_suffixes=true
 meshes/ensure_tangents=true
 meshes/generate_lods=true
 meshes/create_shadow_meshes=true
-meshes/light_baking=3
+meshes/light_baking=1
 meshes/lightmap_texel_size=0.2
 meshes/force_disable_compression=false
 skins/use_named_skins=true
@@ -34,7 +34,7 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-materials/extract=0
+materials/extract=1
 materials/extract_format=0
 materials/extract_path=""
 _subresources={}

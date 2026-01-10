@@ -5,5 +5,6 @@
 [resource]
 albedo_texture = ExtResource("1_o8g52")
 metallic_specular = 0.0
+roughness = 0.0
 texture_filter = 2
 stencil_flags = 2

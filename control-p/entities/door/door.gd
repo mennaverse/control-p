@@ -1,14 +1,16 @@
 extends StaticBody3D
 
 
+@export var can_open: bool = true
 @export var height: float = 10.0
 @export var speed: float = 10.0
 @export var key: String = ""
 @export var starts_open: bool = false
 @export var wait: float = 3.0
 @export var push_player: bool = true
-@export var can_open: bool = true
-@export var dont_open_after_close: bool = false
+@export var keep_open: bool = false
+@export var target_name: String = ""
+@export var activatable: bool = false
 
 var area: Area3D
 var _closed_pos: Vector3
@@ -19,6 +21,9 @@ var _overlapping_players: Array[PhysicsBody3D] = []
 
 
 func _ready() -> void:
+	if activatable:
+		add_to_group("activatables")
+	
 	var col: CollisionShape3D = CollisionShape3D.new()
 	for child in get_children():
 		if child is CollisionShape3D:
@@ -59,6 +64,10 @@ func use(player: PlayerComponent) -> void:
 		# TODO: Give visual feedback "cannot open this door yet"
 		return
 	
+	_activate()
+
+
+func _activate(_activator: Activator = null) -> void:
 	if _is_open:
 		close()
 	else:
@@ -66,7 +75,7 @@ func use(player: PlayerComponent) -> void:
 
 
 func _can_open(player: PlayerComponent) -> bool:
-	if key == "":
+	if key.is_empty():
 		return true
 	return player.has_key(key)
 
@@ -75,7 +84,7 @@ func open() -> void:
 	_move_to(_open_pos)
 	_is_open = true
 	
-	if wait > 0:
+	if wait > 0 and not keep_open:
 		await get_tree().create_timer(wait).timeout
 		close()
 

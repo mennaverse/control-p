@@ -7,7 +7,7 @@ script = ExtResource("1_rtvmv")
 classname = "light"
 description = "Light"
 class_properties = Dictionary[String, Variant]({
-"angle": 0.0,
+"angles": Vector3(0, 0, 0),
 "light_color": Color(1, 0.6901961, 0.4, 1),
 "light_energy": 11.0
 })

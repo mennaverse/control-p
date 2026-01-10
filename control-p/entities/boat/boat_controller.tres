@@ -12,6 +12,7 @@ classname = "func_boat_controller"
 description = "A boat controller, will follow a boat_path_node path determined by path_id"
 base_classes = Array[Resource]([ExtResource("1_yl6r5")])
 class_properties = Dictionary[String, Variant]({
+"activator": false,
 "can_rotate": false,
 "path_id": "boat_01",
 "rotate_speed": 5.0

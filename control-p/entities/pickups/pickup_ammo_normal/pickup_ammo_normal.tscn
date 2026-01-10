@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://biesfg1ols03l"]
 
-[ext_resource type="PackedScene" uid="uid://ceqqexvd4t2we" path="res://models/pickups/ammo_normal.gltf" id="1_1byl8"]
+[ext_resource type="PackedScene" uid="uid://ceqqexvd4t2we" path="res://models/pickups/ammo_normal/ammo_normal.gltf" id="1_1byl8"]
 [ext_resource type="Script" uid="uid://byj8iorjtaaj" path="res://entities/pickups/pickup_ammo.gd" id="1_n0r5i"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_n0r5i"]

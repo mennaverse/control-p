@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://di75gjmjrulny"]
+
+[ext_resource type="Texture2D" uid="uid://dflytd6rrpind" path="res://textures/floor_lava.png" id="1_pqiqr"]
+
+[resource]
+shading_mode = 0
+specular_mode = 2
+albedo_texture = ExtResource("1_pqiqr")
+texture_filter = 2

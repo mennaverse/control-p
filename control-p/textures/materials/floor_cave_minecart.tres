@@ -6,4 +6,5 @@
 transparency = 1
 albedo_texture = ExtResource("1_7wwat")
 metallic_specular = 0.0
+roughness = 0.0
 texture_filter = 2

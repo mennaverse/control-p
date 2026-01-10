@@ -9,17 +9,44 @@
 [ext_resource type="Script" uid="uid://xp8cxc25tkoc" path="res://entities/player/gun_component.gd" id="4_bls4j"]
 [ext_resource type="Script" uid="uid://lf4kuabr4c4n" path="res://models/upgrades/gun.gd" id="5_7thud"]
 [ext_resource type="PackedScene" uid="uid://bu1byuyakgcqj" path="res://entities/bullet/bullet.tscn" id="5_fkugw"]
-[ext_resource type="Environment" uid="uid://wqe3h7nimvw6" path="res://levels/shared_env.tres" id="5_wvtmh"]
 [ext_resource type="Material" uid="uid://7q8620pfveid" path="res://shaders/post_process_shadow.tres" id="7_a1qjk"]
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://entities/player/health_component.gd" id="8_26q78"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5lq1w"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tp60d"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_5yd65"]
+sky_material = SubResource("ProceduralSkyMaterial_tp60d")
+
+[sub_resource type="Environment" id="Environment_7thud"]
+sky = SubResource("Sky_5yd65")
+ambient_light_source = 2
+ambient_light_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+ambient_light_energy = 0.1
+reflected_light_source = 1
+tonemap_mode = 3
+tonemap_exposure = 1.3
+glow_enabled = true
+glow_strength = 0.35
+adjustment_enabled = true
+adjustment_contrast = 1.25
+adjustment_saturation = 1.3
 
 [node name="Player" type="CharacterBody3D" unique_id=100168762 node_paths=PackedStringArray("health", "player", "gun") groups=["player"]]
 script = ExtResource("1_8fjmc")
 health = NodePath("HealthComponent")
 player = NodePath("PlayerComponent")
 gun = NodePath("GunComponent")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2086832011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7323501, 0)
+layers = 524289
+light_color = Color(1, 0.6430737, 0.68776864, 1)
+light_bake_mode = 0
+omni_range = 13.208
 
 [node name="Head" type="Node3D" parent="." unique_id=2011579999]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -33,7 +60,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.745622, -0.35379744, -0.988
 
 [node name="UseRayCast3D" type="RayCast3D" parent="Head" unique_id=519932489]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.793645, 0)
-target_position = Vector3(0, 0, -2)
+target_position = Vector3(0, 0, -2.5)
+collide_with_areas = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=613200237]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -117,15 +145,16 @@ cull_mask = 524288
 script = ExtResource("3_bectd")
 source_camera = NodePath("../../../../Head/Camera3D")
 
-[node name="blockbench_export" parent="CanvasLayer/SubViewportContainer/SubViewport/Camera3D" unique_id=436535884 node_paths=PackedStringArray("player") instance=ExtResource("4_bectd")]
+[node name="blockbench_export" parent="CanvasLayer/SubViewportContainer/SubViewport/Camera3D" unique_id=2085325585 node_paths=PackedStringArray("player") instance=ExtResource("4_bectd")]
 transform = Transform3D(1.8874475e-08, -0.25, -2.1855694e-08, -0.25, -1.8874475e-08, 0, 1.650059e-15, -2.1855694e-08, 0.25, 0.558731, -0.15681297, -0.293939)
 script = ExtResource("5_7thud")
 player = NodePath("../../../../..")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=312025408]
-environment = ExtResource("5_wvtmh")
+environment = SubResource("Environment_7thud")
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1095919470]
+visible = false
 material = ExtResource("7_a1qjk")
 anchors_preset = 15
 anchor_right = 1.0

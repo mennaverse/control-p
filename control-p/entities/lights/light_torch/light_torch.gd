@@ -1,4 +1,4 @@
-extends Node
+extends OmniLight3D
 
 @export var light: OmniLight3D
 @export var base_energy: float = 10.0
@@ -6,6 +6,7 @@ extends Node
 @export var speed: float = 6.0
 
 var t: float = randf() * 100.0
+
 
 func _process(delta: float) -> void:
 	t += delta * speed

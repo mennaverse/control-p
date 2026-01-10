@@ -95,7 +95,7 @@ func move(delta: float) -> void:
 	if buffered or Input.is_action_pressed("jump"):
 		if on_floor or can_coyote_jump:
 			body.velocity.y = jump_force
-		elif can_double_jump and Input.is_action_just_pressed("jump"):
+		elif has_double_jump and can_double_jump and Input.is_action_just_pressed("jump"):
 			body.velocity.y = jump_force
 			can_double_jump = false
 	
@@ -115,7 +115,6 @@ func _on_landed() -> void:
 		return
 	
 	camera.add_landing_impact(fall_speed)
-
 
 
 func _is_surface_too_steep(normal: Vector3) -> bool:

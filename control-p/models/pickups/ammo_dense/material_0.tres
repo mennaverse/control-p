@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b1p82fbjtq7hv"]
+
+[ext_resource type="Texture2D" uid="uid://cw8vcxh4b6epa" path="res://models/pickups/ammo_dense/ammo_dense_0.png" id="1_orowi"]
+
+[resource]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_orowi")
+metallic = 0.75
+roughness = 0.0
+texture_filter = 0
+texture_repeat = false

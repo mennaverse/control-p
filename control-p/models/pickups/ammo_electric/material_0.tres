@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://6oromb4pnty7"]
+
+[ext_resource type="Texture2D" uid="uid://c7nu26yasylk1" path="res://models/pickups/ammo_electric/ammo_electric_0.png" id="1_uospx"]
+
+[resource]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_uospx")
+metallic = 0.75
+roughness = 0.0
+texture_filter = 0
+texture_repeat = false

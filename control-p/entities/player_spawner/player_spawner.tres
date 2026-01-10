@@ -10,7 +10,7 @@ scene_file = ExtResource("2_yj45j")
 classname = "player_spawner"
 description = "Where the player is going to spawn. Must only have one per level at the moment."
 class_properties = Dictionary[String, Variant]({
-"angle": 0.0
+"angles": Vector3(0, 0, 0)
 })
 class_property_descriptions = Dictionary[String, Variant]({
 "angle": "Angle to spawn the player."

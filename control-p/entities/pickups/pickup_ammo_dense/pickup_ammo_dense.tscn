@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b2b3twebr3gh3"]
 
 [ext_resource type="Script" uid="uid://byj8iorjtaaj" path="res://entities/pickups/pickup_ammo.gd" id="1_wdgnm"]
-[ext_resource type="PackedScene" uid="uid://ccn0knq486r3o" path="res://models/pickups/ammo_dense.gltf" id="2_7bxog"]
+[ext_resource type="PackedScene" uid="uid://ccn0knq486r3o" path="res://models/pickups/ammo_dense/ammo_dense.gltf" id="2_7bxog"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_n0r5i"]
 size = Vector3(0.970459, 1.0488281, 1.4775391)

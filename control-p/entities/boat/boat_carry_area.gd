@@ -19,14 +19,10 @@ func _ready() -> void:
 	if boat_controller:
 		position_offset = boat_controller.global_position - global_position
 		boat_controller.carry_area = self
+		reparent.call_deferred(boat_controller)
 	
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
-
-
-func _process(_delta: float) -> void:
-	if boat_controller and boat_controller.is_moving:
-		global_position = boat_controller.global_position - position_offset
 
 
 func move_bodies(delta_move: Vector3) -> void:

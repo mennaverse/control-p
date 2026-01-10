@@ -5,9 +5,14 @@ extends CharacterBody3D
 signal upgraded_bullet(type: GameEnums.BulletTypes)
 
 
+@export var target_name: String = "player"
 @export var health: HealthComponent
 @export var player: PlayerComponent
 @export var gun: GunComponent
+
+
+func restore_double_jump() -> void:
+	player.can_double_jump = true
 
 
 func get_key(key: String) -> void:

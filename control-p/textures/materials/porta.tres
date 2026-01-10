@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cx2xds03sgvr2"]
+
+[ext_resource type="Texture2D" uid="uid://owo655cwsyvv" path="res://textures/porta.png" id="1_tx12q"]
+
+[resource]
+albedo_texture = ExtResource("1_tx12q")
+metallic_specular = 0.2
+roughness = 0.9
+uv1_triplanar_sharpness = 0.5
+texture_filter = 2

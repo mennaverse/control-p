@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7nu26yasylk1"
-path="res://.godot/imported/ammo_electric_0.png-ddb2697594d0b6ee37c643cf12180f6d.ctex"
+uid="uid://bbc5ggaoh3fva"
+path="res://.godot/imported/ammo_flame_0.png-7e9f3755f8425b8a77a6bdb3981e9931.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "a8c8e1fc3ccfa2eaf203ea238d6e4734"
+"md5": "0843df7e48ce3cc6d21e3706ecede02d"
 }
 
 [deps]
 
-source_file="res://models/pickups/ammo_electric_0.png"
-dest_files=["res://.godot/imported/ammo_electric_0.png-ddb2697594d0b6ee37c643cf12180f6d.ctex"]
+source_file="res://models/pickups/ammo_flame/ammo_flame_0.png"
+dest_files=["res://.godot/imported/ammo_flame_0.png-7e9f3755f8425b8a77a6bdb3981e9931.ctex"]
 
 [params]
 

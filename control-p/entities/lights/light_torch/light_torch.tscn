@@ -10,6 +10,7 @@ material = ExtResource("4_4c6qj")
 size = Vector2(0.2, 0.3)
 
 [node name="LightTorch" type="OmniLight3D" unique_id=1169578996 node_paths=PackedStringArray("light")]
+layers = 524289
 light_color = Color(0.83137256, 0.654902, 0, 1)
 light_bake_mode = 1
 omni_range = 256.0

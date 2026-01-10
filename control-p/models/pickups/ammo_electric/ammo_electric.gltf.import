@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b4d47x6sgyxvm"
-path="res://.godot/imported/ammo_electric.gltf-094af0489214e85a8bcab5430cecfda4.scn"
+path="res://.godot/imported/ammo_electric.gltf-3b1218bf795342568bbaf39da8a26c41.scn"
 
 [deps]
 
-source_file="res://models/pickups/ammo_electric.gltf"
-dest_files=["res://.godot/imported/ammo_electric.gltf-094af0489214e85a8bcab5430cecfda4.scn"]
+source_file="res://models/pickups/ammo_electric/ammo_electric.gltf"
+dest_files=["res://.godot/imported/ammo_electric.gltf-3b1218bf795342568bbaf39da8a26c41.scn"]
 
 [params]
 
@@ -34,7 +34,7 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-materials/extract=0
+materials/extract=1
 materials/extract_format=0
 materials/extract_path=""
 _subresources={}
