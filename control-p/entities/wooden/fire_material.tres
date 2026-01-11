@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ceqomuwk40my6"]
+
+[ext_resource type="Texture2D" uid="uid://cicax56a43brh" path="res://textures/fire.png" id="1_p3clv"]
+
+[resource]
+transparency = 1
+shading_mode = 0
+specular_mode = 2
+albedo_texture = ExtResource("1_p3clv")
+texture_filter = 2
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+proximity_fade_enabled = true
+proximity_fade_distance = 0.01

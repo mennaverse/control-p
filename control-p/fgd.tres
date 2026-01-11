@@ -10,7 +10,7 @@
 [ext_resource type="Resource" uid="uid://bdaxaplnhandr" path="res://entities/lights/light_torch/light_torch.tres" id="7_wfl5w"]
 [ext_resource type="Resource" uid="uid://draprr0kwr2tn" path="res://entities/lights/light_spot/light_spot.tres" id="8_rj0yn"]
 [ext_resource type="Resource" uid="uid://c7sccc0htxkjs" path="res://entities/lava/lava.tres" id="9_lcloc"]
-[ext_resource type="Resource" uid="uid://bl0hdgnhghv4m" path="res://entities/height_booster/height_booster.tres" id="10_ai4s6"]
+[ext_resource type="Resource" uid="uid://duvvuecg78ya8" path="res://entities/height_booster/height_booster.tres" id="10_ai4s6"]
 [ext_resource type="Resource" uid="uid://cw6nwuc3n310x" path="res://entities/triggers/secret_trigger/secret_trigger.tres" id="11_2ylie"]
 [ext_resource type="Resource" uid="uid://dxwg5jdy3q5hm" path="res://entities/key/key.tres" id="12_hyfvf"]
 [ext_resource type="Resource" uid="uid://cjf78hdc753xs" path="res://entities/pickups/pickup_ammo_normal/pickup_ammo_normal.tres" id="13_u7uxy"]
@@ -24,10 +24,11 @@
 [ext_resource type="Resource" uid="uid://lvi78ieqmv11" path="res://entities/activator/activatable.tres" id="21_sai3d"]
 [ext_resource type="Resource" uid="uid://d0go0suyqexh3" path="res://entities/boat/boat_carry_area.tres" id="22_f478d"]
 [ext_resource type="Resource" uid="uid://bediq38mnvo7c" path="res://entities/activator/activators/activator_area/activator_area.tres" id="23_p7i07"]
+[ext_resource type="Resource" uid="uid://cvb0t0xsvxe6x" path="res://entities/wooden/wooden_door/wooden_door.tres" id="24_rx3k5"]
 
 [resource]
 script = ExtResource("2_q4u6f")
 fgd_name = "ControlP"
 base_fgd_files = Array[Resource]([ExtResource("1_t3dar")])
-entity_definitions = Array[Resource]([ExtResource("2_7jryi"), ExtResource("3_7jryi"), ExtResource("4_iaery"), ExtResource("5_13pck"), ExtResource("6_ygg3c"), ExtResource("7_wfl5w"), ExtResource("8_rj0yn"), ExtResource("9_lcloc"), ExtResource("10_ai4s6"), ExtResource("11_2ylie"), ExtResource("12_hyfvf"), ExtResource("13_u7uxy"), ExtResource("14_rj0yn"), ExtResource("15_2ylie"), ExtResource("16_u7uxy"), ExtResource("17_u7uxy"), ExtResource("18_rc4ys"), ExtResource("19_ocncl"), ExtResource("20_sai3d"), ExtResource("21_sai3d"), ExtResource("22_f478d"), ExtResource("23_p7i07")])
+entity_definitions = Array[Resource]([ExtResource("2_7jryi"), ExtResource("3_7jryi"), ExtResource("4_iaery"), ExtResource("5_13pck"), ExtResource("6_ygg3c"), ExtResource("7_wfl5w"), ExtResource("8_rj0yn"), ExtResource("9_lcloc"), ExtResource("11_2ylie"), ExtResource("12_hyfvf"), ExtResource("13_u7uxy"), ExtResource("14_rj0yn"), ExtResource("15_2ylie"), ExtResource("16_u7uxy"), ExtResource("17_u7uxy"), ExtResource("18_rc4ys"), ExtResource("19_ocncl"), ExtResource("20_sai3d"), ExtResource("21_sai3d"), ExtResource("22_f478d"), ExtResource("23_p7i07"), ExtResource("10_ai4s6"), ExtResource("24_rx3k5")])
 metadata/_custom_type_script = "uid://drlmgulwbjwqu"

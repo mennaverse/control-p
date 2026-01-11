@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://lf4kuabr4c4n" path="res://models/upgrades/gun.gd" id="5_7thud"]
 [ext_resource type="PackedScene" uid="uid://bu1byuyakgcqj" path="res://entities/bullet/bullet.tscn" id="5_fkugw"]
 [ext_resource type="Material" uid="uid://7q8620pfveid" path="res://shaders/post_process_shadow.tres" id="7_a1qjk"]
-[ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://entities/player/health_component.gd" id="8_26q78"]
+[ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="8_26q78"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5lq1w"]
 

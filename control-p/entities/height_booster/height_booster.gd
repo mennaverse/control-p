@@ -15,9 +15,8 @@ func get_launch_direction() -> Vector3:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.has_method("get_thrown"):
-		var horizontal: Vector3 = Vector3(body.velocity.x, 0, body.velocity.z)
-		var dir: Vector3 = horizontal
-		dir += get_launch_direction() * launch_speed
+		var normal: Vector3 = get_launch_direction()
+		var dir: Vector3 = normal * launch_speed
 		
 		body.get_thrown(dir)
 		if body.has_method("restore_double_jump"):

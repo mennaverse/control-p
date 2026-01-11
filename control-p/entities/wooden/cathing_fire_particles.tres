@@ -1,0 +1,15 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://cl8holgbyct3x"]
+
+[sub_resource type="Curve" id="Curve_f5ndj"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_dbb6l"]
+curve = SubResource("Curve_f5ndj")
+
+[resource]
+lifetime_randomness = 0.5
+emission_shape = 3
+emission_box_extents = Vector3(4.79, 3.445, 0.075)
+gravity = Vector3(0, 1.5, 0)
+alpha_curve = SubResource("CurveTexture_dbb6l")

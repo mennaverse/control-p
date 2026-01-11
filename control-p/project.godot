@@ -33,6 +33,10 @@ window/stretch/aspect="ignore"
 
 enabled=PackedStringArray("res://addons/func_godot/plugin.cfg")
 
+[func_godot]
+
+default_inverse_scale_factor=16.0
+
 [global_group]
 
 player="Player's group"

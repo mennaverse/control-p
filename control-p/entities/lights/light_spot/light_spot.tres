@@ -11,5 +11,8 @@ scene_file = ExtResource("3_iuxem")
 classname = "light_spot"
 description = "Light, from a spot"
 base_classes = Array[Resource]([ExtResource("1_a7twt")])
+class_properties = Dictionary[String, Variant]({
+"spot_angle": 45.0
+})
 auto_apply_to_matching_node_properties = true
 metadata/_custom_type_script = "uid://cxsqwtsqd8w33"

@@ -38,12 +38,22 @@
 
 @SolidClass color(204 204 204) base(activatable) = func_door : "Level door, opens to enter level." 
 [
+	activatable(choices) : "" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 	can_open(choices) : "Whether it can open or not" : 1 = 
 	[
 		0 : "No"
 		1 : "Yes"
 	]
 	height(float) : "Movement height" : "10.0"
+	keep_open(choices) : "" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 	key(string) : "Needed key to open door" : ""
 	speed(float) : "Movement speed" : "10.0"
 	starts_open(choices) : "Whether it starts open or not" : 0 = 
@@ -52,16 +62,6 @@
 		1 : "Yes"
 	]
 	wait(float) : "Wait time to close" : "3.0"
-	keep_open(choices) : "" : 0 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
-	activatable(choices) : "" : 0 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
 ]
 
 @SolidClass color(204 204 204) = func_level_trigger : "Level Trigger" 
@@ -82,9 +82,9 @@
 
 @BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = light
 [
+	angles(string) : "" : "0.0 0.0 0.0"
 	light_color(color255) : "" : "255 176 102"
 	light_energy(float) : "Light's energy" : "11.0"
-	angles(string) : "" : "0.0 0.0 0.0"
 ]
 
 @PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(light) = light_torch : "Light, from a torch" 
@@ -92,15 +92,12 @@
 	omni_range(float) : "" : "256.0"
 ]
 
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(light) = light_spot : "Light, from a spot" []
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(light) = light_spot : "Light, from a spot" 
+[
+	spot_angle(float) : "" : "45.0"
+]
 
 @SolidClass color(204 204 204) base(func_illusionary) = func_lava : "Lava, liquid that damages the player" []
-
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = height_booster : "Height booster, a jump pad with another name." 
-[
-	angles(string) : "" : "0.0 0.0 0.0"
-	launch_speed(float) : "Speed that the player will be thrown" : "18.0"
-]
 
 @SolidClass color(204 204 204) = func_secret_trigger : "Secret Trigger, the game counts how many secrets there are through this trigger." []
 
@@ -132,6 +129,11 @@
 
 @SolidClass color(204 204 204) base(activatable) = func_boat_controller : "A boat controller, will follow a boat_path_node path determined by path_id" 
 [
+	activator(choices) : "" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 	can_rotate(choices) : "" : 0 = 
 	[
 		0 : "No"
@@ -139,11 +141,6 @@
 	]
 	path_id(string) : "" : "boat_01"
 	rotate_speed(float) : "" : "5.0"
-	activator(choices) : "" : 0 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
 ]
 
 @PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = boat_path_node : "Boat path node is to determine a boat's path." 
@@ -156,7 +153,7 @@
 @BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = activator
 [
 	angles(string) : "" : "0.0 0.0 0.0"
-	one_shot(choices) : "" : 0 = 
+	one_shot(choices) : "" : 1 = 
 	[
 		0 : "No"
 		1 : "Yes"
@@ -180,4 +177,15 @@
 @SolidClass color(204 204 204) base(activator) = activator_area : "Activator area, a trigger for activatables" 
 [
 	triggerable_by_target_name(string) : "" : "player"
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "height_booster/height_booster.glb", "scale": 16.0 }) = height_booster : "Height booster, a jump pad with another name." 
+[
+	angles(string) : "" : "0.0 0.0 0.0"
+	launch_speed(float) : "Speed that the player will be thrown" : "18.0"
+]
+
+@PointClass size(-2.0 -16.0 23.0, 4.0 16.0 48.0) color(204 204 204) model({"path": "wooden/wooden_door.glb", "scale": 16.0 }) = wooden_door : "Wooden door, destroyable by flame bullets" 
+[
+	angles(string) : "" : "0.0 0.0 0.0"
 ]

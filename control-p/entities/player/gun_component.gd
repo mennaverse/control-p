@@ -22,8 +22,14 @@ const AMMO_INPUT_MAP: Dictionary[String, GameEnums.BulletTypes] = {
 @export var gun_model: Node3D
 
 @export_category("Settings")
-@export var infinite_ammo: bool = false
+@export var infinite_ammo_any: bool = false
 @export var shoot_frequency: float = 0.2
+@export var infinite_ammo_type: Dictionary[GameEnums.BulletTypes, bool] = {
+	GameEnums.BulletTypes.NORMAL: false,
+	GameEnums.BulletTypes.FLAME: false,
+	GameEnums.BulletTypes.DENSE: false,
+	GameEnums.BulletTypes.ELECTRIC: false,
+}
 @export var has_ammo_type: Dictionary[GameEnums.BulletTypes, bool] = {
 	GameEnums.BulletTypes.NORMAL: true,
 	GameEnums.BulletTypes.FLAME: false,
@@ -95,9 +101,8 @@ func shoot() -> void:
 		# TODO: play sound no ammo for this type
 		return
 	
-	if not infinite_ammo:
-		remaining_amount_ammo[current_ammo] -= 1
-		remaining_amount_ammo[current_ammo] = maxi(remaining_amount_ammo[current_ammo], 0)
+	if not infinite_ammo_any and not infinite_ammo_type[current_ammo]:
+		remaining_amount_ammo[current_ammo] = maxi(remaining_amount_ammo[current_ammo] - 1, 0)
 	
 	var muzzle_pos: Vector3 = muzzle.global_position
 	var target: Vector3 = _get_aim_direction()

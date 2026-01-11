@@ -12,7 +12,7 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		for child in find_children("*", "MeshInstance3D"):
 			if child is MeshInstance3D:
-				child.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+				child.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		return
 	
 	body_entered.connect(_on_body_entered)
@@ -31,7 +31,7 @@ func _set_transparency_from_player() -> void:
 	
 	for child in find_children("*", "MeshInstance3D"):
 		if child is MeshInstance3D:
-			child.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+			child.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 			var mat: Material = child.get_active_material(0)
 			
 			if not has_bullet_type:
