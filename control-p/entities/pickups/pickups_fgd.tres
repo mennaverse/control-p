@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDFile" format=3 uid="uid://ch3b14cvxjar1"]
+
+[ext_resource type="Resource" uid="uid://c0qi7km3361fw" path="res://entities/pickups/pickup_ammo.tres" id="1_x7a6p"]
+[ext_resource type="Resource" uid="uid://4a5ijebir827" path="res://entities/pickups/pickup_ammo_normal/pickup_ammo_normal.tres" id="2_0elfy"]
+[ext_resource type="Resource" uid="uid://b48oootx1fq1x" path="res://entities/pickups/pickup_ammo_flame/pickup_ammo_flame.tres" id="3_gymyp"]
+[ext_resource type="Resource" uid="uid://cgqnagu6hef7v" path="res://entities/pickups/pickup_ammo_dense/pickup_ammo_dense.tres" id="4_ak7yi"]
+[ext_resource type="Resource" uid="uid://cwsnfksansqbx" path="res://entities/pickups/pickup_ammo_electric/pickup_ammo_electric.tres" id="5_fjmun"]
+[ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="6_stt3q"]
+
+[resource]
+script = ExtResource("6_stt3q")
+fgd_name = "Pickups"
+entity_definitions = Array[Resource]([ExtResource("1_x7a6p"), ExtResource("2_0elfy"), ExtResource("3_gymyp"), ExtResource("4_ak7yi"), ExtResource("5_fjmun")])
+metadata/_custom_type_script = "uid://drlmgulwbjwqu"

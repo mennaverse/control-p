@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://be7cwptvqoqe8"]
 
-[ext_resource type="Script" uid="uid://bp6v8d26eyd7n" path="res://entities/height_booster/height_booster.gd" id="1_gtgid"]
+[ext_resource type="Script" uid="uid://bp6v8d26eyd7n" path="res://entities/interactible_props/height_booster/height_booster.gd" id="1_gtgid"]
 [ext_resource type="PackedScene" uid="uid://wdugtpgw1y7m" path="res://models/boosters/height_booster/height_booster.gltf" id="1_it77r"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gtgid"]

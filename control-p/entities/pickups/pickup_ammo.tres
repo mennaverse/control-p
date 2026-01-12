@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDBaseClass" format=3 uid="uid://c0qi7km3361fw"]
+
+[ext_resource type="Script" uid="uid://ck575aqs1sbrb" path="res://addons/func_godot/src/fgd/func_godot_fgd_base_class.gd" id="1_iyhap"]
+
+[resource]
+script = ExtResource("1_iyhap")
+classname = "pickup_ammo"
+description = "Ammo pickup, generic"
+class_properties = Dictionary[String, Variant]({
+"angles": Vector3(0, 0, 0),
+"recover_secs": 5.0,
+"recoverable": true
+})
+auto_apply_to_matching_node_properties = true
+metadata/_custom_type_script = "uid://ck575aqs1sbrb"

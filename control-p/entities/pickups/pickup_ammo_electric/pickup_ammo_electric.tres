@@ -1,19 +1,24 @@
-[gd_resource type="Resource" script_class="FuncGodotFGDPointClass" format=3 uid="uid://bgp0ysqcf1ui4"]
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://cwsnfksansqbx"]
 
 [ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_rnw6b"]
 [ext_resource type="PackedScene" uid="uid://cyfeyko1c22c5" path="res://entities/pickups/pickup_ammo_electric/pickup_ammo_electric.tscn" id="2_gjlhx"]
-[ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="3_mi3l2"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="3_isxyg"]
 
 [resource]
-script = ExtResource("3_mi3l2")
+script = ExtResource("3_isxyg")
+target_map_editor = 1
+models_sub_folder = "models/pickups"
+rotation_offset = Vector3(0, 180, 0)
 scene_file = ExtResource("2_gjlhx")
 classname = "pickup_ammo_electric"
 description = "Electric ammo pickup"
 class_properties = Dictionary[String, Variant]({
 "bullet_amount": 5
 })
-class_property_descriptions = Dictionary[String, Variant]({
-"bullet_amount": "Amount of bullets to replenish in the player's ammo"
-})
 auto_apply_to_matching_node_properties = true
-metadata/_custom_type_script = "uid://cxsqwtsqd8w33"
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{\"path\": \"models/pickups/pickup_ammo_electric.glb\", \"scale\": 16.0 }",
+"size": AABB(-8, -8, -8, 8, 8, 8)
+})
+metadata/_custom_type_script = "uid://ldfqjtq0br35"

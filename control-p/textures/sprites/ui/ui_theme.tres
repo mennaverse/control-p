@@ -1,7 +1,5 @@
 [gd_resource type="Theme" format=3 uid="uid://b0gc18m8m8a6a"]
 
-[ext_resource type="FontFile" uid="uid://dxl7r871t7mlh" path="res://textures/sprites/ui/font/repetition-scrolling.ttf" id="1_532f2"]
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_532f2"]
 content_margin_left = 0.0
 content_margin_top = 0.0
@@ -10,7 +8,10 @@ content_margin_bottom = 0.0
 bg_color = Color(0.1, 0.1, 0.1, 0.6)
 corner_detail = 5
 
+[sub_resource type="SystemFont" id="SystemFont_vy50k"]
+font_names = PackedStringArray("Tahoma")
+
 [resource]
-default_font = ExtResource("1_532f2")
+default_font = SubResource("SystemFont_vy50k")
 Label/font_sizes/font_size = 40
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_532f2")

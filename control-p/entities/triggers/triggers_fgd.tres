@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDFile" format=3 uid="uid://dy7xib61v1wl3"]
+
+[ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="1_d7jyu"]
+[ext_resource type="Resource" uid="uid://db343pwvw67n3" path="res://entities/triggers/level_trigger/level_trigger.tres" id="1_m0ykd"]
+[ext_resource type="Resource" uid="uid://cw6nwuc3n310x" path="res://entities/triggers/secret_trigger/secret_trigger.tres" id="2_2xdwu"]
+
+[resource]
+script = ExtResource("1_d7jyu")
+fgd_name = "Triggers"
+entity_definitions = Array[Resource]([ExtResource("1_m0ykd"), ExtResource("2_2xdwu")])
+metadata/_custom_type_script = "uid://drlmgulwbjwqu"

@@ -14,8 +14,8 @@ shader_parameter/depth = 0.3
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_k7047"]
 shader = ExtResource("3_k7047")
-shader_parameter/tilt_x = 0.265
-shader_parameter/tilt_y = -0.405
+shader_parameter/tilt_x = 0.3
+shader_parameter/tilt_y = 0.4
 shader_parameter/depth = 0.3
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_t7pis"]
@@ -93,9 +93,10 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 9.0
-offset_top = -50.0
-offset_right = 391.0
+offset_left = 17.0
+offset_top = -142.0
+offset_right = 399.0
+offset_bottom = 1.0
 grow_vertical = 0
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDFile" format=3 uid="uid://dp6dnr5c31ml4"]
+
+[ext_resource type="Resource" uid="uid://lvi78ieqmv11" path="res://entities/activator/classes/activatable.tres" id="1_vapg7"]
+[ext_resource type="Resource" uid="uid://b8e5n15h1x72f" path="res://entities/activator/classes/activator.tres" id="2_167wk"]
+[ext_resource type="Resource" uid="uid://bediq38mnvo7c" path="res://entities/activator/activators/activator_area/activator_area.tres" id="3_fg4n8"]
+[ext_resource type="Resource" uid="uid://cs6n0i8db65te" path="res://entities/activator/activators/activator_lever/activator_lever.tres" id="4_aquuq"]
+[ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="5_3l8h1"]
+
+[resource]
+script = ExtResource("5_3l8h1")
+fgd_name = "Activators"
+entity_definitions = Array[Resource]([ExtResource("1_vapg7"), ExtResource("2_167wk"), ExtResource("3_fg4n8"), ExtResource("4_aquuq")])
+metadata/_custom_type_script = "uid://drlmgulwbjwqu"

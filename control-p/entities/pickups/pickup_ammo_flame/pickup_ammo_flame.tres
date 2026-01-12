@@ -1,19 +1,26 @@
-[gd_resource type="Resource" script_class="FuncGodotFGDPointClass" format=3 uid="uid://0q1k6e31helo"]
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://b48oootx1fq1x"]
 
+[ext_resource type="Resource" uid="uid://c0qi7km3361fw" path="res://entities/pickups/pickup_ammo.tres" id="1_8wqgr"]
 [ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_shwre"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="2_pwtrj"]
 [ext_resource type="PackedScene" uid="uid://dy1wfb5bhhfpw" path="res://entities/pickups/pickup_ammo_flame/pickup_ammo_flame.tscn" id="2_y1ggo"]
-[ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="3_fj021"]
 
 [resource]
-script = ExtResource("3_fj021")
+script = ExtResource("2_pwtrj")
+target_map_editor = 1
+models_sub_folder = "models/pickups"
+rotation_offset = Vector3(0, 180, 0)
 scene_file = ExtResource("2_y1ggo")
 classname = "pickup_ammo_flame"
 description = "Flame ammo pickup"
+base_classes = Array[Resource]([ExtResource("1_8wqgr")])
 class_properties = Dictionary[String, Variant]({
 "bullet_amount": 10
 })
-class_property_descriptions = Dictionary[String, Variant]({
-"bullet_amount": "Amount of bullets to replenish in the player's ammo"
-})
 auto_apply_to_matching_node_properties = true
-metadata/_custom_type_script = "uid://cxsqwtsqd8w33"
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{\"path\": \"models/pickups/pickup_ammo_flame.glb\", \"scale\": 16.0 }",
+"size": AABB(-8, -8, -8, 8, 8, 8)
+})
+metadata/_custom_type_script = "uid://ldfqjtq0br35"

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="FuncGodotFGDSolidClass" format=3 uid="uid://blio55bsskgm0"]
 
 [ext_resource type="Script" uid="uid://5cow84q03m6a" path="res://addons/func_godot/src/fgd/func_godot_fgd_solid_class.gd" id="1_3y80i"]
-[ext_resource type="Script" uid="uid://bsfbtu1ygo8yx" path="res://entities/illusory_wall/illusory_wall.gd" id="2_3dtjh"]
+[ext_resource type="Script" uid="uid://bsfbtu1ygo8yx" path="res://entities/interactible_props/illusory_wall/illusory_wall.gd" id="2_3dtjh"]
 
 [resource]
 script = ExtResource("1_3y80i")

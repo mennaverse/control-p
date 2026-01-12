@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="FuncGodotFGDSolidClass" format=3 uid="uid://d11mbugjpnfw3"]
 
 [ext_resource type="Script" uid="uid://5cow84q03m6a" path="res://addons/func_godot/src/fgd/func_godot_fgd_solid_class.gd" id="1_36xcm"]
-[ext_resource type="Resource" uid="uid://lvi78ieqmv11" path="res://entities/activator/activatable.tres" id="1_wkiov"]
-[ext_resource type="Script" uid="uid://dukb7pwjgbo80" path="res://entities/door/door.gd" id="2_fn4qm"]
+[ext_resource type="Resource" uid="uid://lvi78ieqmv11" path="res://entities/activator/classes/activatable.tres" id="1_wkiov"]
+[ext_resource type="Script" uid="uid://dukb7pwjgbo80" path="res://entities/interactible_props/door/door.gd" id="2_fn4qm"]
 
 [resource]
 script = ExtResource("1_36xcm")

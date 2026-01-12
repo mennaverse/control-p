@@ -31,11 +31,108 @@
 @SolidClass color(204 204 204) base(Phong, VertexMergeDistance, CullInteriorFaces) = func_detail_illusionary : "Static geometry with no collision. Builds a Node3D with a MeshInstance3D. Does not occlude other VisualInstance3D nodes." []
 
 @SolidClass color(204 204 204) base(Phong, VertexMergeDistance, CullInteriorFaces) = func_illusionary : "Static geometry with no collision. Builds a Node3D with a MeshInstance3D and an Occluder3D to aid in render culling of other VisualInstance3D nodes." []
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = player_spawner : "Where the player is going to spawn. Must only have one per level at the moment." 
+@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = pickup_ammo
 [
+	recoverable(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	recover_secs(float) : "" : "5.0"
 	angles(string) : "" : "0.0 0.0 0.0"
 ]
 
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/pickups/pickup_ammo_normal.glb", "scale": 16.0 }) base(pickup_ammo) = pickup_ammo_normal : "Normal ammo pickup" 
+[
+	bullet_amount(integer) : "" : 25
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/pickups/pickup_ammo_flame.glb", "scale": 16.0 }) base(pickup_ammo) = pickup_ammo_flame : "Flame ammo pickup" 
+[
+	bullet_amount(integer) : "" : 10
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/pickups/pickup_ammo_dense.glb", "scale": 16.0 }) base(pickup_ammo) = pickup_ammo_dense : "Dense ammo pickup" 
+[
+	bullet_amount(integer) : "" : 8
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/pickups/pickup_ammo_electric.glb", "scale": 16.0 }) = pickup_ammo_electric : "Electric ammo pickup" 
+[
+	bullet_amount(integer) : "" : 5
+]
+@SolidClass color(204 204 204) = func_level_trigger : "Level Trigger" 
+[
+	level_name_to_load(string) : "Level to load" : ""
+]
+
+@SolidClass color(204 204 204) = func_secret_trigger : "Secret Trigger, the game counts how many secrets there are through this trigger." []
+@SolidClass color(204 204 204) = boat_carry_area : "Area where the boat will carry the player, used to carry the player because StaticBody3D does not move the player." 
+[
+	path_id(string) : "" : ""
+]
+
+@SolidClass color(204 204 204) base(activatable) = func_boat_controller : "A boat controller, will follow a boat_path_node path determined by path_id" 
+[
+	activator(choices) : "" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	can_rotate(choices) : "" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	path_id(string) : "" : "boat_01"
+	rotate_speed(float) : "" : "5.0"
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = boat_path_node : "Boat path node is to determine a boat's path." 
+[
+	order(integer) : "" : 0
+	path_id(string) : "" : "boat_01"
+	speed(float) : "" : "5.0"
+]
+@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = activatable
+[
+	target_name(string) : "" : ""
+]
+
+@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = activator
+[
+	angles(string) : "" : "0.0 0.0 0.0"
+	one_shot(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	params(string) : "" : ""
+	targets(string) : "" : ""
+]
+
+@SolidClass color(204 204 204) base(activator) = activator_area : "Activator area, a trigger for activatables" 
+[
+	triggerable_by_target_name(string) : "" : "player"
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/activators/activator_lever.glb", "scale": 16.0 }) base(activator) = activator_lever : "Activation lever, to activate doors, boats, etc." []
+@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = light
+[
+	angles(string) : "" : "0.0 0.0 0.0"
+	light_color(color255) : "" : "255 176 102"
+	light_energy(float) : "Light's energy" : "11.0"
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(light) = light_spot : "Light, from a spot" 
+[
+	spot_angle(float) : "" : "45.0"
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/lights/light_torch.glb", "scale": 16.0 }) base(light) = light_torch : "Light, from a torch" 
+[
+	omni_range(float) : "" : "256.0"
+]
 @SolidClass color(204 204 204) base(activatable) = func_door : "Level door, opens to enter level." 
 [
 	activatable(choices) : "" : 0 = 
@@ -64,9 +161,26 @@
 	wait(float) : "Wait time to close" : "3.0"
 ]
 
-@SolidClass color(204 204 204) = func_level_trigger : "Level Trigger" 
+@PointClass color(204 204 204) model({"path": "models/height_booster/height_booster.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = height_booster : "Height booster, a jump pad with another name." 
 [
-	level_name_to_load(string) : "Level to load" : ""
+	angles(string) : "" : "0.0 0.0 0.0"
+	launch_speed(float) : "Speed that the player will be thrown" : "18.0"
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/interactibles/key.glb", "scale": 16.0 }) = key : "Key, used to open doors. Must have a unique name, as it's used to determine if the player has the key" 
+[
+	key_color(color255) : "" : "217 189 9"
+	key_name(string) : "" : ""
+]
+
+@PointClass color(204 204 204) model({"path": "models/wooden/wooden_door.glb", "scale": 16.0 }) size(-2.0 -16.0 35.0, 3.0 16.0 60.0) = wooden_door : "Wooden door, destroyable by flame bullets" 
+[
+	angles(string) : "" : "0.0 0.0 0.0"
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = player_spawner : "Where the player is going to spawn. Must only have one per level at the moment." 
+[
+	angles(string) : "" : "0.0 0.0 0.0"
 ]
 
 @SolidClass color(204 204 204) = func_illusory_wall : "Illusionary wall, it disappears when the user shoots or uses it." 
@@ -80,112 +194,4 @@
 	transparency_seconds(float) : "Time until the object is fully transparent" : "1.0"
 ]
 
-@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = light
-[
-	angles(string) : "" : "0.0 0.0 0.0"
-	light_color(color255) : "" : "255 176 102"
-	light_energy(float) : "Light's energy" : "11.0"
-]
-
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(light) = light_torch : "Light, from a torch" 
-[
-	omni_range(float) : "" : "256.0"
-]
-
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(light) = light_spot : "Light, from a spot" 
-[
-	spot_angle(float) : "" : "45.0"
-]
-
 @SolidClass color(204 204 204) base(func_illusionary) = func_lava : "Lava, liquid that damages the player" []
-
-@SolidClass color(204 204 204) = func_secret_trigger : "Secret Trigger, the game counts how many secrets there are through this trigger." []
-
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = key : "Key, used to open doors. Must have a unique name, as it's used to determine if the player has the key" 
-[
-	key_color(color255) : "" : "217 189 9"
-	key_name(string) : "" : ""
-]
-
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = pickup_ammo_normal : "Normal ammo pickup" 
-[
-	bullet_amount(integer) : "Amount of bullets to replenish in the player's ammo" : 25
-]
-
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = pickup_ammo_dense : "Dense ammo pickup" 
-[
-	bullet_amount(integer) : "Amount of bullets to replenish in the player's ammo" : 8
-]
-
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = pickup_ammo_flame : "Flame ammo pickup" 
-[
-	bullet_amount(integer) : "Amount of bullets to replenish in the player's ammo" : 10
-]
-
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = pickup_ammo_electric : "Electric ammo pickup" 
-[
-	bullet_amount(integer) : "Amount of bullets to replenish in the player's ammo" : 5
-]
-
-@SolidClass color(204 204 204) base(activatable) = func_boat_controller : "A boat controller, will follow a boat_path_node path determined by path_id" 
-[
-	activator(choices) : "" : 0 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
-	can_rotate(choices) : "" : 0 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
-	path_id(string) : "" : "boat_01"
-	rotate_speed(float) : "" : "5.0"
-]
-
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = boat_path_node : "Boat path node is to determine a boat's path." 
-[
-	order(integer) : "" : 0
-	path_id(string) : "" : "boat_01"
-	speed(float) : "" : "5.0"
-]
-
-@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = activator
-[
-	angles(string) : "" : "0.0 0.0 0.0"
-	one_shot(choices) : "" : 1 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
-	params(string) : "" : ""
-	targets(string) : "" : ""
-]
-
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(activator) = activator_lever : "Activation lever, to activate doors, boats, etc." []
-
-@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = activatable
-[
-	target_name(string) : "" : ""
-]
-
-@SolidClass color(204 204 204) = boat_carry_area : "Area where the boat will carry the player, used to carry the player because StaticBody3D does not move the player." 
-[
-	path_id(string) : "" : ""
-]
-
-@SolidClass color(204 204 204) base(activator) = activator_area : "Activator area, a trigger for activatables" 
-[
-	triggerable_by_target_name(string) : "" : "player"
-]
-
-@PointClass color(204 204 204) model({"path": "models/height_booster/height_booster.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = height_booster : "Height booster, a jump pad with another name." 
-[
-	angles(string) : "" : "0.0 0.0 0.0"
-	launch_speed(float) : "Speed that the player will be thrown" : "18.0"
-]
-
-@PointClass color(204 204 204) model({"path": "models/wooden/wooden_door.glb", "scale": 16.0 }) size(-2.0 -16.0 35.0, 3.0 16.0 60.0) = wooden_door : "Wooden door, destroyable by flame bullets" 
-[
-	angles(string) : "" : "0.0 0.0 0.0"
-]

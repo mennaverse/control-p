@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="1_4w0vo"]
 [ext_resource type="Resource" uid="uid://hdn0b2d4bglk" path="res://maps/map_settings.tres" id="2_eu8vo"]
 [ext_resource type="Material" uid="uid://cx2xds03sgvr2" path="res://textures/materials/porta.tres" id="3_4w0vo"]
-[ext_resource type="PackedScene" uid="uid://c13bxokk0rbsg" path="res://entities/player_spawner/player_spawner.tscn" id="4_5yd65"]
+[ext_resource type="PackedScene" uid="uid://c13bxokk0rbsg" path="res://entities/interactible_props/player_spawner/player_spawner.tscn" id="4_5yd65"]
 [ext_resource type="Texture2D" uid="uid://cyg2snr1w5xw5" path="res://addons/func_godot/textures/default_texture.png" id="4_tt56a"]
 [ext_resource type="Material" uid="uid://cef040mmtkjhp" path="res://textures/materials/glass.tres" id="4_y0s4v"]
-[ext_resource type="Script" uid="uid://dukb7pwjgbo80" path="res://entities/door/door.gd" id="5_5yd65"]
+[ext_resource type="Script" uid="uid://dukb7pwjgbo80" path="res://entities/interactible_props/door/door.gd" id="5_5yd65"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eu8vo"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)

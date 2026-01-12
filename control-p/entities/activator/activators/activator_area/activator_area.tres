@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="FuncGodotFGDSolidClass" format=3 uid="uid://bediq38mnvo7c"]
 
-[ext_resource type="Resource" uid="uid://b8e5n15h1x72f" path="res://entities/activator/activator.tres" id="1_uem0q"]
+[ext_resource type="Resource" uid="uid://b8e5n15h1x72f" path="res://entities/activator/classes/activator.tres" id="1_uem0q"]
 [ext_resource type="Script" uid="uid://5cow84q03m6a" path="res://addons/func_godot/src/fgd/func_godot_fgd_solid_class.gd" id="2_mwgyv"]
 [ext_resource type="Script" uid="uid://dvrbs85x64yv8" path="res://entities/activator/activators/activator_area/activator_area.gd" id="3_4tefe"]
 

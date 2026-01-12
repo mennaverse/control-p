@@ -1,15 +1,22 @@
-[gd_resource type="Resource" script_class="FuncGodotFGDPointClass" format=3 uid="uid://cyv2llpklcnio"]
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://cs6n0i8db65te"]
 
-[ext_resource type="Resource" uid="uid://b8e5n15h1x72f" path="res://entities/activator/activator.tres" id="1_2dmvc"]
+[ext_resource type="Resource" uid="uid://b8e5n15h1x72f" path="res://entities/activator/classes/activator.tres" id="1_2dmvc"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="2_dfhlc"]
 [ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="2_k8o46"]
 [ext_resource type="PackedScene" uid="uid://nc2knfgiwwj7" path="res://entities/activator/activators/activator_lever/activator_lever.tscn" id="3_ji8l0"]
-[ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="4_cdilr"]
 
 [resource]
-script = ExtResource("4_cdilr")
+script = ExtResource("2_dfhlc")
+target_map_editor = 1
+models_sub_folder = "models/activators"
 scene_file = ExtResource("3_ji8l0")
 classname = "activator_lever"
 description = "Activation lever, to activate doors, boats, etc."
 base_classes = Array[Resource]([ExtResource("1_2dmvc")])
 auto_apply_to_matching_node_properties = true
-metadata/_custom_type_script = "uid://cxsqwtsqd8w33"
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{\"path\": \"models/activators/activator_lever.glb\", \"scale\": 16.0 }",
+"size": AABB(-8, -8, -8, 8, 8, 8)
+})
+metadata/_custom_type_script = "uid://ldfqjtq0br35"

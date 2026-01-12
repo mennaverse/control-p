@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cypo3o7ib1543" path="res://entities/activator/activators/activator_lever/activator_lever.gd" id="1_poio2"]
 [ext_resource type="PackedScene" uid="uid://dne72t43k0sf7" path="res://models/activators/activator_lever.gltf" id="2_l5c1p"]
-[ext_resource type="Script" uid="uid://byu5y8g7m680d" path="res://entities/activator/activator.gd" id="3_mdeti"]
+[ext_resource type="Script" uid="uid://byu5y8g7m680d" path="res://entities/activator/activators/activator.gd" id="3_mdeti"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7ka7c"]
 size = Vector3(2.5, 4, 2)

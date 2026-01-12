@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bkb37hn82lsrf"]
 
-[ext_resource type="Script" uid="uid://dqpi24pvb6htp" path="res://entities/boat/boat_path_node.gd" id="1_74aqa"]
+[ext_resource type="Script" uid="uid://dqpi24pvb6htp" path="res://entities/boat/scripts/boat_path_node.gd" id="1_74aqa"]
 
 [node name="BoatPathNode" type="Node3D" unique_id=1580400381 groups=["boat_path_nodes"]]
 script = ExtResource("1_74aqa")

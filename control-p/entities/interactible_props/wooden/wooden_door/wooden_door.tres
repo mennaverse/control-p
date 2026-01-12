@@ -1,15 +1,15 @@
 [gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://cvb0t0xsvxe6x"]
 
-[ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_bmnk3"]
-[ext_resource type="PackedScene" uid="uid://c5jqdlyflyhgv" path="res://entities/wooden/wooden_door/wooden_door.tscn" id="2_tmrj3"]
-[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="2_uc7ga"]
+[ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_knhb0"]
+[ext_resource type="PackedScene" uid="uid://c5jqdlyflyhgv" path="res://entities/interactible_props/wooden/wooden_door/wooden_door.tscn" id="2_w0x0d"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="3_sv4on"]
 
 [resource]
-script = ExtResource("2_uc7ga")
+script = ExtResource("3_sv4on")
 target_map_editor = 1
 models_sub_folder = "models/wooden"
 generate_size_property = true
-scene_file = ExtResource("2_tmrj3")
+scene_file = ExtResource("2_w0x0d")
 classname = "wooden_door"
 description = "Wooden door, destroyable by flame bullets"
 class_properties = Dictionary[String, Variant]({

@@ -5,8 +5,8 @@
 [ext_resource type="Material" uid="uid://cx2xds03sgvr2" path="res://textures/materials/porta.tres" id="3_7qyhn"]
 [ext_resource type="Material" uid="uid://cef040mmtkjhp" path="res://textures/materials/glass.tres" id="5_h38bk"]
 [ext_resource type="Script" uid="uid://rihgj54v0h14" path="res://entities/triggers/level_trigger/level_trigger.gd" id="6_xxvjo"]
-[ext_resource type="PackedScene" uid="uid://c13bxokk0rbsg" path="res://entities/player_spawner/player_spawner.tscn" id="7_ao5h8"]
-[ext_resource type="Script" uid="uid://dukb7pwjgbo80" path="res://entities/door/door.gd" id="8_fqyt5"]
+[ext_resource type="PackedScene" uid="uid://c13bxokk0rbsg" path="res://entities/interactible_props/player_spawner/player_spawner.tscn" id="7_ao5h8"]
+[ext_resource type="Script" uid="uid://dukb7pwjgbo80" path="res://entities/interactible_props/door/door.gd" id="8_fqyt5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fwxfc"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)

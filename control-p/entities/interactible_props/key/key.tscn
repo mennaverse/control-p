@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cjflj48l7bpap"]
 
-[ext_resource type="Script" uid="uid://co62luul1mphb" path="res://entities/key/key.gd" id="1_b860a"]
-[ext_resource type="Material" uid="uid://bsho86ep8hs2v" path="res://entities/key/key_base_material.tres" id="2_3u2ct"]
+[ext_resource type="Script" uid="uid://co62luul1mphb" path="res://entities/interactible_props/key/key.gd" id="1_b860a"]
+[ext_resource type="Material" uid="uid://bsho86ep8hs2v" path="res://entities/interactible_props/key/key_base_material.tres" id="2_3u2ct"]
 [ext_resource type="PackedScene" uid="uid://c3r2o0fiaqsrc" path="res://models/keys/key.gltf" id="2_yymwm"]
 [ext_resource type="Script" uid="uid://cgkxrb4pfse0x" path="res://shared_components/rotation_component.gd" id="4_3u2ct"]
 

@@ -6,8 +6,9 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_n0r5i"]
 size = Vector3(0.970459, 1.0488281, 1.4775391)
 
-[node name="PickupAmmoDense" type="Area3D" unique_id=971417580 node_paths=PackedStringArray("collision")]
+[node name="PickupAmmoDense" type="Area3D" unique_id=971417580 node_paths=PackedStringArray("recover_timer", "collision")]
 script = ExtResource("1_wdgnm")
+recover_timer = NodePath("RecoverTimer")
 collision = NodePath("CollisionShape3D")
 bullet_type = 2
 bullet_amount = 8
@@ -17,3 +18,7 @@ shape = SubResource("BoxShape3D_n0r5i")
 
 [node name="blockbench_export" parent="." unique_id=628407849 instance=ExtResource("2_7bxog")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -0.48955, 0)
+
+[node name="RecoverTimer" type="Timer" parent="." unique_id=1948418008]
+wait_time = 5.0
+one_shot = true
