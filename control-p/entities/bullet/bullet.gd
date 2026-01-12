@@ -4,9 +4,8 @@ extends Node3D
 
 @export_category("References")
 @export var area: Area3D
-@export var mesh: MeshInstance3D
 @export var life_time_timer: Timer
-@export var materials: Dictionary[GameEnums.BulletTypes, StandardMaterial3D]
+@export var models: Dictionary[GameEnums.BulletTypes, Node3D]
 
 @export_category("Settings")
 @export var damage: int = 7
@@ -29,7 +28,13 @@ func _ready() -> void:
 func fire(direction: Vector3, type: GameEnums.BulletTypes) -> void:
 	area.set_deferred("monitoring", true)
 	current_type = type
-	mesh.material_override = materials[type]
+	
+	for t: int in GameEnums.BulletTypes.values():
+		if t == type:
+			models[t].show()
+		else:
+			models[t].hide()
+	
 	velocity = direction * speed
 	life_time_timer.start(life_time)
 	show()

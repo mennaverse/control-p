@@ -4,11 +4,16 @@ extends CharacterBody3D
 
 signal upgraded_bullet(type: GameEnums.BulletTypes)
 
-
 @export var target_name: String = "player"
+@export var game_ui: GameUI
 @export var health: HealthComponent
 @export var player: PlayerComponent
 @export var gun: GunComponent
+
+
+func _ready() -> void:
+	game_ui.max_health = health.max_health
+	health.health_changed.connect(game_ui.set_health)
 
 
 func restore_double_jump() -> void:

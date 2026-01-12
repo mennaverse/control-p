@@ -5,6 +5,7 @@
 [resource]
 resource_name = "material_0"
 cull_mode = 2
+specular_mode = 2
 albedo_texture = ExtResource("1_p5agy")
 texture_filter = 0
 texture_repeat = false

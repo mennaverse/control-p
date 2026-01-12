@@ -2,24 +2,23 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcr28eqemwi7s"
-path.s3tc="res://.godot/imported/flame_gun_0.png-6ac3fc495f35c0781a6d69a4fcfc1b26.s3tc.ctex"
+uid="uid://dacc1iu6j3kxf"
+path="res://.godot/imported/bullet_dense_0.png-6c1a5ede1a02a9785ea557d35413a5a3.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
-"md5": "27256c770bc2edce9d130a90dea83d55"
+"md5": "d825d46cd8e97747493c58223488d633"
 }
 
 [deps]
 
-source_file="res://models/upgrades/flame_gun_0.png"
-dest_files=["res://.godot/imported/flame_gun_0.png-6ac3fc495f35c0781a6d69a4fcfc1b26.s3tc.ctex"]
+source_file="res://models/gun/bullets/dense/bullet_dense_0.png"
+dest_files=["res://.godot/imported/bullet_dense_0.png-6c1a5ede1a02a9785ea557d35413a5a3.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=3
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

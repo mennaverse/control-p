@@ -2,13 +2,13 @@ class_name HealthComponent
 extends Node
 
 
-signal damaged(amount: int)
+signal health_changed(current_life: int)
 signal died
 
 
 @export var infinite_life: bool = false
 @export var max_health: int = 125
-@export var initial_health: int = 100
+@export var initial_health: int = 125
 
 var damage_cooldown: float = 0.7
 var taking_damage: bool = false
@@ -31,6 +31,7 @@ func _process(delta: float) -> void:
 
 func heal(amount: int) -> void:
 	current_health = mini(current_health + amount, max_health)
+	health_changed.emit(current_health)
 
 
 func start_take_damage_slowly(amount: int, every_x_seconds: float) -> void:
@@ -52,7 +53,7 @@ func take_damage(amount: int) -> void:
 		return
 	
 	current_health = maxi(current_health - amount, 0)
-	damaged.emit(amount)
+	health_changed.emit(current_health)
 	
 	if current_health <= 0:
 		die()

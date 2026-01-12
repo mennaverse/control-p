@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://ilkf1bdh1a4a"]
+
+[ext_resource type="Script" uid="uid://6c7ag1ttjvoj" path="res://entities/player/game_ui/game_ui.gd" id="1_k7047"]
+[ext_resource type="Texture2D" uid="uid://dnhg6bmp5pg56" path="res://textures/sprites/crosshair.png" id="2_t7pis"]
+[ext_resource type="Texture2D" uid="uid://bhsiinx78144x" path="res://textures/sprites/ui/health_and_ammo_container.png" id="3_y2kxg"]
+[ext_resource type="Shader" uid="uid://c4ybo62yg6q1f" path="res://shaders/health_bar.gdshader" id="6_uthpo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t7pis"]
+shader = ExtResource("6_uthpo")
+shader_parameter/health = 1.0
+shader_parameter/cut_angle = -0.06999995582499996
+shader_parameter/color = Color(1, 0.60784316, 0.101960786, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s8jlr"]
+shader = ExtResource("6_uthpo")
+shader_parameter/health = 1.0
+shader_parameter/cut_angle = -0.06999995582499996
+shader_parameter/color = Color(1, 0.1, 0.1, 1)
+
+[node name="GameUI" type="Control" unique_id=1180999203]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 2
+script = ExtResource("1_k7047")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2027646812]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Crosshair" type="Sprite2D" parent="CenterContainer" unique_id=1759225942]
+texture = ExtResource("2_t7pis")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=741170923]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -187.0
+offset_right = 431.53848
+grow_vertical = 0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=140917913]
+layout_mode = 2
+texture = ExtResource("3_y2kxg")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="HealthBarGhost" type="ColorRect" parent="MarginContainer/TextureRect" unique_id=1791333976]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_t7pis")
+layout_mode = 0
+offset_left = 22.0
+offset_top = 89.0
+offset_right = 350.0
+offset_bottom = 137.0
+
+[node name="HealthBarFill" type="ColorRect" parent="MarginContainer/TextureRect" unique_id=1493896257]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_s8jlr")
+layout_mode = 0
+offset_left = 22.0
+offset_top = 89.0
+offset_right = 350.0
+offset_bottom = 137.0
