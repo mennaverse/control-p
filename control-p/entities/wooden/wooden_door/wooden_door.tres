@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("2_uc7ga")
 target_map_editor = 1
-models_sub_folder = "wooden"
+models_sub_folder = "models/wooden"
 generate_size_property = true
 scene_file = ExtResource("2_tmrj3")
 classname = "wooden_door"
@@ -18,7 +18,7 @@ class_properties = Dictionary[String, Variant]({
 auto_apply_to_matching_node_properties = true
 meta_properties = Dictionary[String, Variant]({
 "color": Color(0.8, 0.8, 0.8, 1),
-"model": "{\"path\": \"wooden/wooden_door.glb\", \"scale\": 16.0 }",
-"size": AABB(-2, -16, 23, 4, 16, 48)
+"model": "{\"path\": \"models/wooden/wooden_door.glb\", \"scale\": 16.0 }",
+"size": AABB(-2, -16, 35, 3, 16, 60)
 })
 metadata/_custom_type_script = "uid://ldfqjtq0br35"

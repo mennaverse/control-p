@@ -2,19 +2,32 @@
 
 [ext_resource type="Script" uid="uid://6c7ag1ttjvoj" path="res://entities/player/game_ui/game_ui.gd" id="1_k7047"]
 [ext_resource type="Texture2D" uid="uid://dnhg6bmp5pg56" path="res://textures/sprites/crosshair.png" id="2_t7pis"]
-[ext_resource type="Texture2D" uid="uid://bhsiinx78144x" path="res://textures/sprites/ui/health_and_ammo_container.png" id="3_y2kxg"]
+[ext_resource type="Shader" uid="uid://c0q1o35whpfuh" path="res://shaders/fake_3d.gdshader" id="3_k7047"]
+[ext_resource type="Theme" uid="uid://b0gc18m8m8a6a" path="res://textures/sprites/ui/ui_theme.tres" id="4_t7pis"]
 [ext_resource type="Shader" uid="uid://c4ybo62yg6q1f" path="res://shaders/health_bar.gdshader" id="6_uthpo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y2kxg"]
+shader = ExtResource("3_k7047")
+shader_parameter/tilt_x = 0.2
+shader_parameter/tilt_y = 0.1
+shader_parameter/depth = 0.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k7047"]
+shader = ExtResource("3_k7047")
+shader_parameter/tilt_x = 0.265
+shader_parameter/tilt_y = -0.405
+shader_parameter/depth = 0.3
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_t7pis"]
 shader = ExtResource("6_uthpo")
 shader_parameter/health = 1.0
-shader_parameter/cut_angle = -0.06999995582499996
+shader_parameter/cut_angle = 4.7499999933364734e-08
 shader_parameter/color = Color(1, 0.60784316, 0.101960786, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s8jlr"]
 shader = ExtResource("6_uthpo")
 shader_parameter/health = 1.0
-shader_parameter/cut_angle = -0.06999995582499996
+shader_parameter/cut_angle = 4.7499999933364734e-08
 shader_parameter/color = Color(1, 0.1, 0.1, 1)
 
 [node name="GameUI" type="Control" unique_id=1180999203]
@@ -42,11 +55,12 @@ grow_vertical = 2
 texture = ExtResource("2_t7pis")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=741170923]
+material = SubResource("ShaderMaterial_y2kxg")
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -187.0
+offset_top = -81.0
 offset_right = 431.53848
 grow_vertical = 0
 theme_override_constants/margin_left = 10
@@ -54,26 +68,68 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=140917913]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="MarginContainer" unique_id=1987840781]
+material = SubResource("ShaderMaterial_k7047")
 layout_mode = 2
-texture = ExtResource("3_y2kxg")
-expand_mode = 2
-stretch_mode = 5
 
-[node name="HealthBarGhost" type="ColorRect" parent="MarginContainer/TextureRect" unique_id=1791333976]
+[node name="SubViewport" type="SubViewport" parent="MarginContainer/SubViewportContainer" unique_id=378589013]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(520, 150)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="Control" type="Control" parent="MarginContainer/SubViewportContainer/SubViewport" unique_id=545429077]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/SubViewportContainer/SubViewport/Control" unique_id=502463228]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -50.0
+offset_right = 391.0
+grow_vertical = 0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/SubViewportContainer/SubViewport/Control/MarginContainer" unique_id=388351427]
+custom_minimum_size = Vector2(0, 122.415)
+layout_mode = 2
+theme = ExtResource("4_t7pis")
+
+[node name="Control" type="Control" parent="MarginContainer/SubViewportContainer/SubViewport/Control/MarginContainer/PanelContainer" unique_id=1626901501]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="HealthBarGhost" type="ColorRect" parent="MarginContainer/SubViewportContainer/SubViewport/Control/MarginContainer/PanelContainer/Control" unique_id=1791333976]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_t7pis")
-layout_mode = 0
-offset_left = 22.0
-offset_top = 89.0
-offset_right = 350.0
-offset_bottom = 137.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 15.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="HealthBarFill" type="ColorRect" parent="MarginContainer/TextureRect" unique_id=1493896257]
+[node name="HealthBarFill" type="ColorRect" parent="MarginContainer/SubViewportContainer/SubViewport/Control/MarginContainer/PanelContainer/Control" unique_id=1493896257]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_s8jlr")
-layout_mode = 0
-offset_left = 22.0
-offset_top = 89.0
-offset_right = 350.0
-offset_bottom = 137.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 15.0
+grow_horizontal = 2
+grow_vertical = 2

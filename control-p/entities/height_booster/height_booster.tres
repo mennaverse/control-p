@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("3_bjx5f")
 target_map_editor = 1
-models_sub_folder = "height_booster"
+models_sub_folder = "models/height_booster"
 rotation_offset = Vector3(180, 0, 180)
 scene_file = ExtResource("2_ofc2r")
 classname = "height_booster"
@@ -22,7 +22,7 @@ class_property_descriptions = Dictionary[String, Variant]({
 auto_apply_to_matching_node_properties = true
 meta_properties = Dictionary[String, Variant]({
 "color": Color(0.8, 0.8, 0.8, 1),
-"model": "{\"path\": \"height_booster/height_booster.glb\", \"scale\": 16.0 }",
+"model": "{\"path\": \"models/height_booster/height_booster.glb\", \"scale\": 16.0 }",
 "size": AABB(-8, -8, -8, 8, 8, 8)
 })
 metadata/_custom_type_script = "uid://ldfqjtq0br35"

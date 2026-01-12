@@ -179,13 +179,13 @@
 	triggerable_by_target_name(string) : "" : "player"
 ]
 
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "height_booster/height_booster.glb", "scale": 16.0 }) = height_booster : "Height booster, a jump pad with another name." 
+@PointClass color(204 204 204) model({"path": "models/height_booster/height_booster.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = height_booster : "Height booster, a jump pad with another name." 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 	launch_speed(float) : "Speed that the player will be thrown" : "18.0"
 ]
 
-@PointClass size(-2.0 -16.0 23.0, 4.0 16.0 48.0) color(204 204 204) model({"path": "wooden/wooden_door.glb", "scale": 16.0 }) = wooden_door : "Wooden door, destroyable by flame bullets" 
+@PointClass color(204 204 204) model({"path": "models/wooden/wooden_door.glb", "scale": 16.0 }) size(-2.0 -16.0 35.0, 3.0 16.0 60.0) = wooden_door : "Wooden door, destroyable by flame bullets" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 ]

@@ -2692,6 +2692,7 @@ metadata/_custom_type_script = "uid://cwu5cf7a0awcd"
 collision_mask = 0
 
 [node name="entity_0_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=724291999]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_rgul3")
 
 [node name="entity_0_brush_0_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=630221567]
@@ -3071,6 +3072,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -247.5, -79.5, -4.5)
 collision_mask = 0
 
 [node name="entity_1_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_1_func_geo" unique_id=282695202]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_lubc8")
 
 [node name="entity_1_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_1_func_geo" unique_id=1277228733]
@@ -3084,6 +3086,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -247.5, -72, -4.5)
 collision_mask = 0
 
 [node name="entity_2_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_2_func_geo" unique_id=1924001487]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_q4i76")
 
 [node name="entity_2_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_2_func_geo" unique_id=1243364146]
@@ -3097,6 +3100,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -247.5, -44, -4.5)
 collision_mask = 0
 
 [node name="entity_3_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_3_func_geo" unique_id=1216954561]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_4w0gs")
 
 [node name="entity_3_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_3_func_geo" unique_id=1198778744]
@@ -3110,6 +3114,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -247.5, -58, -4.5)
 collision_mask = 0
 
 [node name="entity_4_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_4_func_geo" unique_id=1395152643]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_8258g")
 
 [node name="entity_4_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_4_func_geo" unique_id=1744080195]
@@ -3123,6 +3128,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -247.5, -30, -4.5)
 collision_mask = 0
 
 [node name="entity_5_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_5_func_geo" unique_id=1951907706]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_4agnl")
 
 [node name="entity_5_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_5_func_geo" unique_id=1427962738]
@@ -3136,6 +3142,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.75, 0)
 collision_mask = 0
 
 [node name="entity_6_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_6_func_geo" unique_id=30714700]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_5lb47")
 
 [node name="entity_6_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_6_func_geo" unique_id=2089527691]
@@ -3149,6 +3156,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.5, 0)
 collision_mask = 0
 
 [node name="entity_7_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_7_func_geo" unique_id=659720656]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_4r0q6")
 
 [node name="entity_7_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_7_func_geo" unique_id=456333740]
@@ -3162,6 +3170,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 7.5, 0)
 collision_mask = 0
 
 [node name="entity_8_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_8_func_geo" unique_id=1169547015]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_v2jdc")
 
 [node name="entity_8_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_8_func_geo" unique_id=2140319956]
@@ -3175,6 +3184,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 7, 0)
 collision_mask = 0
 
 [node name="entity_9_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_9_func_geo" unique_id=209631806]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_po6ye")
 
 [node name="entity_9_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_9_func_geo" unique_id=900696318]
@@ -3201,6 +3211,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 9.5, 0)
 collision_mask = 0
 
 [node name="entity_11_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_11_func_geo" unique_id=1736680301]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_kkmo4")
 
 [node name="entity_11_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_11_func_geo" unique_id=1135019505]
@@ -3214,6 +3225,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, -1)
 collision_mask = 0
 
 [node name="entity_12_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_12_func_geo" unique_id=592805644]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_42eml")
 
 [node name="entity_12_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_12_func_geo" unique_id=216456992]
@@ -3227,6 +3239,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.5, -1.5, -1)
 collision_mask = 0
 
 [node name="entity_13_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_13_func_geo" unique_id=793083684]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_nk1yx")
 
 [node name="entity_13_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_13_func_geo" unique_id=1268994218]
@@ -3240,6 +3253,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.5, -4.5, -1)
 collision_mask = 0
 
 [node name="entity_14_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_14_func_geo" unique_id=1654739752]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_o4jf2")
 
 [node name="entity_14_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_14_func_geo" unique_id=1963056613]
@@ -3253,6 +3267,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.5, -7, -1)
 collision_mask = 0
 
 [node name="entity_15_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_15_func_geo" unique_id=2096456691]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_gtbiv")
 
 [node name="entity_15_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_15_func_geo" unique_id=446748963]
@@ -3266,6 +3281,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.5, -9.5, -1)
 collision_mask = 0
 
 [node name="entity_16_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_16_func_geo" unique_id=948221609]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_wstmv")
 
 [node name="entity_16_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_16_func_geo" unique_id=1310846656]
@@ -3279,6 +3295,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.5, -10.5, 0)
 collision_mask = 0
 
 [node name="entity_17_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_17_func_geo" unique_id=362891343]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_kcmfw")
 
 [node name="entity_17_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_17_func_geo" unique_id=2012287671]
@@ -3292,6 +3309,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.5, -11.5, 0.5)
 collision_mask = 0
 
 [node name="entity_18_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_18_func_geo" unique_id=1598797780]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_ddmjq")
 
 [node name="entity_18_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_18_func_geo" unique_id=1321585289]
@@ -3305,6 +3323,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.5, -7.5, -13.5)
 collision_mask = 0
 
 [node name="entity_19_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_19_func_geo" unique_id=278908376]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_hgigy")
 
 [node name="entity_19_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_19_func_geo" unique_id=683698122]
@@ -3318,6 +3337,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, -7.5, 9.5)
 collision_mask = 0
 
 [node name="entity_20_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_20_func_geo" unique_id=1559117473]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_p3ajh")
 
 [node name="entity_20_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_20_func_geo" unique_id=1972607015]
@@ -3331,6 +3351,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.5, -7.5, 23.5)
 collision_mask = 0
 
 [node name="entity_21_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_21_func_geo" unique_id=198448721]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_6qw2w")
 
 [node name="entity_21_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_21_func_geo" unique_id=1949936460]
@@ -3344,6 +3365,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -106.5, -5.5, 64)
 collision_mask = 0
 
 [node name="entity_22_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_22_func_geo" unique_id=580885838]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_c0j05")
 
 [node name="entity_22_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_22_func_geo" unique_id=1908668059]
@@ -3357,6 +3379,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87, -5.5, 34.5)
 collision_mask = 0
 
 [node name="entity_23_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_23_func_geo" unique_id=1558072949]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_65hmj")
 
 [node name="entity_23_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_23_func_geo" unique_id=1964139492]
@@ -3370,6 +3393,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -113.5, -13.5, 1)
 collision_mask = 0
 
 [node name="entity_24_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_24_func_geo" unique_id=390891958]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_wc0oh")
 
 [node name="entity_24_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_24_func_geo" unique_id=802077464]
@@ -3383,6 +3407,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -114.25, -11, 0)
 collision_mask = 0
 
 [node name="entity_25_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_25_func_geo" unique_id=84627985]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_wixb4")
 
 [node name="entity_25_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_25_func_geo" unique_id=1126931842]
@@ -3396,6 +3421,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112, -9, 26.5)
 collision_mask = 0
 
 [node name="entity_26_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_26_func_geo" unique_id=467971830]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_hgk06")
 
 [node name="entity_26_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_26_func_geo" unique_id=1244505297]
@@ -3409,6 +3435,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -136.5, -11.5, -4.5)
 collision_mask = 0
 
 [node name="entity_27_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_27_func_geo" unique_id=1905914112]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_hnov3")
 
 [node name="entity_27_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_27_func_geo" unique_id=157623713]
@@ -3422,6 +3449,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -133.5, -6, 24)
 collision_mask = 0
 
 [node name="entity_28_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_28_func_geo" unique_id=2061917611]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_y5pvp")
 
 [node name="entity_28_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_28_func_geo" unique_id=2146614579]
@@ -3435,6 +3463,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -133.5, -7.5, 18)
 collision_mask = 0
 
 [node name="entity_29_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_29_func_geo" unique_id=2021717705]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_vhk3g")
 
 [node name="entity_29_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_29_func_geo" unique_id=1524477538]
@@ -3448,6 +3477,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -141, -11.5, 22)
 collision_mask = 0
 
 [node name="entity_30_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_30_func_geo" unique_id=299014813]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_jrod7")
 
 [node name="entity_30_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_30_func_geo" unique_id=1525163417]
@@ -3461,6 +3491,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -144.5, -7, 67)
 collision_mask = 0
 
 [node name="entity_31_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_31_func_geo" unique_id=1996304908]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_r175d")
 
 [node name="entity_31_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_31_func_geo" unique_id=1125283500]
@@ -3474,6 +3505,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -157.5, -11, 67)
 collision_mask = 0
 
 [node name="entity_32_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_32_func_geo" unique_id=1831565553]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_p45bk")
 
 [node name="entity_32_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_32_func_geo" unique_id=434519895]
@@ -3487,6 +3519,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -170.5, -15, 67)
 collision_mask = 0
 
 [node name="entity_33_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_33_func_geo" unique_id=402389368]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_wbs81")
 
 [node name="entity_33_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_33_func_geo" unique_id=216614097]
@@ -3500,6 +3533,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -183.5, -19, 67.5)
 collision_mask = 0
 
 [node name="entity_34_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_34_func_geo" unique_id=216562438]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_1djbf")
 
 [node name="entity_34_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_34_func_geo" unique_id=306354061]
@@ -3513,6 +3547,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -196.5, -23, 67)
 collision_mask = 0
 
 [node name="entity_35_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_35_func_geo" unique_id=1044099751]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_liv0j")
 
 [node name="entity_35_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_35_func_geo" unique_id=936017856]
@@ -3526,6 +3561,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -216.5, -25.5, 67)
 collision_mask = 0
 
 [node name="entity_36_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_36_func_geo" unique_id=1718385257]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_a3gvj")
 
 [node name="entity_36_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_36_func_geo" unique_id=1041658015]
@@ -3539,6 +3575,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -263, -25, 55)
 collision_mask = 0
 
 [node name="entity_37_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_37_func_geo" unique_id=882629001]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_et3y8")
 
 [node name="entity_37_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_37_func_geo" unique_id=1115788576]
@@ -3552,6 +3589,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -258, -25, 68)
 collision_mask = 0
 
 [node name="entity_38_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_38_func_geo" unique_id=987688862]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_yxo4x")
 
 [node name="entity_38_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_38_func_geo" unique_id=1987210278]
@@ -3565,6 +3603,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -263, -25, 82)
 collision_mask = 0
 
 [node name="entity_39_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_39_func_geo" unique_id=618603421]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_dxfo5")
 
 [node name="entity_39_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_39_func_geo" unique_id=1410256840]
@@ -3578,6 +3617,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250.5, -25, 68)
 collision_mask = 0
 
 [node name="entity_40_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_40_func_geo" unique_id=1139704701]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_byv1f")
 
 [node name="entity_40_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_40_func_geo" unique_id=474378186]
@@ -3591,6 +3631,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -241, -25, 68)
 collision_mask = 0
 
 [node name="entity_41_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_41_func_geo" unique_id=47037956]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_6r0v2")
 
 [node name="entity_41_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_41_func_geo" unique_id=809679401]
@@ -3604,6 +3645,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -267, -27.5, 67)
 collision_mask = 0
 
 [node name="entity_42_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_42_func_geo" unique_id=1171313183]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_u2dq8")
 
 [node name="entity_42_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_42_func_geo" unique_id=2075909701]
@@ -3617,6 +3659,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -142, -7.5, 17)
 collision_mask = 0
 
 [node name="entity_43_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_43_func_geo" unique_id=1724529179]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_cxygi")
 
 [node name="entity_43_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_43_func_geo" unique_id=161038602]
@@ -3629,6 +3672,7 @@ shape = SubResource("ConcavePolygonShape3D_o7ui5")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -239.01563, -71.96875, -4.5)
 
 [node name="entity_44_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_44_func_illusionary" unique_id=1617378701]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_ddv77")
 
 [node name="entity_44_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_44_func_illusionary" unique_id=34931015]
@@ -3638,6 +3682,7 @@ occluder = SubResource("ArrayOccluder3D_rm4q1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -255.98438, -57.96875, -4.5)
 
 [node name="entity_45_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_45_func_illusionary" unique_id=1051110882]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_2tkvu")
 
 [node name="entity_45_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_45_func_illusionary" unique_id=1060846463]
@@ -3647,6 +3692,7 @@ occluder = SubResource("ArrayOccluder3D_l4imq")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -239.01563, -43.96875, -4.5)
 
 [node name="entity_46_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_46_func_illusionary" unique_id=1444366035]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_nrb5c")
 
 [node name="entity_46_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_46_func_illusionary" unique_id=2143129707]
@@ -3656,6 +3702,7 @@ occluder = SubResource("ArrayOccluder3D_jbmlo")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -255.98438, -29.96875, -4.5)
 
 [node name="entity_47_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_47_func_illusionary" unique_id=454558175]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_c0cq2")
 
 [node name="entity_47_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_47_func_illusionary" unique_id=1512645552]
@@ -3687,6 +3734,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -260.5, -65.5, 8)
 collision_mask = 0
 
 [node name="entity_55_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_55_func_geo" unique_id=1031935173]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_8tqkk")
 
 [node name="entity_55_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_55_func_geo" unique_id=835183283]
@@ -3700,6 +3748,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -234.5, -65.5, 8)
 collision_mask = 0
 
 [node name="entity_56_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_56_func_geo" unique_id=694282642]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_28rvt")
 
 [node name="entity_56_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_56_func_geo" unique_id=2073678956]
@@ -3713,6 +3762,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -234.5, -65.5, -17)
 collision_mask = 0
 
 [node name="entity_57_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_57_func_geo" unique_id=1585991967]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_usnvl")
 
 [node name="entity_57_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_57_func_geo" unique_id=1893659889]
@@ -3726,6 +3776,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -260.5, -65.5, -17)
 collision_mask = 0
 
 [node name="entity_58_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_58_func_geo" unique_id=1842902002]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_q7el7")
 
 [node name="entity_58_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_58_func_geo" unique_id=1610355048]
@@ -3770,6 +3821,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -106, 2, 87.5)
 collision_mask = 0
 
 [node name="entity_66_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_66_func_geo" unique_id=1221555762]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_jx8p2")
 
 [node name="entity_66_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_66_func_geo" unique_id=12086433]
@@ -3783,6 +3835,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -273, -17.5, 33.5)
 collision_mask = 0
 
 [node name="entity_67_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_67_func_geo" unique_id=1271052136]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_15je4")
 
 [node name="entity_67_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_67_func_geo" unique_id=1797884189]
@@ -3796,6 +3849,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -244.5, -25, -5.5)
 collision_mask = 0
 
 [node name="entity_68_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_68_func_geo" unique_id=1727718147]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_uhwb7")
 
 [node name="entity_68_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_68_func_geo" unique_id=75586005]
@@ -3809,6 +3863,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -242.5, -50.5, 26.5)
 collision_mask = 0
 
 [node name="entity_69_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_69_func_geo" unique_id=566609172]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_hbhcn")
 
 [node name="entity_69_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_69_func_geo" unique_id=1030169365]
@@ -3822,6 +3877,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -216.5, -50.5, -5)
 collision_mask = 0
 
 [node name="entity_70_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_70_func_geo" unique_id=1771221448]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_k6omr")
 
 [node name="entity_70_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_70_func_geo" unique_id=2044995136]
@@ -3835,6 +3891,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -247.5, -61.5, -35.5)
 collision_mask = 0
 
 [node name="entity_71_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_71_func_geo" unique_id=896895682]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_17rsa")
 
 [node name="entity_71_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_71_func_geo" unique_id=192728942]
@@ -3860,6 +3917,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87, -1, 34.5)
 collision_mask = 0
 
 [node name="entity_75_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_75_func_geo" unique_id=1398560800]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_28kr0")
 
 [node name="entity_75_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_75_func_geo" unique_id=545582905]
@@ -3873,6 +3931,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 9.5, -11)
 collision_mask = 0
 
 [node name="entity_76_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_76_func_geo" unique_id=445773175]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_ge10l")
 
 [node name="entity_76_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_76_func_geo" unique_id=1480542242]
@@ -3886,6 +3945,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 9.5, 9.5)
 collision_mask = 0
 
 [node name="entity_77_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_77_func_geo" unique_id=483477913]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_8pmyf")
 
 [node name="entity_77_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_77_func_geo" unique_id=1965049166]
@@ -3899,6 +3959,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 9.5, -1)
 collision_mask = 0
 
 [node name="entity_78_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_78_func_geo" unique_id=309969042]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_g5sjs")
 
 [node name="entity_78_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_78_func_geo" unique_id=1956431040]
@@ -3912,6 +3973,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.34375, 7.25, -1)
 collision_mask = 0
 
 [node name="entity_79_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_79_func_geo" unique_id=657270983]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_14o5q")
 
 [node name="entity_79_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_79_func_geo" unique_id=1881838247]
@@ -3925,6 +3987,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 5.25, -1)
 collision_mask = 0
 
 [node name="entity_80_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_80_func_geo" unique_id=1644432823]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_1w6db")
 
 [node name="entity_80_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_80_func_geo" unique_id=779598910]
@@ -3938,6 +4001,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.34375, 2.75, -1)
 collision_mask = 0
 
 [node name="entity_81_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_81_func_geo" unique_id=28567629]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_6uwlo")
 
 [node name="entity_81_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_81_func_geo" unique_id=497592423]
@@ -3951,6 +4015,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69, 2.234375, 1.171875)
 collision_mask = 0
 
 [node name="entity_82_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_82_func_geo" unique_id=1939177869]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_q6o83")
 
 [node name="entity_82_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_82_func_geo" unique_id=1126199092]
@@ -3964,6 +4029,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -113.5, -0.25, 1.5)
 collision_mask = 0
 
 [node name="entity_83_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_83_func_geo" unique_id=1464599635]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_0i0t3")
 
 [node name="entity_83_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_83_func_geo" unique_id=1223533804]
@@ -3977,6 +4043,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -392.5, -61.5, -36)
 collision_mask = 0
 
 [node name="entity_84_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_84_func_geo" unique_id=426685542]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_27rkl")
 
 [node name="entity_84_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_84_func_geo" unique_id=654797325]
@@ -3990,6 +4057,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -425.5, -85.5, -129)
 collision_mask = 0
 
 [node name="entity_85_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_85_func_geo" unique_id=2027899396]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_0dtra")
 
 [node name="entity_85_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_85_func_geo" unique_id=1871923341]
@@ -4003,6 +4071,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -352, -102, 9.5)
 collision_mask = 0
 
 [node name="entity_86_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_86_func_geo" unique_id=406191792]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_0svf2")
 
 [node name="entity_86_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_86_func_geo" unique_id=1150563743]
@@ -4016,6 +4085,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -273.5, -61.5, 2.5)
 collision_mask = 0
 
 [node name="entity_87_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_87_func_geo" unique_id=1527327924]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_1esrm")
 
 [node name="entity_87_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_87_func_geo" unique_id=824400432]
@@ -4029,6 +4099,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -106.5, 2.5, 64)
 collision_mask = 0
 
 [node name="entity_88_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_88_func_geo" unique_id=1600704873]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_oww1a")
 
 [node name="entity_88_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_88_func_geo" unique_id=1480377323]
@@ -4042,6 +4113,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -165.15625, -5.5, 71.671875)
 collision_mask = 0
 
 [node name="entity_89_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_89_func_geo" unique_id=697838698]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_2d7ob")
 
 [node name="entity_89_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_89_func_geo" unique_id=1908162815]
@@ -4055,6 +4127,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -196.65625, -11.046875, 67)
 collision_mask = 0
 
 [node name="entity_90_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_90_func_geo" unique_id=3933576]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_0bj6f")
 
 [node name="entity_90_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_90_func_geo" unique_id=334260529]
@@ -4068,6 +4141,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -208.5, -11, 67)
 collision_mask = 0
 
 [node name="entity_91_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_91_func_geo" unique_id=1347960059]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_7rht6")
 
 [node name="entity_91_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_91_func_geo" unique_id=57429254]
@@ -4081,6 +4155,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -221.5, -9.5, 67)
 collision_mask = 0
 
 [node name="entity_92_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_92_func_geo" unique_id=895432391]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_xskhu")
 
 [node name="entity_92_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_92_func_geo" unique_id=205610092]
@@ -4094,6 +4169,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -234.5, -11, 67)
 collision_mask = 0
 
 [node name="entity_93_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_93_func_geo" unique_id=1986011798]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_ou6sr")
 
 [node name="entity_93_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_93_func_geo" unique_id=1516987818]
@@ -4107,6 +4183,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -247.5, -10.5, 67)
 collision_mask = 0
 
 [node name="entity_94_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_94_func_geo" unique_id=362294830]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_qd405")
 
 [node name="entity_94_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_94_func_geo" unique_id=1779403405]
@@ -4120,6 +4197,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -261, -10, 67)
 collision_mask = 0
 
 [node name="entity_95_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_95_func_geo" unique_id=1193570189]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_tdie7")
 
 [node name="entity_95_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_95_func_geo" unique_id=2096708513]
@@ -4133,6 +4211,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -273.5, -9.5, 72)
 collision_mask = 0
 
 [node name="entity_96_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_96_func_geo" unique_id=1297310265]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_ifvlr")
 
 [node name="entity_96_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_96_func_geo" unique_id=1586121156]
@@ -4146,6 +4225,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -392, -52.5, 67.5)
 collision_mask = 0
 
 [node name="entity_97_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_97_func_geo" unique_id=834982858]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_tpnmf")
 
 [node name="entity_97_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_97_func_geo" unique_id=553842116]
@@ -4159,6 +4239,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -272.5, -25, 40)
 collision_mask = 0
 
 [node name="entity_98_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_98_func_geo" unique_id=1476385597]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_u86e4")
 
 [node name="entity_98_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_98_func_geo" unique_id=769345808]
@@ -4237,6 +4318,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -267, -26.5, 67)
 script = ExtResource("24_l1ejd")
 
 [node name="entity_111_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_111_func_lava" unique_id=1016483659]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_jiw58")
 
 [node name="entity_111_brush_0_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_111_func_lava" unique_id=512828366]
@@ -4286,6 +4368,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -113.5, -12.5, 0)
 script = ExtResource("24_l1ejd")
 
 [node name="entity_112_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_112_func_lava" unique_id=360407080]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_neapd")
 
 [node name="entity_112_brush_0_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_112_func_lava" unique_id=1086553148]
@@ -4524,6 +4607,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -247.5, -87.5, -4.5)
 script = ExtResource("24_l1ejd")
 
 [node name="entity_152_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_152_func_lava" unique_id=1545179655]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_ux2aq")
 
 [node name="entity_152_brush_0_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_152_func_lava" unique_id=562900364]
@@ -4662,6 +4746,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -352, -101.5, 10)
 script = ExtResource("24_l1ejd")
 
 [node name="entity_179_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_179_func_lava" unique_id=2025444021]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_h4227")
 
 [node name="entity_179_brush_0_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_179_func_lava" unique_id=1328616836]
@@ -4678,6 +4763,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -465.5, -109.5, 9.5)
 script = ExtResource("24_l1ejd")
 
 [node name="entity_180_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_180_func_lava" unique_id=1129743200]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_l2rkd")
 
 [node name="entity_180_brush_0_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_180_func_lava" unique_id=295885948]
@@ -4688,6 +4774,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -392.5, -109.5, -67.5)
 script = ExtResource("24_l1ejd")
 
 [node name="entity_181_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_181_func_lava" unique_id=655574101]
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_upol6")
 
 [node name="entity_181_brush_0_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_181_func_lava" unique_id=115636724]
@@ -4777,6 +4864,7 @@ script = ExtResource("18_wxiwq")
 can_rotate = false
 
 [node name="entity_191_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_191_func_boat_controller" unique_id=94310863]
+cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("ArrayMesh_0d543")
 
