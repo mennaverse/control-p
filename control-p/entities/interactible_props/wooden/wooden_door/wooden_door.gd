@@ -13,6 +13,16 @@ const DESTROYER_BULLET_TYPE: GameEnums.BulletTypes = GameEnums.BulletTypes.FLAME
 @export var shake: ShakeComponent
 
 
+func _ready() -> void:
+	for mesh in find_children("*", "MeshInstance3D"):
+		if mesh is MeshInstance3D:
+			var mat: Material = mesh.get_active_material(0)
+			mesh.transparency = 0.0
+			mesh.set_surface_override_material(0, mat.duplicate())
+			if mat is StandardMaterial3D:
+				mat.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+
+
 func shot(bullet: Bullet) -> void:
 	if bullet.current_type != DESTROYER_BULLET_TYPE:
 		return

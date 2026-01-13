@@ -36,6 +36,21 @@ window/stretch/aspect="ignore"
 
 enabled=PackedStringArray("res://addons/func_godot/plugin.cfg")
 
+[file_customization]
+
+folder_colors={
+"res://addons/": "gray",
+"res://autoloads/": "green",
+"res://entities/": "red",
+"res://levels/": "yellow",
+"res://maps/": "yellow",
+"res://models/": "teal",
+"res://shaders/": "purple",
+"res://shared_components/": "blue",
+"res://textures/": "pink",
+"res://trenchbroom/": "orange"
+}
+
 [func_godot]
 
 default_inverse_scale_factor=16.0
@@ -45,6 +60,7 @@ default_inverse_scale_factor=16.0
 player="Player's group"
 boat_path_nodes="Boat path nodes, to determinate path of boats"
 activatables="Activatables through activator"
+teleports="Teleports"
 
 [gui]
 

@@ -66,14 +66,14 @@ Bosses (ajustar ordem melhor):
 Os bosses são os Dogmas da Produção:
 
 
-Boss          - Frase                              - ext     - Qual melhoria           - Fraqueza
+Boss          - Frase                              - ext     - Qual melhoria  - Fraqueza
 
-* Fornalha    - "Tudo deve ser purificado"         - Munição - Inflamável              -
-* Fluxo       - "Nada deve parar"                  - Munição - Condutor                - Densidade (rompe fluxo)
-* Densidade   - "Quanto mais sólido, mais correto" - Munição - Densa                   - Fogo (ignora defesas densas)
-* Suspensão   - "Nada deve tocar o chão"           - Corpo   - Suspensão               -
-* Dispersão   - "Espalhar é melhor que focar"      - Corpo   - Lança granada           - Fluxo (pune dispersão)
-* Redundância - "Mais é sempre melhor"             - Corpo   - Segundo braço impressor - Suspenção (evita esmagamento)
+* Fornalha    - "Tudo deve ser purificado"         - Munição - Inflamável     -
+* Fluxo       - "Nada deve parar"                  - Munição - Elétrica       - Densidade (rompe fluxo)
+* Densidade   - "Quanto mais sólido, mais correto" - Munição - Densa          - Fogo (ignora defesas densas)
+* Suspensão   - "Nada deve tocar o chão"           - Corpo   - Suspensão      -
+* Dispersão   - "Espalhar é melhor que focar"      - Corpo   - Lança granada  - Fluxo (pune dispersão)
+* Devolução   - "Retorna o falho"                  - Corpo   - Braço de Parry - Dispersão (pune devolução)
 
 
 

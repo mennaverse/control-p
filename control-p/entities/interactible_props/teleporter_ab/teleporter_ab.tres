@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://da4r45yaisn2f"]
+
+[ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_cwipi"]
+[ext_resource type="PackedScene" uid="uid://ba8apv3k5tlcl" path="res://entities/interactible_props/teleporter_ab/teleporter_ab.tscn" id="2_0u6yk"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="2_jgwjx"]
+
+[resource]
+script = ExtResource("2_jgwjx")
+target_map_editor = 1
+models_sub_folder = "models/interactibles"
+scene_file = ExtResource("2_0u6yk")
+classname = "teleporter_ab"
+description = "Teleporter, from A to B."
+class_properties = Dictionary[String, Variant]({
+"activatable": false,
+"active": true,
+"one_way": true,
+"selected_model": 0,
+"target_name": "teleporter_01",
+"teleporter_name": "teleporter_01"
+})
+class_property_descriptions = Dictionary[String, Variant]({
+"selected_model": "0 = BLUE; 1 = GREEN; 2 = RED."
+})
+auto_apply_to_matching_node_properties = true
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{\"path\": \"models/interactibles/teleporter_ab.glb\", \"scale\": 16.0 }",
+"size": AABB(-8, -8, -8, 8, 8, 8)
+})
+metadata/_custom_type_script = "uid://ldfqjtq0br35"
