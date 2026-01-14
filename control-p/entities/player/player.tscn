@@ -23,7 +23,7 @@ sky_material = SubResource("ProceduralSkyMaterial_tp60d")
 
 [sub_resource type="Environment" id="Environment_7thud"]
 sky = SubResource("Sky_5yd65")
-ambient_light_source = 2
+ambient_light_source = 1
 ambient_light_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
 ambient_light_energy = 0.1
 reflected_light_source = 1
@@ -44,6 +44,7 @@ gun = NodePath("GunComponent")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2086832011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7323501, 0)
+layers = 524289
 light_color = Color(1, 0.6430737, 0.68776864, 1)
 light_bake_mode = 0
 omni_range = 13.208
@@ -93,7 +94,7 @@ stretch = true
 transparent_bg = true
 handle_input_locally = false
 positional_shadow_atlas_size = 4096
-size = Vector2i(1152, 648)
+size = Vector2i(1280, 720)
 render_target_update_mode = 4
 
 [node name="Camera3D" type="Camera3D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=570673553 node_paths=PackedStringArray("source_camera")]

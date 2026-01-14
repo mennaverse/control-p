@@ -3,6 +3,7 @@ class_name PickupAmmo
 extends Area3D
 
 
+@export var pulse: PulseComponent
 @export var recover_timer: Timer
 @export var collision: CollisionShape3D
 @export var bullet_type: GameEnums.BulletTypes = GameEnums.BulletTypes.NORMAL
@@ -21,7 +22,7 @@ func _ready() -> void:
 	for child in find_children("*", "MeshInstance3D"):
 		if child is MeshInstance3D:
 			var mat: Material = child.get_active_material(0)
-			if mat:
+			if mat is StandardMaterial3D:
 				child.set_surface_override_material(0, mat.duplicate())
 	
 	body_entered.connect(_on_body_entered)
@@ -41,25 +42,18 @@ func recover() -> void:
 func _set_transparency_from_player() -> void:
 	var player: Player = get_tree().get_first_node_in_group("player")
 	var has_bullet_type: bool = player.has_bullet_type(bullet_type)
-	_set_transparency(not has_bullet_type)
+	
+	collision.disabled = not has_bullet_type
+	pulse.set_material_transparent(not has_bullet_type)
 
 
 func _set_transparency(transparent: bool) -> void:
 	collision.disabled = transparent
 	
-	for child in find_children("*", "MeshInstance3D"):
-		if child is MeshInstance3D:
-			child.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-			var mat: Material = child.get_active_material(0)
-			
-			if transparent:
-				child.transparency = 0.75
-				if mat is StandardMaterial3D:
-					mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-			else:
-				child.transparency = 0.0
-				if mat is StandardMaterial3D:
-					mat.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+	if transparent:
+		pulse.start()
+	else:
+		pulse.stop()
 
 
 func _on_player_upgraded_bullet(type: GameEnums.BulletTypes) -> void:

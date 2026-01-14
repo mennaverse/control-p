@@ -11,7 +11,7 @@ func _ready() -> void:
 
 
 func fade_in() -> void:
-	await _fade(Color.BLACK)
+	await _fade(Color.WHITE)
 
 
 func fade_out() -> void:

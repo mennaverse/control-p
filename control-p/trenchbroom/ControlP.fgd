@@ -133,6 +133,11 @@
 [
 	omni_range(float) : "" : "256.0"
 ]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(light) = light_ambient : "Ambient light, to lighten up the ambient." 
+[
+	omni_range(float) : "" : "128.0"
+]
 @SolidClass color(204 204 204) base(activatable) = func_door : "Level door, opens to enter level." 
 [
 	activatable(choices) : "" : 0 = 
@@ -196,40 +201,41 @@
 
 @SolidClass color(204 204 204) base(func_illusionary) = func_lava : "Lava, liquid that damages the player" []
 
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/interactibles/teleporter_ab.glb", "scale": 16.0 }) = teleporter_ab : "Teleporter, from A to B." 
+@PointClass color(204 204 204) model({"path": "models/interactibles/teleporter_ab.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = teleporter_ab : "Teleporter, from A to B." 
 [
+	activatable(choices) : "" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	active(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	angles(string) : "" : "0.0 0.0 0.0"
 	one_way(choices) : "" : 1 = 
 	[
 		0 : "No"
 		1 : "Yes"
 	]
-	active(choices) : "" : 1 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
-	activatable(choices) : "" : 0 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
+	selected_model(integer) : "0 = BLUE; 1 = GREEN; 2 = RED." : 0
 	target_name(string) : "" : "teleporter_01"
 	teleporter_name(string) : "" : "teleporter_01"
-	selected_model(integer) : "0 = BLUE; 1 = GREEN; 2 = RED." : 0
 ]
 
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/interactibles/teleporter_hub.glb", "scale": 16.0 }) = teleporter_hub : "Teleporter to other level" 
+@PointClass color(204 204 204) model({"path": "models/interactibles/teleporter_hub.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = teleporter_hub : "Teleporter to other level" 
 [
-	active(choices) : "" : 1 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
 	activatable(choices) : "" : 0 = 
 	[
 		0 : "No"
 		1 : "Yes"
 	]
-	target_name(string) : "" : "teleporter_level"
+	active(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 	target_level(string) : "" : "level_hub"
+	target_name(string) : "" : "teleporter_level"
 ]

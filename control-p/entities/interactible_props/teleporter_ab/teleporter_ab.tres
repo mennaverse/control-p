@@ -8,12 +8,14 @@
 script = ExtResource("2_jgwjx")
 target_map_editor = 1
 models_sub_folder = "models/interactibles"
+rotation_offset = Vector3(0, -90, 0)
 scene_file = ExtResource("2_0u6yk")
 classname = "teleporter_ab"
 description = "Teleporter, from A to B."
 class_properties = Dictionary[String, Variant]({
 "activatable": false,
 "active": true,
+"angles": Vector3(0, 0, 0),
 "one_way": true,
 "selected_model": 0,
 "target_name": "teleporter_01",

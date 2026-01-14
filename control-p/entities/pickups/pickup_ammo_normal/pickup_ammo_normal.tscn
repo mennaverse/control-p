@@ -2,12 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://ceqqexvd4t2we" path="res://models/pickups/ammo_normal/ammo_normal.gltf" id="1_1byl8"]
 [ext_resource type="Script" uid="uid://byj8iorjtaaj" path="res://entities/pickups/pickup_ammo.gd" id="1_n0r5i"]
+[ext_resource type="Script" uid="uid://dkqufkseqycwt" path="res://shared_components/pulse_component.gd" id="3_3c4ql"]
+[ext_resource type="Script" uid="uid://bu5otlvxlbmv5" path="res://shared_components/disabled_component.gd" id="4_w6qp5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_n0r5i"]
 size = Vector3(0.970459, 1.0488281, 1.4775391)
 
-[node name="PickupAmmoNormal" type="Area3D" unique_id=971417580 node_paths=PackedStringArray("recover_timer", "collision")]
+[node name="PickupAmmoNormal" type="Area3D" unique_id=971417580 node_paths=PackedStringArray("pulse", "recover_timer", "collision")]
 script = ExtResource("1_n0r5i")
+pulse = NodePath("PulseComponent")
 recover_timer = NodePath("RecoverTimer")
 collision = NodePath("CollisionShape3D")
 
@@ -20,3 +23,14 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -0.49, 0)
 [node name="RecoverTimer" type="Timer" parent="." unique_id=1919833879]
 wait_time = 5.0
 one_shot = true
+
+[node name="PulseComponent" type="Node" parent="." unique_id=535733159]
+script = ExtResource("3_3c4ql")
+target_nodes = Array[NodePath]([NodePath("../blockbench_export")])
+metadata/_custom_type_script = "uid://dkqufkseqycwt"
+
+[node name="DisabledComponent" type="Node" parent="." unique_id=508482886 node_paths=PackedStringArray("pulse")]
+script = ExtResource("4_w6qp5")
+pulse = NodePath("../PulseComponent")
+object_disabled = true
+metadata/_custom_type_script = "uid://bu5otlvxlbmv5"

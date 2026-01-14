@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://cagngtmtfm6gg" path="res://autoloads/fader/fader.gd" id="1_vj3iq"]
 [ext_resource type="Texture2D" uid="uid://owo655cwsyvv" path="res://textures/porta.png" id="2_s4gbm"]
 
-[node name="Node" type="Node" unique_id=136088615 node_paths=PackedStringArray("fader")]
+[node name="Fader" type="Node" unique_id=136088615 node_paths=PackedStringArray("fader")]
+process_mode = 3
 script = ExtResource("1_vj3iq")
 fader = NodePath("CanvasLayer/Fader")
 
@@ -11,7 +12,6 @@ fader = NodePath("CanvasLayer/Fader")
 layer = 1000
 
 [node name="Fader" type="Control" parent="CanvasLayer" unique_id=131724778]
-process_mode = 3
 z_index = 1000
 layout_mode = 3
 anchors_preset = 15

@@ -3,10 +3,11 @@
 [ext_resource type="Resource" uid="uid://d0u7fk4ri57k6" path="res://entities/lights/light/light.tres" id="1_kvnyp"]
 [ext_resource type="Resource" uid="uid://draprr0kwr2tn" path="res://entities/lights/light_spot/light_spot.tres" id="2_1q638"]
 [ext_resource type="Resource" uid="uid://dci8sb26lcyt6" path="res://entities/lights/light_torch/light_torch.tres" id="3_mpqni"]
+[ext_resource type="Resource" uid="uid://cihgpaxjy7pyv" path="res://entities/lights/light_ambient/light_ambient.tres" id="4_1q638"]
 [ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="4_85ij2"]
 
 [resource]
 script = ExtResource("4_85ij2")
 fgd_name = "lights"
-entity_definitions = Array[Resource]([ExtResource("1_kvnyp"), ExtResource("2_1q638"), ExtResource("3_mpqni")])
+entity_definitions = Array[Resource]([ExtResource("1_kvnyp"), ExtResource("2_1q638"), ExtResource("3_mpqni"), ExtResource("4_1q638")])
 metadata/_custom_type_script = "uid://drlmgulwbjwqu"

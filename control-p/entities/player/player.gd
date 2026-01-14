@@ -4,8 +4,10 @@ extends CharacterBody3D
 
 signal upgraded_bullet(type: GameEnums.BulletTypes)
 
+@export_category("Settings")
 @export var can_teleport: bool = true
 @export var target_name: String = "player"
+@export_category("References")
 @export var game_ui: GameUI
 @export var health: HealthComponent
 @export var player: PlayerComponent
@@ -15,6 +17,10 @@ signal upgraded_bullet(type: GameEnums.BulletTypes)
 func _ready() -> void:
 	game_ui.max_health = health.max_health
 	health.health_changed.connect(game_ui.set_health)
+
+
+func set_movement_enabled(enabled: bool = true) -> void:
+	player.can_move = enabled
 
 
 func restore_double_jump() -> void:

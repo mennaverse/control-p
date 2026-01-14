@@ -37,7 +37,10 @@ func _ready() -> void:
 	if anim:
 		anim.play(&"idle")
 	
-	enable()
+	if active:
+		enable()
+	else:
+		disable()
 	
 	await get_tree().process_frame
 	
@@ -78,10 +81,15 @@ func disable() -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if "can_teleport" in body and body.can_teleport:
-		target_teleporter.disable()
+		if one_way:
+			target_teleporter.disable()
+			disable()
 		body.global_position = target_teleporter.global_position
+		body.global_rotation = target_teleporter.global_rotation
 
 
 func _on_body_exited(body: Node3D) -> void:
 	if "can_teleport" in body and body.can_teleport:
-		target_teleporter.enable()
+		if not one_way:
+			target_teleporter.enable()
+			enable()

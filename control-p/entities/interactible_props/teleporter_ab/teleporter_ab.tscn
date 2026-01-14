@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://bfgu0627h88wm" path="res://entities/interactible_props/teleporter_ab/teleporter_ab.gd" id="1_owmfv"]
 [ext_resource type="PackedScene" uid="uid://6dadtb4snxdf" path="res://models/teleporter_ab/green/teleporter_ab_green.gltf" id="2_owmfv"]
 [ext_resource type="PackedScene" uid="uid://crmby8timm2u" path="res://models/teleporter_ab/red/teleporter_ab_red.gltf" id="3_vvakf"]
+[ext_resource type="Script" uid="uid://bu5otlvxlbmv5" path="res://shared_components/disabled_component.gd" id="5_vr8b0"]
+[ext_resource type="Script" uid="uid://dkqufkseqycwt" path="res://shared_components/pulse_component.gd" id="6_p775f"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vr8b0"]
 size = Vector3(2.0056152, 1.0775452, 2.0761719)
@@ -29,3 +31,13 @@ transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, -0.4125523, 0)
 [node name="ModelGreen" parent="Models" unique_id=1508344946 instance=ExtResource("2_owmfv")]
 
 [node name="ModelRed" parent="Models" unique_id=54061834 instance=ExtResource("3_vvakf")]
+
+[node name="DisabledComponent" type="Node" parent="." unique_id=222985575 node_paths=PackedStringArray("pulse")]
+script = ExtResource("5_vr8b0")
+pulse = NodePath("../PulseComponent")
+metadata/_custom_type_script = "uid://bu5otlvxlbmv5"
+
+[node name="PulseComponent" type="Node" parent="." unique_id=2080496658]
+script = ExtResource("6_p775f")
+target_nodes = Array[NodePath]([NodePath("../Models")])
+metadata/_custom_type_script = "uid://dkqufkseqycwt"

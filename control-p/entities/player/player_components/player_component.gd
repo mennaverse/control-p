@@ -2,6 +2,9 @@ class_name PlayerComponent
 extends Node
 
 
+@export_category("Enablements")
+@export var can_move: bool = true
+
 @export_category("References")
 @export var body: CharacterBody3D
 @export var stair_ahead_raycast: RayCast3D
@@ -41,6 +44,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if not can_move:
+		return
+	
 	move_with_step(delta)
 	
 	if body.is_on_floor() and not was_on_floor_last_frame:
