@@ -34,5 +34,5 @@ func set_health(health: int) -> void:
 	).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
 
 
-func set_health_shader(value: float) -> void:
-	health_bar_fill.set_instance_shader_parameter("health", value)
+func set_bullet_type(_bullet_type: GameEnums.BulletTypes) -> void:
+	pass

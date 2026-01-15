@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dy0arlt2rgykh"]
+
+[ext_resource type="Script" uid="uid://c4nr6ip40n043" path="res://entities/upgrades/body/upgrade_body.gd" id="1_872s8"]
+[ext_resource type="Script" uid="uid://cgkxrb4pfse0x" path="res://shared_components/rotation_component.gd" id="2_1lc82"]
+[ext_resource type="PackedScene" uid="uid://cj10eiuow4nbd" path="res://models/upgrades/parry/parry.gltf" id="2_872s8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q3npr"]
+size = Vector3(1.5, 2.5, 1.5)
+
+[node name="UpgradeSuspension" type="Area3D" unique_id=315077418]
+script = ExtResource("1_872s8")
+body_upgrade = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1587616608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3240247, 0)
+shape = SubResource("BoxShape3D_q3npr")
+
+[node name="blockbench_export" parent="." unique_id=1043180651 instance=ExtResource("2_872s8")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 1.0518571, 0)
+
+[node name="RotationComponent" type="Node" parent="." unique_id=1734447431]
+script = ExtResource("2_1lc82")
+metadata/_custom_type_script = "uid://cgkxrb4pfse0x"

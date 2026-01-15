@@ -84,6 +84,15 @@ func _on_body_entered(body: Node3D) -> void:
 		if one_way:
 			target_teleporter.disable()
 			disable()
+		
+		if body is CharacterBody3D:
+			var delta: float = body.global_rotation.y - target_teleporter.global_rotation.y
+			
+			body.velocity = body.velocity.rotated(
+					Vector3.UP,
+					-delta
+			)
+		
 		body.global_position = target_teleporter.global_position
 		body.global_rotation = target_teleporter.global_rotation
 

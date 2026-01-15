@@ -115,7 +115,7 @@ func shoot() -> void:
 		remaining_amount_ammo[current_ammo] = maxi(remaining_amount_ammo[current_ammo] - 1, 0)
 	
 	var muzzle_pos: Vector3 = muzzle.global_position
-	var target: Vector3 = _get_aim_direction()
+	var target: Vector3 = get_aim_direction()
 	
 	var bullet: Bullet = bullet_pool.get_bullet()
 	
@@ -132,7 +132,7 @@ func set_ammo(type: GameEnums.BulletTypes) -> void:
 	bullet_type_changed.emit(current_ammo)
 
 
-func _get_aim_direction() -> Vector3:
+func get_aim_direction() -> Vector3:
 	var viewport: Viewport = get_viewport()
 	var center: Vector2 = viewport.get_visible_rect().size * 0.5
 	

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://daupm3lsm6exe"]
 
-[ext_resource type="Script" uid="uid://dujpx5ow6nrpu" path="res://entities/upgrades/upgrade_bullet.gd" id="1_kv1xi"]
+[ext_resource type="Script" uid="uid://dujpx5ow6nrpu" path="res://entities/upgrades/bullets/upgrade_bullet.gd" id="1_kv1xi"]
 [ext_resource type="PackedScene" uid="uid://dhcc8qg531efj" path="res://models/upgrades/flame/shooting_arm.gltf" id="2_p51ve"]
 [ext_resource type="Script" uid="uid://cgkxrb4pfse0x" path="res://shared_components/rotation_component.gd" id="3_p51ve"]
 

@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://beinm3cjv3sh1"]
+
+[ext_resource type="Texture2D" uid="uid://bdpipl25ekwq1" path="res://models/bullets/grenade/grenade_0.png" id="1_sr7d1"]
+
+[resource]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_sr7d1")
+texture_filter = 0
+texture_repeat = false

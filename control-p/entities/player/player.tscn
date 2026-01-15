@@ -16,6 +16,8 @@
 [ext_resource type="Script" uid="uid://beglcrjgmeth" path="res://entities/player/player_components/camera_component.gd" id="8_afbqv"]
 [ext_resource type="PackedScene" uid="uid://x8iogrth0tpb" path="res://models/arm/shooting/electric/shooting_arm.gltf" id="8_b2kln"]
 [ext_resource type="Script" uid="uid://hfsnsb54n6ws" path="res://entities/player/player_components/parry_component.gd" id="13_j3ovn"]
+[ext_resource type="Script" uid="uid://b61rbk0irle8g" path="res://entities/player/player_components/grenade_launcher_component.gd" id="17_3wlsy"]
+[ext_resource type="PackedScene" uid="uid://crg4qt5yrywb" path="res://entities/grenade/grenade.tscn" id="18_b2kln"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5lq1w"]
 
@@ -43,7 +45,6 @@ adjustment_saturation = 1.3
 [node name="Player" type="CharacterBody3D" unique_id=100168762 node_paths=PackedStringArray("game_ui", "health", "player", "gun") groups=["player"]]
 floor_stop_on_slope = false
 script = ExtResource("1_7thud")
-can_parry = true
 game_ui = NodePath("CanvasLayer/GameUI")
 health = NodePath("HealthComponent")
 player = NodePath("PlayerComponent")
@@ -144,6 +145,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="GrenadeTimer" type="Timer" parent="." unique_id=390920303]
+one_shot = true
+
 [node name="PlayerComponent" type="Node" parent="." unique_id=737484975 node_paths=PackedStringArray("body", "stair_ahead_raycast", "stair_below_raycast", "use_raycast", "camera")]
 script = ExtResource("7_j3ovn")
 body = NodePath("..")
@@ -151,7 +155,6 @@ stair_ahead_raycast = NodePath("../StairAheadRayCast3D")
 stair_below_raycast = NodePath("../StairBelowRayCast3D")
 use_raycast = NodePath("../Head/UseRayCast3D")
 camera = NodePath("../CameraComponent")
-has_double_jump = true
 metadata/_custom_type_script = "uid://dhn74bi1v71hq"
 
 [node name="CameraComponent" type="Node" parent="." unique_id=1226102313 node_paths=PackedStringArray("player_component", "player", "camera")]
@@ -183,3 +186,12 @@ player = NodePath("..")
 shooting_arm = NodePath("../CanvasLayer/SubViewportContainer/SubViewport/Camera3D/ShootingArm")
 parry_arm = NodePath("../CanvasLayer/SubViewportContainer/SubViewport/Camera3D/ParryArm")
 metadata/_custom_type_script = "uid://hfsnsb54n6ws"
+
+[node name="GrenadeLauncherComponent" type="Node" parent="." unique_id=1496617813 node_paths=PackedStringArray("player", "gun", "grenade_timer")]
+script = ExtResource("17_3wlsy")
+has_grenade_launcher = true
+player = NodePath("..")
+grenade_scene = ExtResource("18_b2kln")
+gun = NodePath("../GunComponent")
+grenade_timer = NodePath("../GrenadeTimer")
+metadata/_custom_type_script = "uid://b61rbk0irle8g"

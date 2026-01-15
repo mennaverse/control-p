@@ -5,7 +5,6 @@ extends Area3D
 @export var bullet_type: GameEnums.BulletTypes = GameEnums.BulletTypes.FLAME
 
 
-
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
