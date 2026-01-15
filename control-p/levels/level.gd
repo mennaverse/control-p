@@ -1,9 +1,30 @@
 @tool
-class_name Level
 extends Node
 
 
-func _ready() -> void:
-	for child in find_children("*", "MeshInstance3D"):
-		if child is MeshInstance3D:
-			child.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+@export_tool_button("build, set", "Callable")
+var build_and_set_configs_button: Callable = build_and_set_configs
+@export_tool_button("set mesh configs", "Callable")
+var set_mesh_config_button: Callable = set_configs
+
+
+@export_category("References")
+@export var map: FuncGodotMap
+
+
+
+func build_set_bake() -> void:
+	build_and_set_configs()
+
+
+func build_and_set_configs() -> void:
+	map.build()
+	set_configs()
+
+
+func set_configs() -> void:
+	for child in find_children("*boat_controller*", "StaticBody3D"):
+		for mesh in child.find_children("*", "MeshInstance3D"):
+			if mesh is MeshInstance3D:
+				mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				mesh.gi_mode = GeometryInstance3D.GI_MODE_DISABLED

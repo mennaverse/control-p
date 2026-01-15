@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bu1byuyakgcqj"]
 
 [ext_resource type="Script" uid="uid://blhs2c57o2td7" path="res://entities/bullet/bullet.gd" id="1_78c8h"]
-[ext_resource type="PackedScene" uid="uid://dr2x6ensyqk54" path="res://models/gun/bullets/flame/bullet_flame.gltf" id="3_b4ffb"]
-[ext_resource type="PackedScene" uid="uid://da8rfnjsghhj8" path="res://models/gun/bullets/dense/bullet_dense.gltf" id="4_h0hdh"]
-[ext_resource type="PackedScene" uid="uid://d0wupea3vdrmw" path="res://models/gun/bullets/electric/bullet_electric.gltf" id="5_5el1u"]
-[ext_resource type="PackedScene" uid="uid://cahu0t8ujty0w" path="res://models/gun/bullets/normal/bullet_normal.gltf" id="6_h0hdh"]
+[ext_resource type="PackedScene" uid="uid://dr2x6ensyqk54" path="res://models/bullets/flame/bullet_flame.gltf" id="3_b4ffb"]
+[ext_resource type="PackedScene" uid="uid://da8rfnjsghhj8" path="res://models/bullets/dense/bullet_dense.gltf" id="4_h0hdh"]
+[ext_resource type="PackedScene" uid="uid://d0wupea3vdrmw" path="res://models/bullets/electric/bullet_electric.gltf" id="5_5el1u"]
+[ext_resource type="PackedScene" uid="uid://cahu0t8ujty0w" path="res://models/bullets/normal/bullet_normal.gltf" id="6_h0hdh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_78c8h"]
 size = Vector3(0.575, 0.05, 0.965)

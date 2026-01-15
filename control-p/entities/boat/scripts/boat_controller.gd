@@ -1,4 +1,3 @@
-@tool
 class_name BoatController
 extends StaticBody3D
 
@@ -18,12 +17,6 @@ var platform_delta: Vector3
 
 
 func _ready() -> void:
-	if Engine.is_editor_hint():
-		for child in get_children():
-			if child is MeshInstance3D:
-				child.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-		return
-	
 	add_to_group("activatables")
 	
 	last_position = global_position

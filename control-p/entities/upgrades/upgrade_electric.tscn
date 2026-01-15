@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dyoa46ld5xner"]
+
+[ext_resource type="Script" uid="uid://dujpx5ow6nrpu" path="res://entities/upgrades/upgrade_bullet.gd" id="1_kxqly"]
+[ext_resource type="PackedScene" uid="uid://cbay76oinpgqu" path="res://models/upgrades/electric/shooting_arm.gltf" id="2_il0pl"]
+[ext_resource type="Script" uid="uid://cgkxrb4pfse0x" path="res://shared_components/rotation_component.gd" id="3_il0pl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kv1xi"]
+size = Vector3(1.5, 2.5, 1.5)
+
+[node name="UpgradeElectric" type="Area3D" unique_id=896917846]
+script = ExtResource("1_kxqly")
+bullet_type = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=355709868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3240247, 0)
+shape = SubResource("BoxShape3D_kv1xi")
+
+[node name="blockbench_export" parent="." unique_id=1197275818 instance=ExtResource("2_il0pl")]
+transform = Transform3D(2.5, 0, 0, 0, -2.5, 2.1855695e-07, 0, -2.1855695e-07, -2.5, 0, 1.654, 0)
+
+[node name="RotationComponent" type="Node" parent="." unique_id=1866127]
+script = ExtResource("3_il0pl")
+metadata/_custom_type_script = "uid://cgkxrb4pfse0x"

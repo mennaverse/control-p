@@ -2,6 +2,9 @@ class_name GunComponent
 extends Node
 
 
+signal bullet_type_changed(new_bullet_type: GameEnums.BulletTypes)
+
+
 const GUN_CULL_LAYER: int = 1 >> 20
 const AMMO_INPUT_MAP: Dictionary[String, GameEnums.BulletTypes] = {
 	"ammo_normal": GameEnums.BulletTypes.NORMAL,
@@ -19,7 +22,7 @@ const AMMO_INPUT_MAP: Dictionary[String, GameEnums.BulletTypes] = {
 @export var player: PlayerComponent
 @export var bullets_node: Node3D
 @export var sub_viewport_camera: Camera3D
-@export var gun_model: Node3D
+@export var shooting_arm: ShootingArm
 
 @export_category("Settings")
 @export var infinite_ammo_any: bool = false
@@ -57,6 +60,10 @@ var shoot_timer: float = 0.0
 @onready var bullet_pool: BulletPool = BulletPool.new(50, bullets_node, bullet_scene)
 @onready var remaining_amount_ammo: Dictionary[GameEnums.BulletTypes, int] = default_amount_ammo
 @onready var bullet_types: Array = GameEnums.BulletTypes.values()
+
+
+func _ready() -> void:
+	bullet_type_changed.connect(shooting_arm.change_arm)
 
 
 func _input(event: InputEvent) -> void:
@@ -97,6 +104,9 @@ func _start_shooting() -> void:
 
 
 func shoot() -> void:
+	if shooting_arm.arm_hidden:
+		return
+	
 	if remaining_amount_ammo[current_ammo] <= 0:
 		# TODO: play sound no ammo for this type
 		return
@@ -112,12 +122,14 @@ func shoot() -> void:
 	bullet.global_position = muzzle_pos
 	bullet.global_transform.basis = Basis.looking_at(target)
 	
+	shooting_arm.shoot()
 	bullet.fire(target, current_ammo)
 
 
 func set_ammo(type: GameEnums.BulletTypes) -> void:
 	current_ammo = type
 	current_ammo_index = bullet_types.find(type)
+	bullet_type_changed.emit(current_ammo)
 
 
 func _get_aim_direction() -> Vector3:
@@ -130,6 +142,7 @@ func _get_aim_direction() -> Vector3:
 
 
 func _handle_ammo_input(event: InputEvent) -> void:
+	var changed: bool = false
 	var last_bullet_type: GameEnums.BulletTypes = current_ammo
 	var last_bullet_type_index: int = current_ammo_index
 	
@@ -144,9 +157,19 @@ func _handle_ammo_input(event: InputEvent) -> void:
 			current_ammo_index = bullet_types.find(current_ammo)
 			break
 	
+	changed = (
+		last_bullet_type != current_ammo
+		and last_bullet_type_index != current_ammo_index
+	)
+	
+	if not changed:
+		return
+	
 	if not has_ammo_type[current_ammo]:
 		current_ammo = last_bullet_type
 		current_ammo_index = last_bullet_type_index
+	else:
+		bullet_type_changed.emit(current_ammo)
 
 
 func _ammo_previous() -> void:
@@ -182,6 +205,7 @@ func _ammo_next() -> void:
 		
 		if current_ammo_index == start_index:
 			return
+
 
 class BulletPool extends RefCounted:
 	var parent: Node

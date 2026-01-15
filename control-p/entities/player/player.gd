@@ -6,6 +6,7 @@ signal upgraded_bullet(type: GameEnums.BulletTypes)
 
 @export_category("Settings")
 @export var can_teleport: bool = true
+@export var can_parry: bool = false
 @export var target_name: String = "player"
 @export_category("References")
 @export var game_ui: GameUI

@@ -30,6 +30,7 @@ extends Node
 @export var landing_impact_threshold: float = 16.0
 
 var can_double_jump: bool = false
+var jump_triggered: bool = false
 var snapped_to_stairs: bool = false
 var was_on_floor_last_frame: bool = false
 var last_vertical_velocity: float = 0.0
@@ -101,6 +102,7 @@ func move(delta: float) -> void:
 	if buffered or Input.is_action_pressed("jump"):
 		if on_floor or can_coyote_jump:
 			body.velocity.y = jump_force
+			jump_triggered = true
 		elif has_double_jump and can_double_jump and Input.is_action_just_pressed("jump"):
 			body.velocity.y = jump_force
 			can_double_jump = false
@@ -172,9 +174,15 @@ func _check_snap_up_stairs(delta: float) -> bool:
 	if not body.is_on_floor() and not snapped_to_stairs:
 		return false
 	
+	if jump_triggered:
+		snapped_to_stairs = false
+		jump_triggered = false
+		return false
+	
+	
 	var expected_move_motion: Vector3 = body.velocity * Vector3(1, 0, 1) * delta
 	var step_pos_with_clearance: Transform3D = body.global_transform.translated(
-		expected_move_motion + Vector3(0, max_step_height * 2, 0)
+			expected_move_motion + Vector3(0, max_step_height * 2, 0)
 	)
 	
 	var down_check_result: PhysicsTestMotionResult3D = PhysicsTestMotionResult3D.new()

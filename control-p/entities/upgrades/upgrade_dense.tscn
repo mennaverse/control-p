@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cc3wvw841qnln"]
+
+[ext_resource type="Script" uid="uid://dujpx5ow6nrpu" path="res://entities/upgrades/upgrade_bullet.gd" id="1_lf845"]
+[ext_resource type="PackedScene" uid="uid://dgygygxep3i8x" path="res://models/upgrades/dense/shooting_arm.gltf" id="2_lf845"]
+[ext_resource type="Script" uid="uid://cgkxrb4pfse0x" path="res://shared_components/rotation_component.gd" id="3_c6sye"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kv1xi"]
+size = Vector3(1.5, 2.5, 1.5)
+
+[node name="UpgradeDense" type="Area3D" unique_id=896917846]
+script = ExtResource("1_lf845")
+bullet_type = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=355709868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3240247, 0)
+shape = SubResource("BoxShape3D_kv1xi")
+
+[node name="blockbench_export" parent="." unique_id=2079203548 instance=ExtResource("2_lf845")]
+transform = Transform3D(2.5, 0, 0, 0, -2.5, 2.1855695e-07, 0, -2.1855695e-07, -2.5, 0, 1.654, 0)
+
+[node name="RotationComponent" type="Node" parent="." unique_id=1866127]
+script = ExtResource("3_c6sye")
+metadata/_custom_type_script = "uid://cgkxrb4pfse0x"

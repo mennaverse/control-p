@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b62due81a21fh"]
+
+[ext_resource type="Texture2D" uid="uid://bvdyvxbkhk6hq" path="res://models/bullets/electric/bullet_electric_0.png" id="1_eha1f"]
+
+[resource]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_eha1f")
+metallic = 0.7
+metallic_specular = 0.0
+texture_filter = 0
+texture_repeat = false
