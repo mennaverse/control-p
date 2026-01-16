@@ -15,11 +15,17 @@ run/main_scene="uid://ird5j3i4kn66"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://bnttd6gtnk3wd"
+
 [autoload]
 
 Fader="*uid://c33itk3k5rghg"
 GameEnums="*uid://cddav720e30ea"
 LevelManager="*uid://b7qfkgvwpodgx"
+AudioManager="*uid://dbcrm83skuwbm"
+AudioReferences="*uid://cegwjr2ohpp3f"
 
 [debug]
 
@@ -40,6 +46,7 @@ enabled=PackedStringArray("res://addons/func_godot/plugin.cfg")
 
 folder_colors={
 "res://addons/": "gray",
+"res://assets/": "teal",
 "res://autoloads/": "green",
 "res://entities/": "red",
 "res://levels/": "yellow",

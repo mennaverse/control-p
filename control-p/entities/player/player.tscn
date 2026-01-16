@@ -154,6 +154,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="GrenadeTimer" type="Timer" parent="." unique_id=390920303]
+wait_time = 15.0
 one_shot = true
 
 [node name="PlayerComponent" type="Node" parent="." unique_id=737484975 node_paths=PackedStringArray("body", "stair_ahead_raycast", "stair_below_raycast", "use_raycast", "camera")]

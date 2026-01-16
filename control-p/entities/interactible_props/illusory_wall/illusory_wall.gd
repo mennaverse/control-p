@@ -27,6 +27,10 @@ func shot(_bullet: Bullet) -> void:
 	get_broken()
 
 
+func explode(_damage: int) -> void:
+	get_broken()
+
+
 func get_broken() -> void:
 	hits_to_break -= 1
 	if hits_to_break > 0:

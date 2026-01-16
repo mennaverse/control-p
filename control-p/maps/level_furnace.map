@@ -2894,6 +2894,7 @@
 "classname" "height_booster"
 "origin" "8 -6872 -1736"
 "angles" "-90 0 -90"
+"launch_speed" "32"
 }
 // entity 117
 {

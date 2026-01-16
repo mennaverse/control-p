@@ -27,6 +27,14 @@ func _ready() -> void:
 
 
 func explode() -> void:
+	var audio: AudioReference = AudioReferences.get_audio(
+			"Player",
+			"GrenadeLauncher",
+			"Explosion"
+	)
+	
+	AudioManager.play_audio(audio, global_position)
+	
 	var explosion: Explosion = explosion_scene.instantiate()
 	explosion.top_level = true
 	bullets_node.add_child(explosion)
@@ -44,8 +52,9 @@ func explode() -> void:
 	
 	for hit in results:
 		var body: CollisionObject3D = hit.collider
-		if body is not Player and body.has_method("take_damage"):
-			body.take_damage(damage)
+		
+		if body is not Grenade and body.has_method("explode"):
+			body.explode(damage)
 		
 		if body is RigidBody3D:
 			var dir: Vector3 = (body.global_position - global_position).normalized()

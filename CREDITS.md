@@ -1,0 +1,1 @@
+Grenade_Fire_Eplosion_04.wav by xFromarge1 -- https://freesound.org/s/520053/ -- License: Creative Commons 0 -- assets/sounds/explosion.wav

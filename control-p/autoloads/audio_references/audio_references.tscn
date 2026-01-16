@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cegwjr2ohpp3f"]
+
+[ext_resource type="Script" uid="uid://diny2s3tfcrnm" path="res://autoloads/audio_references/audio_references.gd" id="1_g0hef"]
+[ext_resource type="Script" uid="uid://18xqypc3xfgx" path="res://autoloads/audio_references/audio_reference.gd" id="2_njruj"]
+[ext_resource type="AudioStream" uid="uid://bfiua7m8e3jro" path="res://assets/sounds/explosion.wav" id="3_7y0dm"]
+
+[node name="AudioReferences" type="Node" unique_id=142928511]
+script = ExtResource("1_g0hef")
+
+[node name="Player" type="Node" parent="." unique_id=1656449711]
+
+[node name="GrenadeLauncher" type="Node" parent="Player" unique_id=1375198098]
+
+[node name="Explosion" type="Node" parent="Player/GrenadeLauncher" unique_id=1998998215]
+script = ExtResource("2_njruj")
+id = &"explosion"
+type = 1
+stream = ExtResource("3_7y0dm")
+bus = &"Player"
+metadata/_custom_type_script = "uid://18xqypc3xfgx"
