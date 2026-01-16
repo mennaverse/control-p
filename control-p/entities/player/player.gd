@@ -59,7 +59,7 @@ func pickup_upgrade(upgrade: Node3D) -> void:
 		elif upgrade.body_upgrade == UpgradeBody.BodyUpgrades.PARRY:
 			can_parry = true
 		elif upgrade.body_upgrade == UpgradeBody.BodyUpgrades.GRENADE_LAUNCHER:
-			pass
+			grenade_launcher.has_grenade_launcher = true
 
 
 func pickup_ammo(type: GameEnums.BulletTypes, amount: int) -> bool:

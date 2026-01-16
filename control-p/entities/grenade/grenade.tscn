@@ -2,20 +2,23 @@
 
 [ext_resource type="Script" uid="uid://36d2y8apt828" path="res://entities/grenade/grenade.gd" id="1_811v1"]
 [ext_resource type="PackedScene" uid="uid://db2qf0xte7e1g" path="res://models/bullets/grenade/grenade.gltf" id="2_cwitd"]
+[ext_resource type="PackedScene" uid="uid://bqtxxr1uav2h3" path="res://entities/explosion/explosion.tscn" id="2_j7ewh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cwitd"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j7ewh"]
 size = Vector3(1.4, 1.4, 1.4)
 
-[node name="Grenade" type="RigidBody3D" unique_id=1021152618 node_paths=PackedStringArray("fuse_timer", "contact_area")]
+[node name="Grenade" type="RigidBody3D" unique_id=1021152618 node_paths=PackedStringArray("fuse_timer", "contact_area", "collision") groups=["not_explodable"]]
 top_level = true
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
 script = ExtResource("1_811v1")
+explosion_scene = ExtResource("2_j7ewh")
 fuse_timer = NodePath("Timer")
 contact_area = NodePath("ContactArea")
+collision = NodePath("CollisionShape3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=983115780]
 shape = SubResource("BoxShape3D_cwitd")
@@ -23,10 +26,10 @@ shape = SubResource("BoxShape3D_cwitd")
 [node name="Timer" type="Timer" parent="." unique_id=1504729728]
 one_shot = true
 
-[node name="blockbench_export" parent="." unique_id=271049762 instance=ExtResource("2_cwitd")]
+[node name="blockbench_export" parent="." unique_id=870665078 instance=ExtResource("2_cwitd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29292363, 0)
 
-[node name="ContactArea" type="Area3D" parent="." unique_id=1538435272]
+[node name="ContactArea" type="Area3D" parent="." unique_id=1538435272 groups=["not_explodable"]]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ContactArea" unique_id=2126942782]
 shape = SubResource("BoxShape3D_j7ewh")

@@ -13,10 +13,6 @@ var set_mesh_config_button: Callable = set_configs
 
 
 
-func build_set_bake() -> void:
-	build_and_set_configs()
-
-
 func build_and_set_configs() -> void:
 	map.build()
 	set_configs()

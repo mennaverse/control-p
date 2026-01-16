@@ -2,6 +2,7 @@ class_name RotationComponent
 extends Node
 
 
+@export var floating_enabled: bool = true
 @export var floating_amplitude: float = 0.3
 @export var floating_speed: float = 2.0
 @export var rotating_speed: float = 100.0
@@ -13,7 +14,7 @@ var time: float = 0.0
 
 
 func _process(delta: float) -> void:
-	if not parent.visible:
+	if not parent.visible or not floating_enabled:
 		return
 	
 	parent.rotate_y(-deg_to_rad(rotating_speed) * delta)

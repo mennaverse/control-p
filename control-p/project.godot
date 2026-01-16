@@ -61,6 +61,7 @@ player="Player's group"
 boat_path_nodes="Boat path nodes, to determinate path of boats"
 activatables="Activatables through activator"
 teleports="Teleports"
+not_explodable="Not explodables"
 
 [gui]
 
@@ -154,7 +155,7 @@ grenade={
 
 3d/physics_engine="Jolt Physics"
 3d/default_gravity=15.0
-3d/default_gravity_vector=Vector3(0, 10, 0)
+3d/default_gravity_vector=Vector3(0, -2, 0)
 
 [rendering]
 

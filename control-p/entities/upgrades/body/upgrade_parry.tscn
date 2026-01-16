@@ -7,7 +7,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_q3npr"]
 size = Vector3(1.5, 2.5, 1.5)
 
-[node name="UpgradeSuspension" type="Area3D" unique_id=315077418]
+[node name="UpgradeParry" type="Area3D" unique_id=315077418]
 script = ExtResource("1_872s8")
 body_upgrade = 1
 

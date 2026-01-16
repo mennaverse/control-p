@@ -3,22 +3,35 @@ extends RigidBody3D
 
 
 @export var explosion_radius: float = 5.0
-@export var explosion_force: float = 18.0
+@export var explosion_force: float = 12.0
 @export var damage: int = 32
 @export var fuse_time: float = 2.0
 
+@export var explosion_scene: PackedScene
 @export var fuse_timer: Timer
 @export var contact_area: Area3D
+@export var collision: CollisionShape3D
+
+var bullets_node: Node3D
 
 
 func _ready() -> void:
-	fuse_timer.wait_time = fuse_time
-	fuse_timer.one_shot = true
-	fuse_timer.timeout.connect(explode)
-	fuse_timer.start()
+	add_to_group("not_explodable")
+	contact_area.add_to_group("not_explodable")
+	
+	var player: Player = get_tree().get_first_node_in_group("player")
+	add_collision_exception_with(player)
+	
+	contact_area.body_entered.connect(_on_body_entered)
+	contact_area.area_entered.connect(_on_area_entered)
 
 
 func explode() -> void:
+	var explosion: Explosion = explosion_scene.instantiate()
+	explosion.top_level = true
+	bullets_node.add_child(explosion)
+	explosion.global_position = global_position
+	
 	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
 	var shape: SphereShape3D = SphereShape3D.new()
 	shape.radius = explosion_radius
@@ -43,3 +56,16 @@ func explode() -> void:
 			body.velocity += dir * explosion_force
 	
 	queue_free()
+
+
+func _on_body_entered(body: Node3D) -> void:
+	if body is Player:
+		return
+	
+	if not body.is_in_group("not_explodable"):
+		explode()
+
+
+func _on_area_entered(area: Area3D) -> void:
+	if not area.is_in_group("not_explodable"):
+		explode()

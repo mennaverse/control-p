@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bjim82kq2vkej"]
+
+[ext_resource type="Texture2D" uid="uid://bqg7vcn1f2n4i" path="res://models/arm/grenade_launcher/grenade_launcher_0.png" id="1_ki1g0"]
+
+[resource]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_ki1g0")
+metallic = 0.7
+metallic_specular = 0.0
+roughness = 0.0
+texture_filter = 0
+texture_repeat = false

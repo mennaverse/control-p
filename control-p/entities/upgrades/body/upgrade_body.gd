@@ -16,7 +16,7 @@ var anim: AnimationPlayer
 
 func _ready() -> void:
 	anim = find_child("AnimationPlayer")
-	if anim:
+	if anim and anim.has_animation(&"idle"):
 		anim.play(&"idle")
 	
 	body_entered.connect(_on_body_entered)

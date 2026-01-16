@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bqtxxr1uav2h3"]
+
+[ext_resource type="Script" uid="uid://dabtnm2pa0t7u" path="res://entities/explosion/explosion.gd" id="1_nacus"]
+[ext_resource type="PackedScene" uid="uid://dtd2ejo57lkiw" path="res://models/explosion/explosion.gltf" id="1_x74ca"]
+[ext_resource type="Script" uid="uid://cgkxrb4pfse0x" path="res://shared_components/rotation_component.gd" id="2_nacus"]
+
+[node name="Explosion" type="Node3D" unique_id=1713497712 node_paths=PackedStringArray("model")]
+script = ExtResource("1_nacus")
+model = NodePath("blockbench_export")
+
+[node name="blockbench_export" parent="." unique_id=327113127 instance=ExtResource("1_x74ca")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+
+[node name="RotationComponent" type="Node" parent="." unique_id=196388525]
+script = ExtResource("2_nacus")
+floating_enabled = false
+metadata/_custom_type_script = "uid://cgkxrb4pfse0x"
