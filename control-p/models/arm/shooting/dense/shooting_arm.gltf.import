@@ -47,6 +47,7 @@ _subresources={
 },
 "nodes": {
 "PATH:arm_left/Skeleton3D/arm_left": {
+"mesh_instance/cast_shadow": 0,
 "mesh_instance/layers": 524288
 }
 }

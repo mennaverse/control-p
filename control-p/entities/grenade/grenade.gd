@@ -28,9 +28,9 @@ func _ready() -> void:
 
 func explode() -> void:
 	var audio: AudioReference = AudioReferences.get_audio(
-			"Player",
-			"GrenadeLauncher",
-			"Explosion"
+			AudioReference.PLAYER,
+			AudioReference.GRENADE_LAUNCHER,
+			AudioReference.EXPLOSION
 	)
 	
 	AudioManager.play_audio(audio, global_position)

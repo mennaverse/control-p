@@ -1,8 +1,9 @@
 extends Node
 
 
-func get_audio(...args: Array) -> AudioReference:
+func get_audio(first_key: NodePath, ...args: Array) -> AudioReference:
 	var current: Node = self
+	args.push_front(first_key)
 	
 	for key: NodePath in args:
 		if not current.has_node(key):

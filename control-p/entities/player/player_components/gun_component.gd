@@ -111,6 +111,12 @@ func shoot() -> void:
 		# TODO: play sound no ammo for this type
 		return
 	
+	var audio: AudioReference = AudioReferences.get_audio(
+		AudioReference.PLAYER,
+		AudioReference.SHOOT,
+	)
+	AudioManager.play_audio(audio)
+	
 	if not infinite_ammo_any and not infinite_ammo_type[current_ammo]:
 		remaining_amount_ammo[current_ammo] = maxi(remaining_amount_ammo[current_ammo] - 1, 0)
 	

@@ -2894,7 +2894,7 @@
 "classname" "height_booster"
 "origin" "8 -6872 -1736"
 "angles" "-90 0 -90"
-"launch_speed" "32"
+"launch_speed" "35"
 }
 // entity 117
 {
@@ -6480,7 +6480,7 @@
 "classname" "height_booster"
 "origin" "-328 -5976 -1720"
 "angles" "-45 180 0"
-"launch_speed" "30"
+"launch_speed" "35"
 "_tb_layer" "12"
 }
 // entity 247
@@ -6488,7 +6488,7 @@
 "classname" "height_booster"
 "origin" "-328 -6088 -1720"
 "angles" "-45 180 0"
-"launch_speed" "30"
+"launch_speed" "35"
 "_tb_layer" "12"
 }
 // entity 248
@@ -6496,7 +6496,7 @@
 "classname" "height_booster"
 "origin" "-328 -6200 -1720"
 "angles" "-45 180 0"
-"launch_speed" "30"
+"launch_speed" "35"
 "_tb_layer" "12"
 }
 // entity 249

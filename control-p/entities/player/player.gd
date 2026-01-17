@@ -13,6 +13,7 @@ signal upgraded_bullet(type: GameEnums.BulletTypes)
 @export var health: HealthComponent
 @export var player: PlayerComponent
 @export var gun: GunComponent
+@export var parry: ParryComponent
 @export var grenade_launcher: GrenadeLauncherComponent
 
 
@@ -58,6 +59,13 @@ func pickup_upgrade(upgrade: Node3D) -> void:
 			player.has_double_jump = true
 		elif upgrade.body_upgrade == UpgradeBody.BodyUpgrades.PARRY:
 			can_parry = true
+			if parry.anim.has_animation(&"picked_up"):
+				gun.shooting_arm.hide_arm()
+				parry.parry_arm.show()
+				parry.anim.play(&"picked_up")
+				await parry.anim.animation_finished
+				gun.shooting_arm.show_arm()
+				parry.parry_arm.hide()
 		elif upgrade.body_upgrade == UpgradeBody.BodyUpgrades.GRENADE_LAUNCHER:
 			grenade_launcher.has_grenade_launcher = true
 

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bfiua7m8e3jro"
-path="res://.godot/imported/explosion.wav-52e05e8d4b6600106c8dde082c90f915.sample"
+path="res://.godot/imported/explosion.wav-78b9d70f3759be8126b4ca8818a5a118.sample"
 
 [deps]
 
-source_file="res://assets/sounds/explosion.wav"
-dest_files=["res://.godot/imported/explosion.wav-52e05e8d4b6600106c8dde082c90f915.sample"]
+source_file="res://assets/sounds/explosion/explosion.wav"
+dest_files=["res://.godot/imported/explosion.wav-78b9d70f3759be8126b4ca8818a5a118.sample"]
 
 [params]
 
