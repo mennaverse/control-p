@@ -2,10 +2,18 @@ class_name Bullet
 extends Node3D
 
 
+enum Types {
+	NORMAL,
+	FLAME,
+	DENSE,
+	ELECTRIC,
+}
+
+
 @export_category("References")
 @export var area: Area3D
 @export var life_time_timer: Timer
-@export var models: Dictionary[GameEnums.BulletTypes, Node3D]
+@export var models: Dictionary[Types, Node3D]
 
 @export_category("Settings")
 @export var damage: int = 7
@@ -14,7 +22,7 @@ extends Node3D
 @export var vertical_angle: float = 90.0
 @export var horizontal_angle: float = 0.0
 
-var current_type: GameEnums.BulletTypes = GameEnums.BulletTypes.NORMAL
+var current_type: Types = Types.NORMAL
 var velocity: Vector3
 
 
@@ -25,11 +33,11 @@ func _ready() -> void:
 	hide()
 
 
-func fire(direction: Vector3, type: GameEnums.BulletTypes) -> void:
+func fire(direction: Vector3, type: Types) -> void:
 	area.set_deferred("monitoring", true)
 	current_type = type
 	
-	for t: int in GameEnums.BulletTypes.values():
+	for t: int in Types.values():
 		if t == type:
 			models[t].show()
 		else:

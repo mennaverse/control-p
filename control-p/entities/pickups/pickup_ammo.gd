@@ -6,7 +6,7 @@ extends Area3D
 @export var pulse: PulseComponent
 @export var recover_timer: Timer
 @export var collision: CollisionShape3D
-@export var bullet_type: GameEnums.BulletTypes = GameEnums.BulletTypes.NORMAL
+@export var bullet_type: Bullet.Types = Bullet.Types.NORMAL
 @export var bullet_amount: int = 25
 @export var recoverable: bool = true
 @export var recover_secs: float = 5.0
@@ -56,7 +56,7 @@ func _set_transparency(transparent: bool) -> void:
 		pulse.stop()
 
 
-func _on_player_upgraded_bullet(type: GameEnums.BulletTypes) -> void:
+func _on_player_upgraded_bullet(type: Bullet.Types) -> void:
 	if type != bullet_type:
 		return
 	

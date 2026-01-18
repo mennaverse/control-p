@@ -22,10 +22,12 @@ buses/default_bus_layout="uid://bnttd6gtnk3wd"
 [autoload]
 
 Fader="*uid://c33itk3k5rghg"
-GameEnums="*uid://cddav720e30ea"
 LevelManager="*uid://b7qfkgvwpodgx"
 AudioManager="*uid://dbcrm83skuwbm"
 AudioReferences="*uid://cegwjr2ohpp3f"
+CollectableManager="*uid://bjaxrb1a3e3ft"
+AudioPath="*uid://ccohms1vuhv4"
+PlayerManager="*uid://gkt54olk57vu"
 
 [debug]
 

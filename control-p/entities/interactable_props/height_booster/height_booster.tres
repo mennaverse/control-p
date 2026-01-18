@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://duvvuecg78ya8"]
+
+[ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_mu7m8"]
+[ext_resource type="PackedScene" uid="uid://be7cwptvqoqe8" path="res://entities/interactable_props/height_booster/height_booster.tscn" id="2_qasvb"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="3_dxkjd"]
+
+[resource]
+script = ExtResource("3_dxkjd")
+target_map_editor = 1
+models_sub_folder = "models/height_booster"
+rotation_offset = Vector3(180, 0, 180)
+scene_file = ExtResource("2_qasvb")
+classname = "height_booster"
+description = "Height booster, a jump pad with another name."
+class_properties = Dictionary[String, Variant]({
+"angles": Vector3(0, 0, 0),
+"launch_speed": 18.0
+})
+class_property_descriptions = Dictionary[String, Variant]({
+"launch_speed": "Speed that the player will be thrown"
+})
+auto_apply_to_matching_node_properties = true
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{\"path\": \"models/height_booster/height_booster.glb\", \"scale\": 16.0 }",
+"size": AABB(-8, -8, -8, 8, 8, 8)
+})
+metadata/_custom_type_script = "uid://ldfqjtq0br35"

@@ -34,5 +34,5 @@ func set_health(health: int) -> void:
 	).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
 
 
-func set_bullet_type(_bullet_type: GameEnums.BulletTypes) -> void:
+func set_bullet_type(_bullet_type: Bullet.Types) -> void:
 	pass

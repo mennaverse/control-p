@@ -131,7 +131,7 @@ models = {
 
 [node name="Normal" parent="CanvasLayer/SubViewportContainer/SubViewport/Camera3D/ShootingArm" unique_id=1465269555 instance=ExtResource("4_a1qjk")]
 
-[node name="Flame" parent="CanvasLayer/SubViewportContainer/SubViewport/Camera3D/ShootingArm" unique_id=167843385 instance=ExtResource("6_yqrof")]
+[node name="Flame" parent="CanvasLayer/SubViewportContainer/SubViewport/Camera3D/ShootingArm" unique_id=105703878 instance=ExtResource("6_yqrof")]
 
 [node name="Dense" parent="CanvasLayer/SubViewportContainer/SubViewport/Camera3D/ShootingArm" unique_id=1028080488 instance=ExtResource("7_3wlsy")]
 

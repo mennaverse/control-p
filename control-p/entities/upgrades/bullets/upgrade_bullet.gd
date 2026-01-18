@@ -2,7 +2,8 @@ class_name UpgradeBullet
 extends Area3D
 
 
-@export var bullet_type: GameEnums.BulletTypes = GameEnums.BulletTypes.FLAME
+@export var upgrade_name: PlayerManager.UpgradeNames
+@export var bullet_type: Bullet.Types = Bullet.Types.FLAME
 
 
 func _ready() -> void:

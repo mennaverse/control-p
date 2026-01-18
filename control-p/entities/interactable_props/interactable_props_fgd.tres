@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDFile" format=3 uid="uid://bd1bxsh23ag38"]
+
+[ext_resource type="Resource" uid="uid://d11mbugjpnfw3" path="res://entities/interactable_props/door/door.tres" id="1_bnwf7"]
+[ext_resource type="Resource" uid="uid://duvvuecg78ya8" path="res://entities/interactable_props/height_booster/height_booster.tres" id="2_w561y"]
+[ext_resource type="Resource" uid="uid://dffodh12k75lw" path="res://entities/interactable_props/key/key.tres" id="3_v5mjf"]
+[ext_resource type="Resource" uid="uid://cvb0t0xsvxe6x" path="res://entities/interactable_props/wooden/wooden_door/wooden_door.tres" id="4_5ny3b"]
+[ext_resource type="Resource" uid="uid://5kabdcfo01aq" path="res://entities/interactable_props/player_spawner/player_spawner.tres" id="5_5ccn8"]
+[ext_resource type="Resource" uid="uid://blio55bsskgm0" path="res://entities/interactable_props/illusory_wall/illusory_wall.tres" id="6_i7xv0"]
+[ext_resource type="Resource" uid="uid://c7sccc0htxkjs" path="res://entities/interactable_props/lava/lava.tres" id="7_vidbx"]
+[ext_resource type="Resource" uid="uid://da4r45yaisn2f" path="res://entities/interactable_props/teleporter_ab/teleporter_ab.tres" id="8_v5i6m"]
+[ext_resource type="Resource" uid="uid://bk5ddrxlfayfl" path="res://entities/interactable_props/teleporter_hub/teleporter_hub.tres" id="9_qyu05"]
+[ext_resource type="Resource" uid="uid://dib0k1ryldj6x" path="res://entities/interactable_props/collectable/collectable.tres" id="10_n78af"]
+[ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="11_jlwhr"]
+
+[resource]
+script = ExtResource("11_jlwhr")
+fgd_name = "interactable_props"
+entity_definitions = Array[Resource]([ExtResource("1_bnwf7"), ExtResource("2_w561y"), ExtResource("3_v5mjf"), ExtResource("4_5ny3b"), ExtResource("5_5ccn8"), ExtResource("6_i7xv0"), ExtResource("7_vidbx"), ExtResource("8_v5i6m"), ExtResource("9_qyu05"), ExtResource("10_n78af")])
+metadata/_custom_type_script = "uid://drlmgulwbjwqu"

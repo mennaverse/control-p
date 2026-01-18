@@ -110,7 +110,7 @@ func _handle_head_bob(delta: float) -> void:
 			or Input.is_action_pressed("move_right")
 	) and player.is_on_floor()
 	
-	if is_moving:
+	if is_moving and player_component.can_move:
 		bob_time += delta * bob_frequency
 		bob_time = fmod(bob_time, PI)
 		

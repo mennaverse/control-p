@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://c13bxokk0rbsg"]
-
-[ext_resource type="Script" uid="uid://b8cycfrqiqa7g" path="res://entities/interactible_props/player_spawner/player_spawner.gd" id="1_ca2hb"]
-[ext_resource type="PackedScene" uid="uid://xjg2o2ot54ma" path="res://entities/player/player.tscn" id="2_pju6d"]
-
-[node name="PlayerSpawner" type="Node3D" unique_id=671572523]
-script = ExtResource("1_ca2hb")
-player_scene = ExtResource("2_pju6d")

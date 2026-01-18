@@ -9,6 +9,7 @@ size = Vector3(1.5, 2.5, 1.5)
 
 [node name="UpgradeParry" type="Area3D" unique_id=315077418]
 script = ExtResource("1_872s8")
+upgrade_name = 4
 body_upgrade = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1587616608]

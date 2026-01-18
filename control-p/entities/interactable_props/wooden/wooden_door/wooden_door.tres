@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://cvb0t0xsvxe6x"]
+
+[ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_knhb0"]
+[ext_resource type="PackedScene" uid="uid://c5jqdlyflyhgv" path="res://entities/interactable_props/wooden/wooden_door/wooden_door.tscn" id="2_w0x0d"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="3_sv4on"]
+
+[resource]
+script = ExtResource("3_sv4on")
+target_map_editor = 1
+models_sub_folder = "models/wooden"
+generate_size_property = true
+scene_file = ExtResource("2_w0x0d")
+classname = "wooden_door"
+description = "Wooden door, destroyable by flame bullets"
+class_properties = Dictionary[String, Variant]({
+"angles": Vector3(0, 0, 0)
+})
+auto_apply_to_matching_node_properties = true
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{\"path\": \"models/wooden/wooden_door.glb\", \"scale\": 16.0 }",
+"size": AABB(-2, -16, 35, 3, 16, 60)
+})
+metadata/_custom_type_script = "uid://ldfqjtq0br35"

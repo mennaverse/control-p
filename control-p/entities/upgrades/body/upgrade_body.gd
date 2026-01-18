@@ -9,6 +9,7 @@ enum BodyUpgrades {
 }
 
 
+@export var upgrade_name: PlayerManager.UpgradeNames
 @export var body_upgrade: BodyUpgrades = BodyUpgrades.DOUBLE_JUMP
 
 var anim: AnimationPlayer

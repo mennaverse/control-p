@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c1gjg0lovgjuh"]
+
+[ext_resource type="Script" uid="uid://750hv32idgb5" path="res://entities/interactable_props/collectable/collectable.gd" id="1_7wk0w"]
+[ext_resource type="PackedScene" uid="uid://da3e5wrpk61sg" path="res://models/secret/secret.gltf" id="2_rx1vq"]
+[ext_resource type="Script" uid="uid://cgkxrb4pfse0x" path="res://shared_components/rotation_component.gd" id="3_v706q"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p2vgr"]
+size = Vector3(2, 2, 2)
+
+[node name="Collectable" type="Area3D" unique_id=2138700633]
+script = ExtResource("1_7wk0w")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=34164125]
+shape = SubResource("BoxShape3D_p2vgr")
+
+[node name="blockbench_export" parent="." unique_id=1858868024 instance=ExtResource("2_rx1vq")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="RotationComponent" type="Node" parent="." unique_id=1361501153]
+script = ExtResource("3_v706q")
+metadata/_custom_type_script = "uid://cgkxrb4pfse0x"

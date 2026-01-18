@@ -2,15 +2,16 @@ class_name GunComponent
 extends Node
 
 
-signal bullet_type_changed(new_bullet_type: GameEnums.BulletTypes)
+signal bullet_type_upgraded(new_bullet_type: Bullet.Types)
+signal bullet_type_changed(new_bullet_type: Bullet.Types)
 
 
 const GUN_CULL_LAYER: int = 1 >> 20
-const AMMO_INPUT_MAP: Dictionary[String, GameEnums.BulletTypes] = {
-	"ammo_normal": GameEnums.BulletTypes.NORMAL,
-	"ammo_flame": GameEnums.BulletTypes.FLAME,
-	"ammo_dense": GameEnums.BulletTypes.DENSE,
-	"ammo_electric": GameEnums.BulletTypes.ELECTRIC,
+const AMMO_INPUT_MAP: Dictionary[String, Bullet.Types] = {
+	"ammo_normal": Bullet.Types.NORMAL,
+	"ammo_flame": Bullet.Types.FLAME,
+	"ammo_dense": Bullet.Types.DENSE,
+	"ammo_electric": Bullet.Types.ELECTRIC,
 }
 
 
@@ -27,43 +28,43 @@ const AMMO_INPUT_MAP: Dictionary[String, GameEnums.BulletTypes] = {
 @export_category("Settings")
 @export var infinite_ammo_any: bool = false
 @export var shoot_frequency: float = 0.2
-@export var infinite_ammo_type: Dictionary[GameEnums.BulletTypes, bool] = {
-	GameEnums.BulletTypes.NORMAL: false,
-	GameEnums.BulletTypes.FLAME: false,
-	GameEnums.BulletTypes.DENSE: false,
-	GameEnums.BulletTypes.ELECTRIC: false,
+@export var infinite_ammo_type: Dictionary[Bullet.Types, bool] = {
+	Bullet.Types.NORMAL: false,
+	Bullet.Types.FLAME: false,
+	Bullet.Types.DENSE: false,
+	Bullet.Types.ELECTRIC: false,
 }
-@export var has_ammo_type: Dictionary[GameEnums.BulletTypes, bool] = {
-	GameEnums.BulletTypes.NORMAL: true,
-	GameEnums.BulletTypes.FLAME: false,
-	GameEnums.BulletTypes.DENSE: false,
-	GameEnums.BulletTypes.ELECTRIC: false,
+@export var has_ammo_type: Dictionary[Bullet.Types, bool] = {
+	Bullet.Types.NORMAL: true,
+	Bullet.Types.FLAME: false,
+	Bullet.Types.DENSE: false,
+	Bullet.Types.ELECTRIC: false,
 }
-@export var default_amount_ammo: Dictionary[GameEnums.BulletTypes, int] = {
-	GameEnums.BulletTypes.NORMAL: 50,
-	GameEnums.BulletTypes.FLAME: 25,
-	GameEnums.BulletTypes.DENSE: 25,
-	GameEnums.BulletTypes.ELECTRIC: 25,
+@export var default_amount_ammo: Dictionary[Bullet.Types, int] = {
+	Bullet.Types.NORMAL: 50,
+	Bullet.Types.FLAME: 25,
+	Bullet.Types.DENSE: 25,
+	Bullet.Types.ELECTRIC: 25,
 }
-@export var max_amount_ammo: Dictionary[GameEnums.BulletTypes, int] = {
-	GameEnums.BulletTypes.NORMAL: 75,
-	GameEnums.BulletTypes.FLAME: 25,
-	GameEnums.BulletTypes.DENSE: 25,
-	GameEnums.BulletTypes.ELECTRIC: 25,
+@export var max_amount_ammo: Dictionary[Bullet.Types, int] = {
+	Bullet.Types.NORMAL: 75,
+	Bullet.Types.FLAME: 25,
+	Bullet.Types.DENSE: 25,
+	Bullet.Types.ELECTRIC: 25,
 }
 
-var current_ammo: GameEnums.BulletTypes = GameEnums.BulletTypes.NORMAL
+var current_ammo: Bullet.Types = Bullet.Types.NORMAL
 var current_ammo_index: int = 0
 var is_shooting: bool = false
 var shoot_timer: float = 0.0
 
 @onready var bullet_pool: BulletPool = BulletPool.new(50, bullets_node, bullet_scene)
-@onready var remaining_amount_ammo: Dictionary[GameEnums.BulletTypes, int] = default_amount_ammo
-@onready var bullet_types: Array = GameEnums.BulletTypes.values()
+@onready var remaining_amount_ammo: Dictionary[Bullet.Types, int] = default_amount_ammo
+@onready var bullet_types: Array = Bullet.Types.values()
 
 
 func _ready() -> void:
-	bullet_type_changed.connect(shooting_arm.change_arm)
+	bullet_type_changed.connect(shooting_arm.change_arm_from_changed)
 
 
 func _input(event: InputEvent) -> void:
@@ -112,8 +113,8 @@ func shoot() -> void:
 		return
 	
 	var audio: AudioReference = AudioReferences.get_audio(
-		AudioReference.PLAYER,
-		AudioReference.SHOOT,
+		AudioPath.PLAYER,
+		AudioPath.SHOOT,
 	)
 	AudioManager.play_audio(audio)
 	
@@ -132,10 +133,14 @@ func shoot() -> void:
 	bullet.fire(target, current_ammo)
 
 
-func set_ammo(type: GameEnums.BulletTypes) -> void:
+func set_ammo(type: Bullet.Types, from_upgrade: bool = false) -> void:
 	current_ammo = type
 	current_ammo_index = bullet_types.find(type)
-	bullet_type_changed.emit(current_ammo)
+	PlayerManager.current_arm = type
+	if from_upgrade:
+		bullet_type_upgraded.emit(current_ammo)
+	else:
+		bullet_type_changed.emit(current_ammo)
 
 
 func get_aim_direction() -> Vector3:
@@ -149,7 +154,7 @@ func get_aim_direction() -> Vector3:
 
 func _handle_ammo_input(event: InputEvent) -> void:
 	var changed: bool = false
-	var last_bullet_type: GameEnums.BulletTypes = current_ammo
+	var last_bullet_type: Bullet.Types = current_ammo
 	var last_bullet_type_index: int = current_ammo_index
 	
 	if event.is_action_pressed("ammo_previous"):
@@ -186,8 +191,8 @@ func _ammo_previous() -> void:
 		if current_ammo_index < 0:
 			current_ammo_index = bullet_types.size() - 1
 		
-		var prev_type: GameEnums.BulletTypes = \
-			bullet_types[current_ammo_index] as GameEnums.BulletTypes
+		var prev_type: Bullet.Types = \
+			bullet_types[current_ammo_index] as Bullet.Types
 		
 		if has_ammo_type.get(prev_type, false):
 			set_ammo(prev_type)
@@ -201,9 +206,9 @@ func _ammo_next() -> void:
 	var start_index: int = current_ammo_index
 	
 	while true:
-		current_ammo_index = (current_ammo_index + 1) % GameEnums.BulletTypes.size()
-		var next_type: GameEnums.BulletTypes = \
-			bullet_types[current_ammo_index] as GameEnums.BulletTypes
+		current_ammo_index = (current_ammo_index + 1) % Bullet.Types.size()
+		var next_type: Bullet.Types = \
+			bullet_types[current_ammo_index] as Bullet.Types
 		
 		if has_ammo_type.get(next_type, false):
 			set_ammo(next_type)

@@ -5,7 +5,6 @@ extends Node
 const MAX_MUSIC_PLAYERS: int = 1
 const MAX_GUI_SFX: int = 8
 const MAX_SFX: int = 32
-const PITCH_DIFF: float = 0.05
 
 const BUS_MUSIC: StringName = &"Music"
 const BUS_SFX: StringName = &"SFX"
@@ -64,18 +63,19 @@ func play_audio(audio: AudioReference, position: Vector3 = Vector3.ZERO) -> void
 	var params: Dictionary = {
 		"volume_db": audio.volume_db,
 		"pitch_randomize": audio.pitch_randomize,
+		"pitch_diff": audio.pitch_diff,
 		"pitch": audio.pitch,
 		"max_distance": audio.max_distance,
 	}
 	
 	match audio.type:
-		Audio.Type.GUI:
+		AudioReference.Type.GUI:
 			play_sfx(audio.stream, audio.bus, params)
-		Audio.Type.MUSIC:
+		AudioReference.Type.MUSIC:
 			play_music(audio.stream)
-		Audio.Type.SOUND:
+		AudioReference.Type.SOUND:
 			play_sfx(audio.stream, audio.bus, params)
-		Audio.Type.SOUND_3D:
+		AudioReference.Type.SOUND_3D:
 			play_sfx_3d(position, audio.stream, audio.bus, params)
 
 
@@ -97,10 +97,7 @@ func play_sfx(stream: AudioStream, bus: StringName, params: Dictionary) -> void:
 	if not p:
 		return
 	
-	var pitch: float = params.get("pitch", 1.0)
-	
-	if params.get("randomize_pitch", false):
-		pitch = randf_range(pitch - PITCH_DIFF, pitch + PITCH_DIFF)
+	var pitch: float = _get_pitch(params)
 	
 	p.bus = bus
 	p.stream = stream
@@ -119,10 +116,7 @@ func play_sfx_3d(
 	if not p:
 		return
 	
-	var pitch: float = params.get("pitch", 1.0)
-	
-	if params.get("randomize_pitch", false):
-		pitch = randf_range(pitch - PITCH_DIFF, pitch + PITCH_DIFF)
+	var pitch: float = _get_pitch(params)
 	
 	p.bus = bus
 	p.stream = stream
@@ -137,6 +131,16 @@ func set_bus_volume(bus: StringName, linear: float) -> void:
 		AudioServer.get_bus_index(bus),
 		linear
 	)
+
+
+func _get_pitch(params: Dictionary) -> float:
+	var pitch: float = params.get("pitch", 1.0)
+	
+	if params.get("randomize_pitch", false):
+		var pitch_diff: float = params.get("pitch_diff", 0.05)
+		pitch = randf_range(pitch - pitch_diff, pitch + pitch_diff)
+	
+	return pitch
 
 
 func _get_free(pool: Array[AudioStreamPlayer]) -> Variant:

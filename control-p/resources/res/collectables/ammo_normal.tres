@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Collectable" format=3 uid="uid://c5x6gjbr88ne5"]
+
+[ext_resource type="PackedScene" uid="uid://ceqqexvd4t2we" path="res://models/pickups/ammo_normal/ammo_normal.gltf" id="1_2vpta"]
+[ext_resource type="Script" uid="uid://bgtyictie4av6" path="res://resources/scripts/collectable.gd" id="1_5dg28"]
+
+[resource]
+script = ExtResource("1_5dg28")
+name = "Normal Ammo Box"
+model_scene = ExtResource("1_2vpta")
+metadata/_custom_type_script = "uid://bgtyictie4av6"

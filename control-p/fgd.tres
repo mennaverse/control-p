@@ -7,7 +7,7 @@
 [ext_resource type="Resource" uid="uid://doob43rsdcge0" path="res://entities/boat/boat_fgd.tres" id="4_u7uxy"]
 [ext_resource type="Resource" uid="uid://dp6dnr5c31ml4" path="res://entities/activator/activators_fgd.tres" id="5_sai3d"]
 [ext_resource type="Resource" uid="uid://bky6h1610h0nw" path="res://entities/lights/lights_fgd.tres" id="6_iaery"]
-[ext_resource type="Resource" uid="uid://bd1bxsh23ag38" path="res://entities/interactible_props/interactible_props_fgd.tres" id="7_ygg3c"]
+[ext_resource type="Resource" uid="uid://bd1bxsh23ag38" path="res://entities/interactable_props/interactable_props_fgd.tres" id="7_ygg3c"]
 
 [resource]
 script = ExtResource("2_q4u6f")

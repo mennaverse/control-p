@@ -9,6 +9,7 @@ size = Vector3(1.5, 2.5, 1.5)
 
 [node name="UpgradeDense" type="Area3D" unique_id=896917846]
 script = ExtResource("1_lf845")
+upgrade_name = 1
 bullet_type = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=355709868]

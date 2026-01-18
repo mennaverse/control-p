@@ -2,7 +2,7 @@ class_name Player
 extends CharacterBody3D
 
 
-signal upgraded_bullet(type: GameEnums.BulletTypes)
+signal upgraded_bullet(type: Bullet.Types)
 
 @export_category("Settings")
 @export var can_teleport: bool = true
@@ -19,8 +19,29 @@ signal upgraded_bullet(type: GameEnums.BulletTypes)
 
 func _ready() -> void:
 	game_ui.max_health = health.max_health
+	
+	_set_start_upgrades()
+	
 	health.health_changed.connect(game_ui.set_health)
 	gun.bullet_type_changed.connect(game_ui.set_bullet_type)
+
+
+func _set_start_upgrades() -> void:
+	for up: int in PlayerManager.UpgradeNames.values():
+		if PlayerManager.upgrades[up]:
+			match up:
+				PlayerManager.UpgradeNames.BULLET_TYPE_FLAME:
+					_upgrade_bullet(Bullet.Types.FLAME)
+				PlayerManager.UpgradeNames.BULLET_TYPE_DENSE:
+					_upgrade_bullet(Bullet.Types.DENSE)
+				PlayerManager.UpgradeNames.BULLET_TYPE_ELECTRIC:
+					_upgrade_bullet(Bullet.Types.ELECTRIC)
+				PlayerManager.UpgradeNames.BODY_DOUBLE_JUMP:
+					_upgrade_body(UpgradeBody.BodyUpgrades.DOUBLE_JUMP)
+				PlayerManager.UpgradeNames.BODY_PARRY:
+					_upgrade_body(UpgradeBody.BodyUpgrades.PARRY)
+				PlayerManager.UpgradeNames.BODY_GRENADE_LAUNCHER:
+					_upgrade_body(UpgradeBody.BodyUpgrades.GRENADE_LAUNCHER)
 
 
 func set_movement_enabled(enabled: bool = true) -> void:
@@ -44,21 +65,33 @@ func get_thrown(force_vec: Vector3) -> void:
 	velocity = force_vec
 
 
-func has_bullet_type(type: GameEnums.BulletTypes) -> bool:
+func has_bullet_type(type: Bullet.Types) -> bool:
 	return gun.has_ammo_type[type]
 
 
+# UPGRADES
+
 func pickup_upgrade(upgrade: Node3D) -> void:
 	if upgrade is UpgradeBullet:
-		gun.has_ammo_type[upgrade.bullet_type] = true
-		gun.set_ammo(upgrade.bullet_type)
-		# TODO: play animation for new arm
-		upgraded_bullet.emit(upgrade.bullet_type)
+		_set_upgraded(upgrade.upgrade_name)
+		_upgrade_bullet(upgrade.bullet_type)
+		gun.set_ammo(upgrade.bullet_type, true)
 	elif upgrade is UpgradeBody:
-		if upgrade.body_upgrade == UpgradeBody.BodyUpgrades.DOUBLE_JUMP:
-			player.has_double_jump = true
-		elif upgrade.body_upgrade == UpgradeBody.BodyUpgrades.PARRY:
-			can_parry = true
+		_set_upgraded(upgrade.upgrade_name)
+		_upgrade_body(upgrade.body_upgrade)
+		_play_upgrade_body_animation(upgrade.body_upgrade)
+
+
+func _upgrade_bullet(bullet_type: Bullet.Types) -> void:
+	gun.has_ammo_type[bullet_type] = true
+	upgraded_bullet.emit(bullet_type)
+
+
+func _play_upgrade_body_animation(body_upgrade: UpgradeBody.BodyUpgrades) -> void:
+	match body_upgrade:
+		UpgradeBody.BodyUpgrades.GRENADE_LAUNCHER: pass
+		UpgradeBody.BodyUpgrades.DOUBLE_JUMP: pass
+		UpgradeBody.BodyUpgrades.PARRY:
 			if parry.anim.has_animation(&"picked_up"):
 				gun.shooting_arm.hide_arm()
 				parry.parry_arm.show()
@@ -66,11 +99,24 @@ func pickup_upgrade(upgrade: Node3D) -> void:
 				await parry.anim.animation_finished
 				gun.shooting_arm.show_arm()
 				parry.parry_arm.hide()
-		elif upgrade.body_upgrade == UpgradeBody.BodyUpgrades.GRENADE_LAUNCHER:
-			grenade_launcher.has_grenade_launcher = true
 
 
-func pickup_ammo(type: GameEnums.BulletTypes, amount: int) -> bool:
+func _upgrade_body(body_upgrade: UpgradeBody.BodyUpgrades) -> void:
+	if body_upgrade == UpgradeBody.BodyUpgrades.DOUBLE_JUMP:
+		player.has_double_jump = true
+	elif body_upgrade == UpgradeBody.BodyUpgrades.PARRY:
+		can_parry = true
+	elif body_upgrade == UpgradeBody.BodyUpgrades.GRENADE_LAUNCHER:
+		grenade_launcher.has_grenade_launcher = true
+
+
+func _set_upgraded(upgrade_name: PlayerManager.UpgradeNames) -> void:
+	PlayerManager.acquire_upgrade(upgrade_name)
+
+
+# AMMO
+
+func pickup_ammo(type: Bullet.Types, amount: int) -> bool:
 	var can_collect: bool = true
 	
 	if gun.remaining_amount_ammo[type] == gun.max_amount_ammo[type]:
@@ -86,6 +132,8 @@ func pickup_ammo(type: GameEnums.BulletTypes, amount: int) -> bool:
 	return can_collect
 
 
+# LIFE
+
 func take_damage(amount: int) -> void:
 	health.take_damage(amount)
 
@@ -96,3 +144,9 @@ func start_taking_damage(amount: int, every_x_seconds: float) -> void:
 
 func stop_taking_damage() -> void:
 	health.stop_take_damage_slowly()
+
+
+# COLLECTABLES
+
+func get_collectable(id: StringName) -> void:
+	CollectableManager.acquire(id)

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDSolidClass" format=3 uid="uid://d11mbugjpnfw3"]
+
+[ext_resource type="Script" uid="uid://5cow84q03m6a" path="res://addons/func_godot/src/fgd/func_godot_fgd_solid_class.gd" id="1_36xcm"]
+[ext_resource type="Resource" uid="uid://lvi78ieqmv11" path="res://entities/activator/classes/activatable.tres" id="1_wkiov"]
+[ext_resource type="Script" uid="uid://dukb7pwjgbo80" path="res://entities/interactable_props/door/door.gd" id="2_fn4qm"]
+
+[resource]
+script = ExtResource("1_36xcm")
+global_illumination_mode = 0
+use_in_baked_light = false
+shadow_casting_setting = 0
+collision_mask = 0
+script_class = ExtResource("2_fn4qm")
+classname = "func_door"
+description = "Level door, opens to enter level."
+base_classes = Array[Resource]([ExtResource("1_wkiov")])
+class_properties = Dictionary[String, Variant]({
+"activatable": false,
+"can_open": true,
+"height": 10.0,
+"keep_open": false,
+"key": "",
+"speed": 10.0,
+"starts_open": false,
+"wait": 3.0
+})
+class_property_descriptions = Dictionary[String, Variant]({
+"can_open": "Whether it can open or not",
+"dont_open_after_close": "So the player can't open after closing",
+"height": "Movement height",
+"key": "Needed key to open door",
+"speed": "Movement speed",
+"starts_open": "Whether it starts open or not",
+"wait": "Wait time to close"
+})
+auto_apply_to_matching_node_properties = true
+node_class = "StaticBody3D"
+metadata/_custom_type_script = "uid://5cow84q03m6a"

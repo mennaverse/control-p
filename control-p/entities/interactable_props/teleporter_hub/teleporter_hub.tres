@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://bk5ddrxlfayfl"]
+
+[ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_2y4gb"]
+[ext_resource type="PackedScene" uid="uid://cncpn066gk7my" path="res://entities/interactable_props/teleporter_hub/teleporter_hub.tscn" id="2_1xg0v"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="2_kgk1s"]
+
+[resource]
+script = ExtResource("2_kgk1s")
+target_map_editor = 1
+models_sub_folder = "models/interactibles"
+scene_file = ExtResource("2_1xg0v")
+classname = "teleporter_hub"
+description = "Teleporter to other level"
+class_properties = Dictionary[String, Variant]({
+"activatable": false,
+"active": true,
+"target_level": "level_hub",
+"target_name": "teleporter_level"
+})
+auto_apply_to_matching_node_properties = true
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{\"path\": \"models/interactibles/teleporter_hub.glb\", \"scale\": 16.0 }",
+"size": AABB(-8, -8, -8, 8, 8, 8)
+})
+metadata/_custom_type_script = "uid://ldfqjtq0br35"

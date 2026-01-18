@@ -2,20 +2,20 @@ class_name ShootingArm
 extends Node3D
 
 
-const GUN_LAYER = 1 << 19
+const GUN_LAYER: int = 1 << 19
 
 
 @export_category("References")
 @export var player: CharacterBody3D
 @export var gun: GunComponent
-@export var models: Dictionary[GameEnums.BulletTypes, Node3D] = {}
+@export var models: Dictionary[Bullet.Types, Node3D] = {}
 @export_category("Gun Bobbing")
 @export var bob_enabled: bool = true
 @export var bob_amplitude: Vector2 = Vector2(0.01, 0.02)
 @export var bob_speed: float = 6.0
 @export var bob_return_speed: float = 12.0
 
-var bob_time := 0.0
+var bob_time: float = 0.0
 var base_pos: Vector3
 var arm_hidden: bool = false
 var current_model: Node3D
@@ -28,10 +28,9 @@ func _ready() -> void:
 			if mesh is MeshInstance3D:
 				mesh.layers = GUN_LAYER
 	
-	change_arm(gun.current_ammo, false)
 	base_pos = position
-	anim.play(&"idle")
-	anim.animation_finished.connect(_on_animation_finished)
+	change_arm(&"idle", PlayerManager.current_arm, false)
+	gun.bullet_type_upgraded.connect(change_arm_from_upgraded)
 
 
 func _process(delta: float) -> void:
@@ -62,7 +61,19 @@ func _process(delta: float) -> void:
 		)
 
 
-func change_arm(bullet_type: GameEnums.BulletTypes, await_animations: bool = true) -> void:
+func change_arm_from_upgraded(bullet_type: Bullet.Types) -> void:
+	change_arm(&"picked_up", bullet_type)
+
+
+func change_arm_from_changed(bullet_type: Bullet.Types) -> void:
+	change_arm(&"idle", bullet_type)
+
+
+func change_arm(
+		enter_animation: StringName,
+		bullet_type: Bullet.Types,
+		await_animations: bool = true,
+) -> void:
 	if await_animations:
 		await hide_arm()
 	
@@ -71,10 +82,21 @@ func change_arm(bullet_type: GameEnums.BulletTypes, await_animations: bool = tru
 	
 	current_model = models[bullet_type]
 	current_model.show()
+	
+	if anim:
+		anim.stop()
 	anim = current_model.get_node_or_null("AnimationPlayer")
+	
+	if not anim.animation_finished.is_connected(_on_animation_finished):
+		anim.animation_finished.connect(_on_animation_finished)
 	
 	if await_animations:
 		show_arm()
+	
+	if anim and anim.has_animation(enter_animation):
+		anim.play(enter_animation)
+	elif anim and anim.has_animation(&"idle"):
+		anim.play(&"idle")
 
 
 func shoot() -> void:
@@ -93,9 +115,12 @@ func show_arm() -> void:
 	var tween: Tween = create_tween()
 	tween.tween_property(self, "position", base_pos, 0.2)
 	arm_hidden = false
-	anim.play(&"idle")
 
 
 func _on_animation_finished(anim_name: StringName) -> void:
-	if anim_name == "shoot":
+	if anim_name == &"shoot":
 		anim.play(&"idle")
+	elif anim_name == &"picked_up":
+		await hide_arm()
+		anim.play(&"idle")
+		show_arm()
