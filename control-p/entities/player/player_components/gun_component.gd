@@ -136,7 +136,6 @@ func shoot() -> void:
 func set_ammo(type: Bullet.Types, from_upgrade: bool = false) -> void:
 	current_ammo = type
 	current_ammo_index = bullet_types.find(type)
-	PlayerManager.current_arm = type
 	if from_upgrade:
 		bullet_type_upgraded.emit(current_ammo)
 	else:

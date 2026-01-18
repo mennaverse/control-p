@@ -20,28 +20,15 @@ signal upgraded_bullet(type: Bullet.Types)
 func _ready() -> void:
 	game_ui.max_health = health.max_health
 	
-	_set_start_upgrades()
-	
 	health.health_changed.connect(game_ui.set_health)
 	gun.bullet_type_changed.connect(game_ui.set_bullet_type)
-
-
-func _set_start_upgrades() -> void:
-	for up: int in PlayerManager.UpgradeNames.values():
-		if PlayerManager.upgrades[up]:
-			match up:
-				PlayerManager.UpgradeNames.BULLET_TYPE_FLAME:
-					_upgrade_bullet(Bullet.Types.FLAME)
-				PlayerManager.UpgradeNames.BULLET_TYPE_DENSE:
-					_upgrade_bullet(Bullet.Types.DENSE)
-				PlayerManager.UpgradeNames.BULLET_TYPE_ELECTRIC:
-					_upgrade_bullet(Bullet.Types.ELECTRIC)
-				PlayerManager.UpgradeNames.BODY_DOUBLE_JUMP:
-					_upgrade_body(UpgradeBody.BodyUpgrades.DOUBLE_JUMP)
-				PlayerManager.UpgradeNames.BODY_PARRY:
-					_upgrade_body(UpgradeBody.BodyUpgrades.PARRY)
-				PlayerManager.UpgradeNames.BODY_GRENADE_LAUNCHER:
-					_upgrade_body(UpgradeBody.BodyUpgrades.GRENADE_LAUNCHER)
+	
+	gun.bullet_type_changed.connect(_on_bullet_type_changed)
+	gun.bullet_type_upgraded.connect(_on_bullet_type_upgraded)
+	
+	# SET UPGRADES AND BULLET TYPE
+	_set_start_upgrades()
+	gun.set_ammo(PlayerManager.current_arm)
 
 
 func set_movement_enabled(enabled: bool = true) -> void:
@@ -82,38 +69,6 @@ func pickup_upgrade(upgrade: Node3D) -> void:
 		_play_upgrade_body_animation(upgrade.body_upgrade)
 
 
-func _upgrade_bullet(bullet_type: Bullet.Types) -> void:
-	gun.has_ammo_type[bullet_type] = true
-	upgraded_bullet.emit(bullet_type)
-
-
-func _play_upgrade_body_animation(body_upgrade: UpgradeBody.BodyUpgrades) -> void:
-	match body_upgrade:
-		UpgradeBody.BodyUpgrades.GRENADE_LAUNCHER: pass
-		UpgradeBody.BodyUpgrades.DOUBLE_JUMP: pass
-		UpgradeBody.BodyUpgrades.PARRY:
-			if parry.anim.has_animation(&"picked_up"):
-				gun.shooting_arm.hide_arm()
-				parry.parry_arm.show()
-				parry.anim.play(&"picked_up")
-				await parry.anim.animation_finished
-				gun.shooting_arm.show_arm()
-				parry.parry_arm.hide()
-
-
-func _upgrade_body(body_upgrade: UpgradeBody.BodyUpgrades) -> void:
-	if body_upgrade == UpgradeBody.BodyUpgrades.DOUBLE_JUMP:
-		player.has_double_jump = true
-	elif body_upgrade == UpgradeBody.BodyUpgrades.PARRY:
-		can_parry = true
-	elif body_upgrade == UpgradeBody.BodyUpgrades.GRENADE_LAUNCHER:
-		grenade_launcher.has_grenade_launcher = true
-
-
-func _set_upgraded(upgrade_name: PlayerManager.UpgradeNames) -> void:
-	PlayerManager.acquire_upgrade(upgrade_name)
-
-
 # AMMO
 
 func pickup_ammo(type: Bullet.Types, amount: int) -> bool:
@@ -150,3 +105,67 @@ func stop_taking_damage() -> void:
 
 func get_collectable(id: StringName) -> void:
 	CollectableManager.acquire(id)
+
+
+# PRIVATE METHODS
+
+# UPGRADES
+
+func _set_start_upgrades() -> void:
+	for up: int in PlayerManager.UpgradeNames.values():
+		if PlayerManager.upgrades[up]:
+			match up:
+				PlayerManager.UpgradeNames.BULLET_TYPE_FLAME:
+					_upgrade_bullet(Bullet.Types.FLAME)
+				PlayerManager.UpgradeNames.BULLET_TYPE_DENSE:
+					_upgrade_bullet(Bullet.Types.DENSE)
+				PlayerManager.UpgradeNames.BULLET_TYPE_ELECTRIC:
+					_upgrade_bullet(Bullet.Types.ELECTRIC)
+				PlayerManager.UpgradeNames.BODY_DOUBLE_JUMP:
+					_upgrade_body(UpgradeBody.BodyUpgrades.DOUBLE_JUMP)
+				PlayerManager.UpgradeNames.BODY_PARRY:
+					_upgrade_body(UpgradeBody.BodyUpgrades.PARRY)
+				PlayerManager.UpgradeNames.BODY_GRENADE_LAUNCHER:
+					_upgrade_body(UpgradeBody.BodyUpgrades.GRENADE_LAUNCHER)
+
+
+func _upgrade_bullet(bullet_type: Bullet.Types) -> void:
+	gun.has_ammo_type[bullet_type] = true
+	upgraded_bullet.emit(bullet_type)
+
+
+func _play_upgrade_body_animation(body_upgrade: UpgradeBody.BodyUpgrades) -> void:
+	match body_upgrade:
+		UpgradeBody.BodyUpgrades.GRENADE_LAUNCHER: pass
+		UpgradeBody.BodyUpgrades.DOUBLE_JUMP: pass
+		UpgradeBody.BodyUpgrades.PARRY:
+			if parry.anim.has_animation(&"picked_up"):
+				gun.shooting_arm.hide_arm()
+				parry.parry_arm.show()
+				parry.anim.play(&"picked_up")
+				await parry.anim.animation_finished
+				gun.shooting_arm.show_arm()
+				parry.parry_arm.hide()
+
+
+func _upgrade_body(body_upgrade: UpgradeBody.BodyUpgrades) -> void:
+	if body_upgrade == UpgradeBody.BodyUpgrades.DOUBLE_JUMP:
+		player.has_double_jump = true
+	elif body_upgrade == UpgradeBody.BodyUpgrades.PARRY:
+		can_parry = true
+	elif body_upgrade == UpgradeBody.BodyUpgrades.GRENADE_LAUNCHER:
+		grenade_launcher.has_grenade_launcher = true
+
+
+func _set_upgraded(upgrade_name: PlayerManager.UpgradeNames) -> void:
+	PlayerManager.acquire_upgrade(upgrade_name)
+
+
+# BULLET TYPE
+
+func _on_bullet_type_changed(bullet_type: Bullet.Types) -> void:
+	PlayerManager.current_arm = bullet_type
+
+
+func _on_bullet_type_upgraded(bullet_type: Bullet.Types) -> void:
+	PlayerManager.current_arm = bullet_type
