@@ -1,8 +1,26 @@
 [gd_resource type="ParticleProcessMaterial" format=3 uid="uid://dr5mkmhdpu2xc"]
 
+[sub_resource type="Curve" id="Curve_o0e81"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_yv8h3"]
+curve = SubResource("Curve_o0e81")
+
+[sub_resource type="Curve" id="Curve_ux85r"]
+_data = [Vector2(0.1339713, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.46067423), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_4ugun"]
+curve_y = SubResource("Curve_ux85r")
+
 [resource]
 lifetime_randomness = 0.6
 emission_shape_scale = Vector3(0.2, 0.135, 0.15)
 emission_shape = 3
 emission_box_extents = Vector3(1, 1, 1)
+directional_velocity_min = 1.0
+directional_velocity_max = 1.0
+directional_velocity_curve = SubResource("CurveXYZTexture_4ugun")
 gravity = Vector3(0, 0, 0)
+alpha_curve = SubResource("CurveTexture_yv8h3")

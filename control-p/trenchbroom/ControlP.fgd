@@ -164,6 +164,7 @@
 		1 : "Yes"
 	]
 	wait(float) : "Wait time to close" : "3.0"
+	angles(string) : "" : "0.0 0.0 0.0"
 ]
 
 @PointClass color(204 204 204) model({"path": "models/height_booster/height_booster.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = height_booster : "Height booster, a jump pad with another name." 
@@ -238,4 +239,8 @@
 	]
 	target_level(string) : "" : "level_hub"
 	target_name(string) : "" : "teleporter_level"
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/interactibles/collectable.glb", "scale": 16.0 }) = collectable : "Collectable with an ID, to identify which collectable you collected." 
+[
 ]

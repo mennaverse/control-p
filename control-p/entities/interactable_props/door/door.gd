@@ -1,3 +1,4 @@
+@tool
 extends StaticBody3D
 
 
@@ -8,6 +9,7 @@ extends StaticBody3D
 @export var starts_open: bool = false
 @export var wait: float = 3.0
 @export var push_player: bool = true
+@export var angle_to_push_player: float = 0.0
 @export var keep_open: bool = false
 @export var target_name: String = ""
 @export var activatable: bool = false
@@ -18,6 +20,10 @@ var _open_pos: Vector3
 var _is_open: bool = false
 var _moving: bool = false
 var _overlapping_players: Array[PhysicsBody3D] = []
+
+
+func _func_godot_apply_properties(entity_properties: Dictionary) -> void:
+	angle_to_push_player = entity_properties.get("angles", Vector3()).y
 
 
 func _ready() -> void:
@@ -110,7 +116,9 @@ func _move_to(target: Vector3) -> void:
 
 
 func _get_push_direction(player: Node3D) -> Vector3:
-	var door_forward: Vector3 = global_transform.basis.z.normalized()
+	var door_forward: Vector3 = -transform.basis.z \
+		.rotated(Vector3.UP, deg_to_rad(angle_to_push_player)) \
+		.normalized()
 	var to_player: Vector3 = (player.global_position - global_position).normalized()
 	
 	if door_forward.dot(to_player) >= 0:
@@ -121,7 +129,7 @@ func _get_push_direction(player: Node3D) -> Vector3:
 
 func _push_player_out(player: CharacterBody3D, delta: float) -> void:
 	var dir: Vector3 = _get_push_direction(player)
-	var push_speed := speed * 1.0
+	var push_speed: float = speed * 1.0
 	
 	player.global_position += dir * push_speed * delta
 

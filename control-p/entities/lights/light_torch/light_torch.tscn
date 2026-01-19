@@ -28,6 +28,6 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -1.515, 0.278)
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=703513347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19866383)
-amount = 3
+amount = 5
 process_material = ExtResource("3_gfn3w")
 draw_pass_1 = SubResource("QuadMesh_n4tqq")
