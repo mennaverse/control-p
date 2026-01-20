@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cwhvjk6pyowsj"]
+
+[ext_resource type="Script" uid="uid://bmjkg57n84ypc" path="res://entities/collectable_wrapper/collectable_wrapper.gd" id="1_0tvx6"]
+[ext_resource type="PackedScene" uid="uid://bgf1ubfq8fihc" path="res://models/collectables/collectable_base.gltf" id="2_c7hyh"]
+
+[node name="CollectableWrapper" type="BoneAttachment3D" unique_id=889230291 node_paths=PackedStringArray("base_model")]
+bone_name = "hand"
+use_external_skeleton = true
+external_skeleton = NodePath("")
+script = ExtResource("1_0tvx6")
+position_offset = Vector3(-0.1, 0, 0)
+base_model = NodePath("blockbench_export")
+
+[node name="blockbench_export" parent="." unique_id=2020548403 instance=ExtResource("2_c7hyh")]
+transform = Transform3D(-4.371139e-09, -0.1, 0, -4.371139e-09, 1.9106854e-16, 0.1, -0.1, 4.371139e-09, -4.371139e-09, 0, 0, 0)

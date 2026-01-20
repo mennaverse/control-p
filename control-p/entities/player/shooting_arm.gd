@@ -15,6 +15,7 @@ const GUN_LAYER: int = 1 << 19
 @export var bob_speed: float = 6.0
 @export var bob_return_speed: float = 12.0
 
+var skeleton: Skeleton3D
 var bob_time: float = 0.0
 var base_pos: Vector3
 var arm_hidden: bool = false
@@ -85,6 +86,8 @@ func change_arm(
 	
 	if anim:
 		anim.stop()
+	
+	skeleton = current_model.find_child("Skeleton3D")
 	anim = current_model.get_node_or_null("AnimationPlayer")
 	
 	if not anim.animation_finished.is_connected(_on_animation_finished):

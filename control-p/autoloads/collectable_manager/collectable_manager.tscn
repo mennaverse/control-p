@@ -3,9 +3,11 @@
 [ext_resource type="Script" uid="uid://ictvpcpagui6" path="res://autoloads/collectable_manager/collectable_manager.gd" id="1_nfp3u"]
 [ext_resource type="Script" uid="uid://bgtyictie4av6" path="res://resources/scripts/collectable.gd" id="2_0s2hb"]
 [ext_resource type="Resource" uid="uid://c5x6gjbr88ne5" path="res://resources/res/collectables/ammo_normal.tres" id="3_5ylxj"]
+[ext_resource type="Resource" uid="uid://bqn1eldqluukp" path="res://resources/res/collectables/printer/printer.tres" id="4_5ylxj"]
 
 [node name="CollectableManager" type="Node" unique_id=38605785]
 script = ExtResource("1_nfp3u")
 all_collectables = Dictionary[StringName, ExtResource("2_0s2hb")]({
-&"ammo_normal": ExtResource("3_5ylxj")
+&"ammo_normal": ExtResource("3_5ylxj"),
+&"printer": ExtResource("4_5ylxj")
 })

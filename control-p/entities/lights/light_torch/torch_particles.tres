@@ -7,12 +7,22 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_yv8h3"]
 curve = SubResource("Curve_o0e81")
 
+[sub_resource type="Curve" id="Curve_yv8h3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [sub_resource type="Curve" id="Curve_ux85r"]
 _data = [Vector2(0.1339713, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.46067423), 0.0, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="Curve" id="Curve_4ugun"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [sub_resource type="CurveXYZTexture" id="CurveXYZTexture_4ugun"]
+curve_x = SubResource("Curve_yv8h3")
 curve_y = SubResource("Curve_ux85r")
+curve_z = SubResource("Curve_4ugun")
 
 [resource]
 lifetime_randomness = 0.6

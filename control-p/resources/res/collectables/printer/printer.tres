@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Collectable" format=3 uid="uid://bqn1eldqluukp"]
+
+[ext_resource type="PackedScene" uid="uid://bp1v0d58xjyea" path="res://resources/res/collectables/printer/collectable_printer.tscn" id="1_4g5uk"]
+[ext_resource type="Script" uid="uid://bgtyictie4av6" path="res://resources/scripts/collectable.gd" id="2_itf61"]
+
+[resource]
+script = ExtResource("2_itf61")
+name = "Edson Printer"
+model_scene = ExtResource("1_4g5uk")
+metadata/_custom_type_script = "uid://bgtyictie4av6"

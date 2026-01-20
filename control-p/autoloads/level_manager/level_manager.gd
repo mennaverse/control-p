@@ -3,6 +3,7 @@ extends Node
 
 var discovered_secrets: int = 0
 var total_secrets: int = 0
+var total_enemies: int = 0
 
 
 func _ready() -> void:
@@ -28,6 +29,8 @@ func enter_level() -> void:
 		if secret is SecretTrigger:
 			total_secrets += 1
 			secret.discovered.connect(_on_secret_discovered)
+	
+	total_enemies = get_tree().get_node_count_in_group(&"enemies")
 
 
 func _on_secret_discovered() -> void:

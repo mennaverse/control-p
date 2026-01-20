@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="control-p"
-run/main_scene="uid://ird5j3i4kn66"
+run/main_scene="uid://b032efme7bnto"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -71,6 +71,7 @@ boat_path_nodes="Boat path nodes, to determinate path of boats"
 activatables="Activatables through activator"
 teleports="Teleports"
 not_explodable="Not explodables"
+enemies=""
 
 [gui]
 

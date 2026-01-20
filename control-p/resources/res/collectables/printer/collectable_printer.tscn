@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bp1v0d58xjyea"]
+
+[ext_resource type="PackedScene" uid="uid://4tfp37jdci3m" path="res://models/printer/printer.gltf" id="1_egsxy"]
+
+[node name="CollectablePrinter" type="Node3D" unique_id=818702519]
+
+[node name="blockbench_export" parent="." unique_id=2092164051 instance=ExtResource("1_egsxy")]
+transform = Transform3D(1.9106865e-16, -0.1, -4.371139e-09, -0.07071068, 3.090862e-09, -0.07071068, 0.07071068, 3.090862e-09, -0.07071068, 0, 0, 0)

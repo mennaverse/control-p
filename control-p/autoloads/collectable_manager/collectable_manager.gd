@@ -7,3 +7,10 @@ extends Node
 
 func acquire(id: StringName) -> void:
 	acquired.append(id)
+
+
+func get_collectable(id: StringName) -> Collectable:
+	if id in acquired:
+		return all_collectables[id]
+	
+	return null

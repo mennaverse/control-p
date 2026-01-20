@@ -9,6 +9,7 @@ signal upgraded_bullet(type: Bullet.Types)
 @export var can_parry: bool = false
 @export var target_name: String = "player"
 @export_category("References")
+@export var collectable_wrapper: PackedScene
 @export var game_ui: GameUI
 @export var health: HealthComponent
 @export var player: PlayerComponent
@@ -105,6 +106,19 @@ func stop_taking_damage() -> void:
 
 func get_collectable(id: StringName) -> void:
 	CollectableManager.acquire(id)
+	
+	var collectable: Collectable = CollectableManager.get_collectable(id)
+	var model: CollectableWrapper = collectable_wrapper.instantiate()
+	
+	model.collectable = collectable
+	gun.sub_viewport_camera.add_child(model)
+	
+	model.external_skeleton = gun.shooting_arm.skeleton.get_path()
+	model.bone_name = &"hand"
+	
+	var anim: AnimationPlayer = gun.shooting_arm.anim
+	anim.play(&"picked_collectable")
+	anim.animation_finished.connect(_on_animation_finished_picked_collectable.bind(model))
 
 
 # PRIVATE METHODS
@@ -169,3 +183,14 @@ func _on_bullet_type_changed(bullet_type: Bullet.Types) -> void:
 
 func _on_bullet_type_upgraded(bullet_type: Bullet.Types) -> void:
 	PlayerManager.current_arm = bullet_type
+
+
+# COLLECTABLES
+
+func _on_animation_finished_picked_collectable(
+		_anim_name: StringName,
+		model: CollectableWrapper,
+) -> void:
+	gun.shooting_arm.change_arm_from_changed(PlayerManager.current_arm)
+	model.queue_free()
+	gun.shooting_arm.anim.animation_finished.disconnect(_on_animation_finished_picked_collectable)
