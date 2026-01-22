@@ -16,7 +16,7 @@ func _generate_all_from_fs() -> void:
 	
 	for file in dir.get_files():
 		if file.ends_with(".tres"):
-			var res: Resource = load(PICKUP_GENERATOR.input_dir + "/" + file)
+			var res: Resource = load(dir.get_current_dir() + "/" + file)
 			if res is Pickup:
 				result.append(res)
 	

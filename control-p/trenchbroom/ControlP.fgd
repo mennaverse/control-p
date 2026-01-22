@@ -31,35 +31,48 @@
 @SolidClass color(204 204 204) base(Phong, VertexMergeDistance, CullInteriorFaces) = func_detail_illusionary : "Static geometry with no collision. Builds a Node3D with a MeshInstance3D. Does not occlude other VisualInstance3D nodes." []
 
 @SolidClass color(204 204 204) base(Phong, VertexMergeDistance, CullInteriorFaces) = func_illusionary : "Static geometry with no collision. Builds a Node3D with a MeshInstance3D and an Occluder3D to aid in render culling of other VisualInstance3D nodes." []
-@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = pickup_ammo
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/pickup_ammo_dense.glb", "scale": 16.0 }) = pickup_ammo_dense : "pickup_ammo_dense" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 	recover_secs(float) : "" : "5.0"
-	recoverable(choices) : "" : 1 = 
+	recoverable(choices) : "" : 0 = 
 	[
 		0 : "No"
 		1 : "Yes"
 	]
 ]
 
-@PointClass color(204 204 204) model({"path": "models/pickups/pickup_ammo_normal.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(pickup_ammo) = pickup_ammo_normal : "Normal ammo pickup" 
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/pickup_ammo_electric.glb", "scale": 16.0 }) = pickup_ammo_electric : "pickup_ammo_electric" 
 [
-	bullet_amount(integer) : "" : 25
+	angles(string) : "" : "0.0 0.0 0.0"
+	recover_secs(float) : "" : "5.0"
+	recoverable(choices) : "" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 ]
 
-@PointClass color(204 204 204) model({"path": "models/pickups/pickup_ammo_flame.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(pickup_ammo) = pickup_ammo_flame : "Flame ammo pickup" 
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/pickup_ammo_flame.glb", "scale": 16.0 }) = pickup_ammo_flame : "pickup_ammo_flame" 
 [
-	bullet_amount(integer) : "" : 10
+	angles(string) : "" : "0.0 0.0 0.0"
+	recover_secs(float) : "" : "5.0"
+	recoverable(choices) : "" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 ]
 
-@PointClass color(204 204 204) model({"path": "models/pickups/pickup_ammo_dense.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(pickup_ammo) = pickup_ammo_dense : "Dense ammo pickup" 
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/pickup_ammo_normal.glb", "scale": 16.0 }) = pickup_ammo_normal : "pickup_ammo_normal" 
 [
-	bullet_amount(integer) : "" : 8
-]
-
-@PointClass color(204 204 204) model({"path": "models/pickups/pickup_ammo_electric.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = pickup_ammo_electric : "Electric ammo pickup" 
-[
-	bullet_amount(integer) : "" : 5
+	angles(string) : "" : "0.0 0.0 0.0"
+	recover_secs(float) : "" : "5.0"
+	recoverable(choices) : "" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 ]
 @SolidClass color(204 204 204) = func_level_trigger : "Level Trigger" 
 [
@@ -121,7 +134,7 @@
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 	light_color(color255) : "" : "255 176 102"
-	light_energy(float) : "Light's energy" : "11.0"
+	light_energy(float) : "Light's energy" : "1.0"
 ]
 
 @PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(light) = light_spot : "Light, from a spot" 
@@ -145,6 +158,7 @@
 		0 : "No"
 		1 : "Yes"
 	]
+	angles(string) : "" : "0.0 0.0 0.0"
 	can_open(choices) : "Whether it can open or not" : 1 = 
 	[
 		0 : "No"
@@ -164,7 +178,6 @@
 		1 : "Yes"
 	]
 	wait(float) : "Wait time to close" : "3.0"
-	angles(string) : "" : "0.0 0.0 0.0"
 ]
 
 @PointClass color(204 204 204) model({"path": "models/height_booster/height_booster.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = height_booster : "Height booster, a jump pad with another name." 
@@ -241,6 +254,6 @@
 	target_name(string) : "" : "teleporter_level"
 ]
 
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/interactibles/collectable.glb", "scale": 16.0 }) = collectable : "Collectable with an ID, to identify which collectable you collected." 
+@PointClass color(204 204 204) model({"path": "models/interactibles/collectable.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = collectable : "Collectable with an ID, to identify which collectable you collected." 
 [
 ]

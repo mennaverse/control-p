@@ -6,6 +6,20 @@ extends Pickup
 @export var overheal: bool = false
 
 
+func _on_spawn(_node: PickupBase) -> void:
+	pass
+
+
+func _on_disable(node: PickupBase) -> void:
+	node.pulse.start()
+	node.collision.disabled = true
+
+
+func _on_recover(node: PickupBase) -> void:
+	node.pulse.stop()
+	node.collision.disabled = false
+
+
 func _can_pickup(player: Player) -> bool:
 	return player.health.current_health < player.health.max_health or overheal
 
