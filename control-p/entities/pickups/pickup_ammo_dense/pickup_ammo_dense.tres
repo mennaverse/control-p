@@ -1,26 +1,19 @@
-[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://cgqnagu6hef7v"]
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://c5uamtdkjpx4l"]
 
-[ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_27w7h"]
-[ext_resource type="Resource" uid="uid://c0qi7km3361fw" path="res://entities/pickups/pickup_ammo.tres" id="1_prdkm"]
-[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="2_wsf02"]
-[ext_resource type="PackedScene" uid="uid://b2b3twebr3gh3" path="res://entities/pickups/pickup_ammo_dense/pickup_ammo_dense.tscn" id="2_x2ol2"]
+[ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_abqod"]
+[ext_resource type="PackedScene" uid="uid://lwbvrlbaidj5" path="res://entities/pickups/pickup_ammo_dense/pickup_ammo_dense.tscn" id="2_prdkm"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="3_g527y"]
 
 [resource]
-script = ExtResource("2_wsf02")
+script = ExtResource("3_g527y")
 target_map_editor = 1
-models_sub_folder = "models/pickups"
+models_sub_folder = "models/"
 rotation_offset = Vector3(0, 180, 0)
-scene_file = ExtResource("2_x2ol2")
+scene_file = ExtResource("2_prdkm")
 classname = "pickup_ammo_dense"
-description = "Dense ammo pickup"
-base_classes = Array[Resource]([ExtResource("1_prdkm")])
 class_properties = Dictionary[String, Variant]({
-"bullet_amount": 8
+"angles": Vector3(0, 0, 0),
+"recover_secs": 5.0,
+"recoverable": false
 })
 auto_apply_to_matching_node_properties = true
-meta_properties = Dictionary[String, Variant]({
-"color": Color(0.8, 0.8, 0.8, 1),
-"model": "{\"path\": \"models/pickups/pickup_ammo_dense.glb\", \"scale\": 16.0 }",
-"size": AABB(-8, -8, -8, 8, 8, 8)
-})
-metadata/_custom_type_script = "uid://ldfqjtq0br35"

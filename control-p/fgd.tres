@@ -2,7 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://crgpdahjaj" path="res://addons/func_godot/fgd/func_godot_fgd.tres" id="1_t3dar"]
 [ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="2_q4u6f"]
-[ext_resource type="Resource" uid="uid://ch3b14cvxjar1" path="res://entities/pickups/pickups_fgd.tres" id="2_sai3d"]
+[ext_resource type="Resource" uid="uid://c0ux1h7pibx7p" path="res://entities/pickups/pickups_fgd.tres" id="2_sai3d"]
 [ext_resource type="Resource" uid="uid://dy7xib61v1wl3" path="res://entities/triggers/triggers_fgd.tres" id="3_ocncl"]
 [ext_resource type="Resource" uid="uid://doob43rsdcge0" path="res://entities/boat/boat_fgd.tres" id="4_u7uxy"]
 [ext_resource type="Resource" uid="uid://dp6dnr5c31ml4" path="res://entities/activator/activators_fgd.tres" id="5_sai3d"]

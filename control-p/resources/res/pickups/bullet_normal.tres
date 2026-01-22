@@ -2,12 +2,17 @@
 
 [ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="1_uicrh"]
 [ext_resource type="Script" uid="uid://d3hg4glu8k1lb" path="res://resources/scripts/pickups/ammo_pickup.gd" id="2_2vt71"]
-[ext_resource type="PackedScene" uid="uid://ceqqexvd4t2we" path="res://models/pickups/ammo_normal/ammo_normal.gltf" id="2_7pjeh"]
+[ext_resource type="PackedScene" uid="uid://ceqqexvd4t2we" path="res://models/pickups/ammo_normal/ammo_normal.gltf" id="2_k4w3y"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k4w3y"]
+size = Vector3(1, 1, 1.5)
 
 [resource]
 script = ExtResource("2_2vt71")
 bullet_type = ExtResource("1_uicrh")
-model = ExtResource("2_7pjeh")
+model_scene = ExtResource("2_k4w3y")
+out_file_name = "pickup_ammo_normal"
+shape = SubResource("BoxShape3D_k4w3y")
 recoverable = true
 recover_secs = 5.0
 metadata/_custom_type_script = "uid://d3hg4glu8k1lb"

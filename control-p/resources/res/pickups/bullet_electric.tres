@@ -2,13 +2,18 @@
 
 [ext_resource type="Resource" uid="uid://dehtwllu1vg5e" path="res://resources/res/bullet_types/electric.tres" id="1_hvhiw"]
 [ext_resource type="Script" uid="uid://d3hg4glu8k1lb" path="res://resources/scripts/pickups/ammo_pickup.gd" id="1_kslf2"]
-[ext_resource type="PackedScene" uid="uid://b4d47x6sgyxvm" path="res://models/pickups/ammo_electric/ammo_electric.gltf" id="2_3qgvq"]
+[ext_resource type="PackedScene" uid="uid://b4d47x6sgyxvm" path="res://models/pickups/ammo_electric/ammo_electric.gltf" id="2_v4jj2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v4jj2"]
+size = Vector3(1, 1, 1.5)
 
 [resource]
 script = ExtResource("1_kslf2")
 bullet_type = ExtResource("1_hvhiw")
 amount = 5
-model = ExtResource("2_3qgvq")
+model_scene = ExtResource("2_v4jj2")
+out_file_name = "pickup_ammo_electric"
+shape = SubResource("BoxShape3D_v4jj2")
 recoverable = true
 recover_secs = 5.0
 metadata/_custom_type_script = "uid://d3hg4glu8k1lb"

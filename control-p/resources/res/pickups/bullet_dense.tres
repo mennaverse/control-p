@@ -1,14 +1,19 @@
 [gd_resource type="Resource" script_class="AmmoPickup" format=3 uid="uid://b8pss3fjaubhl"]
 
 [ext_resource type="Resource" uid="uid://c64vkvlxjkfar" path="res://resources/res/bullet_types/dense.tres" id="1_1v31e"]
-[ext_resource type="PackedScene" uid="uid://ccn0knq486r3o" path="res://models/pickups/ammo_dense/ammo_dense.gltf" id="2_g3btb"]
 [ext_resource type="Script" uid="uid://d3hg4glu8k1lb" path="res://resources/scripts/pickups/ammo_pickup.gd" id="2_srqjg"]
+[ext_resource type="PackedScene" uid="uid://ccn0knq486r3o" path="res://models/pickups/ammo_dense/ammo_dense.gltf" id="2_xtbf4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xtbf4"]
+size = Vector3(1, 1, 1.5)
 
 [resource]
 script = ExtResource("2_srqjg")
 bullet_type = ExtResource("1_1v31e")
 amount = 8
-model = ExtResource("2_g3btb")
+model_scene = ExtResource("2_xtbf4")
+out_file_name = "pickup_ammo_dense"
+shape = SubResource("BoxShape3D_xtbf4")
 recoverable = true
 recover_secs = 5.0
 metadata/_custom_type_script = "uid://d3hg4glu8k1lb"

@@ -1,24 +1,19 @@
-[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://cwsnfksansqbx"]
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://dm03e2hxf548r"]
 
-[ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_rnw6b"]
-[ext_resource type="PackedScene" uid="uid://cyfeyko1c22c5" path="res://entities/pickups/pickup_ammo_electric/pickup_ammo_electric.tscn" id="2_gjlhx"]
-[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="3_isxyg"]
+[ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_isxyg"]
+[ext_resource type="PackedScene" uid="uid://h4csj7ggmmef" path="res://entities/pickups/pickup_ammo_electric/pickup_ammo_electric.tscn" id="2_p5h7h"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="3_rn6ty"]
 
 [resource]
-script = ExtResource("3_isxyg")
+script = ExtResource("3_rn6ty")
 target_map_editor = 1
-models_sub_folder = "models/pickups"
+models_sub_folder = "models/"
 rotation_offset = Vector3(0, 180, 0)
-scene_file = ExtResource("2_gjlhx")
+scene_file = ExtResource("2_p5h7h")
 classname = "pickup_ammo_electric"
-description = "Electric ammo pickup"
 class_properties = Dictionary[String, Variant]({
-"bullet_amount": 5
+"angles": Vector3(0, 0, 0),
+"recover_secs": 5.0,
+"recoverable": false
 })
 auto_apply_to_matching_node_properties = true
-meta_properties = Dictionary[String, Variant]({
-"color": Color(0.8, 0.8, 0.8, 1),
-"model": "{\"path\": \"models/pickups/pickup_ammo_electric.glb\", \"scale\": 16.0 }",
-"size": AABB(-8, -8, -8, 8, 8, 8)
-})
-metadata/_custom_type_script = "uid://ldfqjtq0br35"

@@ -1,26 +1,19 @@
-[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://b48oootx1fq1x"]
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://chmsui5umee01"]
 
-[ext_resource type="Resource" uid="uid://c0qi7km3361fw" path="res://entities/pickups/pickup_ammo.tres" id="1_8wqgr"]
-[ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_shwre"]
-[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="2_pwtrj"]
-[ext_resource type="PackedScene" uid="uid://dy1wfb5bhhfpw" path="res://entities/pickups/pickup_ammo_flame/pickup_ammo_flame.tscn" id="2_y1ggo"]
+[ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_fhsjg"]
+[ext_resource type="PackedScene" uid="uid://cbnf3rlb0ihti" path="res://entities/pickups/pickup_ammo_flame/pickup_ammo_flame.tscn" id="2_8wqgr"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="3_3d06e"]
 
 [resource]
-script = ExtResource("2_pwtrj")
+script = ExtResource("3_3d06e")
 target_map_editor = 1
-models_sub_folder = "models/pickups"
+models_sub_folder = "models/"
 rotation_offset = Vector3(0, 180, 0)
-scene_file = ExtResource("2_y1ggo")
+scene_file = ExtResource("2_8wqgr")
 classname = "pickup_ammo_flame"
-description = "Flame ammo pickup"
-base_classes = Array[Resource]([ExtResource("1_8wqgr")])
 class_properties = Dictionary[String, Variant]({
-"bullet_amount": 10
+"angles": Vector3(0, 0, 0),
+"recover_secs": 5.0,
+"recoverable": false
 })
 auto_apply_to_matching_node_properties = true
-meta_properties = Dictionary[String, Variant]({
-"color": Color(0.8, 0.8, 0.8, 1),
-"model": "{\"path\": \"models/pickups/pickup_ammo_flame.glb\", \"scale\": 16.0 }",
-"size": AABB(-8, -8, -8, 8, 8, 8)
-})
-metadata/_custom_type_script = "uid://ldfqjtq0br35"
