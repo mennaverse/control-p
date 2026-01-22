@@ -7,20 +7,19 @@ extends Pickup
 
 
 func _on_spawn(node: PickupBase) -> void:
-	var callable: Callable = _on_upgraded.bind(node)
-	if not PlayerManager.upgraded_bullet.is_connected(callable):
-		PlayerManager.upgraded_bullet.connect(callable)
-	_update_visibility(node)
+	_update_visibility_from_player(node)
 
 
 func _on_disable(node: PickupBase) -> void:
 	node.pulse.start()
 	node.collision.disabled = true
+	_update_visibility(node, false)
 
 
 func _on_recover(node: PickupBase) -> void:
 	node.pulse.stop()
 	node.collision.disabled = false
+	_update_visibility(node, true)
 
 
 func _can_pickup(_player: Player) -> bool:
@@ -40,19 +39,30 @@ func _apply(_player: Player) -> bool:
 	return true
 
 
-func _on_upgraded(type: BulletType, node: PickupBase) -> void:
-	if type != bullet_type:
+func _on_upgraded(node: PickupBase, upgrade: Upgrade) -> void:
+	if upgrade is not BulletUpgrade:
+		return
+	
+	if upgrade.bullet_type != bullet_type:
 		return
 	
 	_update_visibility(node)
 
 
-func _update_visibility(node: PickupBase) -> void:
+func _update_visibility_from_player(node: PickupBase) -> void:
 	var has: bool = BulletManager.has_bullet_type(bullet_type)
+	_update_visibility(node, has)
+
+
+func _update_visibility(node: PickupBase, enabled: bool = true) -> void:
+	node.collision.disabled = not enabled
 	
-	node.collision.disabled = not has
-	
-	if has:
+	if enabled:
 		node.pulse.stop()
-	else:
-		node.pulse.start()
+		return
+	
+	var has: bool = BulletManager.has_bullet_type(bullet_type)
+	if not has:
+		node.transparency.disable()
+		return
+	node.pulse.start()

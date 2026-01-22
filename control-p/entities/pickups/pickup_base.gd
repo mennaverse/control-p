@@ -5,6 +5,7 @@ extends Area3D
 @export var model: Node3D
 @export var pickup: Pickup
 @export var pulse: PulseComponent
+@export var transparency: TransparencyComponent
 @export var collision: CollisionShape3D
 @export var recover_timer: Timer
 
@@ -18,6 +19,8 @@ func _ready() -> void:
 	pickup._on_spawn(self)
 	body_entered.connect(_on_body_entered)
 	recover_timer.timeout.connect(_on_recover)
+	
+	PlayerManager.upgraded.connect(_on_upgraded)
 
 
 func _on_body_entered(body: Node3D) -> void:
@@ -42,3 +45,7 @@ func _on_body_entered(body: Node3D) -> void:
 func _on_recover() -> void:
 	recovering = false
 	pickup._on_recover(self)
+
+
+func _on_upgraded(upgrade: Upgrade) -> void:
+	pickup._on_upgraded(self, upgrade)

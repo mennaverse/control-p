@@ -3,17 +3,20 @@
 [ext_resource type="Script" uid="uid://bvsdhc3jv2vo1" path="res://entities/pickups/pickup_base.gd" id="1_tsosb"]
 [ext_resource type="Script" uid="uid://dkqufkseqycwt" path="res://shared_components/pulse_component.gd" id="2_r5c86"]
 [ext_resource type="Script" uid="uid://bu5otlvxlbmv5" path="res://shared_components/transparency_component.gd" id="3_wgsp7"]
-[ext_resource type="Script" uid="uid://clbo2p8xii8l0" path="res://shared_components/material_duplication_component.gd" id="4_bwmmm"]
-[ext_resource type="Script" uid="uid://w4s5fnfj4pfh" path="res://shared_components/target_model_component.gd" id="5_u5fjf"]
 
-[node name="PickupBase" type="Area3D" unique_id=26514608 node_paths=PackedStringArray("model", "pulse", "collision", "recover_timer")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_r5c86"]
+size = Vector3(1.5, 1.5, 1.5)
+
+[node name="PickupBase" type="Area3D" unique_id=26514608 node_paths=PackedStringArray("model", "pulse", "transparency", "collision", "recover_timer")]
 script = ExtResource("1_tsosb")
 model = NodePath("Model")
 pulse = NodePath("PulseComponent")
+transparency = NodePath("TransparencyComponent")
 collision = NodePath("CollisionShape3D")
 recover_timer = NodePath("RecoverTimer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1024134432]
+shape = SubResource("BoxShape3D_r5c86")
 
 [node name="Model" type="Node3D" parent="." unique_id=1387991794]
 
@@ -21,23 +24,12 @@ recover_timer = NodePath("RecoverTimer")
 wait_time = 5.0
 one_shot = true
 
-[node name="PulseComponent" type="Node" parent="." unique_id=1820882527 node_paths=PackedStringArray("transparency", "target_model")]
-script = ExtResource("2_r5c86")
-transparency = NodePath("../TransparencyComponent")
-target_model = NodePath("../TargetModelComponent")
-metadata/_custom_type_script = "uid://dkqufkseqycwt"
-
-[node name="TransparencyComponent" type="Node" parent="." unique_id=1876483587 node_paths=PackedStringArray("target_model")]
+[node name="TransparencyComponent" type="Node" parent="." unique_id=1876483587]
 script = ExtResource("3_wgsp7")
-target_model = NodePath("../TargetModelComponent")
+target_nodes = Array[NodePath]([NodePath("../Model")])
 metadata/_custom_type_script = "uid://bu5otlvxlbmv5"
 
-[node name="MaterialDuplicationComponent" type="Node" parent="." unique_id=1370561601 node_paths=PackedStringArray("target_model")]
-script = ExtResource("4_bwmmm")
-target_model = NodePath("../TargetModelComponent")
-metadata/_custom_type_script = "uid://clbo2p8xii8l0"
-
-[node name="TargetModelComponent" type="Node" parent="." unique_id=1238134534]
-script = ExtResource("5_u5fjf")
-target_nodes = Array[NodePath]([NodePath("../Model")])
-metadata/_custom_type_script = "uid://w4s5fnfj4pfh"
+[node name="PulseComponent" type="Node" parent="." unique_id=1820882527 node_paths=PackedStringArray("transparency")]
+script = ExtResource("2_r5c86")
+transparency = NodePath("../TransparencyComponent")
+metadata/_custom_type_script = "uid://dkqufkseqycwt"

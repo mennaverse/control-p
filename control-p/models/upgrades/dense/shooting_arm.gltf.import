@@ -41,7 +41,7 @@ _subresources={
 "materials": {
 "material_0": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://models/arm/shooting/dense/material_0.tres",
+"use_external/fallback_path": "res://models/upgrades/dense/material_0.tres",
 "use_external/path": "uid://b2yiam8b24r44"
 }
 },

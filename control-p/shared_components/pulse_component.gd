@@ -4,7 +4,6 @@ extends Node
 
 @export_category("References")
 @export var transparency: TransparencyComponent
-@export var target_model: TargetModelComponent
 
 @export_category("Pulse Settings")
 @export var enabled: bool = false
@@ -27,11 +26,11 @@ func _process(delta: float) -> void:
 	
 	_time = wrapf(_time + delta * pulse_speed, 0.0, TAU)
 	
-	var pulse: float = pow(abs(sin(_time)), 1.5)
+	var pulse: float = pow(absf(sin(_time)), 1.5)
 
 	var value: float = lerpf(min_value, max_value, pulse)
 	
-	for t in target_model.targets:
+	for t in transparency.targets:
 		_apply_pulse(t, value)
 
 
@@ -50,15 +49,14 @@ func _apply_pulse(target: Node3D, value: float) -> void:
 
 
 func start() -> void:
-	enabled = true
 	transparency.disable()
+	enabled = true
 
 
 func stop(reset: bool = true) -> void:
 	enabled = false
 	
 	if reset:
-		for t in target_model.targets:
-			transparency.enable()
-			t.transparency = 0.0
+		transparency.enable()
+		for t in transparency.targets:
 			t.scale = Vector3.ONE

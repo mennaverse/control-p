@@ -15,6 +15,10 @@ func _on_disable(node: PickupBase) -> void:
 	node.collision.disabled = true
 
 
+func _on_upgraded(_node: PickupBase, _upgrade: Upgrade) -> void:
+	pass
+
+
 func _on_recover(node: PickupBase) -> void:
 	node.pulse.stop()
 	node.collision.disabled = false

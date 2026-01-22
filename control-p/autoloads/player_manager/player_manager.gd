@@ -1,8 +1,7 @@
 extends Node
 
 
-@warning_ignore("unused_signal")
-signal upgraded_bullet(bullet_type: BulletType)
+signal upgraded(upgrade: Upgrade)
 
 
 @export var upgrades: Dictionary[Upgrade, bool] = {}
@@ -22,6 +21,7 @@ func unlock_upgrade(upgrade: Upgrade) -> void:
 		return
 	
 	upgrades[upgrade] = true
+	upgraded.emit(upgrade)
 
 
 func lock_upgrade(upgrade: Upgrade) -> void:

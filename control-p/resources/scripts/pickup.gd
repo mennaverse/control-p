@@ -28,6 +28,10 @@ func _on_disable(_node: PickupBase) -> void
 
 
 @abstract
+func _on_upgraded(_node: PickupBase, upgrade: Upgrade) -> void
+
+
+@abstract
 func _on_recover(_node: PickupBase) -> void
 
 

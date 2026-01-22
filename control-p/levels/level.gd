@@ -19,11 +19,6 @@ func build_and_set_configs() -> void:
 
 
 func set_configs() -> void:
-	for mesh in find_children("*", "MeshInstance3D"):
-		if mesh is MeshInstance3D:
-			#mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			mesh.gi_mode = GeometryInstance3D.GI_MODE_STATIC
-	
 	for child in find_children("*boat_controller*", "StaticBody3D"):
 		for mesh in child.find_children("*", "MeshInstance3D"):
 			if mesh is MeshInstance3D:

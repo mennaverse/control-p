@@ -8,8 +8,8 @@ extends Upgrade
 func _apply(_player: Player) -> void:
 	var idx: int = BulletManager.types.find_custom(func(bt: BulletType) -> bool:
 		return bt == bullet_type)
+	
 	BulletManager.types[idx].available = true
-	PlayerManager.upgraded_bullet.emit(BulletManager.types[idx])
 
 
 func _remove(_player: Player) -> void:

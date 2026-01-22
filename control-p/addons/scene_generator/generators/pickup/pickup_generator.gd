@@ -35,8 +35,8 @@ func _generate_all(pickups: Array[Pickup]) -> void:
 	fgd_file.target_map_editor = FuncGodotFGDFile.FuncGodotTargetMapEditors.TRENCHBROOM
 	fgd_file.entity_definitions = fgd_classes
 	
-	var save_path := "res://entities/pickups/pickups_fgd.tres"
-	var err := ResourceSaver.save(fgd_file, save_path)
+	var save_path: String = "res://entities/pickups/pickups_fgd.tres"
+	var err: Error = ResourceSaver.save(fgd_file, save_path)
 	
 	if err != OK:
 		push_error("Failed to save FGDFile")
@@ -81,6 +81,10 @@ func _generate(pickup: Pickup) -> String:
 	
 	print("Generated scene successfully: %s" % save_path)
 	
+	EditorInterface.set_main_screen_editor("3D")
+	EditorInterface.open_scene_from_path(save_path)
+	EditorInterface.close_scene()
+	
 	return fgd_path
 
 
@@ -109,4 +113,5 @@ static func _generate_fgd(
 		push_error("Failed to save FGD: %s" % save_path)
 	
 	print("Generated FGD successfully: %s" % save_path)
+	
 	return save_path
