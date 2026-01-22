@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BulletUpgrade" format=3 uid="uid://cr36836sl0jtj"]
+
+[ext_resource type="Resource" uid="uid://dehtwllu1vg5e" path="res://resources/res/bullet_types/electric.tres" id="1_8oa2j"]
+[ext_resource type="Script" uid="uid://b82in86010tht" path="res://resources/scripts/upgrades/bullet_upgrade.gd" id="1_v8lgm"]
+
+[resource]
+script = ExtResource("1_v8lgm")
+bullet_type = ExtResource("1_8oa2j")
+name = &"bullet_electric"
+description = "Electric bullet, shock things!"
+metadata/_custom_type_script = "uid://b82in86010tht"

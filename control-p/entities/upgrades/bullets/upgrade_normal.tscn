@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d001sph31vhxg"]
+
+[ext_resource type="Script" uid="uid://c8nlemyyq0y21" path="res://entities/upgrades/upgrade.gd" id="1_lluhu"]
+[ext_resource type="Resource" uid="uid://b78v13tn66e1q" path="res://resources/res/upgrades/bullet_normal_upgrade.tres" id="2_lluhu"]
+[ext_resource type="PackedScene" uid="uid://b7as68yjt72na" path="res://models/upgrades/normal/shooting_arm.gltf" id="3_lluhu"]
+[ext_resource type="Script" uid="uid://cgkxrb4pfse0x" path="res://shared_components/rotation_component.gd" id="4_kdeqj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kv1xi"]
+size = Vector3(1.5, 2.5, 1.5)
+
+[node name="UpgradeNormal" type="Area3D" unique_id=896917846]
+script = ExtResource("1_lluhu")
+upgrade = ExtResource("2_lluhu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=355709868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3240247, 0)
+shape = SubResource("BoxShape3D_kv1xi")
+
+[node name="blockbench_export" parent="." unique_id=1403761397 instance=ExtResource("3_lluhu")]
+transform = Transform3D(2.5, 0, 0, 0, -2.5, -2.1855695e-07, 0, 2.1855695e-07, -2.5, 0, 1.654, 0)
+
+[node name="RotationComponent" type="Node" parent="." unique_id=1866127]
+script = ExtResource("4_kdeqj")
+metadata/_custom_type_script = "uid://cgkxrb4pfse0x"

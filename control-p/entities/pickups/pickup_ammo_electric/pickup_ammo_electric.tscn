@@ -2,18 +2,19 @@
 
 [ext_resource type="Script" uid="uid://byj8iorjtaaj" path="res://entities/pickups/pickup_ammo.gd" id="1_kycty"]
 [ext_resource type="PackedScene" uid="uid://b4d47x6sgyxvm" path="res://models/pickups/ammo_electric/ammo_electric.gltf" id="2_rhys2"]
+[ext_resource type="Resource" uid="uid://dehtwllu1vg5e" path="res://resources/res/bullet_types/electric.tres" id="2_v1hn0"]
 [ext_resource type="Script" uid="uid://dkqufkseqycwt" path="res://shared_components/pulse_component.gd" id="3_2dc4g"]
-[ext_resource type="Script" uid="uid://bu5otlvxlbmv5" path="res://shared_components/disabled_component.gd" id="4_h2yg1"]
+[ext_resource type="Script" uid="uid://bu5otlvxlbmv5" path="res://shared_components/transparency_component.gd" id="4_h2yg1"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_n0r5i"]
 size = Vector3(0.970459, 1.0488281, 1.4775391)
 
 [node name="PickupAmmoElectric" type="Area3D" unique_id=971417580 node_paths=PackedStringArray("pulse", "recover_timer", "collision")]
 script = ExtResource("1_kycty")
+bullet_type = ExtResource("2_v1hn0")
 pulse = NodePath("PulseComponent")
 recover_timer = NodePath("RecoverTimer")
 collision = NodePath("CollisionShape3D")
-bullet_type = 3
 bullet_amount = 5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=618875107]
@@ -28,11 +29,8 @@ one_shot = true
 
 [node name="PulseComponent" type="Node" parent="." unique_id=635616270]
 script = ExtResource("3_2dc4g")
-target_nodes = Array[NodePath]([NodePath("../blockbench_export")])
 metadata/_custom_type_script = "uid://dkqufkseqycwt"
 
-[node name="DisabledComponent" type="Node" parent="." unique_id=1089488681 node_paths=PackedStringArray("pulse")]
+[node name="DisabledComponent" type="Node" parent="." unique_id=1089488681]
 script = ExtResource("4_h2yg1")
-pulse = NodePath("../PulseComponent")
-object_disabled = true
 metadata/_custom_type_script = "uid://bu5otlvxlbmv5"

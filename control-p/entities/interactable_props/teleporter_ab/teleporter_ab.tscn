@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bfgu0627h88wm" path="res://entities/interactable_props/teleporter_ab/teleporter_ab.gd" id="1_owmfv"]
 [ext_resource type="PackedScene" uid="uid://6dadtb4snxdf" path="res://models/teleporter_ab/green/teleporter_ab_green.gltf" id="2_owmfv"]
 [ext_resource type="PackedScene" uid="uid://crmby8timm2u" path="res://models/teleporter_ab/red/teleporter_ab_red.gltf" id="3_vvakf"]
-[ext_resource type="Script" uid="uid://bu5otlvxlbmv5" path="res://shared_components/disabled_component.gd" id="5_vr8b0"]
+[ext_resource type="Script" uid="uid://bu5otlvxlbmv5" path="res://shared_components/transparency_component.gd" id="5_vr8b0"]
 [ext_resource type="Script" uid="uid://dkqufkseqycwt" path="res://shared_components/pulse_component.gd" id="6_p775f"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vr8b0"]

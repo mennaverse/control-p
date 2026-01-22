@@ -3855,12 +3855,15 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -87,
 
 [node name="entity_52_pickup_ammo_dense" parent="FuncGodotMap" unique_id=1372647563 instance=ExtResource("15_oflo0")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -95, -9.5, -9)
+bullet_type = null
 
 [node name="entity_53_pickup_ammo_electric" parent="FuncGodotMap" unique_id=1524286563 instance=ExtResource("16_gr0sw")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -94.5, -9.5, -3)
+bullet_type = null
 
 [node name="entity_54_pickup_ammo_flame" parent="FuncGodotMap" unique_id=311130697 instance=ExtResource("17_lllip")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -94.5, -9.5, 3.5)
+bullet_type = null
 
 [node name="entity_55_func_geo" type="StaticBody3D" parent="FuncGodotMap" unique_id=381658322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -260.5, -65.5, 8)
@@ -3938,9 +3941,11 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -224
 
 [node name="entity_63_pickup_ammo_flame" parent="FuncGodotMap" unique_id=603271155 instance=ExtResource("17_lllip")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -220.5, -97.5, -90.5)
+bullet_type = null
 
 [node name="entity_64_pickup_ammo_flame" parent="FuncGodotMap" unique_id=1287786388 instance=ExtResource("17_lllip")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -224.5, -97.5, -90.5)
+bullet_type = null
 
 [node name="entity_65_wooden_door" parent="FuncGodotMap" unique_id=830640395 instance=ExtResource("21_fjtwi")]
 transform = Transform3D(0.258819, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.258819, -204.5, -132, 40.3125)
@@ -4102,9 +4107,11 @@ shape = SubResource("ConcavePolygonShape3D_jx8p2")
 
 [node name="entity_81_pickup_ammo_flame" parent="FuncGodotMap" unique_id=1600751217 instance=ExtResource("17_lllip")]
 transform = Transform3D(-0.9659258, 0, -0.25881907, 0, 1, 0, 0.25881907, 0, -0.9659258, -204.75, -131.5, 34)
+bullet_type = null
 
 [node name="entity_82_pickup_ammo_flame" parent="FuncGodotMap" unique_id=690330278 instance=ExtResource("17_lllip")]
 transform = Transform3D(-0.9848077, 0, -0.17364822, 0, 1, 0, 0.17364822, 0, -0.9848077, -201.5, -131.5, 45.875)
+bullet_type = null
 
 [node name="entity_83_light_torch" parent="FuncGodotMap" unique_id=1169578996 instance=ExtResource("22_m8win")]
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -218.5, -125.5, 56.5)
@@ -5433,6 +5440,7 @@ launch_speed = 35.0
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -430.5, -92.5, 13.5)
 targets = "boat_01"
 params = "0"
+one_shot = null
 
 [node name="entity_248_light_spot" parent="FuncGodotMap" unique_id=1675778953 instance=ExtResource("11_rqroc")]
 transform = Transform3D(1.1924881e-08, 0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 1, -8.432163e-09, 8.432163e-09, -295.5, -6.5, 67.5)
@@ -5444,12 +5452,15 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -135
 
 [node name="entity_250_pickup_ammo_dense" parent="FuncGodotMap" unique_id=297204766 instance=ExtResource("15_oflo0")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -77.5, -4.5, 79.5)
+bullet_type = null
 
 [node name="entity_251_pickup_ammo_electric" parent="FuncGodotMap" unique_id=468381940 instance=ExtResource("16_gr0sw")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -77.5, -4.5, 84.5)
+bullet_type = null
 
 [node name="entity_252_pickup_ammo_flame" parent="FuncGodotMap" unique_id=369806851 instance=ExtResource("17_lllip")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -82.5, -4.5, 84.5)
+bullet_type = null
 
 [node name="entity_253_light_spot" parent="FuncGodotMap" unique_id=11713482 instance=ExtResource("11_rqroc")]
 transform = Transform3D(-0.7071068, 0.49999994, -0.49999994, 0, 0.70710677, 0.70710677, 0.7071067, 0.5, -0.5, -146.5, 9.5, -21.5)
@@ -5500,10 +5511,10 @@ light_energy = 512.0
 [node name="UpgradeFlame" parent="." unique_id=896917846 instance=ExtResource("26_w5mvh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.776108, -3.2213287, 3.8714066)
 
-[node name="UpgradeElectric" parent="." unique_id=229922045 instance=ExtResource("37_s8g47")]
+[node name="UpgradeElectric" parent="." unique_id=1014135746 instance=ExtResource("37_s8g47")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.938522, -3.1652167, 1.5422223)
 
-[node name="UpgradeDense" parent="." unique_id=1692955076 instance=ExtResource("38_omg6f")]
+[node name="UpgradeDense" parent="." unique_id=1132748449 instance=ExtResource("38_omg6f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.90984, -3.2322822, -1.685822)
 
 [node name="UpgradeSuspension" parent="." unique_id=315077418 instance=ExtResource("39_omg6f")]

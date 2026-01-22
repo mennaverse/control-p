@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BulletType" format=3 uid="uid://dehtwllu1vg5e"]
+
+[ext_resource type="PackedScene" uid="uid://d0wupea3vdrmw" path="res://models/bullets/electric/bullet_electric.gltf" id="1_8hjyg"]
+[ext_resource type="Script" uid="uid://dj3qdqsftcxuc" path="res://resources/scripts/bullet_type.gd" id="1_bg6fc"]
+[ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="2_l3ttl"]
+[ext_resource type="PackedScene" uid="uid://cbay76oinpgqu" path="res://models/upgrades/electric/shooting_arm.gltf" id="3_l3ttl"]
+
+[resource]
+script = ExtResource("1_bg6fc")
+type = &"electric"
+max_ammo_amount = 25
+default_ammo_amount = 25
+shooting_arm_model = ExtResource("3_l3ttl")
+bullet_model = ExtResource("1_8hjyg")
+metadata/_custom_type_script = "uid://dj3qdqsftcxuc"

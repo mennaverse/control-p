@@ -5,6 +5,10 @@ extends Area3D
 
 
 func _ready() -> void:
+	for mesh in find_children("*", "MeshInstance3D"):
+		if mesh is MeshInstance3D:
+			mesh.transparency = 0.85
+	
 	body_entered.connect(_on_body_entered)
 
 

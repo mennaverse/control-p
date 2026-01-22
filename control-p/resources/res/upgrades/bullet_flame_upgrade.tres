@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BulletUpgrade" format=3 uid="uid://c1c338kynof2n"]
+
+[ext_resource type="Script" uid="uid://b82in86010tht" path="res://resources/scripts/upgrades/bullet_upgrade.gd" id="1_ctkld"]
+[ext_resource type="Resource" uid="uid://cwnsvggi4ug0d" path="res://resources/res/bullet_types/flame.tres" id="1_n1lap"]
+
+[resource]
+script = ExtResource("1_ctkld")
+bullet_type = ExtResource("1_n1lap")
+name = &"bullet_flame"
+description = "Flame bullet, puts wooden things on fire!"
+metadata/_custom_type_script = "uid://b82in86010tht"

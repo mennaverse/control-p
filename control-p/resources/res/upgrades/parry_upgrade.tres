@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ParryUpgrade" format=3 uid="uid://hxe5wwk0ewhi"]
+
+[ext_resource type="Script" uid="uid://c55olixeh47xq" path="res://resources/scripts/upgrades/parry_upgrade.gd" id="1_v1jvy"]
+
+[resource]
+script = ExtResource("1_v1jvy")
+name = &"parry"
+description = "Parry, parry enemy shots"
+metadata/_custom_type_script = "uid://c55olixeh47xq"

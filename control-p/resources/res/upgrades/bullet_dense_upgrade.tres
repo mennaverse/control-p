@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BulletUpgrade" format=3 uid="uid://hagqctumlqvr"]
+
+[ext_resource type="Resource" uid="uid://c64vkvlxjkfar" path="res://resources/res/bullet_types/dense.tres" id="1_1g7go"]
+[ext_resource type="Script" uid="uid://b82in86010tht" path="res://resources/scripts/upgrades/bullet_upgrade.gd" id="1_g06n4"]
+
+[resource]
+script = ExtResource("1_g06n4")
+bullet_type = ExtResource("1_1g7go")
+name = &"bullet_dense"
+description = "Dense bullet, ignore enemy defenses!"
+metadata/_custom_type_script = "uid://b82in86010tht"

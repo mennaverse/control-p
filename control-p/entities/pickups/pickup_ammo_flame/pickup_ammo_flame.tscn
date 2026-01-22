@@ -2,18 +2,21 @@
 
 [ext_resource type="Script" uid="uid://byj8iorjtaaj" path="res://entities/pickups/pickup_ammo.gd" id="1_0uuol"]
 [ext_resource type="PackedScene" uid="uid://draxvusvl5sbu" path="res://models/pickups/ammo_flame/ammo_flame.gltf" id="2_56edp"]
+[ext_resource type="Resource" uid="uid://cwnsvggi4ug0d" path="res://resources/res/bullet_types/flame.tres" id="2_t8pea"]
 [ext_resource type="Script" uid="uid://dkqufkseqycwt" path="res://shared_components/pulse_component.gd" id="3_g30dx"]
-[ext_resource type="Script" uid="uid://bu5otlvxlbmv5" path="res://shared_components/disabled_component.gd" id="4_pi7q5"]
+[ext_resource type="Script" uid="uid://bu5otlvxlbmv5" path="res://shared_components/transparency_component.gd" id="4_pi7q5"]
+[ext_resource type="Script" uid="uid://clbo2p8xii8l0" path="res://shared_components/material_duplication_component.gd" id="6_p4usj"]
+[ext_resource type="Script" uid="uid://w4s5fnfj4pfh" path="res://shared_components/target_model_component.gd" id="7_nxtw6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_n0r5i"]
 size = Vector3(0.970459, 1.0488281, 1.4775391)
 
 [node name="PickupAmmoFlame" type="Area3D" unique_id=971417580 node_paths=PackedStringArray("pulse", "recover_timer", "collision")]
 script = ExtResource("1_0uuol")
+bullet_type = ExtResource("2_t8pea")
 pulse = NodePath("PulseComponent")
 recover_timer = NodePath("RecoverTimer")
 collision = NodePath("CollisionShape3D")
-bullet_type = 1
 bullet_amount = 10
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=618875107]
@@ -26,13 +29,23 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -0.49, 0)
 wait_time = 5.0
 one_shot = true
 
-[node name="PulseComponent" type="Node" parent="." unique_id=1859724492]
+[node name="PulseComponent" type="Node" parent="." unique_id=1859724492 node_paths=PackedStringArray("transparency", "target_model")]
 script = ExtResource("3_g30dx")
-target_nodes = Array[NodePath]([NodePath("../blockbench_export")])
+transparency = NodePath("../TransparencyComponent")
+target_model = NodePath("../TargetModelComponent")
 metadata/_custom_type_script = "uid://dkqufkseqycwt"
 
-[node name="DisabledComponent" type="Node" parent="." unique_id=800901783 node_paths=PackedStringArray("pulse")]
+[node name="TransparencyComponent" type="Node" parent="." unique_id=1047598692 node_paths=PackedStringArray("target_model")]
 script = ExtResource("4_pi7q5")
-pulse = NodePath("../PulseComponent")
-object_disabled = true
+target_model = NodePath("../TargetModelComponent")
 metadata/_custom_type_script = "uid://bu5otlvxlbmv5"
+
+[node name="MaterialDuplicationComponent" type="Node" parent="." unique_id=1552319536 node_paths=PackedStringArray("target_model")]
+script = ExtResource("6_p4usj")
+target_model = NodePath("../TargetModelComponent")
+metadata/_custom_type_script = "uid://clbo2p8xii8l0"
+
+[node name="TargetModelComponent" type="Node" parent="." unique_id=392052790]
+script = ExtResource("7_nxtw6")
+target_nodes = Array[NodePath]([NodePath("../blockbench_export")])
+metadata/_custom_type_script = "uid://w4s5fnfj4pfh"

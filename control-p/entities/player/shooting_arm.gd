@@ -8,13 +8,14 @@ const GUN_LAYER: int = 1 << 19
 @export_category("References")
 @export var player: CharacterBody3D
 @export var gun: GunComponent
-@export var models: Dictionary[Bullet.Types, Node3D] = {}
+@export var model_node: Node3D
 @export_category("Gun Bobbing")
 @export var bob_enabled: bool = true
 @export var bob_amplitude: Vector2 = Vector2(0.01, 0.02)
 @export var bob_speed: float = 6.0
 @export var bob_return_speed: float = 12.0
 
+var models: Dictionary[BulletType, Node3D] = {}
 var skeleton: Skeleton3D
 var bob_time: float = 0.0
 var base_pos: Vector3
@@ -24,18 +25,23 @@ var anim: AnimationPlayer
 
 
 func _ready() -> void:
+	for bt: BulletType in BulletManager.types:
+		var model: Node3D = bt.shooting_arm_model.instantiate()
+		model_node.add_child(model)
+		models.set(bt, model)
+	
 	for model: Node3D in models.values():
 		for mesh in model.find_children("*", "MeshInstance3D"):
 			if mesh is MeshInstance3D:
 				mesh.layers = GUN_LAYER
 	
 	base_pos = position
-	change_arm(&"idle", PlayerManager.current_arm, false)
+	change_arm(PlayerManager.current_arm)
 	gun.bullet_type_upgraded.connect(change_arm_from_upgraded)
 
 
 func _process(delta: float) -> void:
-	if arm_hidden:
+	if arm_hidden or not PlayerManager.can_move:
 		return
 	
 	var is_moving: bool = (
@@ -62,22 +68,27 @@ func _process(delta: float) -> void:
 		)
 
 
-func change_arm_from_upgraded(bullet_type: Bullet.Types) -> void:
-	change_arm(&"picked_up", bullet_type)
+func change_arm_from_upgraded(bullet_type: BulletType) -> void:
+	await hide_arm()
+	change_arm(bullet_type)
+	show_arm()
+	
+	if anim and anim.has_animation(&"picked_up"):
+		anim.play(&"picked_up")
 
 
-func change_arm_from_changed(bullet_type: Bullet.Types) -> void:
-	change_arm(&"idle", bullet_type)
+func change_arm_from_changed(bullet_type: BulletType) -> void:
+	await hide_arm()
+	change_arm(bullet_type)
+	show_arm()
+	
+	if anim and anim.has_animation(&"idle"):
+		anim.play(&"idle")
 
 
 func change_arm(
-		enter_animation: StringName,
-		bullet_type: Bullet.Types,
-		await_animations: bool = true,
+		bullet_type: BulletType,
 ) -> void:
-	if await_animations:
-		await hide_arm()
-	
 	for model: Node3D in models.values():
 		model.hide()
 	
@@ -86,20 +97,13 @@ func change_arm(
 	
 	if anim:
 		anim.stop()
+		anim.animation_finished.disconnect(_on_animation_finished)
 	
 	skeleton = current_model.find_child("Skeleton3D")
 	anim = current_model.get_node_or_null("AnimationPlayer")
 	
 	if not anim.animation_finished.is_connected(_on_animation_finished):
 		anim.animation_finished.connect(_on_animation_finished)
-	
-	if await_animations:
-		show_arm()
-	
-	if anim and anim.has_animation(enter_animation):
-		anim.play(enter_animation)
-	elif anim and anim.has_animation(&"idle"):
-		anim.play(&"idle")
 
 
 func shoot() -> void:

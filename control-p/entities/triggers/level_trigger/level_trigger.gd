@@ -10,6 +10,5 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):
-		if body is Player:
-			body.set_movement_enabled(false)
+		PlayerManager.can_move = false
 		LevelManager.change_level(level_name_to_load)

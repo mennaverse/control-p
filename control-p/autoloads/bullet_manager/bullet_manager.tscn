@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b542s4hw56m3v"]
+
+[ext_resource type="Script" uid="uid://dp2nont7swkg3" path="res://autoloads/bullet_manager/bullet_manager.gd" id="1_0e818"]
+[ext_resource type="PackedScene" uid="uid://bu1byuyakgcqj" path="res://entities/bullet/bullet.tscn" id="2_cpqf4"]
+[ext_resource type="Script" uid="uid://dj3qdqsftcxuc" path="res://resources/scripts/bullet_type.gd" id="2_kwxpu"]
+[ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="3_cpqf4"]
+[ext_resource type="Resource" uid="uid://cwnsvggi4ug0d" path="res://resources/res/bullet_types/flame.tres" id="4_gv2lb"]
+[ext_resource type="Resource" uid="uid://c64vkvlxjkfar" path="res://resources/res/bullet_types/dense.tres" id="5_uj5w6"]
+[ext_resource type="Resource" uid="uid://dehtwllu1vg5e" path="res://resources/res/bullet_types/electric.tres" id="6_ckiho"]
+
+[node name="BulletManager" type="Node" unique_id=847878932]
+script = ExtResource("1_0e818")
+bullet_scene = ExtResource("2_cpqf4")
+types = Array[ExtResource("2_kwxpu")]([ExtResource("3_cpqf4"), ExtResource("4_gv2lb"), ExtResource("5_uj5w6"), ExtResource("6_ckiho")])
+infinite_ammo_general = null

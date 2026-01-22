@@ -2,7 +2,7 @@ class_name GrenadeLauncherComponent
 extends Node
 
 
-@export var has_grenade_launcher: bool = false
+@export var required_upgrade: Upgrade
 @export var launch_force: float = 32.0
 @export var launcher_model: Node3D
 @export var muzzle: Marker3D
@@ -28,7 +28,7 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not has_grenade_launcher:
+	if not PlayerManager.has_upgrade(required_upgrade):
 		return
 	
 	if event.is_action_pressed("grenade"):

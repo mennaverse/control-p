@@ -12,5 +12,5 @@ func _ready() -> void:
 	activator.parse(targets, params, one_shot)
 
 
-func use(player: PlayerComponent = null) -> void:
+func use(player: Player = null) -> void:
 	activator.use(player)

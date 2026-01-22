@@ -4,8 +4,7 @@ extends StaticBody3D
 signal broken
 
 
-const DESTROYER_BULLET_TYPE: Bullet.Types = Bullet.Types.FLAME
-
+@export var destroyer_bullet_types: Array[BulletType]
 @export var collision: CollisionShape3D
 @export var can_break: bool = true
 @export var hits_to_break: int = 2
@@ -24,7 +23,7 @@ func _ready() -> void:
 
 
 func shot(bullet: Bullet) -> void:
-	if bullet.current_type != DESTROYER_BULLET_TYPE:
+	if bullet.current_type not in destroyer_bullet_types:
 		return
 	
 	for child in get_children():

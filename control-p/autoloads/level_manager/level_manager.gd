@@ -31,6 +31,8 @@ func enter_level() -> void:
 			secret.discovered.connect(_on_secret_discovered)
 	
 	total_enemies = get_tree().get_node_count_in_group(&"enemies")
+	
+	PlayerManager.can_move = true
 
 
 func _on_secret_discovered() -> void:

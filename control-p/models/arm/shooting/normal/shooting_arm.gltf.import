@@ -41,8 +41,8 @@ _subresources={
 "materials": {
 "material_0": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://models/upgrades/normal/material_0.tres",
-"use_external/path": "uid://b718ge7jaown3"
+"use_external/fallback_path": "res://models/arm/shooting/normal/material_0.tres",
+"use_external/path": "uid://d3q5pprd6lg15"
 }
 },
 "nodes": {

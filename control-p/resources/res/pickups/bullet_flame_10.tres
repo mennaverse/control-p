@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AmmoPickup" format=3 uid="uid://ckvw7pdtqfelh"]
+
+[ext_resource type="Resource" uid="uid://cwnsvggi4ug0d" path="res://resources/res/bullet_types/flame.tres" id="1_ymya6"]
+[ext_resource type="PackedScene" uid="uid://draxvusvl5sbu" path="res://models/pickups/ammo_flame/ammo_flame.gltf" id="2_o4abg"]
+[ext_resource type="Script" uid="uid://d3hg4glu8k1lb" path="res://resources/scripts/pickups/ammo_pickup.gd" id="3_8e7ks"]
+
+[resource]
+script = ExtResource("3_8e7ks")
+bullet_type = ExtResource("1_ymya6")
+amount = 10
+model = ExtResource("2_o4abg")
+recoverable = true
+recover_secs = 5.0
+metadata/_custom_type_script = "uid://d3hg4glu8k1lb"

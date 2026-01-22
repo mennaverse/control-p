@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AmmoPickup" format=3 uid="uid://0rsa663rhhv5"]
+
+[ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="1_uicrh"]
+[ext_resource type="Script" uid="uid://d3hg4glu8k1lb" path="res://resources/scripts/pickups/ammo_pickup.gd" id="2_2vt71"]
+[ext_resource type="PackedScene" uid="uid://ceqqexvd4t2we" path="res://models/pickups/ammo_normal/ammo_normal.gltf" id="2_7pjeh"]
+
+[resource]
+script = ExtResource("2_2vt71")
+bullet_type = ExtResource("1_uicrh")
+model = ExtResource("2_7pjeh")
+recoverable = true
+recover_secs = 5.0
+metadata/_custom_type_script = "uid://d3hg4glu8k1lb"

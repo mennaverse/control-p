@@ -1,26 +1,37 @@
 extends Node
 
 
-enum UpgradeNames {
-	BULLET_TYPE_FLAME,
-	BULLET_TYPE_DENSE,
-	BULLET_TYPE_ELECTRIC,
-	BODY_DOUBLE_JUMP,
-	BODY_PARRY,
-	BODY_GRENADE_LAUNCHER,
-}
+@warning_ignore("unused_signal")
+signal upgraded_bullet(bullet_type: BulletType)
 
 
-var upgrades: Dictionary[UpgradeNames, bool] = {
-	UpgradeNames.BULLET_TYPE_FLAME: false,
-	UpgradeNames.BULLET_TYPE_DENSE: false,
-	UpgradeNames.BULLET_TYPE_ELECTRIC: false,
-	UpgradeNames.BODY_DOUBLE_JUMP: false,
-	UpgradeNames.BODY_PARRY: false,
-	UpgradeNames.BODY_GRENADE_LAUNCHER: false,
-}
-var current_arm: Bullet.Types = Bullet.Types.NORMAL
+@export var upgrades: Dictionary[Upgrade, bool] = {}
+
+var can_move: bool = true
+var current_arm: BulletType
 
 
-func acquire_upgrade(upgrade: UpgradeNames) -> void:
+func _ready() -> void:
+	var arms: Array[BulletType] = BulletManager.types.filter(_ready_filter_current_arm)
+	if not arms.is_empty():
+		current_arm = arms[0]
+
+
+func unlock_upgrade(upgrade: Upgrade) -> void:
+	if not upgrades.has(upgrade):
+		return
+	
 	upgrades[upgrade] = true
+
+
+func lock_upgrade(upgrade: Upgrade) -> void:
+	if upgrades.has(upgrade):
+		upgrades[upgrade] = false
+
+
+func has_upgrade(upgrade: Upgrade) -> bool:
+	return upgrades[upgrade]
+
+
+func _ready_filter_current_arm(bt: BulletType) -> bool:
+	return bt.available

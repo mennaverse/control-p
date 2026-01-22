@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BulletUpgrade" format=3 uid="uid://b78v13tn66e1q"]
+
+[ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="1_qkpft"]
+[ext_resource type="Script" uid="uid://b82in86010tht" path="res://resources/scripts/upgrades/bullet_upgrade.gd" id="1_y4u28"]
+
+[resource]
+script = ExtResource("1_y4u28")
+bullet_type = ExtResource("1_qkpft")
+name = &"bullet_normal"
+description = "Normal bullet"
+metadata/_custom_type_script = "uid://b82in86010tht"

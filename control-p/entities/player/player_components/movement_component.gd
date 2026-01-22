@@ -1,19 +1,16 @@
-class_name PlayerComponent
+class_name MovementComponent
 extends Node
 
 
 @export_category("Enablements")
-@export var can_move: bool = true
+@export var double_jump_required_upgrade: Upgrade
 
 @export_category("References")
-@export var body: CharacterBody3D
+@export var body: Player
 @export var stair_ahead_raycast: RayCast3D
 @export var stair_below_raycast: RayCast3D
 @export var use_raycast: RayCast3D
 @export var camera: CameraComponent
-
-@export_category("Power UPs")
-@export var has_double_jump: bool = false
 
 @export_category("Jump Assist")
 @export var coyote_frames: int = 6
@@ -45,7 +42,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if not can_move:
+	if not PlayerManager.can_move:
 		return
 	
 	move_with_step(delta)
@@ -66,7 +63,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("use") and use_raycast.is_colliding():
 		var collider: Object = use_raycast.get_collider()
 		if collider.has_method("use"):
-			collider.use(self)
+			collider.use(body)
 
 
 func move_with_step(delta: float) -> void:
@@ -79,6 +76,7 @@ func move_with_step(delta: float) -> void:
 
 func move(delta: float) -> void:
 	var wish_dir: Vector3 = _get_wish_dir()
+	var has_double_jump_upgrade: bool = PlayerManager.has_upgrade(double_jump_required_upgrade)
 	
 	var on_floor: bool = body.is_on_floor()
 	var frames_since_floor: int = Engine.get_physics_frames() - was_on_floor
@@ -86,7 +84,7 @@ func move(delta: float) -> void:
 	
 	if not on_floor:
 		body.velocity.y -= gravity * delta
-	elif has_double_jump:
+	elif has_double_jump_upgrade:
 		can_double_jump = true
 	
 	if not Input.is_action_pressed("jump") and on_floor:
@@ -103,17 +101,17 @@ func move(delta: float) -> void:
 		if on_floor or can_coyote_jump:
 			body.velocity.y = jump_force
 			jump_triggered = true
-		elif has_double_jump and can_double_jump and Input.is_action_just_pressed("jump"):
+		elif (
+				has_double_jump_upgrade
+				and can_double_jump
+				and Input.is_action_just_pressed("jump")
+		):
 			body.velocity.y = jump_force
 			can_double_jump = false
 	
 	if not _check_snap_up_stairs(delta):
 		body.move_and_slide()
 		_check_snap_down_to_stairs()
-
-
-func has_key(key: String) -> bool:
-	return key in keys
 
 
 func _on_landed() -> void:

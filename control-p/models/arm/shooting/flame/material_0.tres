@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://cwp2tr3npo145"]
 
-[ext_resource type="Texture2D" uid="uid://dxkhsg4lka4u1" path="res://models/arm/shooting/flame/shooting_arm_0.png" id="1_jf65y"]
+[ext_resource type="Texture2D" uid="uid://kbxg6kil33wv" path="res://models/arm/shooting/flame/shooting_arm_0.png" id="1_jf65y"]
 
 [resource]
 resource_name = "material_0"
@@ -10,7 +10,7 @@ alpha_antialiasing_mode = 0
 cull_mode = 2
 specular_mode = 2
 albedo_texture = ExtResource("1_jf65y")
-metallic = 0.85
+metallic = 0.8
 metallic_specular = 0.0
 roughness = 0.0
 texture_filter = 0

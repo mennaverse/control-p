@@ -19,7 +19,7 @@ func _ready() -> void:
 			break
 
 
-func use(_player: PlayerComponent) -> void:
+func use(_player: Player) -> void:
 	get_broken()
 
 

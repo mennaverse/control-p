@@ -2,46 +2,40 @@ class_name Bullet
 extends Node3D
 
 
-enum Types {
-	NORMAL,
-	FLAME,
-	DENSE,
-	ELECTRIC,
-}
-
-
 @export_category("References")
 @export var area: Area3D
 @export var life_time_timer: Timer
-@export var models: Dictionary[Types, Node3D]
+@export var models_node: Node3D
 
 @export_category("Settings")
-@export var damage: int = 7
 @export var speed: float = 60.0
 @export var life_time: float = 3.0
-@export var vertical_angle: float = 90.0
-@export var horizontal_angle: float = 0.0
 
-var current_type: Types = Types.NORMAL
+var model_nodes: Dictionary[BulletType, Node3D] = {}
+var current_type: BulletType
 var velocity: Vector3
 
 
 func _ready() -> void:
+	for bt: BulletType in BulletManager.types:
+		var instance: Node3D = bt.bullet_model.instantiate()
+		add_child(instance)
+		model_nodes.set(bt, instance)
+	
 	area.area_entered.connect(_on_area_entered)
 	area.body_entered.connect(_on_body_entered)
 	life_time_timer.timeout.connect(_on_timeout)
 	hide()
 
 
-func fire(direction: Vector3, type: Types) -> void:
+func fire(direction: Vector3, type: BulletType) -> void:
 	area.set_deferred("monitoring", true)
 	current_type = type
 	
-	for t: int in Types.values():
-		if t == type:
-			models[t].show()
-		else:
-			models[t].hide()
+	for t: BulletType in BulletManager.types:
+		model_nodes[t].hide()
+	
+	model_nodes[type].show()
 	
 	velocity = direction * speed
 	life_time_timer.start(life_time)

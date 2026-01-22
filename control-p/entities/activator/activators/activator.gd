@@ -29,7 +29,7 @@ func parse(targets: String, params: String = "", _one_shot: bool = true) -> void
 	one_shot = _one_shot
 
 
-func use(_player: PlayerComponent = null) -> void:
+func use(_player: Player = null) -> void:
 	if activated and one_shot:
 		return
 	

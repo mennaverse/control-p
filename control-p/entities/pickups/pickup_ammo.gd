@@ -1,12 +1,11 @@
 @tool
-class_name PickupAmmo
 extends Area3D
 
 
+@export var bullet_type: BulletType
 @export var pulse: PulseComponent
 @export var recover_timer: Timer
 @export var collision: CollisionShape3D
-@export var bullet_type: Bullet.Types = Bullet.Types.NORMAL
 @export var bullet_amount: int = 25
 @export var recoverable: bool = true
 @export var recover_secs: float = 5.0
@@ -19,18 +18,10 @@ func _ready() -> void:
 				child.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		return
 	
-	for child in find_children("*", "MeshInstance3D"):
-		if child is MeshInstance3D:
-			var mat: Material = child.get_active_material(0)
-			if mat is StandardMaterial3D:
-				child.set_surface_override_material(0, mat.duplicate())
-	
 	body_entered.connect(_on_body_entered)
 	recover_timer.timeout.connect(_on_recover_timeout)
-	await get_tree().process_frame
 	
-	var player: Player = get_tree().get_first_node_in_group("player")
-	player.upgraded_bullet.connect(_on_player_upgraded_bullet)
+	PlayerManager.upgraded_bullet.connect(_on_player_upgraded_bullet)
 	
 	_set_transparency_from_player()
 
@@ -40,8 +31,7 @@ func recover() -> void:
 
 
 func _set_transparency_from_player() -> void:
-	var player: Player = get_tree().get_first_node_in_group("player")
-	var has_bullet_type: bool = player.has_bullet_type(bullet_type)
+	var has_bullet_type: bool = BulletManager.has_bullet_type(bullet_type)
 	
 	collision.disabled = not has_bullet_type
 	pulse.set_material_transparent(not has_bullet_type)
@@ -56,7 +46,7 @@ func _set_transparency(transparent: bool) -> void:
 		pulse.stop()
 
 
-func _on_player_upgraded_bullet(type: Bullet.Types) -> void:
+func _on_player_upgraded_bullet(type: BulletType) -> void:
 	if type != bullet_type:
 		return
 	

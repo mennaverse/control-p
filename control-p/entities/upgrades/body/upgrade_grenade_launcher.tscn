@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://rhjiy8tnmvym"]
 
-[ext_resource type="Script" uid="uid://c4nr6ip40n043" path="res://entities/upgrades/body/upgrade_body.gd" id="1_wcngh"]
+[ext_resource type="Script" uid="uid://c8nlemyyq0y21" path="res://entities/upgrades/upgrade.gd" id="1_wcngh"]
+[ext_resource type="Resource" uid="uid://cf7u3gxjd0rum" path="res://resources/res/upgrades/grenade_launcher_upgrade.tres" id="2_784h6"]
 [ext_resource type="PackedScene" uid="uid://bebrxk26c71sh" path="res://models/upgrades/grenade_launcher/grenade_launcher.gltf" id="2_wcngh"]
 [ext_resource type="Script" uid="uid://cgkxrb4pfse0x" path="res://shared_components/rotation_component.gd" id="3_ri7up"]
 
@@ -9,8 +10,7 @@ size = Vector3(1.5, 2.5, 1.5)
 
 [node name="UpgradeGrenadeLauncher" type="Area3D" unique_id=315077418]
 script = ExtResource("1_wcngh")
-upgrade_name = 5
-body_upgrade = 2
+upgrade = ExtResource("2_784h6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1587616608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3240247, 0)

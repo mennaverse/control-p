@@ -62,7 +62,7 @@ func _process(delta: float) -> void:
 		_push_player_out(player, delta)
 
 
-func use(player: PlayerComponent) -> void:
+func use(player: Player) -> void:
 	if _moving:
 		return
 	
@@ -80,7 +80,7 @@ func _activate(_activator: Activator = null) -> void:
 		open()
 
 
-func _can_open(player: PlayerComponent) -> bool:
+func _can_open(player: Player) -> bool:
 	if key.is_empty():
 		return true
 	return player.has_key(key)

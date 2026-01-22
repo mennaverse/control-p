@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cigtahfuw465l" path="res://entities/interactable_props/wooden/wooden_door/wooden_door.gd" id="1_dousw"]
 [ext_resource type="PackedScene" uid="uid://c5m62fbjv3g02" path="res://models/wooden/wooden_door/wooden_door.gltf" id="2_basff"]
+[ext_resource type="Resource" uid="uid://cwnsvggi4ug0d" path="res://resources/res/bullet_types/flame.tres" id="2_dkn21"]
+[ext_resource type="Script" uid="uid://dj3qdqsftcxuc" path="res://resources/scripts/bullet_type.gd" id="2_tgwwa"]
 [ext_resource type="Material" uid="uid://cl8holgbyct3x" path="res://entities/interactable_props/wooden/catching_fire_particles.tres" id="3_2387p"]
 [ext_resource type="Material" uid="uid://ceqomuwk40my6" path="res://entities/interactable_props/wooden/fire_material.tres" id="4_s00bj"]
 [ext_resource type="Script" uid="uid://b2ytg241eti8e" path="res://shared_components/shake_component.gd" id="5_basff"]
@@ -15,6 +17,7 @@ size = Vector2(1.5, 1.5)
 
 [node name="WoodenDoor" type="StaticBody3D" unique_id=830640395 node_paths=PackedStringArray("collision", "shake")]
 script = ExtResource("1_dousw")
+destroyer_bullet_types = Array[ExtResource("2_tgwwa")]([ExtResource("2_dkn21")])
 collision = NodePath("CollisionShape3D")
 transparency_seconds = 0.6
 shake = NodePath("ShakeComponent")

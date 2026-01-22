@@ -3,8 +3,8 @@ extends Node
 
 
 @export_category("References")
-@export var player_component: PlayerComponent
-@export var player: CharacterBody3D
+@export var movement: MovementComponent
+@export var player: Player
 @export var camera: Camera3D
 
 @export_category("Settings")
@@ -74,6 +74,9 @@ func add_landing_impact(fall_speed: float) -> void:
 
 
 func _handle_mouse(mouse_delta: Vector2) -> void:
+	if not PlayerManager.can_move:
+		return
+	
 	var yaw: float = -mouse_delta.x * mouse_sensitivity
 	var pitch_delta: float = -mouse_delta.y * mouse_sensitivity
 	
@@ -84,6 +87,9 @@ func _handle_mouse(mouse_delta: Vector2) -> void:
 
 
 func _handle_strafe_tilt(delta: float) -> void:
+	if not PlayerManager.can_move:
+		return
+	
 	var input_dir: int = 0
 	
 	if Input.is_action_pressed("move_left"):
@@ -110,7 +116,7 @@ func _handle_head_bob(delta: float) -> void:
 			or Input.is_action_pressed("move_right")
 	) and player.is_on_floor()
 	
-	if is_moving and player_component.can_move:
+	if is_moving and PlayerManager.can_move:
 		bob_time += delta * bob_frequency
 		bob_time = fmod(bob_time, PI)
 		

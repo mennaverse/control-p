@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="GrenadeLauncherUpgrade" format=3 uid="uid://cf7u3gxjd0rum"]
+
+[ext_resource type="Script" uid="uid://dmiwiclslabp6" path="res://resources/scripts/upgrades/grenade_launcher_upgrade.gd" id="1_55g5u"]
+
+[resource]
+script = ExtResource("1_55g5u")
+name = &"grenade_launcher"
+description = "Grenade Launcher, go boom boom."
+metadata/_custom_type_script = "uid://dmiwiclslabp6"

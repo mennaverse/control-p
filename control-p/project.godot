@@ -27,7 +27,8 @@ AudioManager="*uid://dbcrm83skuwbm"
 AudioReferences="*uid://cegwjr2ohpp3f"
 CollectableManager="*uid://bjaxrb1a3e3ft"
 AudioPath="*uid://ccohms1vuhv4"
-PlayerManager="*uid://gkt54olk57vu"
+BulletManager="*uid://b542s4hw56m3v"
+PlayerManager="*uid://pmjs2wfpl3a0"
 
 [debug]
 
@@ -52,7 +53,7 @@ folder_colors={
 "res://autoloads/": "green",
 "res://entities/": "red",
 "res://levels/": "yellow",
-"res://maps/": "yellow",
+"res://maps/": "orange",
 "res://models/": "teal",
 "res://shaders/": "purple",
 "res://shared_components/": "blue",
@@ -71,7 +72,7 @@ boat_path_nodes="Boat path nodes, to determinate path of boats"
 activatables="Activatables through activator"
 teleports="Teleports"
 not_explodable="Not explodables"
-enemies=""
+enemies="Enemies group"
 
 [gui]
 

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BulletType" format=3 uid="uid://blloy51yh074f"]
+
+[ext_resource type="PackedScene" uid="uid://cahu0t8ujty0w" path="res://models/bullets/normal/bullet_normal.gltf" id="1_et84v"]
+[ext_resource type="Script" uid="uid://dj3qdqsftcxuc" path="res://resources/scripts/bullet_type.gd" id="1_ntkca"]
+[ext_resource type="PackedScene" uid="uid://b7as68yjt72na" path="res://models/upgrades/normal/shooting_arm.gltf" id="2_2ntra"]
+[ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="2_kclwc"]
+
+[resource]
+script = ExtResource("1_ntkca")
+available = true
+max_ammo_amount = 75
+shooting_arm_model = ExtResource("2_2ntra")
+bullet_model = ExtResource("1_et84v")
+metadata/_custom_type_script = "uid://dj3qdqsftcxuc"

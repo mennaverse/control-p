@@ -2,21 +2,24 @@ class_name HealthComponent
 extends Node
 
 
-signal health_changed(current_life: int)
+signal health_changed(current_life: float)
 signal died
 
 
 @export var infinite_life: bool = false
-@export var max_health: int = 125
-@export var initial_health: int = 125
+@export var max_health: float = 125.0
+@export var initial_health: float = 125.0
 
 var damage_cooldown: float = 0.7
 var taking_damage: bool = false
 var taking_damage_cooldown: float = 0.0
-var taking_damage_amount: int = 7
+var taking_damage_amount: float = 7.0
 var alive: bool = true
 
-@onready var current_health: int = initial_health
+@onready var current_health: float = initial_health:
+	set(value):
+		current_health = value
+		health_changed.emit(value)
 
 
 func _process(delta: float) -> void:
@@ -29,12 +32,15 @@ func _process(delta: float) -> void:
 		taking_damage_cooldown = 0.0
 
 
-func heal(amount: int) -> void:
-	current_health = mini(current_health + amount, max_health)
-	health_changed.emit(current_health)
+func heal(amount: float, overheal: bool = false) -> void:
+	if overheal:
+		current_health += amount
+		return
+	
+	current_health = minf(current_health + amount, max_health)
 
 
-func start_take_damage_slowly(amount: int, every_x_seconds: float) -> void:
+func start_take_damage_slowly(amount: float, every_x_seconds: float) -> void:
 	taking_damage = true
 	take_damage(amount)
 	damage_cooldown = every_x_seconds
@@ -48,12 +54,11 @@ func stop_take_damage_slowly() -> void:
 	taking_damage_cooldown = 0.0
 
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: float) -> void:
 	if infinite_life or not alive:
 		return
 	
-	current_health = maxi(current_health - amount, 0)
-	health_changed.emit(current_health)
+	current_health = maxf(current_health - amount, 0)
 	
 	if current_health <= 0:
 		die()
