@@ -8,7 +8,8 @@ const LAST_SEEN_POSITION: String = "last_seen_position"
 const TIME_CYCLE: String = "time_cycle"
 const TIME_PERIOD: String = "time_period"
 const INITIAL_POSITION: String = "initial_position"
-const NAV_AGENT_FINISHED: String = "nav_agent_finished"
+const NAV_STATUS: String = "nav_status"
+const WANDER_ORIGIN: String = "wander_origin"
 
 
 var _data: Dictionary = {}

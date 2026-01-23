@@ -11,11 +11,11 @@ var state_map: Dictionary[String, EnemyState] = {}
 
 func _ready() -> void:
 	for state in enemy.enemy_type.states:
-		state_map[state.id] = state
+		state_map[state.state_name] = state.duplicate_deep()
 	
 	var new_state: EnemyState = state_map.get(enemy.enemy_type.initial_state_name)
 	if new_state:
-		current_state = new_state.duplicate_deep()
+		current_state = new_state
 		current_state._enter(enemy)
 
 
@@ -23,15 +23,13 @@ func change_state(new_state: EnemyState) -> void:
 	if current_state:
 		current_state._exit(enemy)
 	
-	current_state = new_state.duplicate_deep()
+	current_state = new_state
 	current_state._enter(enemy)
 
 
 func _process(delta: float) -> void:
 	if not current_state:
 		return
-	
-	enemy.delta = delta
 	
 	current_state._process(enemy, delta)
 	_evaluate_transitions()
@@ -44,14 +42,15 @@ func _physics_process(delta: float) -> void:
 
 func _evaluate_transitions() -> void:
 	for t in current_state.transitions:
-		if t.condition.evaluate(enemy):
+		if t.condition._evaluate(enemy):
 			var next: EnemyState = state_map.get(t.next_state_name)
 			if next:
+				print(next.state_name)
 				change_state(next)
 			return
 	
 	for t in global_transitions:
-		if t.condition.evaluate(enemy):
+		if t.condition._evaluate(enemy):
 			var next: EnemyState = state_map.get(t.next_state_name)
 			if next:
 				change_state(next)

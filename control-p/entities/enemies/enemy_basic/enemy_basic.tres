@@ -11,6 +11,7 @@ models_sub_folder = "models/"
 rotation_offset = Vector3(0, 180, 0)
 scene_file = ExtResource("2_pp5hn")
 classname = "enemy_basic"
+description = "Basic enemy"
 class_properties = Dictionary[String, Variant]({
 "angles": Vector3(0, 0, 0)
 })

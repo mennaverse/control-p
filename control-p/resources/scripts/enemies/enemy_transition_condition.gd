@@ -8,5 +8,5 @@ func _evaluate(_enemy: EnemyBase) -> bool:
 	return false
 
 
-func _required_sensors() -> Array[EnemySensor]:
+func _required_sensors() -> Array[String]:
 	return []

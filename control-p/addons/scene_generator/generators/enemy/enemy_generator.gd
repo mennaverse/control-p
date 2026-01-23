@@ -8,6 +8,14 @@ const common_properties: Dictionary[String, Variant] = {
 }
 
 
+var sensor_map: Dictionary[String, Node] = {
+	EnemyBase.NAV_AGENT_FINISHED_SENSOR: NavAgentFinishedSensor.new(),
+	EnemyBase.POSITION_SENSOR: PositionSensor.new(),
+	EnemyBase.TARGET_SENSOR: TargetSensor.new(),
+	EnemyBase.TIME_SENSOR: TimeSensor.new(),
+}
+
+
 func _generate_all_from_fs() -> void:
 	var result: Array[EnemyType] = []
 	_collect_enemy_types(GENERATOR.input_dir, result)
@@ -56,16 +64,20 @@ func _generate(obj: EnemyType) -> String:
 	if obj.shape:
 		instance.collision.shape = obj.shape.duplicate()
 	
-	var required: Array[Node] = []
+	var required: Array[String] = []
 	for state in obj.states:
 		for transition in state.transitions:
 			var loaded: EnemyTransitionCondition = load(transition.condition.resource_path)
 			for sensor in loaded._required_sensors():
-				if not required.any(func(s: Script) -> bool: return s == sensor):
+				if not required.any(func(s: String) -> bool: return s == sensor):
 					required.append(sensor)
 	
 	for s in required:
-		var node: EnemySensor = s
+		var node: EnemySensor = sensor_map.get(s)
+		if not node:
+			push_error("Sensor not found: %s" % s)
+		
+		node = node.duplicate()
 		var script: Script = node.get_script()
 		node.name = script.get_global_name()
 		instance.sensor_runner.add_child(node)
@@ -79,7 +91,7 @@ func _generate(obj: EnemyType) -> String:
 	output.make_dir_recursive(file_name)
 	output.change_dir(file_name)
 	
-	var save_path: String = output.get_current_dir() + "/" + scene_name
+	var save_path: String = output.get_current_dir().path_join(scene_name)
 	var err: Error = ResourceSaver.save(packed, save_path)
 	if err != OK:
 		push_error("Failed to save pickup: %s" % save_path)
@@ -115,7 +127,7 @@ static func _generate_fgd(
 		fgd.class_properties[prop_key] = obj.fgd_class_properties[prop_key]
 	
 	var file_name: String = "%s.tres" % obj.name
-	var save_path: String = output_path + "/" + file_name
+	var save_path: String = output_path.path_join(file_name)
 	var err: Error = ResourceSaver.save(fgd, save_path)
 	
 	if err != OK:
@@ -129,7 +141,7 @@ static func _generate_fgd(
 func _collect_enemy_types(path: String, result: Array[EnemyType]) -> void:
 	var dir: DirAccess = DirAccess.open(path)
 	if dir == null:
-		push_warning("Não foi possível abrir diretório: %s" % path)
+		push_warning("Not possible to open directory: %s" % path)
 		return
 	
 	for file in dir.get_files():
