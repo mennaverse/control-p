@@ -2,7 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://b8e5n15h1x72f" path="res://entities/activator/classes/activator.tres" id="1_2dmvc"]
 [ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="2_dfhlc"]
-[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="2_k8o46"]
+[ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="2_k8o46"]
 [ext_resource type="PackedScene" uid="uid://nc2knfgiwwj7" path="res://entities/activator/activators/activator_lever/activator_lever.tscn" id="3_ji8l0"]
 
 [resource]

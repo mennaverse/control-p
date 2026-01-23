@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WanderingState" format=3 uid="uid://bjc2hemwpiuh7"]
+
+[ext_resource type="Script" uid="uid://bwr4orjgu3orv" path="res://resources/scripts/enemies/enemy_states/wandering_state.gd" id="1_ovloq"]
+[ext_resource type="Script" uid="uid://ccyvqwwjeag0u" path="res://resources/scripts/enemies/enemy_state_transition.gd" id="2_itix6"]
+[ext_resource type="Resource" uid="uid://btdj36lykcmui" path="res://resources/res/enemies/basic/transitions/wander_to_idle.tres" id="3_jx5p2"]
+
+[resource]
+script = ExtResource("1_ovloq")
+state_name = "wandering"
+transitions = Array[ExtResource("2_itix6")]([ExtResource("3_jx5p2")])
+metadata/_custom_type_script = "uid://bwr4orjgu3orv"

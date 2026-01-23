@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="TargetInRangeCondition" format=3 uid="uid://cbgc7v0irwo8a"]
+
+[ext_resource type="Script" uid="uid://c8uikbvv1wwrn" path="res://resources/scripts/enemies/enemy_transition_conditions/target_in_range_condition.gd" id="1_grvqj"]
+
+[resource]
+script = ExtResource("1_grvqj")
+metadata/_custom_type_script = "uid://c8uikbvv1wwrn"

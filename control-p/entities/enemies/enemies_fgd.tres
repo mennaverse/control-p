@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDFile" format=3 uid="uid://b8cfe4620touh"]
+
+[ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="1_8dgsh"]
+
+[resource]
+script = ExtResource("1_8dgsh")
+fgd_name = "Enemies"
+entity_definitions = Array[Resource]([null])

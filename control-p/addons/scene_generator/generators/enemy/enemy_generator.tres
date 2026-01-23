@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Generator" format=3 uid="uid://dud5x2x73wdv7"]
+
+[ext_resource type="PackedScene" uid="uid://m7hjfw37kbqq" path="res://entities/enemies/enemy_base.tscn" id="1_xiyj7"]
+[ext_resource type="Script" uid="uid://hy04ex8updx5" path="res://addons/scene_generator/generators/generator.gd" id="2_xiyj7"]
+
+[resource]
+script = ExtResource("2_xiyj7")
+fgd_name = &"Enemies"
+fgd_file_name = &"enemies_fgd.tres"
+base_scene = ExtResource("1_xiyj7")
+input_dir = &"res://resources/res/enemies/"
+output_dir = &"res://entities/enemies/"
+metadata/_custom_type_script = "uid://d5mpo22jpt3y"

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://m7fp7lstxpml"]
+
+[ext_resource type="Script" uid="uid://dqsh5xco3dg1l" path="res://entities/enemies/enemy_base.gd" id="1_i8b01"]
+[ext_resource type="Resource" uid="uid://ugg2gi5bv2nb" path="res://resources/res/enemies/basic/basic.tres" id="2_cyexq"]
+[ext_resource type="Script" uid="uid://ub4yktqpbx2f" path="res://resources/scripts/enemies/blackboard.gd" id="3_w4k77"]
+[ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="4_a3oaf"]
+[ext_resource type="Script" uid="uid://bvvvc8p3ursg0" path="res://resources/scripts/enemies/enemy_sensors/time_sensor.gd" id="5_0h5w6"]
+
+[sub_resource type="Resource" id="Resource_w28g0"]
+script = ExtResource("3_w4k77")
+metadata/_custom_type_script = "uid://ub4yktqpbx2f"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3iigx"]
+
+[node name="EnemyBasic" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("model", "nav_agent", "state_machine", "sensor_runner")]
+script = ExtResource("1_i8b01")
+enemy_type = ExtResource("2_cyexq")
+model = NodePath("Model")
+nav_agent = NodePath("NavigationAgent3D")
+state_machine = NodePath("EnemyStateMachine")
+sensor_runner = NodePath("SensorRunner")
+blackboard = SubResource("Resource_w28g0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=20014855]
+shape = SubResource("CapsuleShape3D_3iigx")
+
+[node name="Model" type="Node3D" parent="." unique_id=1473006264]
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=799163796]
+avoidance_enabled = true
+
+[node name="EnemyStateMachine" type="Node" parent="." unique_id=1388138884 node_paths=PackedStringArray("enemy")]
+script = ExtResource("4_a3oaf")
+enemy = NodePath("..")
+metadata/_custom_type_script = "uid://b5tpnxq3gns6o"
+
+[node name="SensorRunner" type="Node" parent="." unique_id=1371979306]
+
+[node name="TimeSensor" type="Node" parent="SensorRunner" unique_id=411659698]
+script = ExtResource("5_0h5w6")

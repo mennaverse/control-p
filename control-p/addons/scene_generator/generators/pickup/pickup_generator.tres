@@ -1,10 +1,12 @@
-[gd_resource type="Resource" script_class="PickupGenerator" format=3 uid="uid://c7bx4k1vnh6cw"]
+[gd_resource type="Resource" script_class="Generator" format=3 uid="uid://c7bx4k1vnh6cw"]
 
-[ext_resource type="Script" uid="uid://dcmw4rxyfqtra" path="res://addons/scene_generator/generators/pickup/pickup_generator.gd" id="1_6grbl"]
 [ext_resource type="PackedScene" uid="uid://735xtvwyexdd" path="res://entities/pickups/pickup_base.tscn" id="1_s4ulk"]
+[ext_resource type="Script" uid="uid://hy04ex8updx5" path="res://addons/scene_generator/generators/generator.gd" id="2_s4ulk"]
 
 [resource]
-script = ExtResource("1_6grbl")
+script = ExtResource("2_s4ulk")
+fgd_name = &"Pickups"
+fgd_file_name = &"pickups_fgd.tres"
 base_scene = ExtResource("1_s4ulk")
 input_dir = &"res://resources/res/pickups/"
 output_dir = &"res://entities/pickups/"

@@ -1,17 +1,18 @@
 class_name PickupGenerator
-extends Generator
+extends Node
 
-
-const PICKUP_GENERATOR = preload("res://addons/scene_generator/generators/pickup/pickup_generator.tres")
+const GENERATOR = preload("res://addons/scene_generator/generators/pickup/pickup_generator.tres")
 const common_properties: Dictionary[String, Variant] = {
 	"angles": Vector3(),
 	"recover_secs": 5.0,
 	"recoverable": false,
 }
 
+var output_dir: String = ""
+
 
 func _generate_all_from_fs() -> void:
-	var dir: DirAccess = DirAccess.open(PICKUP_GENERATOR.input_dir)
+	var dir: DirAccess = DirAccess.open(GENERATOR.input_dir)
 	var result: Array[Pickup] = []
 	
 	for file in dir.get_files():
@@ -45,9 +46,8 @@ func _generate_all(pickups: Array[Pickup]) -> void:
 
 
 func _generate(pickup: Pickup) -> String:
-	base_scene = PICKUP_GENERATOR.base_scene
-	output_dir = PICKUP_GENERATOR.output_dir
-	var instance: PickupBase = base_scene.instantiate()
+	output_dir = GENERATOR.output_dir
+	var instance: PickupBase = GENERATOR.base_scene.instantiate()
 	
 	var file_name: String = pickup.out_file_name
 	var scene_name: String = "%s.tscn" % file_name
@@ -107,7 +107,7 @@ static func _generate_fgd(
 	
 	var file_name: String = "%s.tres" % pickup.out_file_name
 	var save_path: String = output_path + "/" + file_name
-	var err := ResourceSaver.save(fgd, save_path)
+	var err: Error = ResourceSaver.save(fgd, save_path)
 	
 	if err != OK:
 		push_error("Failed to save FGD: %s" % save_path)
