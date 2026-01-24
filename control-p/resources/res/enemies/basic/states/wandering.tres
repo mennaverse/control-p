@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("1_ovloq")
-wander_radius = 5.0
+wander_radius = 3.0
 speed = 5.0
 state_name = "wandering"
 transitions = Array[ExtResource("2_itix6")]([ExtResource("3_jx5p2")])

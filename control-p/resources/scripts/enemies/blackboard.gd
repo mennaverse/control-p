@@ -10,9 +10,13 @@ const TIME_PERIOD: String = "time_period"
 const INITIAL_POSITION: String = "initial_position"
 const NAV_STATUS: String = "nav_status"
 const WANDER_ORIGIN: String = "wander_origin"
+const PLAYER_IN_VIEW: String = "player_in_view"
+const PLAYER_IN_CAMERA: String = "player_in_camera"
+const PLAYER_DISTANCE: String = "player_distance"
+const PLAYER_REACHABLE: String = "player_reachable"
 
 
-var _data: Dictionary = {}
+var _data: Dictionary[String, Variant] = {}
 
 
 func set_value(key: String, value: Variant) -> void:

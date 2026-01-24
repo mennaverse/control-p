@@ -5,11 +5,11 @@ extends CharacterBody3D
 signal target_changed(new_target: Node3D)
 
 
-# Sensors
 const NAV_AGENT_FINISHED_SENSOR: String = "nav_agent_finished"
 const POSITION_SENSOR: String = "position"
 const TARGET_SENSOR: String = "target"
 const TIME_SENSOR: String = "time"
+const PLAYER_IN_VIEW_SENSOR: String = "player_in_view"
 
 
 @export var enemy_type: EnemyType

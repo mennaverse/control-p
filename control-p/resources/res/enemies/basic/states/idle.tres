@@ -3,9 +3,10 @@
 [ext_resource type="Script" uid="uid://x1bwxnnbxuv2" path="res://resources/scripts/enemies/enemy_states/idle_state.gd" id="1_s76yu"]
 [ext_resource type="Script" uid="uid://ccyvqwwjeag0u" path="res://resources/scripts/enemies/enemy_state_transition.gd" id="2_x1ji8"]
 [ext_resource type="Resource" uid="uid://ch0y8ob8i5p5i" path="res://resources/res/enemies/basic/transitions/idle_to_wander.tres" id="3_x1ji8"]
+[ext_resource type="Resource" uid="uid://c5ierewbapkov" path="res://resources/res/enemies/basic/transitions/idle_to_disabled.tres" id="4_8uwkt"]
 
 [resource]
 script = ExtResource("1_s76yu")
 state_name = "idle"
-transitions = Array[ExtResource("2_x1ji8")]([ExtResource("3_x1ji8")])
+transitions = Array[ExtResource("2_x1ji8")]([ExtResource("3_x1ji8"), ExtResource("4_8uwkt")])
 metadata/_custom_type_script = "uid://x1bwxnnbxuv2"

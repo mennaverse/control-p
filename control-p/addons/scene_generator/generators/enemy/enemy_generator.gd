@@ -13,6 +13,7 @@ var sensor_map: Dictionary[String, Node] = {
 	EnemyBase.POSITION_SENSOR: PositionSensor.new(),
 	EnemyBase.TARGET_SENSOR: TargetSensor.new(),
 	EnemyBase.TIME_SENSOR: TimeSensor.new(),
+	EnemyBase.PLAYER_IN_VIEW_SENSOR: PlayerInViewSensor.new(),
 }
 
 

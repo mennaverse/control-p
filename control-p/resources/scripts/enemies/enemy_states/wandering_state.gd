@@ -20,8 +20,6 @@ func _enter(enemy: EnemyBase) -> void:
 		_initial_position = enemy.global_position
 	
 	_destination = get_wander_point(enemy)
-	enemy.nav_agent.target_position = _destination
-	print(_destination)
 
 
 func _physics_process(enemy: EnemyBase, delta: float) -> void:
@@ -44,8 +42,12 @@ func _physics_process(enemy: EnemyBase, delta: float) -> void:
 	if not enemy.nav_agent.is_navigation_finished():
 		var next_pos: Vector3 = enemy.nav_agent.get_next_path_position()
 		var dir: Vector3 = enemy.global_position.direction_to(next_pos)
+		
 		enemy.velocity.x = dir.x * speed
 		enemy.velocity.z = dir.z * speed
+		
+		var angle: float = atan2(-dir.x, -dir.z)
+		enemy.rotation.y = lerp_angle(enemy.rotation.y, angle, 0.1)
 	else:
 		enemy.velocity.x = 0
 		enemy.velocity.z = 0
@@ -59,7 +61,7 @@ func _physics_process(enemy: EnemyBase, delta: float) -> void:
 func get_wander_point(enemy: EnemyBase) -> Vector3:
 	var origin: Vector3 = enemy.blackboard.get_value(
 		Blackboard.WANDER_ORIGIN,
-		enemy.global_transform.origin
+		_initial_position
 	)
 
 	var nav_map: RID = enemy.nav_agent.get_navigation_map()
@@ -68,34 +70,30 @@ func get_wander_point(enemy: EnemyBase) -> Vector3:
 	const MAX_SNAP_DIST: float = 1.0
 
 	for i in MAX_TRIES:
-		# ângulo aleatório
-		var angle := randf() * TAU
-
-		# distribuição uniforme no círculo
-		var dist := sqrt(randf()) * wander_radius
-
-		var candidate := origin + Vector3(
+		var angle: float = randf() * TAU
+		var dist: float = sqrt(randf()) * wander_radius
+		
+		var candidate: Vector3 = origin + Vector3(
 			cos(angle) * dist,
 			0.0,
 			sin(angle) * dist
 		)
-
-		var snapped: Vector3 = NavigationServer3D.map_get_closest_point(
+		
+		var closest: Vector3 = NavigationServer3D.map_get_closest_point(
 			nav_map,
 			candidate
 		)
-
-		if candidate.distance_to(snapped) > MAX_SNAP_DIST:
+		
+		if candidate.distance_to(closest) > MAX_SNAP_DIST:
 			continue
-
-		if origin.distance_to(snapped) > wander_radius:
+		
+		if origin.distance_to(closest) > wander_radius:
 			continue
-
-		enemy.nav_agent.set_target_position(snapped)
+		
+		enemy.nav_agent.target_position = closest
 		if not enemy.nav_agent.is_target_reachable():
 			continue
-
-		return snapped
-
-	# fallback: fica onde está
+		
+		return closest
+	
 	return enemy.global_transform.origin

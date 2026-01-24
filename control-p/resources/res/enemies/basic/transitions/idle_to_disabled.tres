@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyStateTransition" format=3 uid="uid://c5ierewbapkov"]
+
+[ext_resource type="Script" uid="uid://beq4m4rdvrfsc" path="res://resources/scripts/enemies/enemy_transition_conditions/player_not_in_view_condition.gd" id="1_mjqhf"]
+[ext_resource type="Script" uid="uid://ccyvqwwjeag0u" path="res://resources/scripts/enemies/enemy_state_transition.gd" id="1_v6sat"]
+
+[sub_resource type="Resource" id="Resource_xkwf1"]
+script = ExtResource("1_mjqhf")
+metadata/_custom_type_script = "uid://beq4m4rdvrfsc"
+
+[resource]
+script = ExtResource("1_v6sat")
+condition = SubResource("Resource_xkwf1")
+next_state_name = "disabled"
+metadata/_custom_type_script = "uid://ccyvqwwjeag0u"

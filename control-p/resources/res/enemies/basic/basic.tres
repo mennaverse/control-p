@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://b4ll53t5p8t6g" path="res://resources/scripts/enemies/enemy_state.gd" id="3_e1mbk"]
 [ext_resource type="Resource" uid="uid://byayqysvqmtt7" path="res://resources/res/enemies/basic/states/idle.tres" id="4_e1mbk"]
 [ext_resource type="Resource" uid="uid://bjc2hemwpiuh7" path="res://resources/res/enemies/basic/states/wandering.tres" id="5_e1mbk"]
+[ext_resource type="Resource" uid="uid://bx1wtu3rawhkk" path="res://resources/res/enemies/basic/states/disabled.tres" id="6_jj52o"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0hfnp"]
 
@@ -13,7 +14,7 @@ script = ExtResource("1_aiodg")
 name = &"enemy_basic"
 display_name = "Basic Enemy"
 initial_state_name = "idle"
-states = Array[ExtResource("3_e1mbk")]([ExtResource("4_e1mbk"), ExtResource("5_e1mbk")])
+states = Array[ExtResource("3_e1mbk")]([ExtResource("4_e1mbk"), ExtResource("5_e1mbk"), ExtResource("6_jj52o")])
 fgd_description = "Basic enemy"
 model_scene = ExtResource("1_0hfnp")
 shape = SubResource("CapsuleShape3D_0hfnp")

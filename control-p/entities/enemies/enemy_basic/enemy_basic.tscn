@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="4_a3oaf"]
 [ext_resource type="PackedScene" uid="uid://cgpysojbexf6e" path="res://models/upgrades/suspension/suspension.gltf" id="4_cyexq"]
 [ext_resource type="Script" uid="uid://bvvvc8p3ursg0" path="res://resources/scripts/enemies/enemy_sensors/time_sensor.gd" id="5_0h5w6"]
+[ext_resource type="Script" uid="uid://cdmpveagngoml" path="res://resources/scripts/enemies/enemy_sensors/player_in_view_sensor.gd" id="7_0h5w6"]
 [ext_resource type="Script" uid="uid://c6enp4wgwsebr" path="res://resources/scripts/enemies/enemy_sensors/nav_agent_finished_sensor.gd" id="7_w4k77"]
 [ext_resource type="Script" uid="uid://cgkcv87glkxtd" path="res://resources/scripts/enemies/enemy_sensors/position_sensor.gd" id="8_a3oaf"]
 
@@ -13,7 +14,7 @@
 script = ExtResource("3_w4k77")
 metadata/_custom_type_script = "uid://ub4yktqpbx2f"
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a3oaf"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_elggn"]
 
 [node name="EnemyBasic" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("model", "collision", "state_machine", "sensor_runner", "nav_agent")]
 script = ExtResource("1_i8b01")
@@ -28,11 +29,11 @@ nav_agent = NodePath("Muzzle/NavigationAgent3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=20014855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("CapsuleShape3D_a3oaf")
+shape = SubResource("CapsuleShape3D_elggn")
 
 [node name="Model" type="Node3D" parent="." unique_id=1473006264]
 
-[node name="blockbench_export" type="Node3D" parent="Model" unique_id=43930920 instance=ExtResource("4_cyexq")]
+[node name="blockbench_export" parent="Model" unique_id=43930920 instance=ExtResource("4_cyexq")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 
 [node name="Muzzle" type="Node3D" parent="." unique_id=1479622057]
@@ -47,14 +48,18 @@ metadata/_custom_type_script = "uid://b5tpnxq3gns6o"
 
 [node name="SensorRunner" type="Node" parent="." unique_id=1371979306]
 
-[node name="TimeSensor" type="Node" parent="SensorRunner" unique_id=2025198942 node_paths=PackedStringArray("enemy")]
+[node name="TimeSensor" type="Node" parent="SensorRunner" unique_id=11022760 node_paths=PackedStringArray("enemy")]
 script = ExtResource("5_0h5w6")
 enemy = NodePath("../..")
 
-[node name="NavAgentFinishedSensor" type="Node" parent="SensorRunner" unique_id=220069437 node_paths=PackedStringArray("enemy")]
+[node name="PlayerInViewSensor" type="Node" parent="SensorRunner" unique_id=225424771 node_paths=PackedStringArray("enemy")]
+script = ExtResource("7_0h5w6")
+enemy = NodePath("../..")
+
+[node name="NavAgentFinishedSensor" type="Node" parent="SensorRunner" unique_id=1413677065 node_paths=PackedStringArray("enemy")]
 script = ExtResource("7_w4k77")
 enemy = NodePath("../..")
 
-[node name="PositionSensor" type="Node" parent="SensorRunner" unique_id=782520562 node_paths=PackedStringArray("enemy")]
+[node name="PositionSensor" type="Node" parent="SensorRunner" unique_id=438380010 node_paths=PackedStringArray("enemy")]
 script = ExtResource("8_a3oaf")
 enemy = NodePath("../..")
