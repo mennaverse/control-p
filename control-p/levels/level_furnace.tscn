@@ -886,31 +886,31 @@ data = PackedVector3Array(0.5, 6.5, -10.5, -0.5, 6.5, -10.5, -0.5, -6.5, -10.5, 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_liv0j"]
 points = PackedVector3Array(0.5, 6.5, 10.5, 0.5, -6.5, 10.5, -0.5, 6.5, 10.5, -0.5, -6.5, 10.5, 0.5, 6.5, -10.5, 0.5, -6.5, -10.5, -0.5, 6.5, -10.5, -0.5, -6.5, -10.5)
 
-[sub_resource type="Resource" id="Resource_kbtar"]
+[sub_resource type="Resource" id="Resource_1x6ki"]
 script = ExtResource("43_tll4u")
 state_name = null
 metadata/_custom_type_script = "uid://uuvem8vscuv2"
 
-[sub_resource type="Resource" id="Resource_ovku0"]
+[sub_resource type="Resource" id="Resource_m8win"]
 script = ExtResource("35_l1ejd")
 timer_next_state = ExtResource("42_0wn7k")
 metadata/_custom_type_script = "uid://x1bwxnnbxuv2"
 
-[sub_resource type="Resource" id="Resource_a3gvj"]
+[sub_resource type="Resource" id="Resource_w5mvh"]
 script = ExtResource("42_0wn7k")
 metadata/_custom_type_script = "uid://bwr4orjgu3orv"
 
-[sub_resource type="Resource" id="Resource_abamc"]
+[sub_resource type="Resource" id="Resource_l1ejd"]
 script = ExtResource("43_tll4u")
 state_name = null
 metadata/_custom_type_script = "uid://uuvem8vscuv2"
 
-[sub_resource type="Resource" id="Resource_cfdmo"]
+[sub_resource type="Resource" id="Resource_2rhrp"]
 script = ExtResource("35_l1ejd")
 timer_next_state = ExtResource("42_0wn7k")
 metadata/_custom_type_script = "uid://x1bwxnnbxuv2"
 
-[sub_resource type="Resource" id="Resource_et3y8"]
+[sub_resource type="Resource" id="Resource_0wn7k"]
 script = ExtResource("42_0wn7k")
 metadata/_custom_type_script = "uid://bwr4orjgu3orv"
 
@@ -2449,17 +2449,17 @@ light_color = Color(1, 0.6901961, 0.4, 1)
 [node name="entity_54_enemy_basic" parent="NavigationRegion3D/FuncGodotMap" unique_id=502109960 instance=ExtResource("43_lllip")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -133.5, -9.5, -5.5)
 state_map = Dictionary[Script, ExtResource("38_tll4u")]({
-ExtResource("43_tll4u"): SubResource("Resource_kbtar"),
-ExtResource("35_l1ejd"): SubResource("Resource_ovku0"),
-ExtResource("42_0wn7k"): SubResource("Resource_a3gvj")
+ExtResource("43_tll4u"): SubResource("Resource_1x6ki"),
+ExtResource("35_l1ejd"): SubResource("Resource_m8win"),
+ExtResource("42_0wn7k"): SubResource("Resource_w5mvh")
 })
 
 [node name="entity_55_enemy_basic" parent="NavigationRegion3D/FuncGodotMap" unique_id=193099502 instance=ExtResource("43_lllip")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -80.5, -9.5, -1.5)
 state_map = Dictionary[Script, ExtResource("38_tll4u")]({
-ExtResource("43_tll4u"): SubResource("Resource_abamc"),
-ExtResource("35_l1ejd"): SubResource("Resource_cfdmo"),
-ExtResource("42_0wn7k"): SubResource("Resource_et3y8")
+ExtResource("43_tll4u"): SubResource("Resource_l1ejd"),
+ExtResource("35_l1ejd"): SubResource("Resource_2rhrp"),
+ExtResource("42_0wn7k"): SubResource("Resource_0wn7k")
 })
 
 [node name="entity_56_func_geo" type="StaticBody3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=556700109]

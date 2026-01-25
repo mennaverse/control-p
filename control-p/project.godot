@@ -51,13 +51,15 @@ folder_colors={
 "res://addons/": "gray",
 "res://assets/": "teal",
 "res://autoloads/": "green",
+"res://classes/": "purple",
 "res://entities/": "red",
 "res://levels/": "yellow",
 "res://maps/": "orange",
 "res://models/": "teal",
-"res://shaders/": "purple",
+"res://resources/": "purple",
+"res://shaders/": "pink",
 "res://shared_components/": "blue",
-"res://textures/": "pink",
+"res://textures/": "teal",
 "res://trenchbroom/": "orange"
 }
 

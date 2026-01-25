@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDSolidClass" format=3 uid="uid://dxwh4goqhakik"]
+
+[ext_resource type="Script" uid="uid://5cow84q03m6a" path="res://addons/func_godot/src/fgd/func_godot_fgd_solid_class.gd" id="1_7xw4h"]
+
+[resource]
+script = ExtResource("1_7xw4h")
+build_visuals = false
+global_illumination_mode = 0
+use_in_baked_light = false
+shadow_casting_setting = 0
+classname = "enemy_group"
+description = "Enemy group, can work with waves"
+class_properties = Dictionary[String, Variant]({
+"target_name": "enemy_group01"
+})
+auto_apply_to_matching_node_properties = true
+metadata/_custom_type_script = "uid://5cow84q03m6a"

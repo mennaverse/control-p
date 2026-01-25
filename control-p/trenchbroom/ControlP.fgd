@@ -257,6 +257,11 @@
 @PointClass color(204 204 204) model({"path": "models/interactibles/collectable.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = collectable : "Collectable with an ID, to identify which collectable you collected." 
 [
 ]
+@SolidClass color(204 204 204) = enemy_group : "Enemy group, can work with waves" 
+[
+	target_name(string) : "" : "enemy_group01"
+]
+
 @PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/enemy_basic.glb", "scale": 16.0 }) = enemy_basic : "Basic enemy" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"

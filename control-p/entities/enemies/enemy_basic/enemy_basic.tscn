@@ -1,51 +1,74 @@
 [gd_scene format=3 uid="uid://m7fp7lstxpml"]
 
 [ext_resource type="Script" uid="uid://dqsh5xco3dg1l" path="res://entities/enemies/enemy_base.gd" id="1_i8b01"]
-[ext_resource type="Script" uid="uid://x1bwxnnbxuv2" path="res://resources/scripts/enemies/enemy_states/idle_state.gd" id="2_0h5w6"]
 [ext_resource type="Resource" uid="uid://ugg2gi5bv2nb" path="res://resources/res/enemies/basic/basic.tres" id="2_jsvl3"]
-[ext_resource type="Script" uid="uid://uuvem8vscuv2" path="res://resources/scripts/enemies/enemy_states/disabled_state.gd" id="4_0h5w6"]
 [ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="4_a3oaf"]
 [ext_resource type="PackedScene" uid="uid://cgpysojbexf6e" path="res://models/upgrades/suspension/suspension.gltf" id="4_cyexq"]
-[ext_resource type="Script" uid="uid://b4ll53t5p8t6g" path="res://resources/scripts/enemies/enemy_state.gd" id="5_h1eme"]
-[ext_resource type="Script" uid="uid://bwr4orjgu3orv" path="res://resources/scripts/enemies/enemy_states/wandering_state.gd" id="6_elggn"]
+[ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="5_i8b01"]
 
-[sub_resource type="Resource" id="Resource_a3oaf"]
-script = ExtResource("4_0h5w6")
-state_name = null
-metadata/_custom_type_script = "uid://uuvem8vscuv2"
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i8b01"]
 
-[sub_resource type="Resource" id="Resource_0h5w6"]
-script = ExtResource("2_0h5w6")
-timer_next_state = ExtResource("6_elggn")
-metadata/_custom_type_script = "uid://x1bwxnnbxuv2"
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_prjjb"]
+transparency = 1
+shading_mode = 0
+specular_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.25490198, 1, 1)
+texture_filter = 2
+billboard_mode = 2
+billboard_keep_scale = true
 
-[sub_resource type="Resource" id="Resource_elggn"]
-script = ExtResource("6_elggn")
-metadata/_custom_type_script = "uid://bwr4orjgu3orv"
+[sub_resource type="Curve" id="Curve_yc03e"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.75404525, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jsvl3"]
+[sub_resource type="CurveTexture" id="CurveTexture_w28g0"]
+curve = SubResource("Curve_yc03e")
 
-[node name="EnemyBasic" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("model", "collision", "nav_agent", "state_machine")]
+[sub_resource type="Curve" id="Curve_ks5hg"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ona3f"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.3462783, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_4i7ip"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_v1r2g"]
+curve_x = SubResource("Curve_ks5hg")
+curve_y = SubResource("Curve_ona3f")
+curve_z = SubResource("Curve_4i7ip")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h3qyl"]
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveXYZTexture_v1r2g")
+alpha_curve = SubResource("CurveTexture_w28g0")
+
+[sub_resource type="QuadMesh" id="QuadMesh_xv1a3"]
+size = Vector2(1, 2)
+
+[node name="EnemyBasic" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("model", "collision", "nav_agent", "health", "state_machine", "appear_timer")]
 script = ExtResource("1_i8b01")
 enemy_type = ExtResource("2_jsvl3")
 model = NodePath("Model")
 collision = NodePath("CollisionShape3D")
 nav_agent_path = NodePath("Muzzle/NavigationAgent3D")
 nav_agent = NodePath("Muzzle/NavigationAgent3D")
+health = NodePath("HealthComponent")
 state_machine = NodePath("EnemyStateMachine")
-state_map = Dictionary[Script, ExtResource("5_h1eme")]({
-ExtResource("4_0h5w6"): SubResource("Resource_a3oaf"),
-ExtResource("2_0h5w6"): SubResource("Resource_0h5w6"),
-ExtResource("6_elggn"): SubResource("Resource_elggn")
-})
+appear_timer = NodePath("AppearTimer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=20014855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("CapsuleShape3D_jsvl3")
+shape = SubResource("CapsuleShape3D_i8b01")
 
 [node name="Model" type="Node3D" parent="." unique_id=1473006264]
 
-[node name="blockbench_export" parent="Model" unique_id=43930920 instance=ExtResource("4_cyexq")]
+[node name="blockbench_export" type="Node3D" parent="Model" unique_id=43930920 instance=ExtResource("4_cyexq")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 
 [node name="Muzzle" type="Node3D" parent="." unique_id=1479622057]
@@ -57,3 +80,21 @@ avoidance_enabled = true
 script = ExtResource("4_a3oaf")
 enemy = NodePath("..")
 metadata/_custom_type_script = "uid://b5tpnxq3gns6o"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=864116685]
+script = ExtResource("5_i8b01")
+max_health = 16.0
+initial_health = 16.0
+metadata/_custom_type_script = "uid://cnm06yi74ecaa"
+
+[node name="AppearTimer" type="Timer" parent="." unique_id=1185022458]
+one_shot = true
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=6422213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = SubResource("StandardMaterial3D_prjjb")
+emitting = false
+amount = 1
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_h3qyl")
+draw_pass_1 = SubResource("QuadMesh_xv1a3")
