@@ -1,11 +1,8 @@
 [gd_resource type="Resource" script_class="DisabledState" format=3 uid="uid://bx1wtu3rawhkk"]
 
 [ext_resource type="Script" uid="uid://uuvem8vscuv2" path="res://resources/scripts/enemies/enemy_states/disabled_state.gd" id="1_ncfs3"]
-[ext_resource type="Script" uid="uid://ccyvqwwjeag0u" path="res://resources/scripts/enemies/enemy_state_transition.gd" id="2_t7ced"]
-[ext_resource type="Resource" uid="uid://d36axkfjfd3wc" path="res://resources/res/enemies/basic/transitions/disabled_to_idle.tres" id="3_t7ced"]
 
 [resource]
 script = ExtResource("1_ncfs3")
 state_name = "disabled"
-transitions = Array[ExtResource("2_t7ced")]([ExtResource("3_t7ced")])
 metadata/_custom_type_script = "uid://uuvem8vscuv2"

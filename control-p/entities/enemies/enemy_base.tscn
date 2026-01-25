@@ -2,23 +2,16 @@
 
 [ext_resource type="Script" uid="uid://dqsh5xco3dg1l" path="res://entities/enemies/enemy_base.gd" id="1_3iigx"]
 [ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="1_6kwvc"]
-[ext_resource type="Script" uid="uid://ub4yktqpbx2f" path="res://resources/scripts/enemies/blackboard.gd" id="2_yc03e"]
-
-[sub_resource type="Resource" id="Resource_w28g0"]
-script = ExtResource("2_yc03e")
-metadata/_custom_type_script = "uid://ub4yktqpbx2f"
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_prjjb"]
 
-[node name="EnemyBase" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("model", "collision", "state_machine", "sensor_runner", "nav_agent")]
+[node name="EnemyBase" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("model", "collision", "nav_agent", "state_machine")]
 script = ExtResource("1_3iigx")
 model = NodePath("Model")
 collision = NodePath("CollisionShape3D")
 nav_agent_path = NodePath("Muzzle/NavigationAgent3D")
-state_machine = NodePath("EnemyStateMachine")
-sensor_runner = NodePath("SensorRunner")
-blackboard = SubResource("Resource_w28g0")
 nav_agent = NodePath("Muzzle/NavigationAgent3D")
+state_machine = NodePath("EnemyStateMachine")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=20014855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -35,5 +28,3 @@ avoidance_enabled = true
 script = ExtResource("1_6kwvc")
 enemy = NodePath("..")
 metadata/_custom_type_script = "uid://b5tpnxq3gns6o"
-
-[node name="SensorRunner" type="Node" parent="." unique_id=1371979306]

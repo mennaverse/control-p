@@ -5,17 +5,12 @@ extends EnemyState
 @export var wander_radius: float = 10.0
 @export var speed: float = 7.0
 
-var _destination: Vector3 = Vector3.ZERO
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _initial_position: Vector3 = Vector3.ZERO
+var _destination: Vector3 = Vector3.ZERO
 
 
 func _enter(enemy: EnemyBase) -> void:
-	enemy.blackboard.set_value(
-		Blackboard.NAV_STATUS,
-		NavAgentFinishedSensor.NavStatus.RUNNING
-	)
-	
 	if _initial_position == Vector3.ZERO:
 		_initial_position = enemy.global_position
 	
@@ -23,22 +18,6 @@ func _enter(enemy: EnemyBase) -> void:
 
 
 func _physics_process(enemy: EnemyBase, delta: float) -> void:
-	var status: NavAgentFinishedSensor.NavStatus = enemy.blackboard.get_value(
-		Blackboard.NAV_STATUS,
-		NavAgentFinishedSensor.NavStatus.RUNNING
-	)
-	
-	if status != NavAgentFinishedSensor.NavStatus.RUNNING:
-		enemy.velocity = Vector3.ZERO
-		enemy.nav_agent.target_position = Vector3.ZERO
-		enemy.blackboard.set_value(
-			Blackboard.NAV_STATUS,
-			NavAgentFinishedSensor.NavStatus.RUNNING
-		)
-		enemy.move_and_slide()
-		return
-	
-	
 	if not enemy.nav_agent.is_navigation_finished():
 		var next_pos: Vector3 = enemy.nav_agent.get_next_path_position()
 		var dir: Vector3 = enemy.global_position.direction_to(next_pos)
@@ -51,6 +30,8 @@ func _physics_process(enemy: EnemyBase, delta: float) -> void:
 	else:
 		enemy.velocity.x = 0
 		enemy.velocity.z = 0
+		enemy.change_state(IdleState)
+		return
 	
 	if not enemy.is_on_floor():
 		enemy.velocity.y -= _gravity * delta
@@ -59,16 +40,12 @@ func _physics_process(enemy: EnemyBase, delta: float) -> void:
 
 
 func get_wander_point(enemy: EnemyBase) -> Vector3:
-	var origin: Vector3 = enemy.blackboard.get_value(
-		Blackboard.WANDER_ORIGIN,
-		_initial_position
-	)
-
+	var origin: Vector3 = _initial_position
 	var nav_map: RID = enemy.nav_agent.get_navigation_map()
-
+	
 	const MAX_TRIES: int = 12
 	const MAX_SNAP_DIST: float = 1.0
-
+	
 	for i in MAX_TRIES:
 		var angle: float = randf() * TAU
 		var dist: float = sqrt(randf()) * wander_radius
@@ -96,4 +73,5 @@ func get_wander_point(enemy: EnemyBase) -> Vector3:
 		
 		return closest
 	
-	return enemy.global_transform.origin
+	enemy.nav_agent.target_position = origin
+	return origin

@@ -8,15 +8,6 @@ const common_properties: Dictionary[String, Variant] = {
 }
 
 
-var sensor_map: Dictionary[String, Node] = {
-	EnemyBase.NAV_AGENT_FINISHED_SENSOR: NavAgentFinishedSensor.new(),
-	EnemyBase.POSITION_SENSOR: PositionSensor.new(),
-	EnemyBase.TARGET_SENSOR: TargetSensor.new(),
-	EnemyBase.TIME_SENSOR: TimeSensor.new(),
-	EnemyBase.PLAYER_IN_VIEW_SENSOR: PlayerInViewSensor.new(),
-}
-
-
 func _generate_all_from_fs() -> void:
 	var result: Array[EnemyType] = []
 	_collect_enemy_types(GENERATOR.input_dir, result)
@@ -66,24 +57,6 @@ func _generate(obj: EnemyType) -> String:
 		instance.collision.shape = obj.shape.duplicate()
 	
 	var required: Array[String] = []
-	for state in obj.states:
-		for transition in state.transitions:
-			var loaded: EnemyTransitionCondition = load(transition.condition.resource_path)
-			for sensor in loaded._required_sensors():
-				if not required.any(func(s: String) -> bool: return s == sensor):
-					required.append(sensor)
-	
-	for s in required:
-		var node: EnemySensor = sensor_map.get(s)
-		if not node:
-			push_error("Sensor not found: %s" % s)
-		
-		node = node.duplicate()
-		var script: Script = node.get_script()
-		node.name = script.get_global_name()
-		instance.sensor_runner.add_child(node)
-		node.enemy = instance
-		node.owner = instance
 	
 	var packed: PackedScene = PackedScene.new()
 	packed.pack(instance)

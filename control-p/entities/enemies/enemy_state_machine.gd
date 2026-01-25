@@ -3,55 +3,30 @@ extends Node
 
 
 @export var enemy: EnemyBase
-@export var global_transitions: Array[EnemyStateTransition] = []
 
 var current_state: EnemyState
-var state_map: Dictionary[String, EnemyState] = {}
 
 
 func _ready() -> void:
-	for state in enemy.enemy_type.states:
-		state_map[state.state_name] = state.duplicate_deep()
-	
-	var new_state: EnemyState = state_map.get(enemy.enemy_type.initial_state_name)
+	var new_state: EnemyState = enemy.state_map.get(enemy.enemy_type.initial_state)
 	if new_state:
 		current_state = new_state
 		current_state._enter(enemy)
 
 
-func change_state(new_state: EnemyState) -> void:
+func change_state(state_script: Script) -> void:
 	if current_state:
 		current_state._exit(enemy)
 	
-	current_state = new_state
+	current_state = enemy.state_map.get(state_script, DisabledState)
 	current_state._enter(enemy)
 
 
 func _process(delta: float) -> void:
-	if not current_state:
-		return
-	
-	current_state._process(enemy, delta)
-	_evaluate_transitions()
+	if current_state:
+		current_state._process(enemy, delta)
 
 
 func _physics_process(delta: float) -> void:
 	if current_state:
 		current_state._physics_process(enemy, delta)
-
-
-func _evaluate_transitions() -> void:
-	for t in current_state.transitions:
-		if t.condition._evaluate(enemy):
-			var next: EnemyState = state_map.get(t.next_state_name)
-			if next:
-				print(next.state_name)
-				change_state(next)
-			return
-	
-	for t in global_transitions:
-		if t.condition._evaluate(enemy):
-			var next: EnemyState = state_map.get(t.next_state_name)
-			if next:
-				change_state(next)
-			return

@@ -6,11 +6,10 @@ extends Resource
 @export var display_name: String = ""
 
 @export_category("State Machine")
-@export var initial_state_name: String
+@export var initial_state: Script
 @export var states: Array[EnemyState] = []
 
 @export_category("Generation")
-
 @export_group("FGD", "fgd_")
 @export_multiline() var fgd_description: String
 @export var fgd_models_sub_folder: String = "models/"

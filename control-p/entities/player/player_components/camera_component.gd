@@ -114,7 +114,7 @@ func _handle_head_bob(delta: float) -> void:
 			or Input.is_action_pressed("move_back")
 			or Input.is_action_pressed("move_left")
 			or Input.is_action_pressed("move_right")
-	) and player.is_on_floor()
+	) and player.is_on_floor() and player.velocity.length() > 0.25
 	
 	if is_moving and PlayerManager.can_move:
 		bob_time += delta * bob_frequency

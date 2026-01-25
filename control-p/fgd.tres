@@ -8,9 +8,10 @@
 [ext_resource type="Resource" uid="uid://dp6dnr5c31ml4" path="res://entities/activator/activators_fgd.tres" id="5_sai3d"]
 [ext_resource type="Resource" uid="uid://bky6h1610h0nw" path="res://entities/lights/lights_fgd.tres" id="6_iaery"]
 [ext_resource type="Resource" uid="uid://bd1bxsh23ag38" path="res://entities/interactable_props/interactable_props_fgd.tres" id="7_ygg3c"]
+[ext_resource type="Resource" uid="uid://b8cfe4620touh" path="res://entities/enemies/enemies_fgd.tres" id="8_7i1la"]
 
 [resource]
 script = ExtResource("2_q4u6f")
 fgd_name = "ControlP"
-base_fgd_files = Array[Resource]([ExtResource("1_t3dar"), ExtResource("2_sai3d"), ExtResource("3_ocncl"), ExtResource("4_u7uxy"), ExtResource("5_sai3d"), ExtResource("6_iaery"), ExtResource("7_ygg3c")])
+base_fgd_files = Array[Resource]([ExtResource("1_t3dar"), ExtResource("2_sai3d"), ExtResource("3_ocncl"), ExtResource("4_u7uxy"), ExtResource("5_sai3d"), ExtResource("6_iaery"), ExtResource("7_ygg3c"), ExtResource("8_7i1la")])
 metadata/_custom_type_script = "uid://drlmgulwbjwqu"
