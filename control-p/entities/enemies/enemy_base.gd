@@ -3,6 +3,9 @@ class_name EnemyBase
 extends CharacterBody3D
 
 
+@export_category("Settings")
+@export var order: int
+@export_category("References")
 @export var enemy_type: EnemyType
 @export var model: Node3D
 @export var collision: CollisionShape3D
@@ -10,6 +13,7 @@ extends CharacterBody3D
 @export var nav_agent: NavigationAgent3D
 @export var health: HealthComponent
 @export var state_machine: EnemyStateMachine
+@export var appear_particles: GPUParticles3D
 @export var appear_timer: Timer
 @export var state_map: Dictionary[Script, EnemyState] = {}
 
@@ -31,14 +35,22 @@ func _enter_tree() -> void:
 	for state in enemy_type.states:
 		state_map[state.get_script()] = state.duplicate_deep()
 	
-	if get_parent() is EnemyGroup or get_parent() is FuncGodotMap:
+	if (
+			get_parent() is EnemyGroup
+			or get_parent() is FuncGodotMap
+			or get_tree().root == self
+	):
 		return
 	
 	var parent: Node3D = get_parent()
 	parent.set_script(EnemyGroup)
-	if parent is EnemyGroup:
-		# TODO: join activator with activatables in a better way
-		pass
+
+
+func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+	
+	appear_timer.timeout.connect(_on_appear_timer_timeout)
 
 
 func change_state(state_class: Script) -> void:
@@ -47,3 +59,4 @@ func change_state(state_class: Script) -> void:
 
 func _on_appear_timer_timeout() -> void:
 	enabled = true
+	appear_particles.restart()

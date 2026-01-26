@@ -75,6 +75,7 @@ activatables="Activatables through activator"
 teleports="Teleports"
 not_explodable="Not explodables"
 enemies="Enemies group"
+activators=""
 
 [gui]
 

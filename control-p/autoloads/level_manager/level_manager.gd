@@ -32,7 +32,36 @@ func enter_level() -> void:
 	
 	total_enemies = get_tree().get_node_count_in_group(&"enemies")
 	
+	_link_activators_to_activatables()
+	
 	PlayerManager.can_move = true
+
+
+func _link_activators_to_activatables() -> void:
+	var activators: Array[Node] = get_tree().get_nodes_in_group(&"activators")
+	var activatables: Array[Node] = get_tree().get_nodes_in_group(&"activatables")
+	
+	for activator in activators:
+		if activator is Activator:
+			var targets: PackedStringArray = activator.target_names.split(" ")
+			var filtered_activatables: Array[Node] = activatables.filter(
+				func(a: Node) -> bool:
+					for target in targets:
+						if a.name.contains(target):
+							return true
+					
+					return (
+						"target_name" in a
+						and a.target_name in targets
+					)
+			)
+			
+			activator.targets.append_array(filtered_activatables)
+			
+			if activator.targets.is_empty():
+				push_warning("Unused activator: %s" % activator.get_parent().name)
+		else:
+			push_error("Non-activator node in activators group: %s" % activator.name)
 
 
 func _on_secret_discovered() -> void:

@@ -13,6 +13,7 @@ scene_file = ExtResource("2_pp5hn")
 classname = "enemy_basic"
 description = "Basic enemy"
 class_properties = Dictionary[String, Variant]({
-"angles": Vector3(0, 0, 0)
+"angles": Vector3(0, 0, 0),
+"order": 0
 })
 auto_apply_to_matching_node_properties = true

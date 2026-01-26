@@ -5,6 +5,7 @@ extends Generator
 const GENERATOR = preload("res://addons/scene_generator/generators/enemy/enemy_generator.tres")
 const common_properties: Dictionary[String, Variant] = {
 	"angles": Vector3(),
+	"order": 0
 }
 
 

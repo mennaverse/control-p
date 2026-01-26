@@ -7,7 +7,6 @@ signal finished
 
 @export var time_to_appear: float = 0.15
 
-var target_name: String = "EnemyGroup01"
 var enemies_left: int = 0
 var enemies: Array[EnemyBase] = []
 
@@ -28,12 +27,12 @@ func _activate(_activator: Activator) -> void:
 
 
 func appear() -> void:
-	if enemies.size() <= 0:
+	if enemies.is_empty():
 		return
 	
-	for i in enemies.size() - 1:
+	for i in enemies.size():
 		var enemy: EnemyBase = enemies[i]
-		enemy.appear_timer.start(time_to_appear * i)
+		enemy.appear_timer.start(time_to_appear * enemy.order + 0.05)
 		# TODO: Play sfx and vfx for appearing
 
 
