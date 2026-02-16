@@ -12,6 +12,25 @@ var targets: Array[Node] = []
 var anim: AnimationPlayer
 
 
+static func spawn(node: Node) -> Activator:
+	var activator: Activator = Activator.new()
+	
+	if "target_names" in node:
+		activator.target_names = node.target_names
+	else:
+		push_warning("no target_names in %s" % node.name)
+	
+	if "one_shot" in node:
+		activator.one_shot = node.one_shot
+	else:
+		push_warning("no one_shot in %s" % node.name)
+	
+	activator.add_to_group(&"activators")
+	node.add_child.call_deferred(activator)
+	
+	return activator
+
+
 func _ready() -> void:
 	add_to_group(&"activators")
 	
@@ -21,10 +40,6 @@ func _ready() -> void:
 	if anim:
 		anim.play("idle")
 	
-
-
-func parse(_targets: String, _params: String = "", _one_shot: bool = true) -> void:
-	one_shot = _one_shot
 
 
 func use(_player: Player = null) -> void:

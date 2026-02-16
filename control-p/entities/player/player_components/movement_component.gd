@@ -71,7 +71,7 @@ func move_with_step(delta: float) -> void:
 		was_on_floor = Engine.get_physics_frames()
 	
 	move(delta)
-	#_check_snap_down_to_stairs()
+	_check_snap_down_to_stairs()
 
 
 func move(delta: float) -> void:
@@ -109,9 +109,9 @@ func move(delta: float) -> void:
 			body.velocity.y = jump_force
 			can_double_jump = false
 	
-	#if not _check_snap_up_stairs(delta):
-	body.move_and_slide()
-		#_check_snap_down_to_stairs()
+	if not _check_snap_up_stairs(delta):
+		body.move_and_slide()
+		_check_snap_down_to_stairs()
 
 
 func _on_landed() -> void:

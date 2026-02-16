@@ -39,8 +39,11 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	_handle_bullet_type_input(event)
 	
-	if event.is_action_pressed("shoot"):
+	if event.is_action_pressed("shoot") and PlayerManager.can_move:
 		_start_shooting()
+	
+	if not PlayerManager.can_move:
+		is_shooting = false
 	
 	if event.is_action_released("shoot"):
 		if not Input.is_action_pressed("shoot"):

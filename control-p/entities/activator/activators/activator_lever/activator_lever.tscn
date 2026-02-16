@@ -2,14 +2,13 @@
 
 [ext_resource type="Script" uid="uid://cypo3o7ib1543" path="res://entities/activator/activators/activator_lever/activator_lever.gd" id="1_poio2"]
 [ext_resource type="PackedScene" uid="uid://dne72t43k0sf7" path="res://models/activators/activator_lever.gltf" id="2_l5c1p"]
-[ext_resource type="Script" uid="uid://byu5y8g7m680d" path="res://entities/activator/activators/activator.gd" id="3_mdeti"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7ka7c"]
 size = Vector3(2.5, 4, 2)
 
 [node name="ActivatorLever" type="Area3D" unique_id=1038247863 node_paths=PackedStringArray("activator")]
 script = ExtResource("1_poio2")
-activator = NodePath("Activator")
+activator = NodePath("")
 
 [node name="Model" parent="." unique_id=886485357 instance=ExtResource("2_l5c1p")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -0.5854933, 0)
@@ -17,7 +16,3 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -0.5854933, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1210319213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5629075, 0)
 shape = SubResource("BoxShape3D_7ka7c")
-
-[node name="Activator" type="Node" parent="." unique_id=1020352025]
-script = ExtResource("3_mdeti")
-metadata/_custom_type_script = "uid://byu5y8g7m680d"

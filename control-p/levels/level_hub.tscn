@@ -419,171 +419,171 @@ _surfaces = [{
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3wsdc"]
 points = PackedVector3Array(4, 6.5, 0.5, 4, -6.5, 0.5, -4, 6.5, 0.5, -4, -6.5, 0.5, 4, 6.5, -0.5, 4, -6.5, -0.5, -4, 6.5, -0.5, -4, -6.5, -0.5)
 
-[sub_resource type="Resource" id="Resource_8i7nu"]
+[sub_resource type="Resource" id="Resource_fi8ra"]
 script = ExtResource("14_fi8ra")
 state_name = null
 metadata/_custom_type_script = "uid://uuvem8vscuv2"
 
-[sub_resource type="Resource" id="Resource_r1nsb"]
+[sub_resource type="Resource" id="Resource_o36bl"]
 script = ExtResource("15_o36bl")
 timer_next_state = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://x1bwxnnbxuv2"
 
-[sub_resource type="Resource" id="Resource_cgm64"]
+[sub_resource type="Resource" id="Resource_xhsun"]
 script = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://bwr4orjgu3orv"
 
-[sub_resource type="Resource" id="Resource_m3y8s"]
+[sub_resource type="Resource" id="Resource_p12uj"]
 script = ExtResource("14_fi8ra")
 state_name = null
 metadata/_custom_type_script = "uid://uuvem8vscuv2"
 
-[sub_resource type="Resource" id="Resource_spi4n"]
+[sub_resource type="Resource" id="Resource_lbpcy"]
 script = ExtResource("15_o36bl")
 timer_next_state = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://x1bwxnnbxuv2"
 
-[sub_resource type="Resource" id="Resource_vknt1"]
+[sub_resource type="Resource" id="Resource_jhdoh"]
 script = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://bwr4orjgu3orv"
 
-[sub_resource type="Resource" id="Resource_netay"]
+[sub_resource type="Resource" id="Resource_72shj"]
 script = ExtResource("14_fi8ra")
 state_name = null
 metadata/_custom_type_script = "uid://uuvem8vscuv2"
 
-[sub_resource type="Resource" id="Resource_2e3qi"]
+[sub_resource type="Resource" id="Resource_cxny6"]
 script = ExtResource("15_o36bl")
 timer_next_state = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://x1bwxnnbxuv2"
 
-[sub_resource type="Resource" id="Resource_xomby"]
+[sub_resource type="Resource" id="Resource_eyicg"]
 script = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://bwr4orjgu3orv"
 
-[sub_resource type="Resource" id="Resource_hl7ut"]
+[sub_resource type="Resource" id="Resource_sd1we"]
 script = ExtResource("14_fi8ra")
 state_name = null
 metadata/_custom_type_script = "uid://uuvem8vscuv2"
 
-[sub_resource type="Resource" id="Resource_00qlf"]
+[sub_resource type="Resource" id="Resource_tr7iu"]
 script = ExtResource("15_o36bl")
 timer_next_state = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://x1bwxnnbxuv2"
 
-[sub_resource type="Resource" id="Resource_cu3wo"]
+[sub_resource type="Resource" id="Resource_8jgsh"]
 script = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://bwr4orjgu3orv"
 
-[sub_resource type="Resource" id="Resource_olmht"]
+[sub_resource type="Resource" id="Resource_fug64"]
 script = ExtResource("14_fi8ra")
 state_name = null
 metadata/_custom_type_script = "uid://uuvem8vscuv2"
 
-[sub_resource type="Resource" id="Resource_h2ei4"]
+[sub_resource type="Resource" id="Resource_f1ynv"]
 script = ExtResource("15_o36bl")
 timer_next_state = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://x1bwxnnbxuv2"
 
-[sub_resource type="Resource" id="Resource_i0u7j"]
+[sub_resource type="Resource" id="Resource_jpexd"]
 script = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://bwr4orjgu3orv"
 
-[sub_resource type="Resource" id="Resource_2aqt7"]
+[sub_resource type="Resource" id="Resource_jqq6g"]
 script = ExtResource("14_fi8ra")
 state_name = null
 metadata/_custom_type_script = "uid://uuvem8vscuv2"
 
-[sub_resource type="Resource" id="Resource_6rwop"]
+[sub_resource type="Resource" id="Resource_ey7ue"]
 script = ExtResource("15_o36bl")
 timer_next_state = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://x1bwxnnbxuv2"
 
-[sub_resource type="Resource" id="Resource_d67ay"]
+[sub_resource type="Resource" id="Resource_i1pm2"]
 script = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://bwr4orjgu3orv"
 
-[sub_resource type="Resource" id="Resource_xc4dv"]
+[sub_resource type="Resource" id="Resource_hk5aq"]
 script = ExtResource("14_fi8ra")
 state_name = null
 metadata/_custom_type_script = "uid://uuvem8vscuv2"
 
-[sub_resource type="Resource" id="Resource_e715g"]
+[sub_resource type="Resource" id="Resource_0kbud"]
 script = ExtResource("15_o36bl")
 timer_next_state = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://x1bwxnnbxuv2"
 
-[sub_resource type="Resource" id="Resource_jnlh8"]
+[sub_resource type="Resource" id="Resource_kt5we"]
 script = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://bwr4orjgu3orv"
 
-[sub_resource type="Resource" id="Resource_oi2ns"]
+[sub_resource type="Resource" id="Resource_oa6pa"]
 script = ExtResource("14_fi8ra")
 state_name = null
 metadata/_custom_type_script = "uid://uuvem8vscuv2"
 
-[sub_resource type="Resource" id="Resource_5ux4c"]
+[sub_resource type="Resource" id="Resource_ve1fj"]
 script = ExtResource("15_o36bl")
 timer_next_state = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://x1bwxnnbxuv2"
 
-[sub_resource type="Resource" id="Resource_7mclf"]
+[sub_resource type="Resource" id="Resource_abne7"]
 script = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://bwr4orjgu3orv"
 
-[sub_resource type="Resource" id="Resource_pdge8"]
+[sub_resource type="Resource" id="Resource_a5fpp"]
 script = ExtResource("14_fi8ra")
 state_name = null
 metadata/_custom_type_script = "uid://uuvem8vscuv2"
 
-[sub_resource type="Resource" id="Resource_k3npb"]
+[sub_resource type="Resource" id="Resource_shhlw"]
 script = ExtResource("15_o36bl")
 timer_next_state = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://x1bwxnnbxuv2"
 
-[sub_resource type="Resource" id="Resource_f0mbd"]
+[sub_resource type="Resource" id="Resource_fs5bl"]
 script = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://bwr4orjgu3orv"
 
-[sub_resource type="Resource" id="Resource_k73fb"]
+[sub_resource type="Resource" id="Resource_yvu6n"]
 script = ExtResource("14_fi8ra")
 state_name = null
 metadata/_custom_type_script = "uid://uuvem8vscuv2"
 
-[sub_resource type="Resource" id="Resource_4gcy3"]
+[sub_resource type="Resource" id="Resource_vchqc"]
 script = ExtResource("15_o36bl")
 timer_next_state = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://x1bwxnnbxuv2"
 
-[sub_resource type="Resource" id="Resource_d7rkt"]
+[sub_resource type="Resource" id="Resource_i00c2"]
 script = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://bwr4orjgu3orv"
 
-[sub_resource type="Resource" id="Resource_3q8ru"]
+[sub_resource type="Resource" id="Resource_f2vja"]
 script = ExtResource("14_fi8ra")
 state_name = null
 metadata/_custom_type_script = "uid://uuvem8vscuv2"
 
-[sub_resource type="Resource" id="Resource_pf6qm"]
+[sub_resource type="Resource" id="Resource_ft27y"]
 script = ExtResource("15_o36bl")
 timer_next_state = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://x1bwxnnbxuv2"
 
-[sub_resource type="Resource" id="Resource_fecbt"]
+[sub_resource type="Resource" id="Resource_apava"]
 script = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://bwr4orjgu3orv"
 
-[sub_resource type="Resource" id="Resource_rdlk2"]
+[sub_resource type="Resource" id="Resource_lsjqw"]
 script = ExtResource("14_fi8ra")
 state_name = null
 metadata/_custom_type_script = "uid://uuvem8vscuv2"
 
-[sub_resource type="Resource" id="Resource_36qjo"]
+[sub_resource type="Resource" id="Resource_01y7p"]
 script = ExtResource("15_o36bl")
 timer_next_state = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://x1bwxnnbxuv2"
 
-[sub_resource type="Resource" id="Resource_1uiq3"]
+[sub_resource type="Resource" id="Resource_gx0rd"]
 script = ExtResource("16_xhsun")
 metadata/_custom_type_script = "uid://bwr4orjgu3orv"
 
@@ -982,53 +982,53 @@ script = ExtResource("9_f84fs")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.5, 1.5, 5.5)
 order = 1
 state_map = Dictionary[Script, ExtResource("13_f84fs")]({
-ExtResource("14_fi8ra"): SubResource("Resource_8i7nu"),
-ExtResource("15_o36bl"): SubResource("Resource_r1nsb"),
-ExtResource("16_xhsun"): SubResource("Resource_cgm64")
+ExtResource("14_fi8ra"): SubResource("Resource_fi8ra"),
+ExtResource("15_o36bl"): SubResource("Resource_o36bl"),
+ExtResource("16_xhsun"): SubResource("Resource_xhsun")
 })
 
 [node name="entity_10_enemy_basic" parent="FuncGodotMap/group_40_enemy_group01" unique_id=66447716 instance=ExtResource("12_kxdh1")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.5, 1.5, -0.5)
 order = 3
 state_map = Dictionary[Script, ExtResource("13_f84fs")]({
-ExtResource("14_fi8ra"): SubResource("Resource_m3y8s"),
-ExtResource("15_o36bl"): SubResource("Resource_spi4n"),
-ExtResource("16_xhsun"): SubResource("Resource_vknt1")
+ExtResource("14_fi8ra"): SubResource("Resource_p12uj"),
+ExtResource("15_o36bl"): SubResource("Resource_lbpcy"),
+ExtResource("16_xhsun"): SubResource("Resource_jhdoh")
 })
 
 [node name="entity_11_enemy_basic" parent="FuncGodotMap/group_40_enemy_group01" unique_id=989516849 instance=ExtResource("12_kxdh1")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.5, 1.5, -6.5)
 order = 5
 state_map = Dictionary[Script, ExtResource("13_f84fs")]({
-ExtResource("14_fi8ra"): SubResource("Resource_netay"),
-ExtResource("15_o36bl"): SubResource("Resource_2e3qi"),
-ExtResource("16_xhsun"): SubResource("Resource_xomby")
+ExtResource("14_fi8ra"): SubResource("Resource_72shj"),
+ExtResource("15_o36bl"): SubResource("Resource_cxny6"),
+ExtResource("16_xhsun"): SubResource("Resource_eyicg")
 })
 
 [node name="entity_12_enemy_basic" parent="FuncGodotMap/group_40_enemy_group01" unique_id=2020225795 instance=ExtResource("12_kxdh1")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.5, 1.5, -3.5)
 order = 4
 state_map = Dictionary[Script, ExtResource("13_f84fs")]({
-ExtResource("14_fi8ra"): SubResource("Resource_hl7ut"),
-ExtResource("15_o36bl"): SubResource("Resource_00qlf"),
-ExtResource("16_xhsun"): SubResource("Resource_cu3wo")
+ExtResource("14_fi8ra"): SubResource("Resource_sd1we"),
+ExtResource("15_o36bl"): SubResource("Resource_tr7iu"),
+ExtResource("16_xhsun"): SubResource("Resource_8jgsh")
 })
 
 [node name="entity_13_enemy_basic" parent="FuncGodotMap/group_40_enemy_group01" unique_id=1255302158 instance=ExtResource("12_kxdh1")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.5, 1.5, 2.5)
 order = 2
 state_map = Dictionary[Script, ExtResource("13_f84fs")]({
-ExtResource("14_fi8ra"): SubResource("Resource_olmht"),
-ExtResource("15_o36bl"): SubResource("Resource_h2ei4"),
-ExtResource("16_xhsun"): SubResource("Resource_i0u7j")
+ExtResource("14_fi8ra"): SubResource("Resource_fug64"),
+ExtResource("15_o36bl"): SubResource("Resource_f1ynv"),
+ExtResource("16_xhsun"): SubResource("Resource_jpexd")
 })
 
 [node name="entity_14_enemy_basic" parent="FuncGodotMap/group_40_enemy_group01" unique_id=1008260108 instance=ExtResource("12_kxdh1")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.5, 1.5, 8.5)
 state_map = Dictionary[Script, ExtResource("13_f84fs")]({
-ExtResource("14_fi8ra"): SubResource("Resource_2aqt7"),
-ExtResource("15_o36bl"): SubResource("Resource_6rwop"),
-ExtResource("16_xhsun"): SubResource("Resource_d67ay")
+ExtResource("14_fi8ra"): SubResource("Resource_jqq6g"),
+ExtResource("15_o36bl"): SubResource("Resource_ey7ue"),
+ExtResource("16_xhsun"): SubResource("Resource_i1pm2")
 })
 
 [node name="group_41_enemy_group02" type="Node3D" parent="FuncGodotMap" unique_id=790966387]
@@ -1038,52 +1038,52 @@ script = ExtResource("9_f84fs")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.5, 1.5, 5.5)
 order = 1
 state_map = Dictionary[Script, ExtResource("13_f84fs")]({
-ExtResource("14_fi8ra"): SubResource("Resource_xc4dv"),
-ExtResource("15_o36bl"): SubResource("Resource_e715g"),
-ExtResource("16_xhsun"): SubResource("Resource_jnlh8")
+ExtResource("14_fi8ra"): SubResource("Resource_hk5aq"),
+ExtResource("15_o36bl"): SubResource("Resource_0kbud"),
+ExtResource("16_xhsun"): SubResource("Resource_kt5we")
 })
 
 [node name="entity_16_enemy_basic" parent="FuncGodotMap/group_41_enemy_group02" unique_id=34794361 instance=ExtResource("12_kxdh1")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.5, 1.5, -0.5)
 order = 2
 state_map = Dictionary[Script, ExtResource("13_f84fs")]({
-ExtResource("14_fi8ra"): SubResource("Resource_oi2ns"),
-ExtResource("15_o36bl"): SubResource("Resource_5ux4c"),
-ExtResource("16_xhsun"): SubResource("Resource_7mclf")
+ExtResource("14_fi8ra"): SubResource("Resource_oa6pa"),
+ExtResource("15_o36bl"): SubResource("Resource_ve1fj"),
+ExtResource("16_xhsun"): SubResource("Resource_abne7")
 })
 
 [node name="entity_17_enemy_basic" parent="FuncGodotMap/group_41_enemy_group02" unique_id=1074399924 instance=ExtResource("12_kxdh1")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.5, 1.5, -6.5)
 state_map = Dictionary[Script, ExtResource("13_f84fs")]({
-ExtResource("14_fi8ra"): SubResource("Resource_pdge8"),
-ExtResource("15_o36bl"): SubResource("Resource_k3npb"),
-ExtResource("16_xhsun"): SubResource("Resource_f0mbd")
+ExtResource("14_fi8ra"): SubResource("Resource_a5fpp"),
+ExtResource("15_o36bl"): SubResource("Resource_shhlw"),
+ExtResource("16_xhsun"): SubResource("Resource_fs5bl")
 })
 
 [node name="entity_18_enemy_basic" parent="FuncGodotMap/group_41_enemy_group02" unique_id=946399861 instance=ExtResource("12_kxdh1")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.5, 1.5, -3.5)
 order = 1
 state_map = Dictionary[Script, ExtResource("13_f84fs")]({
-ExtResource("14_fi8ra"): SubResource("Resource_k73fb"),
-ExtResource("15_o36bl"): SubResource("Resource_4gcy3"),
-ExtResource("16_xhsun"): SubResource("Resource_d7rkt")
+ExtResource("14_fi8ra"): SubResource("Resource_yvu6n"),
+ExtResource("15_o36bl"): SubResource("Resource_vchqc"),
+ExtResource("16_xhsun"): SubResource("Resource_i00c2")
 })
 
 [node name="entity_19_enemy_basic" parent="FuncGodotMap/group_41_enemy_group02" unique_id=37523833 instance=ExtResource("12_kxdh1")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.5, 1.5, 2.5)
 order = 2
 state_map = Dictionary[Script, ExtResource("13_f84fs")]({
-ExtResource("14_fi8ra"): SubResource("Resource_3q8ru"),
-ExtResource("15_o36bl"): SubResource("Resource_pf6qm"),
-ExtResource("16_xhsun"): SubResource("Resource_fecbt")
+ExtResource("14_fi8ra"): SubResource("Resource_f2vja"),
+ExtResource("15_o36bl"): SubResource("Resource_ft27y"),
+ExtResource("16_xhsun"): SubResource("Resource_apava")
 })
 
 [node name="entity_20_enemy_basic" parent="FuncGodotMap/group_41_enemy_group02" unique_id=169449019 instance=ExtResource("12_kxdh1")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.5, 1.5, 8.5)
 state_map = Dictionary[Script, ExtResource("13_f84fs")]({
-ExtResource("14_fi8ra"): SubResource("Resource_rdlk2"),
-ExtResource("15_o36bl"): SubResource("Resource_36qjo"),
-ExtResource("16_xhsun"): SubResource("Resource_1uiq3")
+ExtResource("14_fi8ra"): SubResource("Resource_lsjqw"),
+ExtResource("15_o36bl"): SubResource("Resource_01y7p"),
+ExtResource("16_xhsun"): SubResource("Resource_gx0rd")
 })
 
 [node name="layer_23_Walls" type="Node3D" parent="FuncGodotMap" unique_id=399731339]

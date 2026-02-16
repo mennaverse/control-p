@@ -5,6 +5,7 @@ extends CharacterBody3D
 
 @export_category("Settings")
 @export var order: int
+@export var shooting_muzzles: Node3D
 @export_category("References")
 @export var enemy_type: EnemyType
 @export var model: Node3D
@@ -20,6 +21,7 @@ extends CharacterBody3D
 var enabled: bool = true:
 	set(value):
 		enabled = value
+		collision.disabled = not value
 		if value:
 			show()
 		else:
@@ -32,8 +34,9 @@ func _enter_tree() -> void:
 	
 	nav_agent = get_node_or_null(nav_agent_path)
 	
-	for state in enemy_type.states:
-		state_map[state.get_script()] = state.duplicate_deep()
+	if enemy_type:
+		for state in enemy_type.states:
+			state_map[state.get_script()] = state.duplicate_deep()
 	
 	if (
 			get_parent() is EnemyGroup
@@ -42,8 +45,9 @@ func _enter_tree() -> void:
 	):
 		return
 	
-	var parent: Node3D = get_parent()
-	parent.set_script(EnemyGroup)
+	if get_parent() is Node3D:
+		var parent: Node3D = get_parent()
+		parent.set_script(EnemyGroup)
 
 
 func _ready() -> void:

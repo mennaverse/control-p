@@ -22,4 +22,7 @@ extends Resource
 @export var model_position: Vector3 = Vector3.ZERO
 @export var model_scale: Vector3 = Vector3(1.5, 1.5, 1.5)
 
+@export_group("Bullets", "shot")
+@export var shot_muzzle_positions: Array[Vector3] = []
+
 @export var shape: Shape3D

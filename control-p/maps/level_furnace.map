@@ -5864,9 +5864,9 @@
 // entity 162
 {
 "classname" "activator_area"
-"triggerable_by_target_name" "boat_01"
 "one_shot" "1"
-"targets" "enemy_door02"
+"target_names" "enemy_door02"
+"triggerable_by_target_name" "boat_01"
 "_tb_layer" "12"
 // brush 0
 {
@@ -5883,7 +5883,7 @@
 "classname" "activator_area"
 "triggerable_by_target_name" "boat_01"
 "one_shot" "1"
-"targets" "enemy_door01"
+"target_names" "enemy_door01"
 "_tb_layer" "12"
 // brush 0
 {
@@ -5969,7 +5969,7 @@
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
-"_tb_name" "Boat"
+"_tb_name" "boat_01"
 "_tb_id" "48"
 "_tb_linked_group_id" "{9da2df42-830b-45c4-9df3-82445011cb9e}"
 "_tb_layer" "12"
@@ -5978,6 +5978,7 @@
 {
 "classname" "func_boat_controller"
 "target_name" "boat_01"
+"path_id" "boat_01"
 "_tb_group" "48"
 // brush 0
 {
@@ -6078,6 +6079,7 @@
 {
 "classname" "boat_carry_area"
 "path_id" "boat_01"
+"target_name" "boat_01"
 "_tb_group" "48"
 // brush 0
 {
@@ -6272,9 +6274,9 @@
 {
 "classname" "activator_lever"
 "origin" "216 -6888 -1480"
-"targets" "boat_01"
 "params" "0"
 "angles" "0 180 0"
+"target_names" "boat_01"
 "_tb_layer" "12"
 }
 // entity 186

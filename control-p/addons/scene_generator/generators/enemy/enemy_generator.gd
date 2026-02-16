@@ -53,6 +53,13 @@ func _generate(obj: EnemyType) -> String:
 		model_instance.scale = obj.model_scale
 		instance.model.add_child(model_instance)
 		model_instance.owner = instance
+
+	if not obj.shot_muzzle_positions.is_empty():
+		for pos in obj.shot_muzzle_positions:
+			var muzzle: Node3D = Node3D.new()
+			muzzle.position = pos
+			instance.shooting_muzzles.add_child(muzzle)
+			muzzle.owner = instance
 	
 	if obj.shape:
 		instance.collision.shape = obj.shape.duplicate()
@@ -69,7 +76,7 @@ func _generate(obj: EnemyType) -> String:
 	var save_path: String = output.get_current_dir().path_join(scene_name)
 	var err: Error = ResourceSaver.save(packed, save_path)
 	if err != OK:
-		push_error("Failed to save pickup: %s" % save_path)
+		push_error("Failed to save scene: %s" % save_path)
 	
 	instance.queue_free()
 	

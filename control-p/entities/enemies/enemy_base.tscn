@@ -51,11 +51,10 @@ size = Vector2(1, 2)
 
 [node name="EnemyBase" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("model", "collision", "nav_agent", "health", "state_machine", "appear_particles", "appear_timer")]
 script = ExtResource("1_3iigx")
-order = null
 model = NodePath("Model")
 collision = NodePath("CollisionShape3D")
-nav_agent_path = NodePath("Muzzle/NavigationAgent3D")
-nav_agent = NodePath("Muzzle/NavigationAgent3D")
+nav_agent_path = NodePath("NavMuzzle/NavigationAgent3D")
+nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
 health = NodePath("HealthComponent")
 state_machine = NodePath("EnemyStateMachine")
 appear_particles = NodePath("GPUParticles3D")
@@ -65,11 +64,13 @@ appear_timer = NodePath("AppearTimer")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_prjjb")
 
+[node name="ShootingMuzzles" type="Node3D" parent="." unique_id=772524626]
+
 [node name="Model" type="Node3D" parent="." unique_id=1473006264]
 
-[node name="Muzzle" type="Node3D" parent="." unique_id=1479622057]
+[node name="NavMuzzle" type="Node3D" parent="." unique_id=1479622057]
 
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="Muzzle" unique_id=799163796]
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="NavMuzzle" unique_id=799163796]
 avoidance_enabled = true
 
 [node name="EnemyStateMachine" type="Node" parent="." unique_id=1388138884 node_paths=PackedStringArray("enemy")]

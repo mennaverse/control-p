@@ -31,5 +31,6 @@ initial_state = ExtResource("1_g5q0w")
 states = Array[ExtResource("3_e1mbk")]([SubResource("Resource_jj52o"), SubResource("Resource_g5q0w"), SubResource("Resource_kw2t0")])
 fgd_description = "Basic enemy"
 model_scene = ExtResource("1_0hfnp")
+shot_muzzle_positions = Array[Vector3]([Vector3(0.1, 0, -0.5), Vector3(-0.1, 0, -0.5)])
 shape = SubResource("CapsuleShape3D_0hfnp")
 metadata/_custom_type_script = "uid://s3r23xjokfoi"

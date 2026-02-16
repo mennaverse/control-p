@@ -27,7 +27,6 @@ func _ready() -> void:
 	gun.bullet_type_changed.connect(_on_bullet_type_changed)
 	gun.bullet_type_upgraded.connect(_on_bullet_type_upgraded)
 	
-	# SET UPGRADES AND BULLET TYPE
 	gun.set_bullet_type(PlayerManager.current_arm)
 
 

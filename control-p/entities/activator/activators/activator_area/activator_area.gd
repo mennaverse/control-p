@@ -12,14 +12,12 @@ var parsed_triggerable_by: Array[String] = []
 
 
 func _ready() -> void:
-	activator = Activator.new()
-	activator.target_names = target_names
-	activator.one_shot = one_shot
-	activator.add_to_group("activators")
-	add_child.call_deferred(activator)
+	activator = Activator.spawn(self)
 	
 	if not triggerable_by_target_name.is_empty():
-		parsed_triggerable_by.append_array(triggerable_by_target_name.split(" "))
+		parsed_triggerable_by.append_array(
+			triggerable_by_target_name.split(" ")
+		)
 	
 	body_entered.connect(_on_body_entered)
 

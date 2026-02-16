@@ -18,6 +18,10 @@ func _enter(enemy: EnemyBase) -> void:
 
 
 func _physics_process(enemy: EnemyBase, delta: float) -> void:
+	if not enemy.enabled:
+		enemy.change_state(DisabledState)
+		return
+	
 	if not enemy.nav_agent.is_navigation_finished():
 		var next_pos: Vector3 = enemy.nav_agent.get_next_path_position()
 		var dir: Vector3 = enemy.global_position.direction_to(next_pos)

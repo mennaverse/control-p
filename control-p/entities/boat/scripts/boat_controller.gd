@@ -17,11 +17,11 @@ var platform_delta: Vector3
 
 
 func _ready() -> void:
-	add_to_group("activatables")
+	add_to_group(&"activatables")
 	
 	last_position = global_position
 	
-	for child in get_tree().get_nodes_in_group("boat_path_nodes"):
+	for child in get_tree().get_nodes_in_group(&"boat_path_nodes"):
 		if child is BoatPathNode:
 			if child.path_id == path_id:
 				var boat_path: BoatPath = BoatPath.new(
