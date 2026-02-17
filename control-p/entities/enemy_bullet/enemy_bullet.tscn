@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://2phl2vxoq3qe"]
+
+[ext_resource type="Script" uid="uid://bj3br72bvel8k" path="res://entities/enemy_bullet/enemy_bullet.gd" id="1_rhq6j"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_rws5k"]
+
+[node name="EnemyBullet" type="Node3D" unique_id=311103744 node_paths=PackedStringArray("area", "life_time_timer")]
+script = ExtResource("1_rhq6j")
+area = NodePath("Area3D")
+life_time_timer = NodePath("LifeTimeTimer")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=144674187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36348313, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1521116451]
+shape = SubResource("SphereShape3D_rws5k")
+
+[node name="LifeTimeTimer" type="Timer" parent="." unique_id=1828572368]

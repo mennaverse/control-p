@@ -4,9 +4,10 @@
 [ext_resource type="Resource" uid="uid://ugg2gi5bv2nb" path="res://resources/res/enemies/basic/basic.tres" id="2_jsvl3"]
 [ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="4_a3oaf"]
 [ext_resource type="PackedScene" uid="uid://cgpysojbexf6e" path="res://models/upgrades/suspension/suspension.gltf" id="4_cyexq"]
+[ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="5_cyexq"]
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="5_i8b01"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i8b01"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cyexq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_prjjb"]
 transparency = 1
@@ -51,36 +52,50 @@ alpha_curve = SubResource("CurveTexture_w28g0")
 [sub_resource type="QuadMesh" id="QuadMesh_xv1a3"]
 size = Vector2(1, 2)
 
-[node name="EnemyBasic" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("model", "collision", "nav_agent", "health", "state_machine", "appear_particles", "appear_timer")]
+[node name="EnemyBasic" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("shooting_muzzles", "model", "collision", "nav_agent", "health", "status_effect", "state_machine", "appear_particles", "appear_timer")]
 script = ExtResource("1_i8b01")
+shooting_muzzles = NodePath("ShootingMuzzles")
 enemy_type = ExtResource("2_jsvl3")
 model = NodePath("Model")
 collision = NodePath("CollisionShape3D")
-nav_agent_path = NodePath("Muzzle/NavigationAgent3D")
-nav_agent = NodePath("Muzzle/NavigationAgent3D")
+nav_agent_path = NodePath("NavMuzzle/NavigationAgent3D")
+nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
 health = NodePath("HealthComponent")
+status_effect = NodePath("StatusEffectComponent")
 state_machine = NodePath("EnemyStateMachine")
 appear_particles = NodePath("GPUParticles3D")
 appear_timer = NodePath("AppearTimer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=20014855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("CapsuleShape3D_i8b01")
+shape = SubResource("CapsuleShape3D_cyexq")
+
+[node name="ShootingMuzzles" type="Node3D" parent="." unique_id=772524626]
+
+[node name="Muzzle1" type="Node3D" parent="ShootingMuzzles" unique_id=1414265448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.5, -0.5)
+
+[node name="Muzzle2" type="Node3D" parent="ShootingMuzzles" unique_id=2062936086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.5, -0.5)
 
 [node name="Model" type="Node3D" parent="." unique_id=1473006264]
 
 [node name="blockbench_export" type="Node3D" parent="Model" unique_id=43930920 instance=ExtResource("4_cyexq")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 
-[node name="Muzzle" type="Node3D" parent="." unique_id=1479622057]
+[node name="NavMuzzle" type="Node3D" parent="." unique_id=1479622057]
 
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="Muzzle" unique_id=799163796]
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="NavMuzzle" unique_id=799163796]
 avoidance_enabled = true
 
 [node name="EnemyStateMachine" type="Node" parent="." unique_id=1388138884 node_paths=PackedStringArray("enemy")]
 script = ExtResource("4_a3oaf")
 enemy = NodePath("..")
 metadata/_custom_type_script = "uid://b5tpnxq3gns6o"
+
+[node name="StatusEffectComponent" type="Node" parent="." unique_id=46626387]
+script = ExtResource("5_cyexq")
+metadata/_custom_type_script = "uid://cbwt64fsu8ewr"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=864116685]
 script = ExtResource("5_i8b01")

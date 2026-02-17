@@ -22,7 +22,7 @@ func _ready() -> void:
 				mat.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
 
 
-func shot(bullet: Bullet) -> void:
+func shot(bullet: Node3D) -> void:
 	if bullet.current_type not in destroyer_bullet_types:
 		return
 	

@@ -13,6 +13,7 @@ extends CharacterBody3D
 @export var nav_agent_path: NodePath
 @export var nav_agent: NavigationAgent3D
 @export var health: HealthComponent
+@export var status_effect: StatusEffectComponent
 @export var state_machine: EnemyStateMachine
 @export var appear_particles: GPUParticles3D
 @export var appear_timer: Timer

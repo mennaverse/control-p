@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EnemyBulletType" format=3 uid="uid://beo5d2c2hw3hm"]
+
+[ext_resource type="Script" uid="uid://drn8qfio5qq48" path="res://resources/scripts/enemies/bullets/enemy_bullet_type.gd" id="1_q6vmn"]
+[ext_resource type="Script" uid="uid://ihd3e7ljl8w0" path="res://resources/scripts/bullet_effects/status_effect_logic.gd" id="1_vvn3o"]
+[ext_resource type="PackedScene" uid="uid://rk4frhqjhwqg" path="res://models/enemy_bullets/parryable_bullet.gltf" id="2_oaxyy"]
+[ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="3_c61o7"]
+
+[resource]
+script = ExtResource("1_q6vmn")
+model_scene = ExtResource("2_oaxyy")
+model_scale = Vector3(1.5, 1.5, 1.5)
+metadata/_custom_type_script = "uid://drn8qfio5qq48"

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://s3r23xjokfoi" path="res://resources/scripts/enemies/enemy_type.gd" id="1_aiodg"]
 [ext_resource type="Script" uid="uid://x1bwxnnbxuv2" path="res://resources/scripts/enemies/enemy_states/idle_state.gd" id="1_g5q0w"]
 [ext_resource type="Script" uid="uid://b4ll53t5p8t6g" path="res://resources/scripts/enemies/enemy_state.gd" id="3_e1mbk"]
+[ext_resource type="Script" uid="uid://ch118xfpvg7hx" path="res://resources/scripts/bullet_effects/status_effect.gd" id="4_g5q0w"]
 [ext_resource type="Script" uid="uid://uuvem8vscuv2" path="res://resources/scripts/enemies/enemy_states/disabled_state.gd" id="5_jj52o"]
 [ext_resource type="Script" uid="uid://bwr4orjgu3orv" path="res://resources/scripts/enemies/enemy_states/wandering_state.gd" id="6_g5q0w"]
 
@@ -16,7 +17,6 @@ metadata/_custom_type_script = "uid://uuvem8vscuv2"
 
 [sub_resource type="Resource" id="Resource_g5q0w"]
 script = ExtResource("1_g5q0w")
-timer_next_state = ExtResource("6_g5q0w")
 metadata/_custom_type_script = "uid://x1bwxnnbxuv2"
 
 [sub_resource type="Resource" id="Resource_kw2t0"]
@@ -31,6 +31,6 @@ initial_state = ExtResource("1_g5q0w")
 states = Array[ExtResource("3_e1mbk")]([SubResource("Resource_jj52o"), SubResource("Resource_g5q0w"), SubResource("Resource_kw2t0")])
 fgd_description = "Basic enemy"
 model_scene = ExtResource("1_0hfnp")
-shot_muzzle_positions = Array[Vector3]([Vector3(0.1, 0, -0.5), Vector3(-0.1, 0, -0.5)])
+shot_muzzle_positions = Array[Vector3]([Vector3(0.1, 1.5, -0.5), Vector3(-0.1, 1.5, -0.5)])
 shape = SubResource("CapsuleShape3D_0hfnp")
 metadata/_custom_type_script = "uid://s3r23xjokfoi"

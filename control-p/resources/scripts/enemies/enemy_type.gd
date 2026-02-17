@@ -6,6 +6,7 @@ extends Resource
 @export var display_name: String = ""
 
 @export_category("State Machine")
+@export var detection_radius: float = 200.0
 @export var initial_state: Script
 @export var states: Array[EnemyState] = []
 
@@ -24,5 +25,6 @@ extends Resource
 
 @export_group("Bullets", "shot")
 @export var shot_muzzle_positions: Array[Vector3] = []
+@export var shot_effects: Array[StatusEffect] = []
 
 @export var shape: Shape3D

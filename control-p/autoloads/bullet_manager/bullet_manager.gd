@@ -55,36 +55,5 @@ func can_pickup_ammo(bullet_type: BulletType) -> bool:
 	return types[idx].remaining_ammo != types[idx].max_ammo_amount
 
 
-func get_bullet() -> Bullet:
+func get_bullet() -> Node3D:
 	return pool.get_bullet()
-
-
-class BulletPool extends RefCounted:
-	var parent: Node
-	var bullet_scene: PackedScene
-	var bullets: Array[Bullet] = []
-	
-	func _init(_default_bullet_instances: int, _parent: Node, _bullet_scene: PackedScene) -> void:
-		parent = _parent
-		bullet_scene = _bullet_scene
-		for _i in _default_bullet_instances:
-			_instantiate_bullet()
-	
-	func get_bullet() -> Bullet:
-		var remaining_bullets: Array[Bullet] = bullets.filter(
-			func(b: Bullet) -> bool: return not b.visible
-		)
-		
-		var bullet: Bullet
-		if remaining_bullets.is_empty():
-			bullet = _instantiate_bullet()
-		else:
-			bullet = remaining_bullets[0]
-		
-		return bullet
-	
-	func _instantiate_bullet() -> Bullet:
-		var bullet: Bullet = bullet_scene.instantiate()
-		parent.add_child.call_deferred(bullet)
-		bullets.append(bullet)
-		return bullet

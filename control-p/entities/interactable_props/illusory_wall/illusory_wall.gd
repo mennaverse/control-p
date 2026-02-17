@@ -23,7 +23,7 @@ func use(_player: Player) -> void:
 	get_broken()
 
 
-func shot(_bullet: Bullet) -> void:
+func shot(_bullet: Node3D) -> void:
 	get_broken()
 
 

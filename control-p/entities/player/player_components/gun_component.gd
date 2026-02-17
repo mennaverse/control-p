@@ -96,7 +96,7 @@ func shoot() -> void:
 	var muzzle_pos: Vector3 = muzzle.global_position
 	var target: Vector3 = get_aim_direction()
 	
-	var bullet: Bullet = BulletManager.get_bullet()
+	var bullet: Node3D = BulletManager.get_bullet()
 	
 	bullet.global_position = muzzle_pos
 	bullet.global_transform.basis = Basis.looking_at(target)

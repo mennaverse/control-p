@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dqsh5xco3dg1l" path="res://entities/enemies/enemy_base.gd" id="1_3iigx"]
 [ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="1_6kwvc"]
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="3_prjjb"]
+[ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="3_yc03e"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_prjjb"]
 
@@ -49,13 +50,15 @@ alpha_curve = SubResource("CurveTexture_w28g0")
 [sub_resource type="QuadMesh" id="QuadMesh_xv1a3"]
 size = Vector2(1, 2)
 
-[node name="EnemyBase" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("model", "collision", "nav_agent", "health", "state_machine", "appear_particles", "appear_timer")]
+[node name="EnemyBase" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("shooting_muzzles", "model", "collision", "nav_agent", "health", "status_effect", "state_machine", "appear_particles", "appear_timer")]
 script = ExtResource("1_3iigx")
+shooting_muzzles = NodePath("ShootingMuzzles")
 model = NodePath("Model")
 collision = NodePath("CollisionShape3D")
 nav_agent_path = NodePath("NavMuzzle/NavigationAgent3D")
 nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
 health = NodePath("HealthComponent")
+status_effect = NodePath("StatusEffectComponent")
 state_machine = NodePath("EnemyStateMachine")
 appear_particles = NodePath("GPUParticles3D")
 appear_timer = NodePath("AppearTimer")
@@ -77,6 +80,10 @@ avoidance_enabled = true
 script = ExtResource("1_6kwvc")
 enemy = NodePath("..")
 metadata/_custom_type_script = "uid://b5tpnxq3gns6o"
+
+[node name="StatusEffectComponent" type="Node" parent="." unique_id=46626387]
+script = ExtResource("3_yc03e")
+metadata/_custom_type_script = "uid://cbwt64fsu8ewr"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=864116685]
 script = ExtResource("3_prjjb")

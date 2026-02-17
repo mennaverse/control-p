@@ -10,8 +10,8 @@ enum StackMode {
 }
 
 
-@export var id: StringName
-@export var display_name: String = ""
+@export var name: StringName = &"normal"
+@export var display_name: StringName = &"normal"
 @export var duration: float = 1.0
 @export var tick_rate: float = 0.2
 @export var max_stacks: int = 1

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dletpwn3qnbm6"]
+
+[ext_resource type="Script" uid="uid://b2nct8dwnuh1a" path="res://autoloads/enemy_bullet_manager/enemy_bullet_manager.gd" id="1_ap47r"]
+[ext_resource type="PackedScene" uid="uid://2phl2vxoq3qe" path="res://entities/enemy_bullet/enemy_bullet.tscn" id="2_280ir"]
+[ext_resource type="Script" uid="uid://drn8qfio5qq48" path="res://resources/scripts/enemies/bullets/enemy_bullet_type.gd" id="3_4hxgb"]
+[ext_resource type="Resource" uid="uid://beo5d2c2hw3hm" path="res://resources/res/enemy_bullets/parryable.tres" id="4_nel0r"]
+[ext_resource type="Resource" uid="uid://drqklad4gktus" path="res://resources/res/enemy_bullets/unparryable.tres" id="5_4hxgb"]
+
+[node name="EnemyBulletManager" type="Node" unique_id=1870139007]
+script = ExtResource("1_ap47r")
+bullet_scene = ExtResource("2_280ir")
+types = Array[ExtResource("3_4hxgb")]([ExtResource("4_nel0r"), ExtResource("5_4hxgb")])

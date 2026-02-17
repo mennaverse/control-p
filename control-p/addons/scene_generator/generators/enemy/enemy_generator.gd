@@ -47,6 +47,7 @@ func _generate(obj: EnemyType) -> String:
 	
 	instance.name = obj.name.to_pascal_case()
 	instance.enemy_type = obj
+
 	if obj.model_scene:
 		var model_instance: Node3D = obj.model_scene.instantiate()
 		model_instance.position = obj.model_position
@@ -57,9 +58,13 @@ func _generate(obj: EnemyType) -> String:
 	if not obj.shot_muzzle_positions.is_empty():
 		for pos in obj.shot_muzzle_positions:
 			var muzzle: Node3D = Node3D.new()
+			muzzle.name = "Muzzle%d" % (instance.shooting_muzzles.get_child_count() + 1)
 			muzzle.position = pos
 			instance.shooting_muzzles.add_child(muzzle)
 			muzzle.owner = instance
+
+	if not obj.shot_effects.is_empty():
+		instance.status_effect.can_have_effects = obj.shot_effects.duplicate_deep()
 	
 	if obj.shape:
 		instance.collision.shape = obj.shape.duplicate()

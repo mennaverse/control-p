@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ShootingState" format=3 uid="uid://dp5y7biogugh4"]
+
+[ext_resource type="Script" uid="uid://um1ocqyac3xv" path="res://resources/scripts/enemies/enemy_states/shooting_state.gd" id="1_cmj2f"]
+
+[resource]
+script = ExtResource("1_cmj2f")
+metadata/_custom_type_script = "uid://um1ocqyac3xv"
