@@ -18,7 +18,7 @@ var current_muzzle_index: int = 0
 
 func _enter(enemy: EnemyBase) -> void:
 	if not player:
-		player = enemy.get_tree().get_first_node_in_group(&"player")
+		player = enemy.player
 
 	if not muzzle_container and enemy.shooting_muzzles:
 		muzzle_container = enemy.shooting_muzzles
@@ -31,6 +31,7 @@ func _process(enemy: EnemyBase, delta: float) -> void:
 	if not player:
 		return
 	
+	print("player found")
 	var target_pos: Vector3 = player.global_position
 	if not follow_y:
 		target_pos.y = enemy.global_position.y
@@ -38,23 +39,32 @@ func _process(enemy: EnemyBase, delta: float) -> void:
 
 	fire_timer += delta
 	if fire_timer >= fire_rate:
-		shoot(enemy)
 		fire_timer = 0.0
+		if _is_player_nearby(enemy):
+			shoot(enemy)
+		else:
+			enemy.change_state(IdleState)
 
 
-func shoot(enemy: EnemyBase) -> void:
+func shoot(_enemy: EnemyBase) -> void:
 	if not bullet_scene or muzzles.is_empty():
 		return
 	
 	if fire_all_at_once:
 		for muzzle in muzzles:
-			var bullet_instance: Node3D = bullet_scene.instantiate()
-			enemy.get_tree().root.add_child(bullet_instance)
-			bullet_instance.global_transform = muzzle.global_transform
+			var bullet: EnemyBullet = EnemyBulletManager.get_bullet()
+			bullet.global_transform = muzzle.global_transform
 	else:
 		var spawn_point: Node3D = muzzles[current_muzzle_index]
-		var bullet_instance: Node3D = bullet_scene.instantiate()
-		enemy.get_tree().root.add_child(bullet_instance)
-		bullet_instance.global_transform = spawn_point.global_transform
+		var bullet: EnemyBullet = EnemyBulletManager.get_bullet()
+		bullet.global_transform = spawn_point.global_transform
 
 		current_muzzle_index = (current_muzzle_index + 1) % muzzles.size()
+
+
+func _is_player_nearby(enemy: EnemyBase) -> bool:
+	if not player:
+		return false
+	
+	var distance: float = enemy.global_position.distance_to(player.global_position)
+	return distance <= enemy.enemy_type.detection_radius

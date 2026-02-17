@@ -72,10 +72,10 @@ shape = SubResource("CapsuleShape3D_cyexq")
 
 [node name="ShootingMuzzles" type="Node3D" parent="." unique_id=772524626]
 
-[node name="Muzzle1" type="Node3D" parent="ShootingMuzzles" unique_id=1414265448]
+[node name="Muzzle1" type="Node3D" parent="ShootingMuzzles" unique_id=561244193]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.5, -0.5)
 
-[node name="Muzzle2" type="Node3D" parent="ShootingMuzzles" unique_id=2062936086]
+[node name="Muzzle2" type="Node3D" parent="ShootingMuzzles" unique_id=1948277159]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.5, -0.5)
 
 [node name="Model" type="Node3D" parent="." unique_id=1473006264]

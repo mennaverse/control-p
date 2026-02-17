@@ -4,6 +4,7 @@ extends Node3D
 
 @export_category("References")
 @export var area: Area3D
+@export var collision: CollisionShape3D
 @export var life_time_timer: Timer
 @export var models_node: Node3D
 
@@ -25,11 +26,13 @@ func _ready() -> void:
 	area.area_entered.connect(_on_area_entered)
 	area.body_entered.connect(_on_body_entered)
 	life_time_timer.timeout.connect(_on_timeout)
+	collision.disabled = true
 	hide()
 
 
 func fire(direction: Vector3, type: BulletType) -> void:
 	area.set_deferred("monitoring", true)
+	collision.disabled = false
 	current_type = type
 	
 	for t: BulletType in BulletManager.types:

@@ -19,11 +19,13 @@ extends CharacterBody3D
 @export var appear_timer: Timer
 @export var state_map: Dictionary[Script, EnemyState] = {}
 
+var player: Player
 var enabled: bool = true:
 	set(value):
 		enabled = value
 		collision.disabled = not value
 		if value:
+			_try_acquire_player()
 			show()
 		else:
 			hide()
@@ -60,6 +62,16 @@ func _ready() -> void:
 
 func change_state(state_class: Script) -> void:
 	state_machine.change_state(state_class)
+
+
+func _try_acquire_player() -> void:
+	if player:
+		return
+
+	var p: Player = get_tree().get_first_node_in_group(&"player")
+
+	if p:
+		player = p
 
 
 func _on_appear_timer_timeout() -> void:

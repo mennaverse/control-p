@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://ch118xfpvg7hx" path="res://resources/scripts/bullet_effects/status_effect.gd" id="4_g5q0w"]
 [ext_resource type="Script" uid="uid://uuvem8vscuv2" path="res://resources/scripts/enemies/enemy_states/disabled_state.gd" id="5_jj52o"]
 [ext_resource type="Script" uid="uid://bwr4orjgu3orv" path="res://resources/scripts/enemies/enemy_states/wandering_state.gd" id="6_g5q0w"]
+[ext_resource type="PackedScene" uid="uid://2phl2vxoq3qe" path="res://entities/enemy_bullet/enemy_bullet.tscn" id="8_1r3w2"]
+[ext_resource type="Script" uid="uid://um1ocqyac3xv" path="res://resources/scripts/enemies/enemy_states/shooting_state.gd" id="9_t5rfq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0hfnp"]
 
@@ -23,12 +25,18 @@ metadata/_custom_type_script = "uid://x1bwxnnbxuv2"
 script = ExtResource("6_g5q0w")
 metadata/_custom_type_script = "uid://bwr4orjgu3orv"
 
+[sub_resource type="Resource" id="Resource_24vy8"]
+script = ExtResource("9_t5rfq")
+bullet_scene = ExtResource("8_1r3w2")
+state_name = "shooting"
+metadata/_custom_type_script = "uid://um1ocqyac3xv"
+
 [resource]
 script = ExtResource("1_aiodg")
 name = &"enemy_basic"
 display_name = "Basic Enemy"
 initial_state = ExtResource("1_g5q0w")
-states = Array[ExtResource("3_e1mbk")]([SubResource("Resource_jj52o"), SubResource("Resource_g5q0w"), SubResource("Resource_kw2t0")])
+states = Array[ExtResource("3_e1mbk")]([SubResource("Resource_jj52o"), SubResource("Resource_g5q0w"), SubResource("Resource_kw2t0"), SubResource("Resource_24vy8")])
 fgd_description = "Basic enemy"
 model_scene = ExtResource("1_0hfnp")
 shot_muzzle_positions = Array[Vector3]([Vector3(0.1, 1.5, -0.5), Vector3(-0.1, 1.5, -0.5)])

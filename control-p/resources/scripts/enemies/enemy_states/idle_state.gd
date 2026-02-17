@@ -18,9 +18,9 @@ var _time: float = 0.0
 var _period: float = 0.0
 
 
-func _enter(_enemy: EnemyBase) -> void:
+func _enter(enemy: EnemyBase) -> void:
 	if not player:
-		player = _enemy.get_tree().get_first_node_in_group(&"Player")
+		player = enemy.player
 
 	if condition_strategy == ConditionStrategies.TIMER:
 		_period = timer_wait_secs + randf_range(-timer_random_diff, timer_random_diff)
@@ -37,13 +37,14 @@ func _process_timer(enemy: EnemyBase, delta: float) -> void:
 	
 	if _time > _period:
 		_time = 0.0
-		if _check_player_nearby(enemy):
+
+		if _is_player_nearby(enemy):
 			enemy.change_state(ShootingState)
 		else:
 			enemy.change_state(WanderingState)
 
 
-func _check_player_nearby(enemy: EnemyBase) -> bool:
+func _is_player_nearby(enemy: EnemyBase) -> bool:
 	if not player:
 		return false
 	

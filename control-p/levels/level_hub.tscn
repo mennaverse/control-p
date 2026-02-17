@@ -603,6 +603,7 @@ quality = 0
 light_data = ExtResource("2_puml1")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1208567835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.186409, -1.3261471, -2.9232845)
 navigation_mesh = SubResource("NavigationMesh_fi8ra")
 
 [node name="FuncGodotMap" type="Node3D" parent="NavigationRegion3D" unique_id=890938094]
