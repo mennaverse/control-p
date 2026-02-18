@@ -64,13 +64,6 @@ func take_damage(amount: float) -> void:
 		die()
 
 
-func shot(bullet: Node3D) -> void:
-	var parent: Node3D = get_parent()
-	
-	if parent is EnemyBase:
-		take_damage(bullet.current_type.get_damage_for_enemy(parent.enemy_type))
-
-
 func die() -> void:
 	alive = false
 	died.emit()

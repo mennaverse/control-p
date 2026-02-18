@@ -5,6 +5,9 @@ extends Resource
 @export var name: StringName
 @export var display_name: String = ""
 
+@export_category("General")
+@export var health: float = 25.0
+
 @export_category("State Machine")
 @export var detection_radius: float = 200.0
 @export var initial_state: EnemyState

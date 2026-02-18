@@ -61,10 +61,30 @@ func _ready() -> void:
 		return
 	
 	appear_timer.timeout.connect(_on_appear_timer_timeout)
+	health.died.connect(_on_death)
 
 
 func change_state(state_class: Script) -> void:
 	state_machine.change_state(state_class)
+
+
+func _on_death() -> void:
+	enabled = false
+	queue_free()
+
+
+func enemy_shot(bullet: EnemyBullet) -> void:
+	var damage_rules: Array[BulletDamageRule] = bullet.current_type.damage_rules.filter(
+		func(r: BulletDamageRule) -> bool:
+			return r.enemy_type == null or r.enemy_type == enemy_type
+	)
+
+	for rule in damage_rules:
+		health.take_damage(rule.calculate_damage() * bullet.reflected_damage_multiplier)
+
+
+func shot(bullet: Bullet) -> void:
+	health.take_damage(bullet.current_type.get_damage_for_enemy(enemy_type))
 
 
 func _try_acquire_player() -> void:

@@ -9,6 +9,7 @@ var already_discovered: bool = false
 
 
 func _ready() -> void:
+	add_to_group("not_explodable")
 	body_entered.connect(_on_body_entered)
 
 

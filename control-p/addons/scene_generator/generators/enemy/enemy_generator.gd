@@ -47,6 +47,8 @@ func _generate(obj: EnemyType) -> String:
 	
 	instance.name = obj.name.to_pascal_case()
 	instance.enemy_type = obj
+	instance.health.max_health = obj.health
+	instance.health.initial_health = obj.health
 
 	if obj.model_scene:
 		var model_instance: Node3D = obj.model_scene.instantiate()

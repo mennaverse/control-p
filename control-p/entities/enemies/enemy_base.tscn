@@ -51,7 +51,8 @@ alpha_curve = SubResource("CurveTexture_w28g0")
 size = Vector2(1, 2)
 
 [node name="EnemyBase" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("shooting_muzzles", "model", "collision", "nav_agent", "health", "status_effect", "state_machine", "appear_particles", "appear_timer")]
-collision_mask = 3
+collision_layer = 3
+collision_mask = 2
 script = ExtResource("1_3iigx")
 shooting_muzzles = NodePath("ShootingMuzzles")
 model = NodePath("Model")

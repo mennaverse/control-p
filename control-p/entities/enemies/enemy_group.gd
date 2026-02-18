@@ -41,4 +41,5 @@ func _on_enemy_dead() -> void:
 	
 	if enemies_left <= 0:
 		finished.emit()
+		print("Enemy group finished")
 		queue_free()

@@ -7,10 +7,12 @@ extends Node3D
 @export var collision: CollisionShape3D
 @export var lifetime_timer: Timer
 @export var models_node: Node3D
+@export var reflected_damage_multiplier: float = 1.5
 
 var model_nodes: Dictionary[EnemyBulletType, Node3D] = {}
 var current_type: EnemyBulletType
 var velocity: Vector3
+var reflected: bool = false
 
 
 func _ready() -> void:
@@ -54,6 +56,7 @@ func fire(direction: Vector3, type: EnemyBulletType) -> void:
 
 
 func reflect(direction: Vector3, _shooter: Node3D) -> void:
+	reflected = true
 	var speed_multiplier: float = 1.5
 	velocity = direction * current_type.speed * speed_multiplier
 
