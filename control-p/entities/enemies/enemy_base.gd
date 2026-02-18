@@ -74,6 +74,9 @@ func _on_death() -> void:
 
 
 func enemy_shot(bullet: EnemyBullet) -> void:
+	if not bullet.is_reflected:
+		return
+
 	var damage_rules: Array[BulletDamageRule] = bullet.current_type.damage_rules.filter(
 		func(r: BulletDamageRule) -> bool:
 			return r.enemy_type == null or r.enemy_type == enemy_type
@@ -81,6 +84,8 @@ func enemy_shot(bullet: EnemyBullet) -> void:
 
 	for rule in damage_rules:
 		health.take_damage(rule.calculate_damage() * bullet.reflected_damage_multiplier)
+
+	bullet.confirm_hit()
 
 
 func shot(bullet: Bullet) -> void:

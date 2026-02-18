@@ -95,8 +95,19 @@ func enemy_shot(bullet: EnemyBullet) -> void:
 		return r.enemy_type == null or r.enemy_type == bullet.shooter.enemy_type
 	)
 
-	for rule in rules:
-		take_damage(rule.calculate_damage())
+	if can_parry and parry and parry.can_parry:
+		parry.coyote_timer = parry.parry_window
+
+		await get_tree().create_timer(parry.parry_window).timeout
+
+		if bullet and not bullet.is_reflected:
+			for rule in rules:
+				take_damage(rule.calculate_damage())
+			bullet.confirm_hit()
+	else:
+		for rule in rules:
+			take_damage(rule.calculate_damage())
+		bullet.confirm_hit()
 
 # COLLECTABLES
 

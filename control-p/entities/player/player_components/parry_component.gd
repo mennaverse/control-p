@@ -14,6 +14,7 @@ extends Node
 var anim: AnimationPlayer
 var can_parry: bool = true
 var parry_buffer_timer: float = 0.0
+var coyote_timer: float = 0.0
 
 
 func _ready() -> void:
@@ -30,6 +31,10 @@ func _input(event: InputEvent) -> void:
 		anim.play(&"parry")
 		shooting_arm.hide_arm()
 		parry_buffer_timer = parry_window
+		if coyote_timer > 0:
+			var nearby_projectiles: Array[EnemyBullet] = check_for_projectiles_in_range(true)
+			if not nearby_projectiles.is_empty():
+				execute_parry(nearby_projectiles)
 
 
 func _physics_process(delta: float) -> void:
@@ -40,8 +45,11 @@ func _physics_process(delta: float) -> void:
 		if not projectiles.is_empty():
 			execute_parry(projectiles)
 
+	if coyote_timer > 0:
+		coyote_timer -= delta
 
-func check_for_projectiles_in_range() -> Array[EnemyBullet]:
+
+func check_for_projectiles_in_range(only_nearby: bool = false) -> Array[EnemyBullet]:
 	var projectiles_in_range: Array[EnemyBullet] = []
 
 	var direction: Vector3 = gun.get_aim_direction()
@@ -50,9 +58,13 @@ func check_for_projectiles_in_range() -> Array[EnemyBullet]:
 			var to_bullet: Vector3 = bullet.global_position - player.global_position
 			var distance: float = to_bullet.length()
 
-			if distance <= parry_range:
+			if distance <= parry_range and bullet.current_type.reflectable:
+				if only_nearby:
+					projectiles_in_range.append(bullet)
+					continue
+
 				var angle_to_bullet: float = direction.angle_to(to_bullet.normalized()) * 180.0 / PI
-				if angle_to_bullet <= parry_angle / 2.0 and bullet.current_type.reflectable:
+				if angle_to_bullet <= parry_angle / 2.0:
 					projectiles_in_range.append(bullet)
 
 	return projectiles_in_range

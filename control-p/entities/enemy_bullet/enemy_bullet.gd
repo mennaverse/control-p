@@ -12,7 +12,7 @@ extends Node3D
 var model_nodes: Dictionary[EnemyBulletType, Node3D] = {}
 var current_type: EnemyBulletType
 var velocity: Vector3
-var reflected: bool = false
+var is_reflected: bool = false
 
 
 func _ready() -> void:
@@ -43,6 +43,16 @@ func _physics_process(delta: float) -> void:
 func fire(direction: Vector3, type: EnemyBulletType) -> void:
 	area.set_deferred("monitoring", true)
 	collision.disabled = false
+	is_reflected = false
+
+	area.set_collision_mask_value(Consts.ENEMY_LAYER, false)
+	area.set_collision_mask_value(Consts.PLAYER_LAYER, true)
+
+	for model: Node3D in model_nodes.values():
+		for child in model.find_children("*", "MeshInstance3D"):
+			if child is MeshInstance3D:
+				var material: StandardMaterial3D = child.get_active_material(0)
+				material.albedo_color = Color.WHITE
 
 	for bt: EnemyBulletType in model_nodes.keys():
 		model_nodes[bt].hide()
@@ -56,14 +66,15 @@ func fire(direction: Vector3, type: EnemyBulletType) -> void:
 
 
 func reflect(direction: Vector3, _shooter: Node3D) -> void:
-	reflected = true
+	is_reflected = true
+
 	var speed_multiplier: float = 1.5
 	velocity = direction * current_type.speed * speed_multiplier
 
 	look_at(global_position + velocity)
 
-	area.set_collision_mask_value(Consts.ENEMY_LAYER, false)
-	area.set_collision_mask_value(Consts.PLAYER_LAYER, true)
+	area.set_collision_mask_value(Consts.ENEMY_LAYER, true)
+	area.set_collision_mask_value(Consts.PLAYER_LAYER, false)
 
 	for model: Node3D in model_nodes.values():
 		for child in model.find_children("*", "MeshInstance3D"):
@@ -82,25 +93,28 @@ func _find_child_and_get_shot(node: Node3D) -> void:
 		if child is Node:
 			if child.has_method("enemy_shot"):
 				child.enemy_shot(self)
-				_disappear()
 
 
 func _on_area_entered(_area: Area3D) -> void:
 	if _area.has_method("enemy_shot"):
 		_area.enemy_shot(self)
-		_disappear()
 	else:
 		_find_child_and_get_shot(_area)
 
 
 func _on_body_entered(body: Node3D) -> void:
-	_disappear()
-	
 	if body.has_method("enemy_shot"):
 		body.enemy_shot(self)
 	else:
 		_find_child_and_get_shot(body)
 
+	if body is StaticBody3D:
+		_disappear()
+
 
 func _on_timeout() -> void:
+	_disappear()
+
+
+func confirm_hit() -> void:
 	_disappear()
