@@ -138,6 +138,16 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="ParryFlash" type="ColorRect" parent="CanvasLayer" unique_id=226434880]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.4509804)
+
 [node name="GameUI" parent="CanvasLayer" unique_id=1180999203 instance=ExtResource("2_7thud")]
 
 [node name="GrenadeTimer" type="Timer" parent="." unique_id=390920303]
@@ -175,11 +185,14 @@ metadata/_custom_type_script = "uid://xp8cxc25tkoc"
 script = ExtResource("8_26q78")
 metadata/_custom_type_script = "uid://cnm06yi74ecaa"
 
-[node name="ParryComponent" type="Node" parent="." unique_id=1054668305 node_paths=PackedStringArray("player", "shooting_arm", "parry_arm")]
+[node name="ParryComponent" type="Node" parent="." unique_id=1054668305 node_paths=PackedStringArray("player", "shooting_arm", "gun", "parry_flash", "parry_arm")]
 script = ExtResource("13_j3ovn")
 player = NodePath("..")
 shooting_arm = NodePath("../CanvasLayer/SubViewportContainer/SubViewport/Camera3D/ShootingArm")
+gun = NodePath("../GunComponent")
+parry_flash = NodePath("../CanvasLayer/ParryFlash")
 parry_arm = NodePath("../CanvasLayer/SubViewportContainer/SubViewport/Camera3D/ParryArm")
+parry_window = 0.3
 metadata/_custom_type_script = "uid://hfsnsb54n6ws"
 
 [node name="GrenadeLauncherComponent" type="Node" parent="." unique_id=1496617813 node_paths=PackedStringArray("launcher_model", "muzzle", "player", "gun", "grenade_timer")]

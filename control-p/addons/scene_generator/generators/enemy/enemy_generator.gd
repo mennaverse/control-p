@@ -1,5 +1,5 @@
 class_name EnemyGenerator
-extends Generator
+extends Node
 
 
 const GENERATOR = preload("res://addons/scene_generator/generators/enemy/enemy_generator.tres")
@@ -27,7 +27,7 @@ func _generate_all(array: Array[EnemyType]) -> void:
 	fgd_file.target_map_editor = FuncGodotFGDFile.FuncGodotTargetMapEditors.TRENCHBROOM
 	fgd_file.entity_definitions = fgd_classes
 	
-	var output: DirAccess = DirAccess.open(output_dir)
+	var output: DirAccess = DirAccess.open(GENERATOR.output_dir)
 	var save_path: String = output.get_current_dir() + "/" + GENERATOR.fgd_file_name
 	var err: Error = ResourceSaver.save(fgd_file, save_path)
 	
@@ -38,8 +38,8 @@ func _generate_all(array: Array[EnemyType]) -> void:
 
 
 func _generate(obj: EnemyType) -> String:
-	base_scene = GENERATOR.base_scene
-	output_dir = GENERATOR.output_dir
+	var base_scene: PackedScene = GENERATOR.base_scene
+	var output_dir: String = GENERATOR.output_dir
 	var instance: EnemyBase = base_scene.instantiate()
 	
 	var file_name: String = obj.name
@@ -55,9 +55,25 @@ func _generate(obj: EnemyType) -> String:
 		instance.model.add_child(model_instance)
 		model_instance.owner = instance
 
+	if not obj.states.is_empty():
+		for state in obj.states:
+			var state_instance: EnemyStateNode = EnemyStateNode.new()
+
+			instance.state_machine.add_child(state_instance)
+			state_instance._setup(instance, state)
+
+			state_instance.owner = instance
+
+			if state.get_script().get_global_name().is_empty():
+				state_instance.name = str(state).capitalize()
+			else:
+				state_instance.name = state.get_script().get_global_name()
+
+			instance.state_map[state.get_script()] = state_instance
+
 	if not obj.shot_muzzle_positions.is_empty():
 		for pos in obj.shot_muzzle_positions:
-			var muzzle: Node3D = Node3D.new()
+			var muzzle: Marker3D = Marker3D.new()
 			muzzle.name = "Muzzle%d" % (instance.shooting_muzzles.get_child_count() + 1)
 			muzzle.position = pos
 			instance.shooting_muzzles.add_child(muzzle)
@@ -68,8 +84,6 @@ func _generate(obj: EnemyType) -> String:
 	
 	if obj.shape:
 		instance.collision.shape = obj.shape.duplicate()
-	
-	var required: Array[String] = []
 	
 	var packed: PackedScene = PackedScene.new()
 	packed.pack(instance)

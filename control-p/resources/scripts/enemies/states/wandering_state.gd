@@ -2,9 +2,6 @@ class_name WanderingState
 extends EnemyState
 
 
-@export var wander_radius: float = 10.0
-@export var speed: float = 7.0
-
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _initial_position: Vector3 = Vector3.ZERO
 var _destination: Vector3 = Vector3.ZERO
@@ -25,9 +22,9 @@ func _physics_process(enemy: EnemyBase, delta: float) -> void:
 	if not enemy.nav_agent.is_navigation_finished():
 		var next_pos: Vector3 = enemy.nav_agent.get_next_path_position()
 		var dir: Vector3 = enemy.global_position.direction_to(next_pos)
-		
-		enemy.velocity.x = dir.x * speed
-		enemy.velocity.z = dir.z * speed
+        
+		enemy.velocity.x = dir.x * enemy.enemy_type.wandering_speed
+		enemy.velocity.z = dir.z * enemy.enemy_type.wandering_speed
 		
 		var angle: float = atan2(-dir.x, -dir.z)
 		enemy.rotation.y = lerp_angle(enemy.rotation.y, angle, 0.1)
@@ -52,7 +49,7 @@ func get_wander_point(enemy: EnemyBase) -> Vector3:
 	
 	for i in MAX_TRIES:
 		var angle: float = randf() * TAU
-		var dist: float = sqrt(randf()) * wander_radius
+		var dist: float = sqrt(randf()) * enemy.enemy_type.wandering_wander_radius
 		
 		var candidate: Vector3 = origin + Vector3(
 			cos(angle) * dist,
@@ -68,7 +65,7 @@ func get_wander_point(enemy: EnemyBase) -> Vector3:
 		if candidate.distance_to(closest) > MAX_SNAP_DIST:
 			continue
 		
-		if origin.distance_to(closest) > wander_radius:
+		if origin.distance_to(closest) > enemy.enemy_type.wandering_wander_radius:
 			continue
 		
 		enemy.nav_agent.target_position = closest

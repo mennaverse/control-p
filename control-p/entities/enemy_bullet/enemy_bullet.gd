@@ -4,30 +4,91 @@ extends Node3D
 
 @export_category("References")
 @export var area: Area3D
-@export var life_time_timer: Timer
-
-@export_category("Settings")
-@export var speed: float = 60.0
-@export var life_time: float = 3.0
+@export var collision: CollisionShape3D
+@export var lifetime_timer: Timer
+@export var models_node: Node3D
 
 var model_nodes: Dictionary[EnemyBulletType, Node3D] = {}
+var current_type: EnemyBulletType
 var velocity: Vector3
 
 
 func _ready() -> void:
-	for bullet_type: EnemyBulletType in EnemyBulletManager.types:
-		var model_instance: Node3D = bullet_type.model_scene.instantiate()
-		add_child(model_instance)
-		model_instance.scale = bullet_type.model_scale
-		model_instance.hide()
-		model_nodes.set(bullet_type, model_instance)
-
-
-func fire(direction: Vector3, bullet_type: EnemyBulletType) -> void:
 	for bt: EnemyBulletType in EnemyBulletManager.types:
+		var model_instance: Node3D = bt.model_scene.instantiate()
+		models_node.add_child(model_instance)
+		model_instance.scale = bt.model_scale
+		model_nodes.set(bt, model_instance)
+	
+	area.area_entered.connect(_on_area_entered)
+	area.body_entered.connect(_on_body_entered)
+	lifetime_timer.timeout.connect(_on_timeout)
+	collision.disabled = true
+	hide()
+
+
+func _physics_process(delta: float) -> void:
+	if visible:
+		global_position += velocity * delta
+
+
+func fire(direction: Vector3, type: EnemyBulletType) -> void:
+	for bt: EnemyBulletType in model_nodes.keys():
 		model_nodes[bt].hide()
 
-	model_nodes[bullet_type].show()
+	model_nodes[type].show()
+	current_type = type
 
-	speed = bullet_type.speed
-	velocity = direction * speed
+	velocity = direction * type.speed
+	lifetime_timer.start(type.lifetime)
+	show()
+
+
+func reflect(direction: Vector3, _shooter: Node3D) -> void:
+	var speed_multiplier: float = 1.5
+	velocity = direction * current_type.speed * speed_multiplier
+
+	look_at(global_position + velocity)
+
+	area.set_collision_mask_value(2, false)
+	area.set_collision_mask_value(3, true)
+
+	for model: Node3D in model_nodes.values():
+		for child in model.find_children("*", "MeshInstance3D"):
+			if child is MeshInstance3D:
+				var material: StandardMaterial3D = child.get_active_material(0)
+				material.albedo_color = Color(0.5, 1, 0.5)
+
+
+func _disappear() -> void:
+	area.set_deferred("monitoring", false)
+	hide()
+
+
+func _find_child_and_get_shot(node: Node3D) -> void:
+	for child in node.get_children():
+		if child is Node:
+			if child.has_method("enemy_shot"):
+				child.enemy_shot(self)
+				_disappear()
+
+
+func _on_area_entered(_area: Area3D) -> void:
+	if _area.has_method("enemy_shot"):
+		_area.enemy_shot(self)
+		_disappear()
+	else:
+		_find_child_and_get_shot(_area)
+
+
+func _on_body_entered(body: Node3D) -> void:
+	_disappear()
+	
+	if body.has_method("enemy_shot"):
+		body.enemy_shot(self)
+	else:
+		_find_child_and_get_shot(body)
+
+
+func _on_timeout() -> void:
+	_disappear()

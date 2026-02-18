@@ -37,7 +37,7 @@ func _ready() -> void:
 	parent = get_parent()
 	anim = parent.get_node_or_null("Model/AnimationPlayer")
 	
-	if anim:
+	if anim and anim.has_animation("idle"):
 		anim.play("idle")
 	
 
@@ -49,7 +49,7 @@ func use(_player: Player = null) -> void:
 	activate_targets()
 	
 	already_activated = true
-	if anim:
+	if anim and anim.has_animation("activation"):
 		anim.play("activation")
 
 

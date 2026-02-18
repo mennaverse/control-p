@@ -5,12 +5,12 @@ extends Node3D
 @export_category("References")
 @export var area: Area3D
 @export var collision: CollisionShape3D
-@export var life_time_timer: Timer
+@export var lifetime_timer: Timer
 @export var models_node: Node3D
 
 @export_category("Settings")
 @export var speed: float = 60.0
-@export var life_time: float = 3.0
+@export var lifetime: float = 3.0
 
 var model_nodes: Dictionary[BulletType, Node3D] = {}
 var current_type: BulletType
@@ -25,7 +25,7 @@ func _ready() -> void:
 	
 	area.area_entered.connect(_on_area_entered)
 	area.body_entered.connect(_on_body_entered)
-	life_time_timer.timeout.connect(_on_timeout)
+	lifetime_timer.timeout.connect(_on_timeout)
 	collision.disabled = true
 	hide()
 
@@ -41,7 +41,7 @@ func fire(direction: Vector3, type: BulletType) -> void:
 	model_nodes[type].show()
 	
 	velocity = direction * speed
-	life_time_timer.start(life_time)
+	lifetime_timer.start(lifetime)
 	show()
 
 
