@@ -43,6 +43,7 @@ adjustment_contrast = 1.25
 adjustment_saturation = 1.3
 
 [node name="Player" type="CharacterBody3D" unique_id=100168762 node_paths=PackedStringArray("game_ui", "health", "movement", "gun", "parry", "grenade_launcher") groups=["player"]]
+collision_mask = 5
 script = ExtResource("1_7thud")
 collectable_wrapper = ExtResource("2_mtric")
 game_ui = NodePath("CanvasLayer/GameUI")

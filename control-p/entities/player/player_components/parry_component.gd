@@ -7,7 +7,7 @@ extends Node
 @export var gun: GunComponent
 @export var parry_flash: ColorRect
 @export var parry_arm: Node3D
-@export var parry_range: float = 2.0
+@export var parry_range: float = 3.0
 @export var parry_angle: float = 130.0
 @export var parry_window: float = 0.15
 
@@ -39,7 +39,6 @@ func _physics_process(delta: float) -> void:
 		var projectiles: Array[EnemyBullet] = check_for_projectiles_in_range()
 		if not projectiles.is_empty():
 			execute_parry(projectiles)
-			parry_buffer_timer = 0
 
 
 func check_for_projectiles_in_range() -> Array[EnemyBullet]:

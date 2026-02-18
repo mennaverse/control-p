@@ -21,12 +21,13 @@ buses/default_bus_layout="uid://bnttd6gtnk3wd"
 
 [autoload]
 
-Fader="*uid://c33itk3k5rghg"
-LevelManager="*uid://b7qfkgvwpodgx"
+Consts="*uid://dv1gl2x45yke3"
 AudioManager="*uid://dbcrm83skuwbm"
 AudioReferences="*uid://cegwjr2ohpp3f"
-CollectableManager="*uid://bjaxrb1a3e3ft"
 AudioPath="*uid://ccohms1vuhv4"
+Fader="*uid://c33itk3k5rghg"
+LevelManager="*uid://b7qfkgvwpodgx"
+CollectableManager="*uid://bjaxrb1a3e3ft"
 BulletManager="*uid://b542s4hw56m3v"
 PlayerManager="*uid://pmjs2wfpl3a0"
 EnemyBulletManager="*uid://dletpwn3qnbm6"

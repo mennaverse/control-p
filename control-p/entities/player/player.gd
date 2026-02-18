@@ -78,17 +78,25 @@ func pickup_ammo(type: BulletType, amount: int) -> bool:
 
 # LIFE
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: float) -> void:
 	health.take_damage(amount)
 
 
-func start_taking_damage(amount: int, every_x_seconds: float) -> void:
+func start_taking_damage(amount: float, every_x_seconds: float) -> void:
 	health.start_take_damage_slowly(amount, every_x_seconds)
 
 
 func stop_taking_damage() -> void:
 	health.stop_take_damage_slowly()
 
+
+func enemy_shot(bullet: EnemyBullet) -> void:
+	var rules: Array[BulletDamageRule] = bullet.current_type.damage_rules.filter(func(r: BulletDamageRule) -> bool:
+		return r.enemy_type == null or r.enemy_type == bullet.shooter.enemy_type
+	)
+
+	for rule in rules:
+		take_damage(rule.calculate_damage())
 
 # COLLECTABLES
 

@@ -71,10 +71,6 @@ func shot(bullet: Node3D) -> void:
 		take_damage(bullet.current_type.get_damage_for_enemy(parent.enemy_type))
 
 
-func enemy_shot(enemy_bullet: EnemyBullet) -> void:
-	take_damage(enemy_bullet.damage)
-
-
 func die() -> void:
 	alive = false
 	died.emit()

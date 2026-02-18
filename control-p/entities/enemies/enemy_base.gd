@@ -135,7 +135,7 @@ func _shoot() -> void:
 
 	for muzzle in muzzles_to_shoot:
 		var muzzle_pos: Vector3 = muzzle.global_position
-		var target_pos: Vector3 = player.global_position
+		var target_pos: Vector3 = player.gun.camera.global_position - Vector3(0, 0.1, 0)
 
 		if not enemy_type.shooting_follow_y:
 			target_pos.y = muzzle_pos.y

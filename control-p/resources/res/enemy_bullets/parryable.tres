@@ -5,8 +5,14 @@
 [ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="3_c61o7"]
 [ext_resource type="Script" uid="uid://drn8qfio5qq48" path="res://resources/scripts/enemies/enemy_bullet_type.gd" id="4_vvn3o"]
 
+[sub_resource type="Resource" id="Resource_vvn3o"]
+script = ExtResource("3_c61o7")
+damage = 5.0
+metadata/_custom_type_script = "uid://djf3hdrw7kkwk"
+
 [resource]
 script = ExtResource("4_vvn3o")
+damage_rules = Array[ExtResource("3_c61o7")]([SubResource("Resource_vvn3o")])
 speed = 40.0
 model_scene = ExtResource("2_oaxyy")
 model_scale = Vector3(1.5, 1.5, 1.5)

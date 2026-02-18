@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bj3br72bvel8k" path="res://entities/enemy_bullet/enemy_bullet.gd" id="1_rhq6j"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_rws5k"]
+radius = 0.35
 
 [node name="EnemyBullet" type="Node3D" unique_id=311103744 node_paths=PackedStringArray("area", "collision", "lifetime_timer", "models_node")]
 script = ExtResource("1_rhq6j")
@@ -11,12 +12,13 @@ collision = NodePath("Area3D/CollisionShape3D")
 lifetime_timer = NodePath("LifetimeTimer")
 models_node = NodePath("Models")
 
+[node name="Models" type="Node3D" parent="." unique_id=1634278083]
+
 [node name="Area3D" type="Area3D" parent="." unique_id=144674187]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36348313, 0)
+collision_mask = 5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1521116451]
 shape = SubResource("SphereShape3D_rws5k")
-
-[node name="Models" type="Node3D" parent="." unique_id=1634278083]
 
 [node name="LifetimeTimer" type="Timer" parent="." unique_id=1828572368]

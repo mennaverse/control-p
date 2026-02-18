@@ -18,8 +18,14 @@ func _ready() -> void:
 		var model_instance: Node3D = bt.model_scene.instantiate()
 		models_node.add_child(model_instance)
 		model_instance.scale = bt.model_scale
-		model_nodes.set(bt, model_instance)
+
+		for child in model_instance.find_children("*", "MeshInstance3D"):
+			if child is MeshInstance3D:
+				var material: StandardMaterial3D = child.get_active_material(0)
+				child.set_surface_override_material(0, material.duplicate())
 	
+		model_nodes.set(bt, model_instance)
+
 	area.area_entered.connect(_on_area_entered)
 	area.body_entered.connect(_on_body_entered)
 	lifetime_timer.timeout.connect(_on_timeout)
@@ -33,6 +39,9 @@ func _physics_process(delta: float) -> void:
 
 
 func fire(direction: Vector3, type: EnemyBulletType) -> void:
+	area.set_deferred("monitoring", true)
+	collision.disabled = false
+
 	for bt: EnemyBulletType in model_nodes.keys():
 		model_nodes[bt].hide()
 
@@ -50,8 +59,8 @@ func reflect(direction: Vector3, _shooter: Node3D) -> void:
 
 	look_at(global_position + velocity)
 
-	area.set_collision_mask_value(2, false)
-	area.set_collision_mask_value(3, true)
+	area.set_collision_mask_value(Consts.ENEMY_LAYER, false)
+	area.set_collision_mask_value(Consts.PLAYER_LAYER, true)
 
 	for model: Node3D in model_nodes.values():
 		for child in model.find_children("*", "MeshInstance3D"):
