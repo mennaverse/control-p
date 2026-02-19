@@ -118,7 +118,6 @@ func get_collectable(id: StringName) -> void:
 	
 	var collectable_scene: PackedScene = CollectableManager.get_collectable(id)
 	var model: CollectableWrapper = collectable_scene.instantiate()
-	model.position.x = -0.1
 	
 	gun.sub_viewport_camera.add_child(model)
 	

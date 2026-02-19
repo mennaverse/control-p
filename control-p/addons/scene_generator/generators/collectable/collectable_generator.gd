@@ -32,10 +32,10 @@ func _generate(collectable: Collectable) -> String:
 	if collectable.model_scene:
 		var model_instance: Node3D = collectable.model_scene.instantiate()
 		model_instance.position = collectable.model_position
+		model_instance.position.y += 0.1
 		model_instance.scale = collectable.model_scale
 		model_instance.rotation_degrees = collectable.model_rotation_degrees
 		instance.model_wrapper.add_child(model_instance)
-		instance.model = model_instance
 		model_instance.owner = instance
 
 	if collectable.has_light:
