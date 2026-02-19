@@ -9,7 +9,7 @@ script = ExtResource("1_nacus")
 model = NodePath("blockbench_export")
 
 [node name="blockbench_export" parent="." unique_id=327113127 instance=ExtResource("1_x74ca")]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+transform = Transform3D(3.333, 0, 0, 0, 3.333, 0, 0, 0, 3.333, 0, 0, 0)
 
 [node name="RotationComponent" type="Node" parent="." unique_id=196388525]
 script = ExtResource("2_nacus")

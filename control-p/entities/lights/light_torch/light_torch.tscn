@@ -6,7 +6,7 @@
 
 [sub_resource type="QuadMesh" id="QuadMesh_n4tqq"]
 material = ExtResource("4_4c6qj")
-size = Vector2(0.2, 0.3)
+size = Vector2(0.1, 0.2)
 
 [node name="LightTorch" type="OmniLight3D" unique_id=1169578996]
 layers = 524289
@@ -15,16 +15,18 @@ light_bake_mode = 1
 omni_range = 256.0
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=200748315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36952642, -0.13528669)
 layers = 524289
 light_color = Color(1, 0.41568628, 0, 1)
 light_energy = 5.0
 light_bake_mode = 1
 
 [node name="blockbench_export" parent="." unique_id=855569363 instance=ExtResource("2_3xo6w")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -1.515, 0.278)
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, -0.659801, 0.05120784)
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=703513347]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19866383)
-amount = 5
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36952642, -0.0038855076)
+amount = 3
+lifetime = 0.7
 process_material = ExtResource("3_gfn3w")
 draw_pass_1 = SubResource("QuadMesh_n4tqq")

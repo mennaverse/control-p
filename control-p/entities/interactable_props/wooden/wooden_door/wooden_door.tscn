@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://b2ytg241eti8e" path="res://shared_components/shake_component.gd" id="5_basff"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qi0ch"]
-size = Vector3(9.665039, 7.360718, 0.65)
+size = Vector3(6.821289, 4.986145, 0.65)
 
 [sub_resource type="QuadMesh" id="QuadMesh_tv773"]
 material = ExtResource("4_s00bj")
@@ -23,10 +23,10 @@ transparency_seconds = 0.6
 shake = NodePath("ShakeComponent")
 
 [node name="blockbench_export" parent="." unique_id=618415776 instance=ExtResource("2_basff")]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+transform = Transform3D(3.333, 0, 0, 0, 3.333, 0, 0, 0, 3.333, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2068068320]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.722084, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5347977, 0)
 shape = SubResource("BoxShape3D_qi0ch")
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1678739551]

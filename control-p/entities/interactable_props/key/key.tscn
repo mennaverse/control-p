@@ -6,17 +6,17 @@
 [ext_resource type="Script" uid="uid://cgkxrb4pfse0x" path="res://shared_components/rotation_component.gd" id="4_3u2ct"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3u2ct"]
-size = Vector3(2, 1, 2)
+size = Vector3(1.5, 0.667, 1.5)
 
 [node name="Key" type="Area3D" unique_id=60234915]
 script = ExtResource("1_b860a")
 base_material = ExtResource("2_3u2ct")
 
 [node name="blockbench_export" parent="." unique_id=524456889 instance=ExtResource("2_yymwm")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0.36517185, 0)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.19452435, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1958868022]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6504779, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33422244, 0)
 shape = SubResource("BoxShape3D_3u2ct")
 
 [node name="RotationComponent" type="Node" parent="." unique_id=9654509]

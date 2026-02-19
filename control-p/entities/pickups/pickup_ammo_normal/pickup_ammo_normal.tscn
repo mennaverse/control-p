@@ -24,7 +24,7 @@ shape = SubResource("BoxShape3D_bbubm")
 [node name="Model" type="Node3D" parent="." unique_id=1387991794]
 
 [node name="blockbench_export" type="Node3D" parent="Model" unique_id=608623526 instance=ExtResource("3_dk0o3")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -0.49, 0)
+transform = Transform3D(1.333, 0, 0, 0, 1.333, 0, 0, 0, 1.333, 0, -0.25, 0)
 
 [node name="RecoverTimer" type="Timer" parent="." unique_id=569131570]
 wait_time = 5.0

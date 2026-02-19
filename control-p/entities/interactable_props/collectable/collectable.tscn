@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://cgkxrb4pfse0x" path="res://shared_components/rotation_component.gd" id="3_v706q"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p2vgr"]
-size = Vector3(2, 2, 2)
+size = Vector3(1.333, 1.333, 1.333)
 
 [node name="Collectable" type="Area3D" unique_id=2138700633]
 script = ExtResource("1_7wk0w")
@@ -14,7 +14,7 @@ script = ExtResource("1_7wk0w")
 shape = SubResource("BoxShape3D_p2vgr")
 
 [node name="blockbench_export" parent="." unique_id=1858868024 instance=ExtResource("2_rx1vq")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+transform = Transform3D(1.333, 0, 0, 0, 1.333, 0, 0, 0, 1.333, 0, 0, 0)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=483232996]
 light_color = Color(1, 1, 0.32156864, 1)

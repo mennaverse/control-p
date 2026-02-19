@@ -24,7 +24,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19839436, 0)
 shape = SubResource("BoxShape3D_vr8b0")
 
 [node name="Models" type="Node3D" parent="." unique_id=702311470]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, -0.4125523, 0)
+transform = Transform3D(1.667, 0, 0, 0, 1.667, 0, 0, 0, 1.667, 0, -0.4125523, 0)
 
 [node name="ModelBlue" parent="Models" unique_id=1400464390 instance=ExtResource("1_kfcf4")]
 
@@ -32,12 +32,10 @@ transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, -0.4125523, 0)
 
 [node name="ModelRed" parent="Models" unique_id=54061834 instance=ExtResource("3_vvakf")]
 
-[node name="DisabledComponent" type="Node" parent="." unique_id=222985575 node_paths=PackedStringArray("pulse")]
+[node name="DisabledComponent" type="Node" parent="." unique_id=222985575]
 script = ExtResource("5_vr8b0")
-pulse = NodePath("../PulseComponent")
 metadata/_custom_type_script = "uid://bu5otlvxlbmv5"
 
 [node name="PulseComponent" type="Node" parent="." unique_id=2080496658]
 script = ExtResource("6_p775f")
-target_nodes = Array[NodePath]([NodePath("../Models")])
 metadata/_custom_type_script = "uid://dkqufkseqycwt"

@@ -36,6 +36,7 @@ initial_state = ExtResource("1_1r3w2")
 states = Array[ExtResource("6_t5rfq")]([SubResource("Resource_1r3w2"), SubResource("Resource_t5rfq"), SubResource("Resource_24vy8"), SubResource("Resource_nwo58")])
 fgd_description = "Basic enemy"
 model_scene = ExtResource("1_0hfnp")
+model_scale = Vector3(1, 1, 1)
 shot_muzzle_positions = Array[Vector3]([Vector3(0.1, 1.5, -0.5), Vector3(-0.1, 1.5, -0.5)])
 shape = SubResource("CapsuleShape3D_0hfnp")
 shooting_bullet_type = ExtResource("4_1r3w2")

@@ -17,12 +17,12 @@ extends Node
 @export var jump_buffer_frames: int = 6
 
 @export_category("Settings")
-@export var max_ground_speed: float = 10.0
-@export var max_air_speed: float = 2.5
+@export var max_ground_speed: float = 7.0
+@export var max_air_speed: float = 1.7
 @export var ground_accel: float = 50.0
 @export var air_accel: float = 15.0
 @export var friction: float = 6.0
-@export var jump_force: float = 8.0
+@export var jump_force: float = 5.4
 @export var max_step_height: float = 0.6
 @export var landing_impact_threshold: float = 16.0
 
