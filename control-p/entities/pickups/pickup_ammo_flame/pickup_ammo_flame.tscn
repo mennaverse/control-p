@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://bu5otlvxlbmv5" path="res://shared_components/transparency_component.gd" id="4_n0k2g"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_t8pea"]
-size = Vector3(1, 1, 1.5)
+size = Vector3(0.45, 0.45, 0.7)
 
 [node name="PickupAmmoFlame" type="Area3D" unique_id=26514608 node_paths=PackedStringArray("model", "pulse", "transparency", "collision", "recover_timer")]
 script = ExtResource("1_p4usj")
@@ -24,7 +24,7 @@ shape = SubResource("BoxShape3D_t8pea")
 [node name="Model" type="Node3D" parent="." unique_id=1387991794]
 
 [node name="blockbench_export" type="Node3D" parent="Model" unique_id=1091000965 instance=ExtResource("3_nxtw6")]
-transform = Transform3D(1.333, 0, 0, 0, 1.333, 0, 0, 0, 1.333, 0, -0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 
 [node name="RecoverTimer" type="Timer" parent="." unique_id=569131570]
 wait_time = 5.0

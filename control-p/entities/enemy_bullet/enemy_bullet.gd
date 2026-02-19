@@ -54,8 +54,8 @@ func fire(direction: Vector3, type: EnemyBulletType) -> void:
 				var material: StandardMaterial3D = child.get_active_material(0)
 				material.albedo_color = Color.WHITE
 
-	for bt: EnemyBulletType in model_nodes.keys():
-		model_nodes[bt].hide()
+	for model: Node3D in model_nodes.values():
+		model.hide()
 
 	model_nodes[type].show()
 	current_type = type
@@ -65,7 +65,18 @@ func fire(direction: Vector3, type: EnemyBulletType) -> void:
 	show()
 
 
+func collide() -> void:
+	area.set_deferred("monitoring", false)
+	collision.disabled = true
+	velocity = Vector3.ZERO
+	hide()
+
+
 func reflect(direction: Vector3, _shooter: Node3D) -> void:
+	area.set_deferred("monitoring", true)
+	collision.disabled = false
+	show()
+
 	is_reflected = true
 
 	var speed_multiplier: float = 1.5

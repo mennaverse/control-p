@@ -5,14 +5,14 @@
 [ext_resource type="PackedScene" uid="uid://ceqqexvd4t2we" path="res://models/pickups/ammo_normal/ammo_normal.gltf" id="2_k4w3y"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_k4w3y"]
-size = Vector3(1, 1, 1.5)
+size = Vector3(0.45, 0.45, 0.7)
 
 [resource]
 script = ExtResource("2_2vt71")
 bullet_type = ExtResource("1_uicrh")
 model_scene = ExtResource("2_k4w3y")
 model_position = Vector3(0, -0.25, 0)
-model_scale = Vector3(1.333, 1.333, 1.333)
+model_scale = Vector3(1, 1, 1)
 out_file_name = "pickup_ammo_normal"
 shape = SubResource("BoxShape3D_k4w3y")
 recoverable = true

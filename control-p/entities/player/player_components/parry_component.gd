@@ -2,6 +2,7 @@ class_name ParryComponent
 extends Node
 
 
+@export var needed_upgrade: Upgrade
 @export var player: Player
 @export var shooting_arm: ShootingArm
 @export var gun: GunComponent
@@ -25,7 +26,8 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"parry") and player.can_parry and can_parry:
+	var has_upgrade: bool = PlayerManager.has_upgrade(needed_upgrade)
+	if event.is_action_pressed(&"parry") and has_upgrade and can_parry:
 		can_parry = false
 		parry_arm.show()
 		anim.play(&"parry")
@@ -35,6 +37,9 @@ func _input(event: InputEvent) -> void:
 			var nearby_projectiles: Array[EnemyBullet] = check_for_projectiles_in_range(true)
 			if not nearby_projectiles.is_empty():
 				execute_parry(nearby_projectiles)
+	elif event.is_action_pressed(&"parry") and has_upgrade and not can_parry:
+		# Play parry too early sound or something here
+		pass
 
 
 func _physics_process(delta: float) -> void:
@@ -53,12 +58,12 @@ func check_for_projectiles_in_range(only_nearby: bool = false) -> Array[EnemyBul
 	var projectiles_in_range: Array[EnemyBullet] = []
 
 	var direction: Vector3 = gun.get_aim_direction()
-	for bullet: Node3D in EnemyBulletManager.bullets_node.get_children():
+	for bullet: EnemyBullet in EnemyBulletManager.bullets_node.get_children():
 		if bullet is EnemyBullet:
 			var to_bullet: Vector3 = bullet.global_position - player.global_position
 			var distance: float = to_bullet.length()
 
-			if distance <= parry_range and bullet.current_type.reflectable:
+			if distance <= parry_range and bullet.current_type and bullet.current_type.reflectable:
 				if only_nearby:
 					projectiles_in_range.append(bullet)
 					continue

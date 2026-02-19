@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b4d47x6sgyxvm" path="res://models/pickups/ammo_electric/ammo_electric.gltf" id="2_v4jj2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_v4jj2"]
-size = Vector3(1, 1, 1.5)
+size = Vector3(0.45, 0.45, 0.7)
 
 [resource]
 script = ExtResource("1_kslf2")
@@ -13,7 +13,7 @@ bullet_type = ExtResource("1_hvhiw")
 amount = 5
 model_scene = ExtResource("2_v4jj2")
 model_position = Vector3(0, -0.25, 0)
-model_scale = Vector3(1.333, 1.333, 1.333)
+model_scale = Vector3(1, 1, 1)
 out_file_name = "pickup_ammo_electric"
 shape = SubResource("BoxShape3D_v4jj2")
 recoverable = true

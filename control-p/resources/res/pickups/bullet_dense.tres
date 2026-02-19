@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ccn0knq486r3o" path="res://models/pickups/ammo_dense/ammo_dense.gltf" id="2_xtbf4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xtbf4"]
-size = Vector3(1, 1, 1.5)
+size = Vector3(0.45, 0.45, 0.7)
 
 [resource]
 script = ExtResource("2_srqjg")
@@ -13,7 +13,7 @@ bullet_type = ExtResource("1_1v31e")
 amount = 8
 model_scene = ExtResource("2_xtbf4")
 model_position = Vector3(0, -0.25, 0)
-model_scale = Vector3(1.333, 1.333, 1.333)
+model_scale = Vector3(1, 1, 1)
 out_file_name = "pickup_ammo_dense"
 shape = SubResource("BoxShape3D_xtbf4")
 recoverable = true

@@ -91,6 +91,8 @@ func stop_taking_damage() -> void:
 
 
 func enemy_shot(bullet: EnemyBullet) -> void:
+	bullet.collide()
+
 	var rules: Array[BulletDamageRule] = bullet.current_type.damage_rules.filter(func(r: BulletDamageRule) -> bool:
 		return r.enemy_type == null or r.enemy_type == bullet.shooter.enemy_type
 	)

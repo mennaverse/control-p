@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://beglcrjgmeth" path="res://entities/player/player_components/camera_component.gd" id="8_afbqv"]
 [ext_resource type="Script" uid="uid://hfsnsb54n6ws" path="res://entities/player/player_components/parry_component.gd" id="13_j3ovn"]
 [ext_resource type="Resource" uid="uid://dlj1wk8vjjl8v" path="res://resources/res/upgrades/double_jump_upgrade.tres" id="14_eyb6c"]
+[ext_resource type="Resource" uid="uid://hxe5wwk0ewhi" path="res://resources/res/upgrades/parry_upgrade.tres" id="16_we0b7"]
 [ext_resource type="Script" uid="uid://b61rbk0irle8g" path="res://entities/player/player_components/grenade_launcher_component.gd" id="17_3wlsy"]
 [ext_resource type="PackedScene" uid="uid://crg4qt5yrywb" path="res://entities/grenade/grenade.tscn" id="18_b2kln"]
 [ext_resource type="Resource" uid="uid://cf7u3gxjd0rum" path="res://resources/res/upgrades/grenade_launcher_upgrade.tres" id="21_221hk"]
@@ -189,6 +190,7 @@ metadata/_custom_type_script = "uid://cnm06yi74ecaa"
 
 [node name="ParryComponent" type="Node" parent="." unique_id=1054668305 node_paths=PackedStringArray("player", "shooting_arm", "gun", "parry_flash", "parry_arm")]
 script = ExtResource("13_j3ovn")
+needed_upgrade = ExtResource("16_we0b7")
 player = NodePath("..")
 shooting_arm = NodePath("../CanvasLayer/SubViewportContainer/SubViewport/Camera3D/ShootingArm")
 gun = NodePath("../GunComponent")
