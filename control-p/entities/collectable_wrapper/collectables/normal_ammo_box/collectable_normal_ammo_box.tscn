@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cl3pjshewe2iw"]
+
+[ext_resource type="Script" uid="uid://bmjkg57n84ypc" path="res://entities/collectable_wrapper/collectable_wrapper.gd" id="1_wyg66"]
+[ext_resource type="Resource" uid="uid://c5x6gjbr88ne5" path="res://resources/res/collectables/ammo_normal.tres" id="2_t6an3"]
+[ext_resource type="PackedScene" uid="uid://bgf1ubfq8fihc" path="res://models/collectables/collectable_base.gltf" id="3_aby78"]
+[ext_resource type="PackedScene" uid="uid://ceqqexvd4t2we" path="res://models/pickups/ammo_normal/ammo_normal.gltf" id="4_kqaov"]
+
+[node name="CollectableNormalAmmoBox" type="BoneAttachment3D" unique_id=889230291 node_paths=PackedStringArray("model", "model_wrapper", "base_model")]
+bone_name = "hand"
+use_external_skeleton = true
+external_skeleton = NodePath("")
+script = ExtResource("1_wyg66")
+model = NodePath("ModelWrapper/blockbench_export")
+model_wrapper = NodePath("ModelWrapper")
+base_model = NodePath("blockbench_export")
+collectable = ExtResource("2_t6an3")
+
+[node name="blockbench_export" type="Node3D" parent="." unique_id=2020548403 instance=ExtResource("3_aby78")]
+transform = Transform3D(-4.371139e-09, -0.1, 0, -4.371139e-09, 1.9106854e-16, 0.1, -0.1, 4.371139e-09, -4.371139e-09, 0, 0, 0)
+
+[node name="ModelWrapper" type="Node3D" parent="." unique_id=1485111096]
+transform = Transform3D(4.371139e-08, -1, 8.742278e-08, -1, -4.371139e-08, 0, 3.821371e-15, -8.742278e-08, -1, -0.014883213, 0, 0)
+
+[node name="blockbench_export" type="Node3D" parent="ModelWrapper" unique_id=608623526 instance=ExtResource("4_kqaov")]

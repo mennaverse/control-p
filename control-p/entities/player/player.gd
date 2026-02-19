@@ -116,10 +116,10 @@ func enemy_shot(bullet: EnemyBullet) -> void:
 func get_collectable(id: StringName) -> void:
 	CollectableManager.acquire(id)
 	
-	var collectable: Collectable = CollectableManager.get_collectable(id)
-	var model: CollectableWrapper = collectable_wrapper.instantiate()
+	var collectable_scene: PackedScene = CollectableManager.get_collectable(id)
+	var model: CollectableWrapper = collectable_scene.instantiate()
+	model.position.x = -0.1
 	
-	model.collectable = collectable
 	gun.sub_viewport_camera.add_child(model)
 	
 	model.external_skeleton = gun.shooting_arm.skeleton.get_path()

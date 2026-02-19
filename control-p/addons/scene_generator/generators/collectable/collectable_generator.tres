@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Generator" format=3 uid="uid://dcot3u1kvgppv"]
+
+[ext_resource type="PackedScene" uid="uid://cwhvjk6pyowsj" path="res://entities/collectable_wrapper/collectable_wrapper.tscn" id="1_qen3f"]
+[ext_resource type="Script" uid="uid://dy6xayrjwi8x4" path="res://addons/scene_generator/generators/generator.gd" id="1_rwo2x"]
+
+[resource]
+script = ExtResource("1_rwo2x")
+base_scene = ExtResource("1_qen3f")
+input_dir = &"res://resources/res/collectables/"
+output_dir = &"res://entities/collectable_wrapper/collectables/"

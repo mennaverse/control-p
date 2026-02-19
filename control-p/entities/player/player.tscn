@@ -66,7 +66,7 @@ omni_range = 13.208
 [node name="Head" type="Node3D" parent="." unique_id=2011579999]
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=729960038]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7939906, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92840815, 0)
 cull_mask = 524287
 
 [node name="GunMarker3D" type="Marker3D" parent="Head/Camera3D" unique_id=409502245]

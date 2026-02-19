@@ -1,7 +1,7 @@
 extends Node
 
 
-@export var all_collectables: Dictionary[StringName, Collectable] = {}
+@export var all_collectables: Dictionary[StringName, PackedScene] = {}
 @export var acquired: Array[StringName] = []
 
 
@@ -9,7 +9,7 @@ func acquire(id: StringName) -> void:
 	acquired.append(id)
 
 
-func get_collectable(id: StringName) -> Collectable:
+func get_collectable(id: StringName) -> PackedScene:
 	if id in acquired:
 		return all_collectables[id]
 	

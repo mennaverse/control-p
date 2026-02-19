@@ -7,4 +7,7 @@
 script = ExtResource("2_itf61")
 name = "Edson Printer"
 model_scene = ExtResource("1_4g5uk")
+model_rotation_degrees = Vector3(0, 45, 0)
+has_light = true
+light_position = Vector3(-0.09382429, 0.3419899, -0.08677238)
 metadata/_custom_type_script = "uid://bgtyictie4av6"

@@ -46,7 +46,7 @@ Modificações de corpo:
 
 * Suspensão - pulo duplo
 * Lança granada - lança granadas que explodem papel para todos os lados
-* Segundo braço impressor - atira 2x (diminui um pouco o dano, mas aumenta a cadência, isso a gente não conta pro player)
+* Segundo braço (parry) - bloqueia e ricocheteia os tiros inimigos
 
 
 

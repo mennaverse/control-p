@@ -4,5 +4,11 @@
 
 [node name="CollectablePrinter" type="Node3D" unique_id=818702519]
 
-[node name="blockbench_export" parent="." unique_id=2092164051 instance=ExtResource("1_egsxy")]
-transform = Transform3D(1.9106865e-16, -0.1, -4.371139e-09, -0.07071068, 3.090862e-09, -0.07071068, 0.07071068, 3.090862e-09, -0.07071068, 0, 0, 0)
+[node name="blockbench_export" parent="." unique_id=490226410 instance=ExtResource("1_egsxy")]
+transform = Transform3D(0.07071068, 0, 0.07071068, 0, 0.1, 0, -0.07071068, 0, 0.07071068, 0, 0, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1431501905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09382429, 0.3419899, -0.08677238)
+layers = 524288
+light_energy = 0.0
+omni_range = 0.8
