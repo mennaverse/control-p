@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BBModelImportOverrideResource" format=3 uid="uid://24vtp1sol18t"]
+
+[ext_resource type="Script" uid="uid://dpi0puyd7jf6e" path="res://addons/bbext_godot/resources/bbmodel_import_override_resource.gd" id="1_1ht0n"]
+
+[resource]
+script = ExtResource("1_1ht0n")
+bbmodel_path = "res://models/bbmodels/shooting_arm.bbmodel"
+use_meshes_light_baking = true
+use_mesh_instance_cast_shadow = true
+mesh_instance_cast_shadow = 0
+node_paths = PackedStringArray()
+metadata/_custom_type_script = "uid://dpi0puyd7jf6e"

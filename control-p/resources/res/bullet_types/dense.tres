@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dj3qdqsftcxuc" path="res://resources/scripts/bullet_type.gd" id="1_4cmod"]
 [ext_resource type="PackedScene" uid="uid://da8rfnjsghhj8" path="res://models/bullets/dense/bullet_dense.gltf" id="1_am0cl"]
 [ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="2_03oas"]
-[ext_resource type="PackedScene" uid="uid://dgygygxep3i8x" path="res://models/upgrades/dense/shooting_arm.gltf" id="3_03oas"]
+[ext_resource type="PackedScene" uid="uid://bnns53kdr51r6" path="res://models/upgrades/dense/shooting_arm.gltf" id="3_03oas"]
 
 [resource]
 script = ExtResource("1_4cmod")

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BBModelImportOverrideResource" format=3 uid="uid://coc4lm01tkqrs"]
+
+[ext_resource type="Script" uid="uid://dpi0puyd7jf6e" path="res://addons/bbext_godot/resources/bbmodel_import_override_resource.gd" id="1_mgkth"]
+
+[resource]
+script = ExtResource("1_mgkth")
+output_dir = ""
+node_paths = PackedStringArray()

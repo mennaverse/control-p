@@ -23,7 +23,7 @@ shape = SubResource("BoxShape3D_v1hn0")
 
 [node name="Model" type="Node3D" parent="." unique_id=1387991794]
 
-[node name="blockbench_export" type="Node3D" parent="Model" unique_id=1410324676 instance=ExtResource("3_501hx")]
+[node name="blockbench_export" parent="Model" unique_id=1410324676 instance=ExtResource("3_501hx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 
 [node name="RecoverTimer" type="Timer" parent="." unique_id=569131570]

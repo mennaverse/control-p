@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c8nlemyyq0y21" path="res://entities/upgrades/upgrade.gd" id="1_lf845"]
 [ext_resource type="Resource" uid="uid://hagqctumlqvr" path="res://resources/res/upgrades/bullet_dense_upgrade.tres" id="2_5qyhh"]
-[ext_resource type="PackedScene" uid="uid://dgygygxep3i8x" path="res://models/upgrades/dense/shooting_arm.gltf" id="2_lf845"]
+[ext_resource type="PackedScene" uid="uid://bnns53kdr51r6" path="res://models/upgrades/dense/shooting_arm.gltf" id="2_lf845"]
 [ext_resource type="Script" uid="uid://cgkxrb4pfse0x" path="res://shared_components/rotation_component.gd" id="3_c6sye"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kv1xi"]

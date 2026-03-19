@@ -51,6 +51,7 @@ label_settings = SubResource("LabelSettings_0qeye")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+text = "C:/Users/menna/Documents/projetos/bbext/bbext.bat"
 placeholder_text = "C:/"
 
 [node name="BBExtPathFindButton" type="Button" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer/HBoxContainer" unique_id=1381404807]
@@ -70,7 +71,7 @@ label_settings = SubResource("LabelSettings_0qeye")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "res://bbmodels"
+text = "res://models/bbmodels"
 placeholder_text = "res://bbmodels"
 
 [node name="SourceFindButton" type="Button" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer/HBoxContainer3" unique_id=1036848688]

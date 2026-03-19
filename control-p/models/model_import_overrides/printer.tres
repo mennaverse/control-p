@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BBModelImportOverrideResource" format=3 uid="uid://8xkt1mutyrc3"]
+
+[ext_resource type="Script" uid="uid://dpi0puyd7jf6e" path="res://addons/bbext_godot/resources/bbmodel_import_override_resource.gd" id="1_seefu"]
+
+[resource]
+script = ExtResource("1_seefu")
+bbmodel_path = "res://models/bbmodels/printer.bbmodel"
+use_meshes_light_baking = true
+meshes_light_baking = 1
+node_paths = PackedStringArray()
+metadata/_custom_type_script = "uid://dpi0puyd7jf6e"

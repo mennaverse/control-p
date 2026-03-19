@@ -14,13 +14,13 @@ model_wrapper = NodePath("ModelWrapper")
 base_model = NodePath("blockbench_export")
 collectable = ExtResource("2_vtlxn")
 
-[node name="blockbench_export" type="Node3D" parent="." unique_id=2020548403 instance=ExtResource("3_oq314")]
+[node name="blockbench_export" parent="." unique_id=2020548403 instance=ExtResource("3_oq314")]
 transform = Transform3D(-4.371139e-09, -0.1, 0, -4.371139e-09, 1.9106854e-16, 0.1, -0.1, 4.371139e-09, -4.371139e-09, -0.1, 0, 0)
 
 [node name="ModelWrapper" type="Node3D" parent="." unique_id=1485111096]
 transform = Transform3D(4.371139e-08, -1, 8.742278e-08, -1, -4.371139e-08, 0, 3.821371e-15, -8.742278e-08, -1, -0.014883213, 0, 0)
 
-[node name="CollectablePrinter" type="Node3D" parent="ModelWrapper" unique_id=818702519 instance=ExtResource("4_tymeq")]
+[node name="CollectablePrinter" parent="ModelWrapper" unique_id=818702519 instance=ExtResource("4_tymeq")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 0.1, 0)
 
 [node name="CollectableLight" type="OmniLight3D" parent="ModelWrapper" unique_id=739080161]

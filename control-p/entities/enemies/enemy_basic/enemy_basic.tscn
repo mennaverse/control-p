@@ -109,7 +109,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.5, -0.5)
 
 [node name="Model" type="Node3D" parent="." unique_id=1473006264]
 
-[node name="blockbench_export" type="Node3D" parent="Model" unique_id=43930920 instance=ExtResource("4_cyexq")]
+[node name="blockbench_export" parent="Model" unique_id=43930920 instance=ExtResource("4_cyexq")]
 
 [node name="NavMuzzle" type="Node3D" parent="." unique_id=1479622057]
 

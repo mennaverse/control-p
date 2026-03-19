@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BBModelImportOverrideResource" format=3 uid="uid://bogvabyi1v5es"]
+
+[ext_resource type="Script" uid="uid://dpi0puyd7jf6e" path="res://addons/bbext_godot/resources/bbmodel_import_override_resource.gd" id="1_jcl2v"]
+
+[resource]
+script = ExtResource("1_jcl2v")
+bbmodel_path = "res://models/bbmodels/parry_arm.bbmodel"
+use_meshes_light_baking = true
+use_mesh_instance_layers = true
+mesh_instance_layers = 524288
+node_paths = PackedStringArray()
+metadata/_custom_type_script = "uid://dpi0puyd7jf6e"
