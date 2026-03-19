@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://hbxx3200hye6"]
+
+[ext_resource type="Script" uid="uid://bm37l3kus1nwr" path="res://addons/bbext_godot/dock/dock.gd" id="1_0qeye"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0qeye"]
+font_size = 14
+
+[sub_resource type="LabelSettings" id="LabelSettings_3p3xn"]
+font_color = Color(0.50928575, 0.50928634, 0.50928587, 1)
+
+[node name="Dock" type="Control" unique_id=390363305]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0qeye")
+
+[node name="SplitContainer" type="SplitContainer" parent="." unique_id=1031424649]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+split_offsets = PackedInt32Array(384)
+split_offset = 384
+
+[node name="ScrollContainer" type="ScrollContainer" parent="SplitContainer" unique_id=1181830582]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="SplitContainer/ScrollContainer" unique_id=1060831521]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SettingsContainer" type="VBoxContainer" parent="SplitContainer/ScrollContainer/MarginContainer" unique_id=1264713216]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer" unique_id=755769648]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer/HBoxContainer" unique_id=1140928280]
+layout_mode = 2
+text = "BBExt Path"
+label_settings = SubResource("LabelSettings_0qeye")
+
+[node name="BBExtPathLineEdit" type="LineEdit" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer/HBoxContainer" unique_id=2041988622]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "C:/"
+
+[node name="BBExtPathFindButton" type="Button" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer/HBoxContainer" unique_id=1381404807]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Find"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer" unique_id=360509031]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer/HBoxContainer3" unique_id=655764693]
+layout_mode = 2
+text = "Source Path"
+label_settings = SubResource("LabelSettings_0qeye")
+
+[node name="SourceLineEdit" type="LineEdit" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer/HBoxContainer3" unique_id=2065764878]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "res://bbmodels"
+placeholder_text = "res://bbmodels"
+
+[node name="SourceFindButton" type="Button" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer/HBoxContainer3" unique_id=1036848688]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Find"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer" unique_id=1228219567]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer/HBoxContainer2" unique_id=2136888500]
+layout_mode = 2
+text = "Target Path"
+label_settings = SubResource("LabelSettings_0qeye")
+
+[node name="TargetLineEdit" type="LineEdit" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer/HBoxContainer2" unique_id=1928131014]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "res://models/exported"
+placeholder_text = "res://models/exported"
+
+[node name="TargetFindButton" type="Button" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer/HBoxContainer2" unique_id=111835848]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Find"
+
+[node name="GenerateButton" type="Button" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer" unique_id=1791895719]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Generate glTFs"
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="SplitContainer" unique_id=1877079312]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="SplitContainer/ScrollContainer2" unique_id=699554784]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="SplitContainer/ScrollContainer2/PanelContainer" unique_id=1075537943]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SplitContainer/ScrollContainer2/PanelContainer/MarginContainer" unique_id=1443088614]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SplitContainer/ScrollContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=751993983]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SplitContainer/ScrollContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2098792199]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="SplitContainer/ScrollContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer" unique_id=1996573339]
+layout_mode = 2
+text = "BBExt Log:"
+label_settings = SubResource("LabelSettings_3p3xn")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="SplitContainer/ScrollContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=182733006]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 2
+
+[node name="ClearLogButton" type="Button" parent="SplitContainer/ScrollContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer2" unique_id=822017389]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Clear"
+
+[node name="LogRichLabel" type="RichTextLabel" parent="SplitContainer/ScrollContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=1352121742]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+bbcode_enabled = true
+selection_enabled = true

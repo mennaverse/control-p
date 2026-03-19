@@ -45,7 +45,7 @@ window/stretch/aspect="ignore"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/func_godot/plugin.cfg", "res://addons/scene_generator/plugin.cfg")
+enabled=PackedStringArray("res://addons/bbext_godot/plugin.cfg", "res://addons/func_godot/plugin.cfg", "res://addons/scene_generator/plugin.cfg")
 
 [file_customization]
 
