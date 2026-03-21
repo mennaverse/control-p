@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://hbxx3200hye6"]
 
-[ext_resource type="Script" uid="uid://bm37l3kus1nwr" path="res://addons/bbext_godot/dock/dock.gd" id="1_0qeye"]
+[ext_resource type="Script" uid="uid://bo02e47qfhyat" path="res://addons/bbext_godot/dock/dock_refactored.gd" id="1_0qeye"]
+
 
 [sub_resource type="LabelSettings" id="LabelSettings_0qeye"]
 font_size = 14
