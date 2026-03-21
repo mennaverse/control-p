@@ -4,15 +4,10 @@
 
 [resource]
 script = ExtResource("1_bbext")
+run_mode = 1
 input = "res://models/bbmodels"
 output = "res://models/exported"
-split_by_texture = true
+manifest_spec_input = "res://models/bbmodels"
 split_by_all_declared_textures = true
-organize_by_model = true
-embed_textures = true
-export_groups_as_armature = true
-export_animations = true
 overwrite = true
-clean_output_godot = true
-bbmodel_import_override_search_path = "res://models/model_import_overrides"
 bbmodel_import_override_resources = PackedStringArray()

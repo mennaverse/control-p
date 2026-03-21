@@ -5,14 +5,24 @@ extends Control
 const DEFAULT_CONFIG_PATH := "res://bbext_godot_config.tres"
 const LEGACY_DEFAULT_CONFIG_PATH := "res://bbext_godot_config.json"
 const EDITOR_SETTING_BBEXT_PATH := "bbext_godot/bbext_path"
+const DEFAULT_MANIFEST_PATH := "res://bbext.manifest.json"
+
+enum RunMode {
+	INPUT,
+	MANIFEST
+}
 
 enum DialogPurpose {
 	NONE,
 	SELECT_BBEXT_PATH,
 	SELECT_INPUT,
 	SELECT_OUTPUT,
+	SELECT_MANIFEST,
 	SELECT_CONFIG_LOAD,
-	SELECT_CONFIG_SAVE
+	SELECT_CONFIG_SAVE,
+	SELECT_MANIFEST_SPEC_INPUT,
+	SELECT_MANIFEST_SPEC_OUTPUT,
+	SELECT_MANIFEST_SPEC_PATH
 }
 
 
@@ -30,7 +40,12 @@ enum DialogPurpose {
 var file_dialog: FileDialog
 var current_dialog_purpose: DialogPurpose = DialogPurpose.NONE
 
+var run_mode_option: OptionButton
 var input_type_option: OptionButton
+var manifest_path_line_edit: LineEdit
+var manifest_find_button: Button
+var manifest_spec_path_main_line_edit: LineEdit
+var manifest_spec_path_main_find_button: Button
 var extension_option: OptionButton
 var scale_spin: SpinBox
 var model_scale_spin: SpinBox
@@ -50,8 +65,28 @@ var config_path_line_edit: LineEdit
 var save_config_button: Button
 var load_config_button: Button
 var copy_command_button: Button
+var manifest_spec_dialog: AcceptDialog
+var manifest_spec_input_line_edit: LineEdit
+var manifest_spec_path_line_edit: LineEdit
+var manifest_spec_name_by_option: OptionButton
 var bbmodel_import_override_resources: PackedStringArray = PackedStringArray()
 var bbmodel_import_override_search_path := ""
+var command_thread: Thread
+var command_thread_running := false
+var command_thread_kind := ""
+var pending_manifest_spec_path := ""
+var stream_process_running := false
+var stream_process_pid := -1
+var stream_process_kind := ""
+var stream_log_file_path := ""
+var stream_exit_file_path := ""
+var stream_log_cursor := 0
+var stream_pending_chunk := ""
+var stream_output_lines: Array = []
+var stream_pipe_thread: Thread
+var pending_input_models: PackedStringArray = PackedStringArray()
+var pending_effective_overrides: Dictionary = {}
+var pending_base_output_dir := ""
 
 
 func _ready() -> void:
@@ -61,7 +96,9 @@ func _ready() -> void:
 	_build_dynamic_ui()
 	_setup_log_output()
 	_setup_file_dialog()
+	_setup_manifest_spec_dialog()
 	_connect_signals()
+	set_process(false)
 
 	if FileAccess.file_exists(DEFAULT_CONFIG_PATH):
 		_load_config(DEFAULT_CONFIG_PATH)
@@ -73,14 +110,283 @@ func _ready() -> void:
 	_load_local_bbext_path()
 
 
+func _process(_delta: float) -> void:
+	_poll_streaming_process()
+
+	if not command_thread_running or command_thread == null:
+		return
+
+	if command_thread.is_alive():
+		return
+
+	var result_variant: Variant = command_thread.wait_to_finish()
+	command_thread_running = false
+	set_process(false)
+
+	var result := _safe_dictionary(result_variant)
+	_handle_command_thread_result(command_thread_kind, result)
+	command_thread_kind = ""
+
+
+func _exit_tree() -> void:
+	_stop_streaming_process_state()
+
+	if command_thread_running and command_thread != null:
+		command_thread.wait_to_finish()
+	command_thread_running = false
+	command_thread = null
+	command_thread_kind = ""
+
+
+func _start_command_thread(command: String, kind: String) -> bool:
+	if stream_process_running:
+		_append_log("A BBExt command is already running. Wait for it to finish.")
+		return false
+
+	if command_thread_running:
+		_append_log("A BBExt command is already running. Wait for it to finish.")
+		return false
+
+	command_thread = Thread.new()
+	command_thread_kind = kind
+	var start_error := command_thread.start(_thread_execute_command.bind(command))
+	if start_error != OK:
+		command_thread = null
+		command_thread_kind = ""
+		_append_log("Could not start BBExt command thread (error code: %d)." % start_error)
+		return false
+
+	command_thread_running = true
+	set_process(true)
+	return true
+
+
+func _start_streaming_process(command: String, kind: String) -> bool:
+	if stream_process_running or command_thread_running:
+		_append_log("A BBExt command is already running. Wait for it to finish.")
+		return false
+
+	stream_output_lines.clear()
+	stream_process_kind = kind
+	stream_process_running = true
+	stream_pipe_thread = Thread.new()
+
+	var wrapped_command := "%s 2>&1 & echo __BBEXT_EXIT__%%errorlevel%%" % command
+	var start_error := stream_pipe_thread.start(_thread_stream_command_with_pipe.bind(wrapped_command))
+	if start_error != OK:
+		_append_log("Could not start streaming BBExt process.")
+		_stop_streaming_process_state()
+		return false
+
+	set_process(true)
+	return true
+
+
+func _poll_streaming_process() -> void:
+	# Streaming via pipe pushes updates through deferred callbacks.
+	return
+
+
+func _thread_stream_command_with_pipe(command_with_exit_marker: String) -> void:
+	if not OS.has_method("execute_with_pipe"):
+		var fallback := _thread_execute_command(command_with_exit_marker)
+		for line_variant: Variant in _safe_array(fallback.get("output_lines", [])):
+			call_deferred("_on_stream_pipe_line", str(line_variant))
+		call_deferred("_on_stream_pipe_finished", int(fallback.get("exit_code", -1)))
+		return
+
+	var process_variant: Variant = OS.call("execute_with_pipe", "cmd", PackedStringArray(["/C", command_with_exit_marker]), false)
+	if typeof(process_variant) != TYPE_DICTIONARY:
+		call_deferred("_on_stream_pipe_finished", -1)
+		return
+
+	var process_dict := process_variant as Dictionary
+	var stdio: Variant = process_dict.get("stdio", null)
+	if stdio == null:
+		call_deferred("_on_stream_pipe_finished", -1)
+		return
+
+	var exit_code := -1
+	while true:
+		var line := str(stdio.get_line())
+		if not line.is_empty():
+			if line.begins_with("__BBEXT_EXIT__"):
+				exit_code = int(line.trim_prefix("__BBEXT_EXIT__").strip_edges())
+			else:
+				call_deferred("_on_stream_pipe_line", line)
+
+		if stdio.eof_reached():
+			break
+
+	call_deferred("_on_stream_pipe_finished", exit_code)
+
+
+func _on_stream_pipe_line(line: String) -> void:
+	if not stream_process_running:
+		return
+	var normalized := line.replace("\r", "").strip_edges()
+	if normalized.is_empty():
+		return
+	stream_output_lines.append(normalized)
+	_append_cli_output_line(normalized)
+
+
+func _on_stream_pipe_finished(exit_code: int) -> void:
+	if not stream_process_running:
+		return
+
+	if stream_pipe_thread != null:
+		stream_pipe_thread.wait_to_finish()
+		stream_pipe_thread = null
+
+	var json_data := _parse_json_from_output_lines(stream_output_lines)
+	var result := {
+		"exit_code": exit_code,
+		"output_lines": stream_output_lines.duplicate(),
+		"json_data": json_data,
+		"output_already_logged": true
+	}
+	var finished_kind := stream_process_kind
+
+	_stop_streaming_process_state()
+	_handle_command_thread_result(finished_kind, result)
+
+
+func _stop_streaming_process_state() -> void:
+	stream_process_running = false
+	stream_process_pid = -1
+	stream_process_kind = ""
+	stream_log_cursor = 0
+	stream_pending_chunk = ""
+	stream_output_lines.clear()
+
+	if stream_pipe_thread != null:
+		stream_pipe_thread.wait_to_finish()
+		stream_pipe_thread = null
+
+	stream_log_file_path = ""
+	stream_exit_file_path = ""
+
+	if not command_thread_running:
+		set_process(false)
+
+
+func _thread_execute_command(command: String) -> Dictionary:
+	var output: Array = []
+	var exit_code := OS.execute("cmd", PackedStringArray(["/C", "%s 2>&1" % command]), output, false)
+	var output_lines: Array = []
+
+	if output.size() > 0:
+		for line: Variant in output:
+			var normalized := str(line).replace("\r\n", "\n")
+			var lines := normalized.split("\n")
+			for parsed_line: String in lines:
+				if not parsed_line.is_empty():
+					output_lines.append(parsed_line)
+
+	var json_data := _parse_json_from_output_lines(output_lines)
+	return {
+		"exit_code": exit_code,
+		"output_lines": output_lines,
+		"json_data": json_data
+	}
+
+
+func _handle_command_thread_result(kind: String, result: Dictionary) -> void:
+	var output_already_logged := bool(result.get("output_already_logged", false))
+	if not output_already_logged:
+		var output_lines: Array = _safe_array(result.get("output_lines", []))
+		for line_variant: Variant in output_lines:
+			_append_cli_output_line(str(line_variant))
+
+	var exit_code := int(result.get("exit_code", -1))
+	var json_data := result.get("json_data", null)
+
+	if kind == "manifest_run":
+		if exit_code == 0 and typeof(json_data) == TYPE_DICTIONARY:
+			_display_json_result(json_data)
+			_append_status("BBExt manifest run finished successfully.", "green")
+			_trigger_editor_reimport()
+		else:
+			if typeof(json_data) == TYPE_DICTIONARY:
+				_display_json_result(json_data)
+			else:
+				_append_status("Error: Could not parse BBExt JSON output. Check the CLI output above.", "red")
+			_append_status("BBExt manifest run failed.", "red")
+		generate_button.disabled = false
+		return
+
+	if kind == "manifest_spec_generate":
+		if exit_code == 0:
+			if typeof(json_data) == TYPE_DICTIONARY:
+				_display_json_result(json_data)
+			manifest_path_line_edit.text = _to_project_res_path(pending_manifest_spec_path)
+			if manifest_spec_path_main_line_edit != null:
+				manifest_spec_path_main_line_edit.text = _to_project_res_path(pending_manifest_spec_path)
+			_append_status("Manifest/spec generated successfully.", "green")
+			manifest_spec_dialog.hide()
+		else:
+			if typeof(json_data) == TYPE_DICTIONARY:
+				_display_json_result(json_data)
+			_append_status("Manifest/spec generation failed.", "red")
+
+		if manifest_spec_dialog != null:
+			manifest_spec_dialog.get_ok_button().disabled = false
+		pending_manifest_spec_path = ""
+		return
+
+	if kind == "input_run":
+		var successful_models := PackedStringArray()
+		if typeof(json_data) == TYPE_DICTIONARY:
+			_display_json_result(json_data)
+			successful_models = _extract_successful_models_from_json(json_data)
+
+		if successful_models.is_empty() and exit_code == 0:
+			successful_models = pending_input_models.duplicate()
+
+		for bbmodel_path: String in successful_models:
+			var override_config := _find_override_for_bbmodel(bbmodel_path, pending_effective_overrides)
+			var override_output_dir := _resolve_override_output_dir(str(override_config.get("output_dir", "")).strip_edges(), pending_base_output_dir)
+			_move_generated_files_to_override_output(bbmodel_path, pending_base_output_dir, override_output_dir)
+
+		if successful_models.size() > 0:
+			_append_status("BBExt generate finished successfully for %d model(s)." % successful_models.size(), "green")
+			var changed_import_sources := _apply_configured_import_overrides()
+			_trigger_editor_reimport(changed_import_sources)
+		else:
+			_append_status("BBExt generate failed for all selected models.", "red")
+
+		pending_input_models = PackedStringArray()
+		pending_effective_overrides = {}
+		pending_base_output_dir = ""
+		generate_button.disabled = false
+
+
 func _build_dynamic_ui() -> void:
 	clear_log_button.pressed.connect(log_rich_label.clear)
+
+	run_mode_option = OptionButton.new()
+	run_mode_option.add_item("Input/Folder mode")
+	run_mode_option.add_item("Manifest mode")
+	run_mode_option.selected = RunMode.INPUT
+	_add_labeled_row("Run Mode", run_mode_option)
 
 	input_type_option = OptionButton.new()
 	input_type_option.add_item("Folder (recommended)")
 	input_type_option.add_item("File .bbmodel")
 	input_type_option.selected = 0
 	_add_labeled_row("Input Type", input_type_option)
+
+	var manifest_row := _create_line_edit_button_row("Manifest", "Manifest .json", "Find")
+	manifest_path_line_edit = manifest_row["line_edit"]
+	manifest_path_line_edit.text = DEFAULT_MANIFEST_PATH
+	manifest_find_button = manifest_row["button"]
+	manifest_row["container"].visible = false
+
+	var manifest_spec_row := _create_line_edit_button_row("Manifest/Spec Path", "Manifest/Spec .json", "Find")
+	manifest_spec_path_main_line_edit = manifest_spec_row["line_edit"]
+	manifest_spec_path_main_line_edit.text = DEFAULT_MANIFEST_PATH
+	manifest_spec_path_main_find_button = manifest_spec_row["button"]
 
 	extension_option = OptionButton.new()
 	extension_option.add_item("obj")
@@ -143,6 +449,7 @@ func _build_dynamic_ui() -> void:
 
 	# Keep the main action button at the end of the form.
 	root_vbox.move_child(generate_button, root_vbox.get_child_count() - 1)
+	_refresh_run_mode_ui()
 
 
 func _setup_log_output() -> void:
@@ -157,12 +464,58 @@ func _setup_file_dialog() -> void:
 	add_child(file_dialog)
 
 
+func _setup_manifest_spec_dialog() -> void:
+	if manifest_spec_dialog != null:
+		return
+
+	manifest_spec_dialog = AcceptDialog.new()
+	manifest_spec_dialog.ok_button_text = "Generate"
+	manifest_spec_dialog.add_cancel_button("Cancel")
+	manifest_spec_dialog.min_size = Vector2i(760, 320)
+	add_child(manifest_spec_dialog)
+	manifest_spec_dialog.canceled.connect(_on_manifest_spec_dialog_cancel_pressed)
+
+	var content := VBoxContainer.new()
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.add_theme_constant_override("separation", 10)
+	manifest_spec_dialog.add_child(content)
+
+	var title_label := Label.new()
+	title_label.text = "Generate Manifest/Spec"
+	content.add_child(title_label)
+
+	var dialog_text_label := Label.new()
+	dialog_text_label.text = "Generate a manifest by scanning .bbmodel files recursively."
+	content.add_child(dialog_text_label)
+
+	var input_row := _create_dialog_line_edit_button_row(content, "Input Folder", "res://models", "Find")
+	manifest_spec_input_line_edit = input_row["line_edit"]
+	input_row["button"].pressed.connect(_on_manifest_spec_input_find_pressed)
+
+	var manifest_row := _create_dialog_line_edit_button_row(content, "Manifest Path", DEFAULT_MANIFEST_PATH, "Find")
+	manifest_spec_path_line_edit = manifest_row["line_edit"]
+	manifest_spec_path_line_edit.text = manifest_spec_path_main_line_edit.text
+	manifest_row["button"].pressed.connect(_on_manifest_spec_path_find_pressed)
+
+	manifest_spec_name_by_option = OptionButton.new()
+	manifest_spec_name_by_option.add_item("file-name")
+	manifest_spec_name_by_option.add_item("model-id")
+	manifest_spec_name_by_option.selected = 0
+	_add_dialog_labeled_row(content, "Manifest Name By", manifest_spec_name_by_option)
+
+	manifest_spec_dialog.confirmed.connect(_on_manifest_spec_dialog_confirmed)
+
+
 func _connect_signals() -> void:
 	bbext_path_find_button.pressed.connect(_on_bbext_find_pressed)
 	bbext_path_line_edit.text_changed.connect(_on_bbext_path_text_changed)
+	run_mode_option.item_selected.connect(_on_run_mode_selected)
 	organize_by_model_toggle.toggled.connect(_on_organize_by_model_toggled)
 	source_find_button.pressed.connect(_on_source_find_pressed)
 	target_find_button.pressed.connect(_on_target_find_pressed)
+	manifest_spec_path_main_find_button.pressed.connect(_on_manifest_spec_path_find_pressed)
+	manifest_find_button.pressed.connect(_on_manifest_find_pressed)
 
 	generate_button.pressed.connect(_on_generate_pressed)
 	copy_command_button.pressed.connect(_on_copy_command_pressed)
@@ -187,6 +540,75 @@ func _add_labeled_row(label_text: String, control: Control) -> void:
 
 	root_vbox.add_child(row)
 	root_vbox.move_child(row, max(generate_button.get_index(), 0))
+
+
+func _create_line_edit_button_row(label_text: String, placeholder_text: String, button_text: String) -> Dictionary:
+	var row := HBoxContainer.new()
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+	var label := Label.new()
+	label.text = label_text
+	row.add_child(label)
+
+	var line_edit := LineEdit.new()
+	line_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line_edit.placeholder_text = placeholder_text
+	row.add_child(line_edit)
+
+	var button := Button.new()
+	button.text = button_text
+	row.add_child(button)
+
+	root_vbox.add_child(row)
+	root_vbox.move_child(row, max(generate_button.get_index(), 0))
+
+	return {
+		"container": row,
+		"line_edit": line_edit,
+		"button": button
+	}
+
+
+func _create_dialog_line_edit_button_row(container: Control, label_text: String, placeholder_text: String, button_text: String) -> Dictionary:
+	var row := HBoxContainer.new()
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+	var label := Label.new()
+	label.custom_minimum_size = Vector2(180, 0)
+	label.text = label_text
+	row.add_child(label)
+
+	var line_edit := LineEdit.new()
+	line_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line_edit.placeholder_text = placeholder_text
+	row.add_child(line_edit)
+
+	var button := Button.new()
+	button.text = button_text
+	row.add_child(button)
+
+	container.add_child(row)
+
+	return {
+		"container": row,
+		"line_edit": line_edit,
+		"button": button
+	}
+
+
+func _add_dialog_labeled_row(container: Control, label_text: String, control: Control) -> void:
+	var row := HBoxContainer.new()
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+	var label := Label.new()
+	label.custom_minimum_size = Vector2(180, 0)
+	label.text = label_text
+	row.add_child(label)
+
+	control.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(control)
+
+	container.add_child(row)
 
 
 func _add_toggle(label_text: String) -> CheckBox:
@@ -227,12 +649,130 @@ func _on_source_find_pressed() -> void:
 	file_dialog.popup_centered_ratio(0.7)
 
 
+func _on_manifest_find_pressed() -> void:
+	current_dialog_purpose = DialogPurpose.SELECT_MANIFEST
+	file_dialog.title = "Select manifest JSON"
+	file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	file_dialog.filters = PackedStringArray(["*.json ; JSON", "* ; All files"])
+	file_dialog.popup_centered_ratio(0.7)
+
+
 func _on_target_find_pressed() -> void:
 	current_dialog_purpose = DialogPurpose.SELECT_OUTPUT
 	file_dialog.title = "Select output folder"
 	file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_DIR
 	file_dialog.filters = PackedStringArray()
 	file_dialog.popup_centered_ratio(0.7)
+
+
+func _on_manifest_spec_input_find_pressed() -> void:
+	current_dialog_purpose = DialogPurpose.SELECT_MANIFEST_SPEC_INPUT
+	file_dialog.title = "Select input folder for manifest generation"
+	file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_DIR
+	file_dialog.filters = PackedStringArray()
+	file_dialog.popup_centered_ratio(0.7)
+
+
+func _on_manifest_spec_output_find_pressed() -> void:
+	current_dialog_purpose = DialogPurpose.SELECT_MANIFEST_SPEC_OUTPUT
+	file_dialog.title = "Select output folder (optional)"
+	file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_DIR
+	file_dialog.filters = PackedStringArray()
+	file_dialog.popup_centered_ratio(0.7)
+
+
+func _on_manifest_spec_path_find_pressed() -> void:
+	current_dialog_purpose = DialogPurpose.SELECT_MANIFEST_SPEC_PATH
+	file_dialog.title = "Select manifest/spec JSON"
+	file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	file_dialog.filters = PackedStringArray(["*.json ; JSON", "* ; All files"])
+	file_dialog.popup_centered_ratio(0.7)
+
+
+func open_manifest_spec_modal() -> void:
+	_ensure_manifest_spec_dialog_initialized()
+	if manifest_spec_dialog == null:
+		return
+	if manifest_spec_path_line_edit == null:
+		_append_log("Manifest/spec dialog is not initialized yet.")
+		return
+	if manifest_spec_path_main_line_edit != null and not manifest_spec_path_main_line_edit.text.strip_edges().is_empty():
+		manifest_spec_path_line_edit.text = manifest_spec_path_main_line_edit.text
+	if manifest_spec_path_line_edit.text.strip_edges().is_empty():
+		manifest_spec_path_line_edit.text = DEFAULT_MANIFEST_PATH
+		if manifest_spec_path_main_line_edit != null:
+			manifest_spec_path_main_line_edit.text = DEFAULT_MANIFEST_PATH
+	manifest_spec_dialog.popup_centered_ratio(0.5)
+
+
+func _on_manifest_spec_dialog_confirmed() -> void:
+	if manifest_spec_input_line_edit == null or manifest_spec_path_line_edit == null or manifest_spec_name_by_option == null:
+		_append_log("Manifest/spec dialog fields are not initialized.")
+		return
+
+	var input_folder := manifest_spec_input_line_edit.text.strip_edges()
+	if input_folder.is_empty():
+		_append_log("Set --input folder in the manifest/spec modal.")
+		return
+
+	var manifest_path := manifest_spec_path_line_edit.text.strip_edges()
+	if manifest_path.is_empty():
+		manifest_path = DEFAULT_MANIFEST_PATH
+
+	var executable := _canonicalize_cli_path(_resolve_bbext_executable(bbext_path_line_edit.text.strip_edges()))
+	var args := PackedStringArray(["--generate-manifest", "--input", _canonicalize_cli_path(input_folder)])
+	args.append_array(["--manifest", _canonicalize_cli_path(manifest_path)])
+
+	if manifest_spec_name_by_option.selected >= 0:
+		args.append_array(["--manifest-name-by", manifest_spec_name_by_option.get_item_text(manifest_spec_name_by_option.selected)])
+
+	var command := _build_shell_command(executable, args)
+	_append_log("$ %s" % command)
+	pending_manifest_spec_path = manifest_path
+	if manifest_spec_dialog != null:
+		manifest_spec_dialog.get_ok_button().disabled = true
+
+	if _start_streaming_process(command, "manifest_spec_generate"):
+		_append_status("Generating manifest/spec in background...", "yellow")
+	else:
+		if manifest_spec_dialog != null:
+			manifest_spec_dialog.get_ok_button().disabled = false
+		pending_manifest_spec_path = ""
+
+
+func _on_manifest_spec_dialog_cancel_pressed() -> void:
+	if manifest_spec_dialog != null:
+		manifest_spec_dialog.hide()
+
+
+func _ensure_manifest_spec_dialog_initialized() -> void:
+	if manifest_spec_dialog != null and manifest_spec_path_line_edit != null:
+		return
+	_setup_manifest_spec_dialog()
+
+
+func _on_run_mode_selected(_index: int) -> void:
+	_refresh_run_mode_ui()
+
+
+func _refresh_run_mode_ui() -> void:
+	var is_manifest_mode := _is_manifest_mode()
+
+	source_line_edit.editable = not is_manifest_mode
+	source_find_button.disabled = is_manifest_mode
+	input_type_option.disabled = is_manifest_mode
+
+	target_line_edit.editable = not is_manifest_mode
+	target_find_button.disabled = is_manifest_mode
+
+	manifest_path_line_edit.editable = is_manifest_mode
+	manifest_find_button.disabled = not is_manifest_mode
+
+
+func _is_manifest_mode() -> bool:
+	if run_mode_option == null:
+		return false
+	return run_mode_option.selected == RunMode.MANIFEST
 
 
 func _on_save_config_pressed() -> void:
@@ -254,6 +794,20 @@ func _on_generate_pressed() -> void:
 		_append_log(validation_error)
 		return
 
+	if _is_manifest_mode():
+		var executable_manifest := _canonicalize_cli_path(_resolve_bbext_executable(bbext_path_line_edit.text.strip_edges()))
+		var manifest_args := _build_bbext_args()
+		var manifest_command := _build_shell_command(executable_manifest, manifest_args)
+
+		generate_button.disabled = true
+		_append_status("Starting BBExt generate in manifest mode...", "yellow")
+		_append_log("$ %s" % manifest_command)
+
+		if not _start_streaming_process(manifest_command, "manifest_run"):
+			generate_button.disabled = false
+			_append_status("Could not start manifest execution stream.", "red")
+		return
+
 	var input_models := _collect_target_bbmodels_from_ui()
 	if input_models.is_empty():
 		_append_log("No .bbmodel inputs were found for generation.")
@@ -263,44 +817,23 @@ func _on_generate_pressed() -> void:
 	var base_output_dir := target_line_edit.text.strip_edges()
 
 	var executable := _canonicalize_cli_path(_resolve_bbext_executable(bbext_path_line_edit.text.strip_edges()))
+	var args := _build_bbext_args()
+	var command := _build_shell_command(executable, args)
 
 	generate_button.disabled = true
-	_append_status("Starting BBExt generate (one command per .bbmodel)...", "yellow")
+	_append_status("Starting BBExt generate (single command for all models)...", "yellow")
+	_append_log("$ %s" % command)
 
-	var successful_generations := 0
-	for bbmodel_path: String in input_models:
-		var args := _build_bbext_args_for_paths(bbmodel_path, base_output_dir)
-		var command := _build_shell_command(executable, args)
-		_append_log("$ %s" % command)
+	pending_input_models = input_models.duplicate()
+	pending_effective_overrides = effective_overrides.duplicate(true)
+	pending_base_output_dir = base_output_dir
 
-		var output: Array = []
-		var exit_code := OS.execute("cmd", PackedStringArray(["/C", "%s 2>&1" % command]), output, false)
-
-		if output.size() > 0:
-			for line: Variant in output:
-				var normalized := str(line).replace("\r\n", "\n")
-				var lines := normalized.split("\n")
-				for parsed_line: String in lines:
-					if not parsed_line.is_empty():
-						_append_log(parsed_line)
-
-		if exit_code != 0:
-			_append_log("Generation failed for %s (exit code: %d)" % [bbmodel_path, exit_code])
-			continue
-
-		successful_generations += 1
-		var override_config := _find_override_for_bbmodel(bbmodel_path, effective_overrides)
-		var override_output_dir := _resolve_override_output_dir(str(override_config.get("output_dir", "")).strip_edges(), base_output_dir)
-		_move_generated_files_to_override_output(bbmodel_path, base_output_dir, override_output_dir)
-
-	if successful_generations > 0:
-		_append_status("BBExt generate finished successfully for %d model(s)." % successful_generations, "green")
-		var changed_import_sources := _apply_configured_import_overrides()
-		_trigger_editor_reimport(changed_import_sources)
-	else:
-		_append_status("BBExt generate failed for all selected models.", "red")
-
-	generate_button.disabled = false
+	if not _start_streaming_process(command, "input_run"):
+		generate_button.disabled = false
+		pending_input_models = PackedStringArray()
+		pending_effective_overrides = {}
+		pending_base_output_dir = ""
+		_append_status("Could not start input/folder execution stream.", "red")
 
 
 func _on_copy_command_pressed() -> void:
@@ -318,6 +851,14 @@ func _on_file_dialog_file_selected(path: String) -> void:
 			_save_local_bbext_path(path)
 		DialogPurpose.SELECT_INPUT:
 			source_line_edit.text = _to_project_res_path(path)
+		DialogPurpose.SELECT_MANIFEST:
+			manifest_path_line_edit.text = _to_project_res_path(path)
+		DialogPurpose.SELECT_MANIFEST_SPEC_PATH:
+			var selected_path := _to_project_res_path(path)
+			if manifest_spec_path_main_line_edit != null:
+				manifest_spec_path_main_line_edit.text = selected_path
+			if manifest_spec_path_line_edit != null:
+				manifest_spec_path_line_edit.text = selected_path
 		DialogPurpose.SELECT_CONFIG_LOAD, DialogPurpose.SELECT_CONFIG_SAVE:
 			config_path_line_edit.text = path
 
@@ -330,11 +871,21 @@ func _on_file_dialog_dir_selected(path: String) -> void:
 			source_line_edit.text = _to_project_res_path(path)
 		DialogPurpose.SELECT_OUTPUT:
 			target_line_edit.text = _to_project_res_path(path)
+		DialogPurpose.SELECT_MANIFEST_SPEC_INPUT:
+			manifest_spec_input_line_edit.text = _to_project_res_path(path)
 
 	current_dialog_purpose = DialogPurpose.NONE
 
 
 func _validate_required_paths() -> String:
+	if _is_manifest_mode():
+		var manifest_path := manifest_path_line_edit.text.strip_edges()
+		if manifest_path.is_empty():
+			return "Set --manifest before running."
+		if not FileAccess.file_exists(_to_project_res_path(manifest_path)):
+			return "Manifest file not found: %s" % manifest_path
+		return ""
+
 	if source_line_edit.text.strip_edges().is_empty():
 		return "Set --input before running."
 	if target_line_edit.text.strip_edges().is_empty():
@@ -343,13 +894,29 @@ func _validate_required_paths() -> String:
 
 
 func _build_bbext_args() -> PackedStringArray:
+	if _is_manifest_mode():
+		return _build_bbext_manifest_args()
 	return _build_bbext_args_for_paths(source_line_edit.text.strip_edges(), target_line_edit.text.strip_edges())
+
+
+func _build_bbext_manifest_args() -> PackedStringArray:
+	var args := PackedStringArray()
+	args.append_array(["--manifest", _canonicalize_cli_path(manifest_path_line_edit.text.strip_edges())])
+
+	_append_common_export_args(args)
+	return args
 
 
 func _build_bbext_args_for_paths(input_path: String, output_path: String) -> PackedStringArray:
 	var args := PackedStringArray()
-	args.append_array(["--input", _canonicalize_cli_path(input_path)])
-	args.append_array(["--output", _canonicalize_cli_path(output_path)])
+	if not _is_manifest_mode():
+		args.append_array(["--input", _canonicalize_cli_path(input_path)])
+		args.append_array(["--output", _canonicalize_cli_path(output_path)])
+	_append_common_export_args(args)
+	return args
+
+
+func _append_common_export_args(args: PackedStringArray) -> void:
 	args.append_array(["--ext", _get_selected_extension()])
 	args.append_array(["--scale", _float_to_arg(scale_spin.value)])
 	args.append_array(["--model-scale", _float_to_arg(model_scale_spin.value)])
@@ -373,8 +940,7 @@ func _build_bbext_args_for_paths(input_path: String, output_path: String) -> Pac
 		args.append("--clean-output")
 	if clean_output_godot_toggle.button_pressed:
 		args.append("--clean-output-godot")
-
-	return args
+	args.append("--json")
 
 
 func _move_generated_files_to_override_output(bbmodel_path: String, base_output_dir: String, override_output_dir: String) -> void:
@@ -495,12 +1061,17 @@ func _get_config_path() -> String:
 
 func _save_config(config_path: String) -> void:
 	var config := {
+		"run_mode": run_mode_option.selected,
 		"input_type": input_type_option.selected,
 		"input": source_line_edit.text,
 		"output": target_line_edit.text,
+		"manifest": manifest_path_line_edit.text,
 		"extension": _get_selected_extension(),
 		"scale": scale_spin.value,
 		"model_scale": model_scale_spin.value,
+		"manifest_spec_input": manifest_spec_input_line_edit.text,
+		"manifest_spec_path": manifest_spec_path_main_line_edit.text,
+		"manifest_spec_name_by": _get_manifest_spec_name_by(),
 		"split_by_texture": split_by_texture_toggle.button_pressed,
 		"split_by_all_declared_textures": split_by_all_declared_textures_toggle.button_pressed,
 		"organize_by_model": organize_by_model_toggle.button_pressed,
@@ -555,12 +1126,18 @@ func _load_config(config_path: String) -> void:
 			return
 
 		config = {
+			"run_mode": config_resource.get("run_mode"),
 			"input_type": config_resource.get("input_type"),
 			"input": config_resource.get("input"),
 			"output": config_resource.get("output"),
+			"manifest": config_resource.get("manifest"),
 			"extension": config_resource.get("extension"),
 			"scale": config_resource.get("scale"),
 			"model_scale": config_resource.get("model_scale"),
+			"manifest_spec_input": config_resource.get("manifest_spec_input"),
+			"manifest_spec_output": config_resource.get("manifest_spec_output"),
+			"manifest_spec_path": config_resource.get("manifest_spec_path"),
+			"manifest_spec_name_by": config_resource.get("manifest_spec_name_by"),
 			"split_by_texture": config_resource.get("split_by_texture"),
 			"split_by_all_declared_textures": config_resource.get("split_by_all_declared_textures"),
 			"organize_by_model": config_resource.get("organize_by_model"),
@@ -590,9 +1167,20 @@ func _load_config(config_path: String) -> void:
 
 		config = parsed
 
+	run_mode_option.selected = int(config.get("run_mode", run_mode_option.selected))
 	input_type_option.selected = int(config.get("input_type", input_type_option.selected))
 	source_line_edit.text = str(config.get("input", source_line_edit.text))
 	target_line_edit.text = str(config.get("output", target_line_edit.text))
+	manifest_path_line_edit.text = str(config.get("manifest", manifest_path_line_edit.text))
+	manifest_spec_input_line_edit.text = str(config.get("manifest_spec_input", manifest_spec_input_line_edit.text))
+	manifest_spec_path_main_line_edit.text = str(config.get("manifest_spec_path", manifest_spec_path_main_line_edit.text))
+	manifest_spec_path_line_edit.text = manifest_spec_path_main_line_edit.text
+
+	var manifest_name_by := str(config.get("manifest_spec_name_by", _get_manifest_spec_name_by()))
+	for idx: int in manifest_spec_name_by_option.item_count:
+		if manifest_spec_name_by_option.get_item_text(idx) == manifest_name_by:
+			manifest_spec_name_by_option.selected = idx
+			break
 
 	var extension := str(config.get("extension", _get_selected_extension()))
 	for idx: int in extension_option.item_count:
@@ -635,6 +1223,8 @@ func _load_config(config_path: String) -> void:
 	if not bbmodel_import_override_resources.is_empty():
 		_append_log("Loaded %d per-bbmodel import override resource(s)." % bbmodel_import_override_resources.size())
 
+	_refresh_run_mode_ui()
+
 
 func _append_log(message: String) -> void:
 	if log_rich_label == null:
@@ -654,12 +1244,203 @@ func _escape_bbcode(text: String) -> String:
 	return text.replace("[", "[lb]").replace("]", "[rb]")
 
 
+func _get_manifest_spec_name_by() -> String:
+	if manifest_spec_name_by_option == null or manifest_spec_name_by_option.selected < 0:
+		return "file-name"
+	return manifest_spec_name_by_option.get_item_text(manifest_spec_name_by_option.selected)
+
+
 func _build_shell_command(executable: String, args: PackedStringArray) -> String:
 	var command_parts := PackedStringArray()
 	command_parts.append("\"%s\"" % executable)
 	for arg: String in args:
 		command_parts.append("\"%s\"" % arg.replace("\"", "\\\""))
 	return " ".join(command_parts)
+
+
+func _execute_command_with_json_parse(command: String) -> Dictionary:
+	var output: Array = []
+	var exit_code := OS.execute("cmd", PackedStringArray(["/C", "%s 2>&1" % command]), output, false)
+	var output_lines: Array = []
+
+	if output.size() > 0:
+		for line: Variant in output:
+			var normalized := str(line).replace("\r\n", "\n")
+			var lines := normalized.split("\n")
+			for parsed_line: String in lines:
+				if not parsed_line.is_empty():
+					output_lines.append(parsed_line)
+					_append_cli_output_line(parsed_line)
+
+	var json_data := _parse_json_from_output_lines(output_lines)
+
+	return {"exit_code": exit_code, "json_data": json_data}
+
+
+func _append_cli_output_line(line: String) -> void:
+	var parsed_variant := _try_parse_json_line(line)
+	if typeof(parsed_variant) != TYPE_DICTIONARY:
+		_append_log(line)
+		return
+
+	var parsed := parsed_variant as Dictionary
+	if _is_progress_json_line(parsed):
+		_append_progress_from_json(parsed)
+		return
+
+	if _is_final_json_report(parsed):
+		# Final report is rendered separately by _display_json_result.
+		return
+
+	_append_log(line)
+
+
+func _try_parse_json_line(line: String) -> Variant:
+	var stripped := line.strip_edges()
+	if stripped.is_empty() or not stripped.begins_with("{"):
+		return null
+
+	var parsed: Variant = JSON.parse_string(stripped)
+	if typeof(parsed) == TYPE_DICTIONARY:
+		return parsed
+
+	var sanitized := stripped.replace("[lb]", "[").replace("[rb]", "]")
+	var parsed_sanitized: Variant = JSON.parse_string(sanitized)
+	if typeof(parsed_sanitized) == TYPE_DICTIONARY:
+		return parsed_sanitized
+
+	return null
+
+
+func _is_progress_json_line(payload: Dictionary) -> bool:
+	return str(payload.get("type", "")) == "progress"
+
+
+func _is_final_json_report(payload: Dictionary) -> bool:
+	return payload.has("correct") or payload.has("wrong")
+
+
+func _append_progress_from_json(payload: Dictionary) -> void:
+	var phase := str(payload.get("phase", "progress"))
+	var total_models := int(payload.get("totalModels", 0))
+	var processed_models := int(payload.get("processedModels", 0))
+	var exported_files := int(payload.get("exportedFiles", -1))
+	var skipped_files := int(payload.get("skippedFiles", -1))
+
+	var summary := ""
+	match phase:
+		"start":
+			summary = "Progress: starting (%d model(s))" % total_models
+		"model-start", "model-processing":
+			summary = "Progress: processing model %d/%d" % [processed_models + 1, max(total_models, processed_models + 1)]
+		"file-exported":
+			summary = "Progress: exported file (%d model(s) processed)" % processed_models
+		"model-done", "model-completed":
+			summary = "Progress: model completed (%d/%d)" % [processed_models, max(total_models, processed_models)]
+		"done":
+			summary = "Progress: done (%d/%d model(s))" % [processed_models, max(total_models, processed_models)]
+		_:
+			summary = "Progress [%s] models %d/%d" % [phase, processed_models, total_models]
+
+	if exported_files >= 0:
+		summary += " | exported %d" % exported_files
+	if skipped_files >= 0:
+		summary += " | skipped %d" % skipped_files
+
+	var source_raw := str(payload.get("source", "")).strip_edges()
+	if not source_raw.is_empty():
+		summary += " | source %s" % _to_project_res_path(source_raw)
+
+	var output_raw := str(payload.get("output", "")).strip_edges()
+	if not output_raw.is_empty():
+		summary += " | output %s" % _to_project_res_path(output_raw)
+
+	_append_status(summary, "yellow")
+
+
+func _parse_json_from_output_lines(output_lines: Array) -> Variant:
+	var json_data: Variant = null
+
+	for line_idx: int in range(output_lines.size() - 1, -1, -1):
+		var line = str(output_lines[line_idx])
+		if line.strip_edges().begins_with("{"):
+			var parsed: Variant = JSON.parse_string(line)
+			if typeof(parsed) == TYPE_DICTIONARY:
+				json_data = parsed
+				break
+
+	if json_data == null and not output_lines.is_empty():
+		var raw_text := "\n".join(output_lines)
+		var raw_start := raw_text.find("{")
+		var raw_end := raw_text.rfind("}")
+		if raw_start >= 0 and raw_end > raw_start:
+			var raw_candidate := raw_text.substr(raw_start, raw_end - raw_start + 1)
+			var parsed_raw: Variant = JSON.parse_string(raw_candidate)
+			if typeof(parsed_raw) == TYPE_DICTIONARY:
+				json_data = parsed_raw
+			else:
+				var sanitized := raw_candidate.replace("[lb]", "[").replace("[rb]", "]")
+				var parsed_sanitized: Variant = JSON.parse_string(sanitized)
+				if typeof(parsed_sanitized) == TYPE_DICTIONARY:
+					json_data = parsed_sanitized
+
+	return json_data
+
+
+func _display_json_result(json_data: Dictionary) -> void:
+	if json_data.is_empty():
+		return
+
+	var correct_list: Array = _safe_array(json_data.get("correct", []))
+	var wrong_list: Array = _safe_array(json_data.get("wrong", []))
+
+	if not correct_list.is_empty():
+		_append_status("[color=green]Successful exports:[/color]", "green")
+		for item_variant: Variant in correct_list:
+			var item: Dictionary = _safe_dictionary(item_variant)
+			var model_path := str(item.get("model", ""))
+			var exported_files: Array = _safe_array(item.get("exported", []))
+
+			var res_model := _to_project_res_path(model_path)
+			_append_log("  Model: %s" % res_model)
+
+			for exported_file_variant: Variant in exported_files:
+				var exported_file := str(exported_file_variant)
+				var res_output := _to_project_res_path(exported_file)
+				_append_log("    → %s" % res_output)
+
+	if not wrong_list.is_empty():
+		_append_status("Failed exports:", "red")
+		for item_variant: Variant in wrong_list:
+			var item: Dictionary = _safe_dictionary(item_variant)
+			var model_path := str(item.get("model", ""))
+			var error_msg := str(item.get("error", "Unknown error"))
+
+			var res_model := _to_project_res_path(model_path)
+			_append_status("  Model: %s" % res_model, "red")
+			_append_status("    Error: %s" % error_msg, "red")
+
+
+func _extract_successful_models_from_json(json_data: Dictionary) -> PackedStringArray:
+	var result := PackedStringArray()
+	var correct_list: Array = _safe_array(json_data.get("correct", []))
+
+	for item_variant: Variant in correct_list:
+		var item: Dictionary = _safe_dictionary(item_variant)
+		var model_path := str(item.get("model", "")).strip_edges()
+		if model_path.is_empty():
+			continue
+		var normalized := _to_project_res_path(model_path)
+		if not result.has(normalized):
+			result.append(normalized)
+
+	return result
+
+
+func _safe_array(value: Variant) -> Array:
+	if typeof(value) == TYPE_ARRAY:
+		return value as Array
+	return []
 
 
 func _on_organize_by_model_toggled(enabled: bool) -> void:

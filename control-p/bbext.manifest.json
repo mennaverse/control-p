@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "bbmodel": "models/bbmodels/activator_lever.bbmodel",
+      "output": "models/exported/activators/activator_lever.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": true,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/ammo_dense.bbmodel",
+      "output": "models/exported/ammo/ammo_dense.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": false,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/ammo_electric.bbmodel",
+      "output": "models/exported/ammo/ammo_electric.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": false,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/ammo_flame.bbmodel",
+      "output": "models/exported/ammo/ammo_flame.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": false,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/ammo_normal.bbmodel",
+      "output": "models/exported/ammo/ammo_normal.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": false,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/bullets.bbmodel",
+      "output": "models/exported/bullets/player/bullets.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": false,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/collectable_base.bbmodel",
+      "output": "models/exported/collectables/collectable_base.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": false,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/explosion.bbmodel",
+      "output": "models/exported/explosions/explosion.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": false,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/furnace.bbmodel",
+      "output": "models/exported/enemies/furnace/furnace.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": true,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/grenade.bbmodel",
+      "output": "models/exported/grenades/grenade.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": false,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/grenade_launcher.bbmodel",
+      "output": "models/exported/upgrades/grenade_launcher.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": false,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/height_booster.bbmodel",
+      "output": "models/exported/boosters/height_booster.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": false,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/key.bbmodel",
+      "output": "models/exported/keys/key.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": false,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/parryable_bullet.bbmodel",
+      "output": "models/exported/bullets/enemy/parryable_bullet.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": false,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/parry_arm.bbmodel",
+      "output": "models/exported/parry_arm.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": true,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/printer.bbmodel",
+      "output": "models/exported/player/printer.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": true,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/secret.bbmodel",
+      "output": "models/exported/secrets/secret.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": false,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/shooting_arm.bbmodel",
+      "output": "models/exported/player/shooting_arm.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": true,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/suspension.bbmodel",
+      "output": "models/exported/upgrades/suspension.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": false,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/teleporter_ab.bbmodel",
+      "output": "models/exported/teleporters/teleporter_ab.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": true,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/torch.bbmodel",
+      "output": "models/exported/lights/torch.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": false,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/upgrade_flame.bbmodel",
+      "output": "models/exported/upgrades/upgrade_flame.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": true,
+      "exportAnimations": true,
+      "metadata": {}
+    },
+    {
+      "bbmodel": "models/bbmodels/wooden_door.bbmodel",
+      "output": "models/exported/doors/wooden_door.gltf",
+      "modelScale": 0.0625,
+      "embedTextures": true,
+      "exportGroupsAsArmature": false,
+      "exportAnimations": true,
+      "metadata": {}
+    }
+  ]
+}
