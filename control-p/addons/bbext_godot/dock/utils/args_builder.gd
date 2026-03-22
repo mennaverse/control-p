@@ -35,7 +35,11 @@ func build_bbext_args(is_manifest_mode: bool, source: String, target: String, ma
 func _build_bbext_manifest_args(manifest: String, common_args_dict: Dictionary) -> PackedStringArray:
 	var args := PackedStringArray()
 	args.append_array(["--manifest", BBExtPathUtils.canonicalize_cli_path(manifest.strip_edges())])
-	_append_common_export_args(args, common_args_dict)
+	# Manifest mode performs clean-output in plugin flow before execution,
+	# so do not forward --clean-output to bbext arguments.
+	var manifest_args_dict := common_args_dict.duplicate(true)
+	manifest_args_dict["clean_output"] = false
+	_append_common_export_args(args, manifest_args_dict)
 	return args
 
 

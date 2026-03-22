@@ -8,6 +8,5 @@ run_mode = 1
 input = "res://models/bbmodels"
 output = "res://models/exported"
 manifest_spec_input = "res://models/bbmodels"
-split_by_all_declared_textures = true
 overwrite = true
 bbmodel_import_override_resources = PackedStringArray()

@@ -232,6 +232,9 @@ func _on_generate_pressed() -> void:
 
 
 func _execute_manifest_run() -> void:
+	if ui_components.get("clean_output_toggle", CheckBox.new()).button_pressed:
+		_clean_manifest_outputs_and_scan()
+
 	var executable := BBExtPathUtils.resolve_bbext_executable(bbext_path_line_edit.text.strip_edges())
 	executable = BBExtPathUtils.canonicalize_cli_path(executable)
 	var common_args := args_builder.gather_common_args(ui_components)
@@ -247,6 +250,64 @@ func _execute_manifest_run() -> void:
 		ui_display.append_status("Could not start manifest execution stream.", "red")
 	else:
 		streamed_lines_processed = 0
+
+
+func _clean_manifest_outputs_and_scan() -> void:
+	var manifest_path := str(ui_components.get("manifest_path_line_edit", LineEdit.new()).text).strip_edges()
+	if manifest_path.is_empty():
+		ui_display.append_status("Clean output skipped: manifest path is empty.", "yellow")
+		return
+
+	var manifest_res_path := BBExtPathUtils.to_project_res_path(manifest_path)
+	if not FileAccess.file_exists(manifest_res_path):
+		ui_display.append_status("Clean output skipped: manifest not found (%s)." % manifest_res_path, "yellow")
+		return
+
+	var manifest_text := FileAccess.get_file_as_string(manifest_res_path)
+	if manifest_text.is_empty():
+		ui_display.append_status("Clean output skipped: manifest is empty.", "yellow")
+		return
+
+	var parsed_manifest: Variant = JSON.parse_string(manifest_text)
+	if typeof(parsed_manifest) != TYPE_DICTIONARY:
+		ui_display.append_status("Clean output skipped: invalid manifest JSON.", "yellow")
+		return
+
+	var manifest_dict := parsed_manifest as Dictionary
+	var models: Array = BBExtOutputParser.safe_array(manifest_dict.get("models", []))
+	if models.is_empty():
+		ui_display.append_status("Clean output: no manifest outputs to delete.", "yellow")
+		return
+
+	var deleted_count := 0
+	for model_variant: Variant in models:
+		var model_dict := BBExtOutputParser.safe_dictionary(model_variant)
+		var output_path := str(model_dict.get("output", "")).strip_edges()
+		if output_path.is_empty():
+			continue
+
+		var output_res_path := BBExtPathUtils.to_project_res_path(output_path)
+		deleted_count += _delete_manifest_output_artifacts(output_res_path)
+
+	ui_display.append_status("Clean output: removed %d file(s) from manifest outputs." % deleted_count, "yellow")
+	_trigger_editor_reimport()
+
+
+func _delete_manifest_output_artifacts(output_res_path: String) -> int:
+	var deleted := 0
+
+	if FileAccess.file_exists(output_res_path):
+		var err_main := DirAccess.remove_absolute(ProjectSettings.globalize_path(output_res_path))
+		if err_main == OK:
+			deleted += 1
+
+	var import_sidecar := "%s.import" % output_res_path
+	if FileAccess.file_exists(import_sidecar):
+		var err_import := DirAccess.remove_absolute(ProjectSettings.globalize_path(import_sidecar))
+		if err_import == OK:
+			deleted += 1
+
+	return deleted
 
 
 func _execute_input_run() -> void:
@@ -398,8 +459,17 @@ func _handle_command_thread_result(kind: String, result: Dictionary) -> void:
 	if kind == "manifest_run":
 		if exit_code == 0 and typeof(json_data) == TYPE_DICTIONARY:
 			ui_display.display_json_result(json_data)
+			var metadata_result_manifest := _apply_metadata_from_json_result(json_data as Dictionary, false)
+			var import_files_manifest := int(metadata_result_manifest.get("import_files", 0))
+			var gltf_files_manifest := int(metadata_result_manifest.get("gltf_files", 0))
+			var material_props_manifest := int(metadata_result_manifest.get("material_properties", 0))
+			var reimport_sources_manifest := BBExtOutputParser.safe_string_array(metadata_result_manifest.get("reimport_sources", PackedStringArray()))
+			if import_files_manifest > 0:
+				ui_display.append_status("Applied import metadata to %d file(s)." % import_files_manifest, "green")
+			if gltf_files_manifest > 0:
+				ui_display.append_status("Applied GLTF material metadata to %d file(s), %d property update(s)." % [gltf_files_manifest, material_props_manifest], "green")
 			ui_display.append_status("BBExt manifest run finished successfully.", "green")
-			_trigger_editor_reimport()
+			_trigger_editor_reimport(reimport_sources_manifest)
 		else:
 			if typeof(json_data) == TYPE_DICTIONARY:
 				ui_display.display_json_result(json_data)
@@ -420,9 +490,21 @@ func _handle_command_thread_result(kind: String, result: Dictionary) -> void:
 			var override_output_dir := import_override_manager._resolve_override_output_dir(str(override_config.get("output_dir", "")).strip_edges(), pending_base_output_dir)
 			file_operations.move_generated_files_to_override_output(bbmodel_path, pending_base_output_dir, override_output_dir, args_builder._get_selected_extension(ui_components), ui_components["overwrite_toggle"].button_pressed, ui_display.append_log)
 
+		var metadata_result_input := {}
+		if typeof(json_data) == TYPE_DICTIONARY:
+			metadata_result_input = _apply_metadata_from_json_result(json_data as Dictionary, true)
+
 		if successful_models.size() > 0:
+			var import_files_input := int(metadata_result_input.get("import_files", 0))
+			var gltf_files_input := int(metadata_result_input.get("gltf_files", 0))
+			var material_props_input := int(metadata_result_input.get("material_properties", 0))
+			var reimport_sources_input := BBExtOutputParser.safe_string_array(metadata_result_input.get("reimport_sources", PackedStringArray()))
+			if import_files_input > 0:
+				ui_display.append_status("Applied import metadata to %d file(s)." % import_files_input, "green")
+			if gltf_files_input > 0:
+				ui_display.append_status("Applied GLTF material metadata to %d file(s), %d property update(s)." % [gltf_files_input, material_props_input], "green")
 			ui_display.append_status("BBExt generate finished successfully for %d model(s)." % successful_models.size(), "green")
-			_trigger_editor_reimport()
+			_trigger_editor_reimport(reimport_sources_input)
 		else:
 			ui_display.append_status("BBExt generate failed for all selected models.", "red")
 
@@ -430,6 +512,382 @@ func _handle_command_thread_result(kind: String, result: Dictionary) -> void:
 		pending_effective_overrides = {}
 		pending_base_output_dir = ""
 		generate_button.disabled = false
+
+
+## Applies metadata from BBExt JSON correct entries to generated imports and GLTF materials
+func _apply_metadata_from_json_result(json_data: Dictionary, is_input_run: bool) -> Dictionary:
+	var import_applied_count := 0
+	var gltf_applied_count := 0
+	var material_property_update_count := 0
+	var visited_imports := {}
+	var visited_gltf := {}
+	var reimport_sources := PackedStringArray()
+	var correct_list: Array = BBExtOutputParser.safe_array(json_data.get("correct", []))
+
+	for item_variant: Variant in correct_list:
+		var item: Dictionary = BBExtOutputParser.safe_dictionary(item_variant)
+		var metadata := BBExtOutputParser.safe_dictionary(item.get("metadata", {}))
+		if metadata.is_empty():
+			continue
+
+		var model_path := BBExtPathUtils.to_project_res_path(str(item.get("model", "")).strip_edges())
+		var exported_files: Array = BBExtOutputParser.safe_array(item.get("exported", []))
+		for exported_file_variant: Variant in exported_files:
+			var exported_file_raw := str(exported_file_variant).strip_edges()
+			if exported_file_raw.is_empty():
+				continue
+
+			var exported_res_path := BBExtPathUtils.to_project_res_path(exported_file_raw)
+			if exported_res_path.get_extension().to_lower() == "gltf" and not visited_gltf.has(exported_res_path):
+				var gltf_result := _apply_metadata_to_gltf_materials_if_exist(exported_res_path, metadata)
+				if bool(gltf_result.get("updated", false)):
+					gltf_applied_count += 1
+					material_property_update_count += int(gltf_result.get("property_updates", 0))
+					if not reimport_sources.has(exported_res_path):
+						reimport_sources.append(exported_res_path)
+
+				var extracted_texture_metadata := _get_extracted_texture_import_metadata(metadata)
+				if not extracted_texture_metadata.is_empty():
+					var extracted_texture_result := _apply_metadata_to_gltf_extracted_texture_imports_if_exist(exported_res_path, extracted_texture_metadata)
+					import_applied_count += int(extracted_texture_result.get("import_files", 0))
+					for import_file_path: String in BBExtOutputParser.safe_string_array(extracted_texture_result.get("import_file_paths", PackedStringArray())):
+						visited_imports[import_file_path] = true
+					for source_path: String in BBExtOutputParser.safe_string_array(extracted_texture_result.get("reimport_sources", PackedStringArray())):
+						if not reimport_sources.has(source_path):
+							reimport_sources.append(source_path)
+				visited_gltf[exported_res_path] = true
+
+			var import_file_path := _resolve_metadata_import_file_path(exported_res_path, model_path, is_input_run)
+			if import_file_path.is_empty():
+				continue
+			if visited_imports.has(import_file_path):
+				continue
+
+			var source_file := import_override_manager.apply_metadata_to_import_file(import_file_path, metadata, ui_display.append_log)
+			if source_file.is_empty():
+				continue
+
+			visited_imports[import_file_path] = true
+			import_applied_count += 1
+			if not reimport_sources.has(source_file):
+				reimport_sources.append(source_file)
+
+	return {
+		"import_files": import_applied_count,
+		"gltf_files": gltf_applied_count,
+		"material_properties": material_property_update_count,
+		"reimport_sources": reimport_sources
+	}
+
+
+## Extracts metadata intended for texture imports generated by GLTF material extraction
+func _get_extracted_texture_import_metadata(metadata: Dictionary) -> Dictionary:
+	var raw_texture_import_metadata := BBExtOutputParser.safe_dictionary(metadata.get("materials/extract_texture_import", {}))
+	if raw_texture_import_metadata.is_empty():
+		return {}
+
+	var texture_import_metadata := {}
+	for key_variant: Variant in raw_texture_import_metadata.keys():
+		var key := str(key_variant).strip_edges()
+		if key.is_empty():
+			continue
+
+		var value: Variant = raw_texture_import_metadata.get(key_variant)
+		if key == "vram_uncompressed":
+			if _is_metadata_truthy(value):
+				texture_import_metadata["compress/mode"] = 3
+			continue
+
+		var value_type := typeof(value)
+		if value_type == TYPE_DICTIONARY or value_type == TYPE_ARRAY:
+			continue
+
+		texture_import_metadata[key] = value
+
+	return texture_import_metadata
+
+
+## Applies import metadata to texture files referenced by a GLTF images array
+func _apply_metadata_to_gltf_extracted_texture_imports_if_exist(gltf_res_path: String, texture_import_metadata: Dictionary) -> Dictionary:
+	if texture_import_metadata.is_empty() or not FileAccess.file_exists(gltf_res_path):
+		return {"import_files": 0, "import_file_paths": PackedStringArray(), "reimport_sources": PackedStringArray()}
+
+	var gltf_text := FileAccess.get_file_as_string(gltf_res_path)
+	if gltf_text.is_empty():
+		return {"import_files": 0, "import_file_paths": PackedStringArray(), "reimport_sources": PackedStringArray()}
+
+	var parsed_gltf: Variant = JSON.parse_string(gltf_text)
+	if typeof(parsed_gltf) != TYPE_DICTIONARY:
+		return {"import_files": 0, "import_file_paths": PackedStringArray(), "reimport_sources": PackedStringArray()}
+
+	var gltf_dict := parsed_gltf as Dictionary
+	var images := BBExtOutputParser.safe_array(gltf_dict.get("images", []))
+	if images.is_empty():
+		return {"import_files": 0, "import_file_paths": PackedStringArray(), "reimport_sources": PackedStringArray()}
+
+	var import_files := 0
+	var import_file_paths := PackedStringArray()
+	var reimport_sources := PackedStringArray()
+
+	for image_idx: int in range(images.size()):
+		var image_variant: Variant = images[image_idx]
+		var image_dict := BBExtOutputParser.safe_dictionary(image_variant)
+		var image_uri := str(image_dict.get("uri", "")).strip_edges()
+
+		var image_res_path := ""
+		if image_uri.begins_with("data:"):
+			image_res_path = _resolve_gltf_embedded_image_extracted_res_path(gltf_res_path, image_idx, image_dict)
+		else:
+			image_res_path = _resolve_gltf_image_res_path(gltf_res_path, image_uri)
+
+		if image_res_path.is_empty():
+			continue
+
+		var import_file_path := "%s.import" % image_res_path
+		if not FileAccess.file_exists(import_file_path):
+			continue
+		if import_file_paths.has(import_file_path):
+			continue
+
+		var source_file := import_override_manager.apply_metadata_to_import_file(import_file_path, texture_import_metadata, ui_display.append_log)
+		if source_file.is_empty():
+			continue
+
+		import_files += 1
+		import_file_paths.append(import_file_path)
+		if not reimport_sources.has(source_file):
+			reimport_sources.append(source_file)
+
+	return {
+		"import_files": import_files,
+		"import_file_paths": import_file_paths,
+		"reimport_sources": reimport_sources
+	}
+
+
+## Resolves a GLTF image URI to a project resource path
+func _resolve_gltf_image_res_path(gltf_res_path: String, image_uri: String) -> String:
+	var normalized_uri := image_uri.strip_edges().replace("\\", "/")
+	if normalized_uri.is_empty():
+		return ""
+	if normalized_uri.begins_with("res://") or normalized_uri.begins_with("user://"):
+		return BBExtPathUtils.to_project_res_path(normalized_uri)
+	if normalized_uri.contains("://"):
+		return ""
+
+	return gltf_res_path.get_base_dir().path_join(normalized_uri).simplify_path()
+
+
+## Resolves expected extracted texture path for embedded (data URI) glTF images
+func _resolve_gltf_embedded_image_extracted_res_path(gltf_res_path: String, image_idx: int, image_dict: Dictionary) -> String:
+	if image_idx < 0:
+		return ""
+
+	var file_ext := _guess_gltf_image_extension(image_dict)
+	var texture_file_name := "%s_%d.%s" % [gltf_res_path.get_file().get_basename(), image_idx, file_ext]
+	return gltf_res_path.get_base_dir().path_join(texture_file_name).simplify_path()
+
+
+## Guesses image extension from glTF image metadata for embedded images
+func _guess_gltf_image_extension(image_dict: Dictionary) -> String:
+	var mime_type := str(image_dict.get("mimeType", "")).strip_edges().to_lower()
+	if mime_type == "image/jpeg":
+		return "jpg"
+	if mime_type == "image/webp":
+		return "webp"
+	if mime_type == "image/ktx2":
+		return "ktx2"
+	if mime_type == "image/png":
+		return "png"
+
+	return "png"
+
+
+## Interprets metadata helper values such as true/1/yes/on
+func _is_metadata_truthy(value: Variant) -> bool:
+	match typeof(value):
+		TYPE_BOOL:
+			return bool(value)
+		TYPE_INT, TYPE_FLOAT:
+			return float(value) != 0.0
+		TYPE_STRING:
+			var normalized := str(value).strip_edges().to_lower()
+			return normalized == "1" or normalized == "true" or normalized == "yes" or normalized == "on"
+		_:
+			return false
+
+
+## Applies metadata to GLTF material properties only when the property already exists
+func _apply_metadata_to_gltf_materials_if_exist(gltf_res_path: String, metadata: Dictionary) -> Dictionary:
+	if metadata.is_empty() or not FileAccess.file_exists(gltf_res_path):
+		return {"updated": false, "property_updates": 0}
+
+	var gltf_text := FileAccess.get_file_as_string(gltf_res_path)
+	if gltf_text.is_empty():
+		return {"updated": false, "property_updates": 0}
+
+	var parsed_gltf: Variant = JSON.parse_string(gltf_text)
+	if typeof(parsed_gltf) != TYPE_DICTIONARY:
+		ui_display.append_log("Skipped GLTF metadata update (invalid JSON): %s" % gltf_res_path)
+		return {"updated": false, "property_updates": 0}
+
+	var gltf_dict := parsed_gltf as Dictionary
+	var materials: Array = BBExtOutputParser.safe_array(gltf_dict.get("materials", []))
+	if materials.is_empty():
+		return {"updated": false, "property_updates": 0}
+
+	var updated := false
+	var property_updates := 0
+
+	# First, apply material_N selectors (for example material_0, material_1, ...).
+	for metadata_key_variant: Variant in metadata.keys():
+		var metadata_key := str(metadata_key_variant).strip_edges()
+		if not metadata_key.begins_with("material_"):
+			continue
+
+		var selector_value: Variant = metadata.get(metadata_key_variant)
+		if typeof(selector_value) != TYPE_DICTIONARY:
+			continue
+
+		var material_idx_text := metadata_key.trim_prefix("material_")
+		if not material_idx_text.is_valid_int():
+			continue
+
+		var material_idx := int(material_idx_text)
+		if material_idx < 0 or material_idx >= materials.size():
+			continue
+		if typeof(materials[material_idx]) != TYPE_DICTIONARY:
+			continue
+
+		var material_dict := materials[material_idx] as Dictionary
+		var selector_updates := _apply_metadata_entries_to_material_if_exist(material_dict, BBExtOutputParser.safe_dictionary(selector_value))
+		if selector_updates > 0:
+			updated = true
+			property_updates += selector_updates
+
+	# Then, apply global metadata keys to all materials.
+	for material_idx: int in range(materials.size()):
+		if typeof(materials[material_idx]) != TYPE_DICTIONARY:
+			continue
+
+		var material_dict := materials[material_idx] as Dictionary
+		for metadata_key_variant: Variant in metadata.keys():
+			var metadata_key := str(metadata_key_variant).strip_edges()
+			if metadata_key.is_empty():
+				continue
+			if metadata_key.begins_with("material_"):
+				continue
+
+			var metadata_value: Variant = metadata.get(metadata_key_variant)
+			if typeof(metadata_value) == TYPE_DICTIONARY or typeof(metadata_value) == TYPE_ARRAY:
+				continue
+
+			if _set_dictionary_value_if_path_exists(material_dict, metadata_key, metadata_value):
+				updated = true
+				property_updates += 1
+
+	if not updated:
+		return {"updated": false, "property_updates": 0}
+
+	gltf_dict["materials"] = materials
+	var file := FileAccess.open(gltf_res_path, FileAccess.WRITE)
+	if file == null:
+		ui_display.append_log("Could not save GLTF metadata updates to: %s" % gltf_res_path)
+		return {"updated": false, "property_updates": 0}
+
+	file.store_string(JSON.stringify(gltf_dict, "\t"))
+	file.close()
+	ui_display.append_log("Applied GLTF material metadata: %s" % gltf_res_path)
+	return {"updated": true, "property_updates": property_updates}
+
+
+## Applies flat or nested metadata entries to a single material only if paths exist
+func _apply_metadata_entries_to_material_if_exist(material_dict: Dictionary, material_metadata: Dictionary, prefix: String = "") -> int:
+	var updates := 0
+	for key_variant: Variant in material_metadata.keys():
+		var local_key := str(key_variant).strip_edges()
+		if local_key.is_empty():
+			continue
+
+		var path := local_key if prefix.is_empty() else "%s.%s" % [prefix, local_key]
+		var local_value: Variant = material_metadata.get(key_variant)
+
+		if typeof(local_value) == TYPE_DICTIONARY:
+			updates += _apply_metadata_entries_to_material_if_exist(material_dict, BBExtOutputParser.safe_dictionary(local_value), path)
+			continue
+
+		if typeof(local_value) == TYPE_ARRAY:
+			continue
+
+		if _set_dictionary_value_if_path_exists(material_dict, path, local_value):
+			updates += 1
+
+	return updates
+
+
+## Sets a dictionary value only if the full key/path already exists
+func _set_dictionary_value_if_path_exists(target_dict: Dictionary, raw_key_path: String, value: Variant) -> bool:
+	var key_path := raw_key_path.strip_edges()
+	if key_path.is_empty():
+		return false
+
+	var path_parts := PackedStringArray()
+	if key_path.contains("/"):
+		path_parts = key_path.split("/", false)
+	elif key_path.contains("."):
+		path_parts = key_path.split(".", false)
+	else:
+		path_parts = PackedStringArray([key_path])
+
+	if path_parts.is_empty():
+		return false
+
+	var current := target_dict
+	for part_idx: int in range(path_parts.size() - 1):
+		var part := str(path_parts[part_idx]).strip_edges()
+		if part.is_empty() or not current.has(part):
+			return false
+
+		var next_value: Variant = current.get(part)
+		if typeof(next_value) != TYPE_DICTIONARY:
+			return false
+
+		current = next_value as Dictionary
+
+	var last_key := str(path_parts[path_parts.size() - 1]).strip_edges()
+	if last_key.is_empty() or not current.has(last_key):
+		return false
+
+	if current.get(last_key) == value:
+		return false
+
+	current[last_key] = value
+	return true
+
+
+## Resolves import file path for metadata application
+func _resolve_metadata_import_file_path(exported_res_path: String, model_path: String, is_input_run: bool) -> String:
+	var direct_import_path := "%s.import" % exported_res_path
+	if FileAccess.file_exists(direct_import_path):
+		return direct_import_path
+
+	if not is_input_run:
+		return ""
+
+	var override_config := import_override_manager.find_override_for_bbmodel(model_path, pending_effective_overrides)
+	if override_config.is_empty():
+		return ""
+
+	var override_output_dir := import_override_manager._resolve_override_output_dir(str(override_config.get("output_dir", "")).strip_edges(), pending_base_output_dir)
+	if override_output_dir.is_empty():
+		return ""
+
+	var relocated_file := override_output_dir.path_join(exported_res_path.get_file())
+	var relocated_import_path := "%s.import" % relocated_file
+	if FileAccess.file_exists(relocated_import_path):
+		return relocated_import_path
+
+	return ""
 
 
 ## Organize By Model Toggle Handler

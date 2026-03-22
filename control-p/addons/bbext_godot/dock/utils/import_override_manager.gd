@@ -141,6 +141,47 @@ func apply_override_to_import_file(import_file_path: String, override_config: Di
 	return source_file
 
 
+## Applies BBExt metadata dictionary as import params
+func apply_metadata_to_import_file(import_file_path: String, metadata: Dictionary, append_log_callback: Callable) -> String:
+	if metadata.is_empty():
+		return ""
+
+	var import_config := ConfigFile.new()
+	var load_error := import_config.load(import_file_path)
+	if load_error != OK:
+		append_log_callback.call("Could not load import file for metadata: %s" % import_file_path)
+		return ""
+
+	for metadata_key_variant: Variant in metadata.keys():
+		var metadata_key := str(metadata_key_variant).strip_edges()
+		if metadata_key.is_empty():
+			continue
+
+		# Material selectors (material_0, material_1, ...) are meant for GLTF JSON,
+		# not for Godot import params.
+		if metadata_key.begins_with("material_"):
+			continue
+
+		var metadata_value: Variant = metadata.get(metadata_key_variant)
+		var value_type := typeof(metadata_value)
+		if value_type == TYPE_DICTIONARY or value_type == TYPE_ARRAY:
+			continue
+
+		import_config.set_value("params", metadata_key, metadata_value)
+
+	var save_error := import_config.save(import_file_path)
+	if save_error != OK:
+		append_log_callback.call("Could not save import metadata to: %s" % import_file_path)
+		return ""
+
+	var source_file := str(import_config.get_value("deps", "source_file", "")).strip_edges()
+	if source_file.is_empty():
+		source_file = import_file_path.trim_suffix(".import")
+
+	append_log_callback.call("Applied import metadata: %s" % import_file_path)
+	return source_file
+
+
 ## Creates GLTF variant file for override
 func create_gltf_variant_for_override(original_import_file: String, variant_index: int, append_log_callback: Callable) -> String:
 	var original_gltf := original_import_file.trim_suffix(".import")
