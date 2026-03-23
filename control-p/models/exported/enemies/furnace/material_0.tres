@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://brhl1gfwubb2n"]
+
+[ext_resource type="Texture2D" uid="uid://dh266adw8op50" path="res://models/exported/enemies/furnace/furnace_0.png" id="1_kp6ql"]
+
+[resource]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_kp6ql")
+texture_filter = 0
+texture_repeat = false

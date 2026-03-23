@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://djbkkkfc1ly63"]
+
+[ext_resource type="Texture2D" uid="uid://b8e4etfh0kcux" path="res://models/exported/player/shooting_arm/normal/normal_shooting_arm_0.png" id="1_7ntgq"]
+
+[resource]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_7ntgq")
+texture_filter = 0
+texture_repeat = false

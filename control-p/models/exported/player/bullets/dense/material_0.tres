@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bgensjn4er0w4"]
+
+[ext_resource type="Texture2D" uid="uid://bcjevulfhm3rv" path="res://models/exported/player/bullets/dense/bullet_dense_0.png" id="1_keeje"]
+
+[resource]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_keeje")
+texture_filter = 0
+texture_repeat = false

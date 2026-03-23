@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://do3i278baglvi"]
+
+[ext_resource type="Texture2D" uid="uid://b2b17614ctpnr" path="res://models/exported/player/bullets/flame/bullet_flame_0.png" id="1_w1nmt"]
+
+[resource]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_w1nmt")
+texture_filter = 0
+texture_repeat = false
