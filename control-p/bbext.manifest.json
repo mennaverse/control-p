@@ -9,8 +9,10 @@
       "exportGroupsAsArmature": true,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -24,9 +26,11 @@
       "exportGroupsAsArmature": false,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract": 1,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0,
+          "materials/extract": 2
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -40,9 +44,11 @@
       "exportGroupsAsArmature": false,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract": 1,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0,
+          "materials/extract": 2
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -56,9 +62,11 @@
       "exportGroupsAsArmature": false,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract": 1,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0,
+          "materials/extract": 2
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -72,9 +80,11 @@
       "exportGroupsAsArmature": false,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract": 1,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0,
+          "materials/extract": 2
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -89,9 +99,11 @@
       "exportGroupsAsArmature": false,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract": 1,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0,
+          "materials/extract": 2
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -106,9 +118,11 @@
       "exportGroupsAsArmature": false,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract": 1,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0,
+          "materials/extract": 2
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -123,9 +137,11 @@
       "exportGroupsAsArmature": false,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract": 1,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0,
+          "materials/extract": 2
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -140,9 +156,11 @@
       "exportGroupsAsArmature": false,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract": 1,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0,
+          "materials/extract": 2
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -156,8 +174,10 @@
       "exportGroupsAsArmature": false,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -171,9 +191,11 @@
       "exportGroupsAsArmature": false,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract": 1,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0,
+          "materials/extract": 2
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -187,9 +209,11 @@
       "exportGroupsAsArmature": true,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract": 1,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0,
+          "materials/extract": 2
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -203,8 +227,10 @@
       "exportGroupsAsArmature": false,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -218,8 +244,10 @@
       "exportGroupsAsArmature": true,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -233,7 +261,7 @@
       "exportGroupsAsArmature": false,
       "exportAnimations": true,
       "metadata": {
-        "materials/extract_texture_import": {
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -247,8 +275,10 @@
       "exportGroupsAsArmature": false,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -262,8 +292,10 @@
       "exportGroupsAsArmature": false,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -277,8 +309,10 @@
       "exportGroupsAsArmature": true,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -292,8 +326,10 @@
       "exportGroupsAsArmature": true,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -307,14 +343,16 @@
       "exportGroupsAsArmature": false,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract": 1,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0,
+          "materials/extract": 2
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         },
         "material_0": {
-          "transparency": "1"
+          "transparency": 1
         }
       }
     },
@@ -327,9 +365,11 @@
       "exportGroupsAsArmature": true,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract": 1,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0,
+          "materials/extract": 2
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -344,9 +384,11 @@
       "exportGroupsAsArmature": true,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract": 1,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0,
+          "materials/extract": 2
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -361,9 +403,11 @@
       "exportGroupsAsArmature": true,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract": 1,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0,
+          "materials/extract": 2
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -378,9 +422,11 @@
       "exportGroupsAsArmature": true,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract": 1,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0,
+          "materials/extract": 2
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -394,9 +440,11 @@
       "exportGroupsAsArmature": false,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract": 1,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0,
+          "materials/extract": 2
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -410,9 +458,11 @@
       "exportGroupsAsArmature": true,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract": 1,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0,
+          "materials/extract": 2
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -426,8 +476,10 @@
       "exportGroupsAsArmature": false,
       "exportAnimations": true,
       "metadata": {
-        "materials/extract": 1,
-        "materials/extract_texture_import": {
+        "scene": {
+          "materials/extract": 2
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }
@@ -441,9 +493,16 @@
       "exportGroupsAsArmature": false,
       "exportAnimations": true,
       "metadata": {
-        "meshes/light_baking": 0,
-        "materials/extract": 1,
-        "materials/extract_texture_import": {
+        "scene": {
+          "meshes/light_baking": 0,
+          "materials/extract": 2
+        },
+        "material_0": {
+          "transparency": 3,
+          "cull_mode": 0,
+          "depth_draw_mode": 1
+        },
+        "texture": {
           "vram_uncompressed": true,
           "mipmaps/generate": true
         }

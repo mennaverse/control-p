@@ -22,7 +22,7 @@ collision = NodePath("CollisionShape3D")
 transparency_seconds = 0.6
 shake = NodePath("ShakeComponent")
 
-[node name="blockbench_export" parent="." unique_id=984840342 instance=ExtResource("4_tgwwa")]
+[node name="blockbench_export" parent="." unique_id=1239000528 instance=ExtResource("4_tgwwa")]
 transform = Transform3D(3.333, 0, 0, 0, 3.333, 0, 0, 0, 3.333, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2068068320]

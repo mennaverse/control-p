@@ -42,6 +42,9 @@ var pending_input_models: PackedStringArray = PackedStringArray()
 var pending_effective_overrides: Dictionary = {}
 var pending_base_output_dir := ""
 var streamed_lines_processed := 0
+var pending_material_metadata_tasks: Array = []
+var pending_material_reimport_sources: PackedStringArray = PackedStringArray()
+var pending_material_reimport_stage := 0
 
 
 func _ready() -> void:
@@ -74,6 +77,8 @@ func _process(_delta: float) -> void:
 
 
 func _exit_tree() -> void:
+	_disconnect_editor_filesystem_signals()
+	_clear_pending_material_reimport_state()
 	command_executor.cleanup()
 
 
@@ -117,6 +122,7 @@ func _setup_signals() -> void:
 
 	dialog_manager.file_dialog.file_selected.connect(_on_file_dialog_file_selected)
 	dialog_manager.file_dialog.dir_selected.connect(_on_file_dialog_dir_selected)
+	_connect_editor_filesystem_signals()
 
 
 ## Loads initial configuration
@@ -459,17 +465,15 @@ func _handle_command_thread_result(kind: String, result: Dictionary) -> void:
 	if kind == "manifest_run":
 		if exit_code == 0 and typeof(json_data) == TYPE_DICTIONARY:
 			ui_display.display_json_result(json_data)
-			var metadata_result_manifest := _apply_metadata_from_json_result(json_data as Dictionary, false)
+			var metadata_result_manifest := _apply_metadata_from_json_result(json_data as Dictionary, false, true)
 			var import_files_manifest := int(metadata_result_manifest.get("import_files", 0))
-			var gltf_files_manifest := int(metadata_result_manifest.get("gltf_files", 0))
-			var material_props_manifest := int(metadata_result_manifest.get("material_properties", 0))
 			var reimport_sources_manifest := BBExtOutputParser.safe_string_array(metadata_result_manifest.get("reimport_sources", PackedStringArray()))
+			var deferred_material_tasks_manifest := BBExtOutputParser.safe_array(metadata_result_manifest.get("deferred_material_tasks", []))
 			if import_files_manifest > 0:
 				ui_display.append_status("Applied import metadata to %d file(s)." % import_files_manifest, "green")
-			if gltf_files_manifest > 0:
-				ui_display.append_status("Applied GLTF material metadata to %d file(s), %d property update(s)." % [gltf_files_manifest, material_props_manifest], "green")
 			ui_display.append_status("BBExt manifest run finished successfully.", "green")
-			_trigger_editor_reimport(reimport_sources_manifest)
+			if not _queue_material_updates_after_second_reimport(deferred_material_tasks_manifest, reimport_sources_manifest):
+				_trigger_editor_reimport(reimport_sources_manifest)
 		else:
 			if typeof(json_data) == TYPE_DICTIONARY:
 				ui_display.display_json_result(json_data)
@@ -492,19 +496,17 @@ func _handle_command_thread_result(kind: String, result: Dictionary) -> void:
 
 		var metadata_result_input := {}
 		if typeof(json_data) == TYPE_DICTIONARY:
-			metadata_result_input = _apply_metadata_from_json_result(json_data as Dictionary, true)
+			metadata_result_input = _apply_metadata_from_json_result(json_data as Dictionary, true, true)
 
 		if successful_models.size() > 0:
 			var import_files_input := int(metadata_result_input.get("import_files", 0))
-			var gltf_files_input := int(metadata_result_input.get("gltf_files", 0))
-			var material_props_input := int(metadata_result_input.get("material_properties", 0))
 			var reimport_sources_input := BBExtOutputParser.safe_string_array(metadata_result_input.get("reimport_sources", PackedStringArray()))
+			var deferred_material_tasks_input := BBExtOutputParser.safe_array(metadata_result_input.get("deferred_material_tasks", []))
 			if import_files_input > 0:
 				ui_display.append_status("Applied import metadata to %d file(s)." % import_files_input, "green")
-			if gltf_files_input > 0:
-				ui_display.append_status("Applied GLTF material metadata to %d file(s), %d property update(s)." % [gltf_files_input, material_props_input], "green")
 			ui_display.append_status("BBExt generate finished successfully for %d model(s)." % successful_models.size(), "green")
-			_trigger_editor_reimport(reimport_sources_input)
+			if not _queue_material_updates_after_second_reimport(deferred_material_tasks_input, reimport_sources_input):
+				_trigger_editor_reimport(reimport_sources_input)
 		else:
 			ui_display.append_status("BBExt generate failed for all selected models.", "red")
 
@@ -515,13 +517,14 @@ func _handle_command_thread_result(kind: String, result: Dictionary) -> void:
 
 
 ## Applies metadata from BBExt JSON correct entries to generated imports and GLTF materials
-func _apply_metadata_from_json_result(json_data: Dictionary, is_input_run: bool) -> Dictionary:
+func _apply_metadata_from_json_result(json_data: Dictionary, is_input_run: bool, defer_gltf_material_updates: bool = false) -> Dictionary:
 	var import_applied_count := 0
 	var gltf_applied_count := 0
 	var material_property_update_count := 0
 	var visited_imports := {}
 	var visited_gltf := {}
 	var reimport_sources := PackedStringArray()
+	var deferred_material_tasks := []
 	var correct_list: Array = BBExtOutputParser.safe_array(json_data.get("correct", []))
 
 	for item_variant: Variant in correct_list:
@@ -529,6 +532,12 @@ func _apply_metadata_from_json_result(json_data: Dictionary, is_input_run: bool)
 		var metadata := BBExtOutputParser.safe_dictionary(item.get("metadata", {}))
 		if metadata.is_empty():
 			continue
+
+		var metadata_sections := _split_metadata_sections(metadata)
+		var scene_metadata := BBExtOutputParser.safe_dictionary(metadata_sections.get("scene", {}))
+		var material_metadata := BBExtOutputParser.safe_dictionary(metadata_sections.get("material", {}))
+		var extracted_texture_metadata := BBExtOutputParser.safe_dictionary(metadata_sections.get("texture", {}))
+		var material_allows_missing_keys := bool(metadata_sections.get("material_allows_missing_keys", false))
 
 		var model_path := BBExtPathUtils.to_project_res_path(str(item.get("model", "")).strip_edges())
 		var exported_files: Array = BBExtOutputParser.safe_array(item.get("exported", []))
@@ -539,14 +548,20 @@ func _apply_metadata_from_json_result(json_data: Dictionary, is_input_run: bool)
 
 			var exported_res_path := BBExtPathUtils.to_project_res_path(exported_file_raw)
 			if exported_res_path.get_extension().to_lower() == "gltf" and not visited_gltf.has(exported_res_path):
-				var gltf_result := _apply_metadata_to_gltf_materials_if_exist(exported_res_path, metadata)
-				if bool(gltf_result.get("updated", false)):
-					gltf_applied_count += 1
-					material_property_update_count += int(gltf_result.get("property_updates", 0))
-					if not reimport_sources.has(exported_res_path):
-						reimport_sources.append(exported_res_path)
+				if defer_gltf_material_updates and not material_metadata.is_empty():
+					deferred_material_tasks.append({
+						"gltf_res_path": exported_res_path,
+						"metadata": material_metadata.duplicate(true),
+						"allows_missing_keys": material_allows_missing_keys
+					})
+				elif not material_metadata.is_empty():
+					var gltf_result := _apply_metadata_to_gltf_materials_if_exist(exported_res_path, material_metadata, material_allows_missing_keys)
+					if bool(gltf_result.get("updated", false)):
+						gltf_applied_count += 1
+						material_property_update_count += int(gltf_result.get("property_updates", 0))
+						if not reimport_sources.has(exported_res_path):
+							reimport_sources.append(exported_res_path)
 
-				var extracted_texture_metadata := _get_extracted_texture_import_metadata(metadata)
 				if not extracted_texture_metadata.is_empty():
 					var extracted_texture_result := _apply_metadata_to_gltf_extracted_texture_imports_if_exist(exported_res_path, extracted_texture_metadata)
 					import_applied_count += int(extracted_texture_result.get("import_files", 0))
@@ -562,8 +577,10 @@ func _apply_metadata_from_json_result(json_data: Dictionary, is_input_run: bool)
 				continue
 			if visited_imports.has(import_file_path):
 				continue
+			if scene_metadata.is_empty():
+				continue
 
-			var source_file := import_override_manager.apply_metadata_to_import_file(import_file_path, metadata, ui_display.append_log)
+			var source_file := import_override_manager.apply_metadata_to_import_file(import_file_path, scene_metadata, ui_display.append_log)
 			if source_file.is_empty():
 				continue
 
@@ -576,23 +593,230 @@ func _apply_metadata_from_json_result(json_data: Dictionary, is_input_run: bool)
 		"import_files": import_applied_count,
 		"gltf_files": gltf_applied_count,
 		"material_properties": material_property_update_count,
+		"reimport_sources": reimport_sources,
+		"deferred_material_tasks": deferred_material_tasks
+	}
+
+
+## Splits BBExt metadata into scene import params, GLTF material params and extracted texture import params
+func _split_metadata_sections(metadata: Dictionary) -> Dictionary:
+	if metadata.is_empty():
+		return {"scene": {}, "material": {}, "texture": {}}
+
+	var has_material_selector := false
+	for metadata_key_variant: Variant in metadata.keys():
+		var metadata_key := str(metadata_key_variant).strip_edges()
+		if not metadata_key.begins_with("material_"):
+			continue
+		if typeof(metadata.get(metadata_key_variant)) != TYPE_DICTIONARY:
+			continue
+		has_material_selector = true
+		break
+
+	var has_grouped_metadata := typeof(metadata.get("scene", null)) == TYPE_DICTIONARY \
+		or typeof(metadata.get("material", null)) == TYPE_DICTIONARY \
+		or typeof(metadata.get("texture", null)) == TYPE_DICTIONARY \
+		or has_material_selector
+
+	if has_grouped_metadata:
+		return {
+			"scene": _flatten_metadata_dictionary_to_params(BBExtOutputParser.safe_dictionary(metadata.get("scene", {}))),
+			"material": _collect_grouped_material_metadata(metadata),
+			"texture": _normalize_texture_import_metadata(BBExtOutputParser.safe_dictionary(metadata.get("texture", {}))),
+			"material_allows_missing_keys": true
+		}
+
+	return {
+		"scene": metadata.duplicate(true),
+		"material": metadata.duplicate(true),
+		"texture": _get_extracted_texture_import_metadata(metadata),
+		"material_allows_missing_keys": false
+	}
+
+
+## Collects grouped GLTF material metadata, including material_N selectors at root level.
+func _collect_grouped_material_metadata(metadata: Dictionary) -> Dictionary:
+	var material_metadata := BBExtOutputParser.safe_dictionary(metadata.get("material", {})).duplicate(true)
+
+	for metadata_key_variant: Variant in metadata.keys():
+		var metadata_key := str(metadata_key_variant).strip_edges()
+		if not metadata_key.begins_with("material_"):
+			continue
+
+		var selector_value: Variant = metadata.get(metadata_key_variant)
+		if typeof(selector_value) != TYPE_DICTIONARY:
+			continue
+
+		material_metadata[metadata_key] = BBExtOutputParser.safe_dictionary(selector_value).duplicate(true)
+
+	return material_metadata
+
+
+## Flattens a nested metadata dictionary into import param paths separated by '/'
+func _flatten_metadata_dictionary_to_params(source_dict: Dictionary, prefix: String = "") -> Dictionary:
+	var flattened := {}
+	for key_variant: Variant in source_dict.keys():
+		var local_key := str(key_variant).strip_edges()
+		if local_key.is_empty():
+			continue
+
+		var full_key := local_key if prefix.is_empty() else "%s/%s" % [prefix, local_key]
+		var local_value: Variant = source_dict.get(key_variant)
+		if typeof(local_value) == TYPE_DICTIONARY:
+			flattened.merge(_flatten_metadata_dictionary_to_params(BBExtOutputParser.safe_dictionary(local_value), full_key), true)
+			continue
+		if typeof(local_value) == TYPE_ARRAY:
+			continue
+
+		flattened[full_key] = local_value
+
+	return flattened
+
+
+## Queues GLTF material metadata to be applied only after the second reimport
+func _queue_material_updates_after_second_reimport(material_tasks: Array, initial_reimport_sources: PackedStringArray) -> bool:
+	var safe_tasks: Array = BBExtOutputParser.safe_array(material_tasks)
+	if safe_tasks.is_empty():
+		return false
+
+	pending_material_metadata_tasks = safe_tasks.duplicate(true)
+	pending_material_reimport_sources = initial_reimport_sources.duplicate()
+	if pending_material_reimport_sources.is_empty():
+		for task_variant: Variant in pending_material_metadata_tasks:
+			var task := BBExtOutputParser.safe_dictionary(task_variant)
+			var gltf_res_path := str(task.get("gltf_res_path", "")).strip_edges()
+			if gltf_res_path.is_empty() or pending_material_reimport_sources.has(gltf_res_path):
+				continue
+			pending_material_reimport_sources.append(gltf_res_path)
+
+	pending_material_reimport_stage = 1
+	ui_display.append_log("Queued GLTF material metadata update after the second reimport cycle.")
+	_trigger_editor_reimport(pending_material_reimport_sources)
+	return true
+
+
+## Applies queued GLTF material updates and reports what needs reimport
+func _apply_pending_material_metadata_updates() -> Dictionary:
+	if pending_material_metadata_tasks.is_empty():
+		return {"gltf_files": 0, "material_properties": 0, "reimport_sources": PackedStringArray()}
+
+	var gltf_applied_count := 0
+	var material_property_update_count := 0
+	var reimport_sources := PackedStringArray()
+
+	for task_variant: Variant in pending_material_metadata_tasks:
+		var task := BBExtOutputParser.safe_dictionary(task_variant)
+		var gltf_res_path := str(task.get("gltf_res_path", "")).strip_edges()
+		if gltf_res_path.is_empty():
+			continue
+
+		var metadata := BBExtOutputParser.safe_dictionary(task.get("metadata", {}))
+		var allows_missing_keys := bool(task.get("allows_missing_keys", false))
+		var gltf_result := _apply_metadata_to_gltf_materials_if_exist(gltf_res_path, metadata, allows_missing_keys)
+		if not bool(gltf_result.get("updated", false)):
+			continue
+
+		gltf_applied_count += 1
+		material_property_update_count += int(gltf_result.get("property_updates", 0))
+		if not reimport_sources.has(gltf_res_path):
+			reimport_sources.append(gltf_res_path)
+
+	return {
+		"gltf_files": gltf_applied_count,
+		"material_properties": material_property_update_count,
 		"reimport_sources": reimport_sources
 	}
 
 
+## Handles editor reimport completion to run staged GLTF material updates
+func _on_editor_resources_reimported(_resources: PackedStringArray) -> void:
+	if pending_material_reimport_stage <= 0:
+		return
+
+	if pending_material_reimport_stage == 1:
+		pending_material_reimport_stage = 2
+		ui_display.append_log("First reimport finished; running second reimport before applying GLTF material metadata.")
+		_trigger_editor_reimport(pending_material_reimport_sources)
+		return
+
+	if pending_material_reimport_stage == 2:
+		var metadata_result := _apply_pending_material_metadata_updates()
+		var gltf_files := int(metadata_result.get("gltf_files", 0))
+		var material_props := int(metadata_result.get("material_properties", 0))
+		var reimport_sources := BBExtOutputParser.safe_string_array(metadata_result.get("reimport_sources", PackedStringArray()))
+
+		if gltf_files <= 0:
+			ui_display.append_log("Second reimport finished, but no GLTF material property changes were necessary.")
+			_clear_pending_material_reimport_state()
+			return
+
+		ui_display.append_status("Applied GLTF material metadata to %d file(s), %d property update(s)." % [gltf_files, material_props], "green")
+		pending_material_reimport_stage = 3
+		ui_display.append_log("Running a third reimport after GLTF material metadata updates.")
+		_trigger_editor_reimport(reimport_sources)
+		return
+
+	if pending_material_reimport_stage == 3:
+		ui_display.append_log("Third reimport finished after GLTF material metadata updates.")
+		_clear_pending_material_reimport_state()
+
+
+## Resets staged material metadata/reimport state
+func _clear_pending_material_reimport_state() -> void:
+	pending_material_metadata_tasks = []
+	pending_material_reimport_sources = PackedStringArray()
+	pending_material_reimport_stage = 0
+
+
+## Connects to editor filesystem signals used by staged reimport flow
+func _connect_editor_filesystem_signals() -> void:
+	var filesystem := _get_editor_filesystem()
+	if filesystem == null:
+		return
+
+	if filesystem.has_signal("resources_reimported") and not filesystem.resources_reimported.is_connected(_on_editor_resources_reimported):
+		filesystem.resources_reimported.connect(_on_editor_resources_reimported)
+
+
+## Disconnects editor filesystem signals
+func _disconnect_editor_filesystem_signals() -> void:
+	var filesystem := _get_editor_filesystem()
+	if filesystem == null:
+		return
+
+	if filesystem.has_signal("resources_reimported") and filesystem.resources_reimported.is_connected(_on_editor_resources_reimported):
+		filesystem.resources_reimported.disconnect(_on_editor_resources_reimported)
+
+
+## Gets editor filesystem safely
+func _get_editor_filesystem() -> EditorFileSystem:
+	if not Engine.is_editor_hint():
+		return null
+
+	if not EditorInterface.has_method("get_resource_filesystem"):
+		return null
+
+	return EditorInterface.get_resource_filesystem()
+
+
 ## Extracts metadata intended for texture imports generated by GLTF material extraction
 func _get_extracted_texture_import_metadata(metadata: Dictionary) -> Dictionary:
-	var raw_texture_import_metadata := BBExtOutputParser.safe_dictionary(metadata.get("materials/extract_texture_import", {}))
+	return _normalize_texture_import_metadata(BBExtOutputParser.safe_dictionary(metadata.get("texture", {})))
+
+
+## Normalizes extracted texture import metadata into Godot import params
+func _normalize_texture_import_metadata(raw_texture_import_metadata: Dictionary) -> Dictionary:
 	if raw_texture_import_metadata.is_empty():
 		return {}
 
+	var flattened_texture_metadata := _flatten_metadata_dictionary_to_params(raw_texture_import_metadata)
 	var texture_import_metadata := {}
-	for key_variant: Variant in raw_texture_import_metadata.keys():
+	for key_variant: Variant in flattened_texture_metadata.keys():
 		var key := str(key_variant).strip_edges()
 		if key.is_empty():
 			continue
 
-		var value: Variant = raw_texture_import_metadata.get(key_variant)
+		var value: Variant = flattened_texture_metadata.get(key_variant)
 		if key == "vram_uncompressed":
 			if _is_metadata_truthy(value):
 				texture_import_metadata["compress/mode"] = 3
@@ -717,8 +941,8 @@ func _is_metadata_truthy(value: Variant) -> bool:
 			return false
 
 
-## Applies metadata to GLTF material properties only when the property already exists
-func _apply_metadata_to_gltf_materials_if_exist(gltf_res_path: String, metadata: Dictionary) -> Dictionary:
+## Applies metadata to GLTF material properties. Grouped material metadata may add missing final keys.
+func _apply_metadata_to_gltf_materials_if_exist(gltf_res_path: String, metadata: Dictionary, allows_missing_keys: bool = false) -> Dictionary:
 	if metadata.is_empty() or not FileAccess.file_exists(gltf_res_path):
 		return {"updated": false, "property_updates": 0}
 
@@ -760,7 +984,9 @@ func _apply_metadata_to_gltf_materials_if_exist(gltf_res_path: String, metadata:
 			continue
 
 		var material_dict := materials[material_idx] as Dictionary
-		var selector_updates := _apply_metadata_entries_to_material_if_exist(material_dict, BBExtOutputParser.safe_dictionary(selector_value))
+		var selector_updates := _apply_metadata_entries_to_material_if_exist(material_dict, BBExtOutputParser.safe_dictionary(selector_value), "", allows_missing_keys)
+		if _sync_gltf_alpha_mode_with_transparency(material_dict):
+			selector_updates += 1
 		if selector_updates > 0:
 			updated = true
 			property_updates += selector_updates
@@ -782,9 +1008,13 @@ func _apply_metadata_to_gltf_materials_if_exist(gltf_res_path: String, metadata:
 			if typeof(metadata_value) == TYPE_DICTIONARY or typeof(metadata_value) == TYPE_ARRAY:
 				continue
 
-			if _set_dictionary_value_if_path_exists(material_dict, metadata_key, metadata_value):
+			if _set_dictionary_value_if_path_exists(material_dict, metadata_key, metadata_value, allows_missing_keys):
 				updated = true
 				property_updates += 1
+
+		if _sync_gltf_alpha_mode_with_transparency(material_dict):
+			updated = true
+			property_updates += 1
 
 	if not updated:
 		return {"updated": false, "property_updates": 0}
@@ -801,8 +1031,8 @@ func _apply_metadata_to_gltf_materials_if_exist(gltf_res_path: String, metadata:
 	return {"updated": true, "property_updates": property_updates}
 
 
-## Applies flat or nested metadata entries to a single material only if paths exist
-func _apply_metadata_entries_to_material_if_exist(material_dict: Dictionary, material_metadata: Dictionary, prefix: String = "") -> int:
+## Applies flat or nested metadata entries to a single material.
+func _apply_metadata_entries_to_material_if_exist(material_dict: Dictionary, material_metadata: Dictionary, prefix: String = "", allows_missing_keys: bool = false) -> int:
 	var updates := 0
 	for key_variant: Variant in material_metadata.keys():
 		var local_key := str(key_variant).strip_edges()
@@ -813,20 +1043,62 @@ func _apply_metadata_entries_to_material_if_exist(material_dict: Dictionary, mat
 		var local_value: Variant = material_metadata.get(key_variant)
 
 		if typeof(local_value) == TYPE_DICTIONARY:
-			updates += _apply_metadata_entries_to_material_if_exist(material_dict, BBExtOutputParser.safe_dictionary(local_value), path)
+			updates += _apply_metadata_entries_to_material_if_exist(material_dict, BBExtOutputParser.safe_dictionary(local_value), path, allows_missing_keys)
 			continue
 
 		if typeof(local_value) == TYPE_ARRAY:
 			continue
 
-		if _set_dictionary_value_if_path_exists(material_dict, path, local_value):
+		if _set_dictionary_value_if_path_exists(material_dict, path, local_value, allows_missing_keys):
 			updates += 1
 
 	return updates
 
 
-## Sets a dictionary value only if the full key/path already exists
-func _set_dictionary_value_if_path_exists(target_dict: Dictionary, raw_key_path: String, value: Variant) -> bool:
+## Keeps glTF alphaMode/alphaCutoff aligned with Godot transparency metadata.
+func _sync_gltf_alpha_mode_with_transparency(material_dict: Dictionary) -> bool:
+	if not material_dict.has("transparency"):
+		return false
+
+	var transparency_raw: Variant = material_dict.get("transparency")
+	var transparency_mode := -1
+	match typeof(transparency_raw):
+		TYPE_INT, TYPE_FLOAT:
+			transparency_mode = int(round(float(transparency_raw)))
+		TYPE_STRING:
+			var raw_text := str(transparency_raw).strip_edges()
+			if raw_text.is_valid_int():
+				transparency_mode = int(raw_text)
+			elif raw_text.is_valid_float():
+				transparency_mode = int(round(raw_text.to_float()))
+
+	if transparency_mode < 0:
+		return false
+
+	var changed := false
+	var desired_alpha_mode := ""
+	if transparency_mode == 0:
+		desired_alpha_mode = "OPAQUE"
+	elif transparency_mode == 1:
+		desired_alpha_mode = "BLEND"
+	elif transparency_mode == 2:
+		desired_alpha_mode = "MASK"
+
+	if not desired_alpha_mode.is_empty():
+		var current_alpha_mode := str(material_dict.get("alphaMode", "")).strip_edges().to_upper()
+		if current_alpha_mode != desired_alpha_mode:
+			material_dict["alphaMode"] = desired_alpha_mode
+			changed = true
+
+	if desired_alpha_mode != "MASK" and material_dict.has("alphaCutoff"):
+		material_dict.erase("alphaCutoff")
+		changed = true
+
+	return changed
+
+
+## Sets a dictionary value; grouped material metadata may create a missing final key.
+func _set_dictionary_value_if_path_exists(target_dict: Dictionary, raw_key_path: String, value: Variant, allows_missing_key: bool = false) -> bool:
 	var key_path := raw_key_path.strip_edges()
 	if key_path.is_empty():
 		return false
@@ -855,10 +1127,12 @@ func _set_dictionary_value_if_path_exists(target_dict: Dictionary, raw_key_path:
 		current = next_value as Dictionary
 
 	var last_key := str(path_parts[path_parts.size() - 1]).strip_edges()
-	if last_key.is_empty() or not current.has(last_key):
+	if last_key.is_empty():
+		return false
+	if not allows_missing_key and not current.has(last_key):
 		return false
 
-	if current.get(last_key) == value:
+	if current.has(last_key) and current.get(last_key) == value:
 		return false
 
 	current[last_key] = value
@@ -902,16 +1176,9 @@ func _on_bbext_path_text_changed(new_text: String) -> void:
 
 ## Triggers editor reimport
 func _trigger_editor_reimport(target_sources: PackedStringArray = PackedStringArray()) -> void:
-	if not Engine.is_editor_hint():
-		return
-
-	if not EditorInterface.has_method("get_resource_filesystem"):
-		ui_display.append_log("Could not trigger editor refresh: resource filesystem API unavailable.")
-		return
-
-	var filesystem: EditorFileSystem = EditorInterface.get_resource_filesystem()
+	var filesystem := _get_editor_filesystem()
 	if filesystem == null:
-		ui_display.append_log("Could not trigger editor refresh: resource filesystem is null.")
+		ui_display.append_log("Could not trigger editor refresh: resource filesystem API unavailable.")
 		return
 
 	if filesystem.is_scanning():

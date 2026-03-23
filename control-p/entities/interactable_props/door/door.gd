@@ -103,15 +103,13 @@ func close() -> void:
 func _move_to(target: Vector3) -> void:
 	_moving = true
 	
-	while global_position.distance_to(target) > 0.1:
-		if is_inside_tree():
-			var dir: Vector3 = (target - global_position).normalized()
-			global_position += dir * speed * get_process_delta_time()
-			await get_tree().process_frame
-		else:
-			return
+	var distance: float = global_position.distance_to(target)
+	var duration: float = distance / speed
 	
-	global_position = target
+	var tween: Tween = create_tween()
+	tween.tween_property(self, "global_position", target, duration)
+	await tween.finished
+	
 	_moving = false
 
 
