@@ -3261,7 +3261,7 @@ transform = Transform3D(0.8660253, 0, -0.5000002, 0, 1, 0, 0.5000002, 0, 0.86602
 light_color = Color(1, 0.6901961, 0.4, 1)
 light_energy = 16.0
 
-[node name="entity_37_wooden_door" parent="NavigationRegion3D/FuncGodotMap" unique_id=1851277173 instance=ExtResource("21_fjtwi")]
+[node name="entity_37_wooden_door" parent="NavigationRegion3D/FuncGodotMap" unique_id=92213174 instance=ExtResource("21_fjtwi")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -147.9375, -67.59375, 21)
 
 [node name="entity_38_teleporter_hub" parent="NavigationRegion3D/FuncGodotMap" unique_id=176936146 instance=ExtResource("24_egtw4")]
