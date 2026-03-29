@@ -11,6 +11,7 @@ var progress: Array[float] = []
 var discovered_secrets: int = 0
 var total_secrets: int = 0
 var total_enemies: int = 0
+var is_loading_scene: bool = false
 
 
 func _ready() -> void:
@@ -18,18 +19,30 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if not is_loading_scene or scene_path.is_empty():
+		return
+
 	var load_status: ResourceLoader.ThreadLoadStatus = ResourceLoader.load_threaded_get_status(scene_path, progress)
-	progress_changed.emit(progress[0])
+	if not progress.is_empty():
+		progress_changed.emit(progress[0])
 
 	match load_status:
 		ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			pass
-		ResourceLoader.THREAD_LOAD_INVALID_RESOURCE, ResourceLoader.THREAD_LOAD_FAILED:
+		ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			push_error("Invalid resource: %s" % scene_path)
+			progress.clear()
+			is_loading_scene = false
+			set_process(false)
+		ResourceLoader.THREAD_LOAD_FAILED:
 			push_error("Failed to load scene: %s" % scene_path)
 			progress.clear()
+			is_loading_scene = false
 			set_process(false)
 		ResourceLoader.THREAD_LOAD_LOADED:
 			progress.clear()
+			is_loading_scene = false
+			set_process(false)
 			load_finished.emit()
 
 
@@ -63,7 +76,11 @@ func _trigger_load_scene(_scene_path: String) -> void:
 	scene_path = _scene_path
 	var state: int = ResourceLoader.load_threaded_request(_scene_path, "", use_sub_threads)
 	if state == OK:
+		is_loading_scene = true
 		set_process(true)
+	else:
+		is_loading_scene = false
+		push_error("Failed to start threaded load for scene: %s" % _scene_path)
 
 
 func _load_scene(_scene_path: String) -> void:
