@@ -9,6 +9,7 @@ extends Node
 
 @export_category("Settings")
 @export var mouse_sensitivity: float = 0.05
+@export var analog_sensitivity: float = 150.0
 @export var min_pitch: float = -89.0
 @export var max_pitch: float = 89.0
 
@@ -60,6 +61,7 @@ func _process(delta: float) -> void:
 	if dynamic_fov_enabled:
 		_handle_dynamic_fov(delta)
 	_handle_landing_impact(delta)
+	_handle_analog_look(delta)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -71,6 +73,20 @@ func _unhandled_input(event: InputEvent) -> void:
 func add_landing_impact(fall_speed: float) -> void:
 	var strength: float = clampf(fall_speed / 15.0, 0.0, 1.0)
 	landing_pitch_offset -= landing_pitch * strength
+
+
+func _handle_analog_look(delta: float) -> void:
+	if not PlayerManager.can_move:
+		return
+	var look_vector: Vector2 = Input.get_vector("look_left", "look_right", "look_up", "look_down")
+	if look_vector.length_squared() < 0.001:
+		return
+	mouse_x = look_vector.x
+	var yaw: float = -look_vector.x * analog_sensitivity * delta
+	var pitch_delta: float = -look_vector.y * analog_sensitivity * delta
+	player.rotate_y(deg_to_rad(yaw))
+	pitch = clamp(pitch + pitch_delta, min_pitch, max_pitch)
+	camera.rotation.x = deg_to_rad(pitch)
 
 
 func _handle_mouse(mouse_delta: Vector2) -> void:

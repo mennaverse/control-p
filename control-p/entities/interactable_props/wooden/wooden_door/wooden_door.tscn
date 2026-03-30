@@ -48,5 +48,5 @@ draw_pass_1 = SubResource("QuadMesh_tv773")
 [node name="ShakeComponent" type="Node" parent="." unique_id=830535986 node_paths=PackedStringArray("what_to_shake")]
 script = ExtResource("5_basff")
 shake_enabled = true
-what_to_shake = NodePath("")
+what_to_shake = NodePath("../WoodenDoor")
 metadata/_custom_type_script = "uid://b2ytg241eti8e"
