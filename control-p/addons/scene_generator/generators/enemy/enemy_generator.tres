@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Generator" format=3 uid="uid://dud5x2x73wdv7"]
+[gd_resource type="Resource" script_class="FgdGenerator" format=3 uid="uid://dud5x2x73wdv7"]
 
 [ext_resource type="PackedScene" uid="uid://m7hjfw37kbqq" path="res://entities/enemies/enemy_base.tscn" id="1_xiyj7"]
 [ext_resource type="Script" uid="uid://hy04ex8updx5" path="res://addons/scene_generator/generators/fgd_generator.gd" id="2_xiyj7"]

@@ -889,13 +889,13 @@ shape = SubResource("ConcavePolygonShape3D_toiwb")
 
 [node name="entity_1_player_spawner" parent="FuncGodotMap" unique_id=671572523 instance=ExtResource("4_5yd65")]
 transform = Transform3D(1.3907092e-07, 0, 1, 0, 1, 0, -1, 0, 1.3907092e-07, 16.250126, 1.5, 1)
-angle = 270.0
 
 [node name="entity_10_func_door" type="StaticBody3D" parent="FuncGodotMap" unique_id=672791766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.65625, 53)
 script = ExtResource("5_5yd65")
 
 [node name="entity_10_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_10_func_door" unique_id=1146266799]
+ignore_occlusion_culling = true
 mesh = SubResource("ArrayMesh_tgw75")
 
 [node name="entity_10_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_10_func_door" unique_id=346607106]
@@ -909,6 +909,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.500004, 7.65625, 45.99999
 script = ExtResource("5_5yd65")
 
 [node name="entity_11_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_11_func_door" unique_id=725665151]
+ignore_occlusion_culling = true
 mesh = SubResource("ArrayMesh_uewd1")
 
 [node name="entity_11_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_11_func_door" unique_id=989262430]
@@ -922,6 +923,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.499996, 8.65625, -46)
 script = ExtResource("5_5yd65")
 
 [node name="entity_12_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_12_func_door" unique_id=1455260951]
+ignore_occlusion_culling = true
 mesh = SubResource("ArrayMesh_86qjx")
 
 [node name="entity_12_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_12_func_door" unique_id=858444608]
@@ -935,6 +937,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.65625, -53)
 script = ExtResource("5_5yd65")
 
 [node name="entity_13_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_13_func_door" unique_id=192494383]
+ignore_occlusion_culling = true
 mesh = SubResource("ArrayMesh_ewed7")
 
 [node name="entity_13_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_13_func_door" unique_id=549085492]
@@ -948,6 +951,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.000008, 10.65625, -26.500
 script = ExtResource("5_5yd65")
 
 [node name="entity_14_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_14_func_door" unique_id=831862619]
+ignore_occlusion_culling = true
 mesh = SubResource("ArrayMesh_p38mn")
 
 [node name="entity_14_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_14_func_door" unique_id=221519577]
@@ -961,6 +965,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 10.65625, 26.499998)
 script = ExtResource("5_5yd65")
 
 [node name="entity_15_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_15_func_door" unique_id=2050704694]
+ignore_occlusion_culling = true
 mesh = SubResource("ArrayMesh_x20lm")
 
 [node name="entity_15_occluder_instance" type="OccluderInstance3D" parent="FuncGodotMap/entity_15_func_door" unique_id=1043532126]

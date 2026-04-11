@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://b718ge7jaown3"]
 
-[ext_resource type="Texture2D" uid="uid://skkjobmiyxa4" path="res://models/arm/shooting/normal/shooting_arm_0.png" id="1_o7261"]
+[ext_resource type="Texture2D" uid="uid://skkjobmiyxa4" path="res://models/upgrades/normal/shooting_arm_0.png" id="1_o7261"]
 
 [resource]
 resource_name = "material_0"

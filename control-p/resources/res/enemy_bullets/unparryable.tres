@@ -8,7 +8,6 @@
 [resource]
 script = ExtResource("3_7cwok")
 name = &"unparryable"
-is_parryable = false
 model_scene = ExtResource("3_j4wlm")
 model_scale = Vector3(1.5, 1.5, 1.5)
 metadata/_custom_type_script = "uid://drn8qfio5qq48"

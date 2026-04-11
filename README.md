@@ -26,14 +26,6 @@ Você atira papel pelo antebraço - dano balanceado para todo tipo de inimigo
 
 Você copia pelo scanner os poderes do boss enquanto luta com eles.
 
-
-
-Mecânica principal:
-
-* Girar braço de horizontal <-> vertical, para atirar papéis na orientação certa para matar o inimigo
-
-
-
 Modificações da munição (munição limitada):
 
 * Inflamável - ignora algumas defesas e causa dano de fogo no inimigo

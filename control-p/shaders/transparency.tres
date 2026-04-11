@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c3qi0ysa2k870"]
+
+[ext_resource type="Shader" uid="uid://dlss106wlnnt4" path="res://shaders/transparency.gdshader" id="1_tcb8s"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_tcb8s")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/transparency = 0.0
+shader_parameter/alpha_cutoff = 0.9200000437
+shader_parameter/use_fresnel = true
+shader_parameter/fresnel_power = 2.0
+shader_parameter/fresnel_alpha_boost = 0.25
+shader_parameter/roughness = 0.8
+shader_parameter/metallic = 0.50000002375

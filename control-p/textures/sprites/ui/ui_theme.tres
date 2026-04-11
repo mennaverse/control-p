@@ -10,6 +10,7 @@ corner_detail = 5
 
 [sub_resource type="SystemFont" id="SystemFont_vy50k"]
 font_names = PackedStringArray("Tahoma")
+subpixel_positioning = 0
 
 [resource]
 default_font = SubResource("SystemFont_vy50k")
