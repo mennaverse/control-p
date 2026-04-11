@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://hbxx3200hye6"]
 
-[ext_resource type="Script" uid="uid://bo02e47qfhyat" path="res://addons/bbext_godot/dock/dock_refactored.gd" id="1_0qeye"]
-
+[ext_resource type="Script" uid="uid://bo02e47qfhyat" path="res://addons/bbext_godot/dock/dock.gd" id="1_0qeye"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0qeye"]
 font_size = 14
@@ -52,7 +51,7 @@ label_settings = SubResource("LabelSettings_0qeye")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "C:/Users/menna/Documents/projetos/bbext/bbext.bat"
+text = "C:/Users/naomi/Documents/projects/bbext/bbext.bat"
 placeholder_text = "C:/"
 
 [node name="BBExtPathFindButton" type="Button" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer/HBoxContainer" unique_id=1381404807]
@@ -74,10 +73,12 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "res://models/bbmodels"
 placeholder_text = "res://bbmodels"
+editable = false
 
 [node name="SourceFindButton" type="Button" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer/HBoxContainer3" unique_id=1036848688]
 unique_name_in_owner = true
 layout_mode = 2
+disabled = true
 text = "Find"
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer" unique_id=1228219567]
@@ -94,10 +95,12 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "res://models/exported"
 placeholder_text = "res://models/exported"
+editable = false
 
 [node name="TargetFindButton" type="Button" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer/HBoxContainer2" unique_id=111835848]
 unique_name_in_owner = true
 layout_mode = 2
+disabled = true
 text = "Find"
 
 [node name="GenerateButton" type="Button" parent="SplitContainer/ScrollContainer/MarginContainer/SettingsContainer" unique_id=1791895719]

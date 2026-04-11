@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="FuncGodotFGDPointClass" format=3 uid="uid://draprr0kwr2tn"]
 
 [ext_resource type="Resource" uid="uid://d0u7fk4ri57k6" path="res://entities/lights/light/light.tres" id="1_a7twt"]
-[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_u0lty"]
+[ext_resource type="Script" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_u0lty"]
 [ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="2_a7twt"]
 [ext_resource type="PackedScene" uid="uid://cc810ecbgy1hi" path="res://entities/lights/light_spot/light_spot.tscn" id="3_iuxem"]
 

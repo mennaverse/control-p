@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="BulletType" format=3 uid="uid://cwnsvggi4ug0d"]
 
 [ext_resource type="Script" uid="uid://dj3qdqsftcxuc" path="res://resources/scripts/bullet_type.gd" id="1_dfi1k"]
-[ext_resource type="PackedScene" uid="uid://dr2x6ensyqk54" path="res://models/bullets/flame/bullet_flame.gltf" id="1_y1bn3"]
+[ext_resource type="PackedScene" uid="uid://d08k6h5qvtso8" path="res://models/blends/bullet_flame/bullet_flame.blend" id="1_s6ubj"]
 [ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="2_s6ubj"]
 [ext_resource type="PackedScene" uid="uid://dhcc8qg531efj" path="res://models/upgrades/flame/shooting_arm.gltf" id="3_s6ubj"]
 
@@ -11,5 +11,5 @@ type = &"flame"
 max_ammo_amount = 25
 default_ammo_amount = 25
 shooting_arm_model = ExtResource("3_s6ubj")
-bullet_model = ExtResource("1_y1bn3")
+bullet_model = ExtResource("1_s6ubj")
 metadata/_custom_type_script = "uid://dj3qdqsftcxuc"

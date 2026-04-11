@@ -1,25 +1,25 @@
 [gd_scene format=3 uid="uid://h4csj7ggmmef"]
 
-[ext_resource type="Script" uid="uid://bvsdhc3jv2vo1" path="res://entities/pickups/pickup_base.gd" id="1_r8esf"]
-[ext_resource type="Resource" uid="uid://c0aq2nsoqg56y" path="res://resources/res/pickups/bullet_electric.tres" id="2_501hx"]
+[ext_resource type="Script" uid="uid://bvsdhc3jv2vo1" path="res://entities/pickups/pickup_base.gd" id="1_v1hn0"]
+[ext_resource type="Resource" uid="uid://c0aq2nsoqg56y" path="res://resources/res/pickups/bullet_electric.tres" id="2_r8esf"]
 [ext_resource type="PackedScene" uid="uid://b4d47x6sgyxvm" path="res://models/pickups/ammo_electric/ammo_electric.gltf" id="3_501hx"]
-[ext_resource type="Script" uid="uid://dkqufkseqycwt" path="res://shared_components/pulse_component.gd" id="3_g6amb"]
-[ext_resource type="Script" uid="uid://bu5otlvxlbmv5" path="res://shared_components/transparency_component.gd" id="4_70wwe"]
+[ext_resource type="Script" uid="uid://bu5otlvxlbmv5" path="res://shared_components/transparency_component.gd" id="4_g6amb"]
+[ext_resource type="Script" uid="uid://dkqufkseqycwt" path="res://shared_components/pulse_component.gd" id="5_70wwe"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_v1hn0"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_3u6b0"]
 size = Vector3(0.45, 0.45, 0.7)
 
 [node name="PickupAmmoElectric" type="Area3D" unique_id=26514608 node_paths=PackedStringArray("model", "pulse", "transparency", "collision", "recover_timer")]
-script = ExtResource("1_r8esf")
+script = ExtResource("1_v1hn0")
 model = NodePath("Model")
-pickup = ExtResource("2_501hx")
+pickup = ExtResource("2_r8esf")
 pulse = NodePath("PulseComponent")
 transparency = NodePath("TransparencyComponent")
 collision = NodePath("CollisionShape3D")
 recover_timer = NodePath("RecoverTimer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1024134432]
-shape = SubResource("BoxShape3D_v1hn0")
+shape = SubResource("BoxShape3D_3u6b0")
 
 [node name="Model" type="Node3D" parent="." unique_id=1387991794]
 
@@ -31,11 +31,11 @@ wait_time = 5.0
 one_shot = true
 
 [node name="TransparencyComponent" type="Node" parent="." unique_id=1876483587]
-script = ExtResource("4_70wwe")
+script = ExtResource("4_g6amb")
 target_nodes = Array[NodePath]([NodePath("../Model")])
 metadata/_custom_type_script = "uid://bu5otlvxlbmv5"
 
 [node name="PulseComponent" type="Node" parent="." unique_id=1820882527 node_paths=PackedStringArray("transparency")]
-script = ExtResource("3_g6amb")
+script = ExtResource("5_70wwe")
 transparency = NodePath("../TransparencyComponent")
 metadata/_custom_type_script = "uid://dkqufkseqycwt"

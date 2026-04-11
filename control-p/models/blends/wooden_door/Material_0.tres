@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d1vfvq2kdw4vc"]
+
+[ext_resource type="Texture2D" uid="uid://cadhm00ocwit1" path="res://models/blends/wooden_door/textures/Image_0.png" id="1_e5iam"]
+
+[resource]
+resource_name = "Material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_e5iam")
+texture_filter = 2
+texture_repeat = false

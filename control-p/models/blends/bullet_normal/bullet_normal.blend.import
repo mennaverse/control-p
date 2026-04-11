@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://lc6x5ys7bvtr"
-path="res://.godot/imported/bullets.blend-593cff83405c881e3f2940eb515dd579.scn"
+uid="uid://cqqydkfyocj35"
+path="res://.godot/imported/bullet_normal.blend-6dde9dff4ac3a825000c02347f93ec2a.scn"
 
 [deps]
 
-source_file="res://models/blends/bullets/bullets.blend"
-dest_files=["res://.godot/imported/bullets.blend-593cff83405c881e3f2940eb515dd579.scn"]
+source_file="res://models/blends/bullet_normal/bullet_normal.blend"
+dest_files=["res://.godot/imported/bullet_normal.blend-6dde9dff4ac3a825000c02347f93ec2a.scn"]
 
 [params]
 
