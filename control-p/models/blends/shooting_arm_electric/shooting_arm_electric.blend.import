@@ -3,19 +3,21 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dajkhya10e08q"
-path="res://.godot/imported/shooting_arm.blend-8e2dcf622cfc4571c1ab581d06a66e32.scn"
+uid="uid://cjp2r46hbt6tj"
+path="res://.godot/imported/shooting_arm_electric.blend-a34b22debef5526899e6f3e4197dfaf6.scn"
 
 [deps]
 
-source_file="res://models/blends/shooting_arm/shooting_arm.blend"
-dest_files=["res://.godot/imported/shooting_arm.blend-8e2dcf622cfc4571c1ab581d06a66e32.scn"]
+source_file="res://models/blends/shooting_arm_electric/shooting_arm_electric.blend"
+dest_files=["res://.godot/imported/shooting_arm_electric.blend-a34b22debef5526899e6f3e4197dfaf6.scn"]
 
 [params]
 
 nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
@@ -24,7 +26,7 @@ nodes/use_node_type_suffixes=true
 meshes/ensure_tangents=true
 meshes/generate_lods=true
 meshes/create_shadow_meshes=true
-meshes/light_baking=1
+meshes/light_baking=0
 meshes/lightmap_texel_size=0.2
 meshes/force_disable_compression=false
 skins/use_named_skins=true
@@ -44,7 +46,7 @@ blender/nodes/punctual_lights=true
 blender/nodes/cameras=true
 blender/nodes/custom_properties=true
 blender/nodes/modifiers=1
-blender/meshes/colors=false
+blender/meshes/vertex_colors=1
 blender/meshes/uvs=true
 blender/meshes/normals=true
 blender/meshes/export_geometry_nodes_instances=false
@@ -54,7 +56,8 @@ blender/meshes/skins=2
 blender/meshes/export_bones_deforming_mesh_only=false
 blender/materials/unpack_enabled=true
 blender/materials/export_materials=1
-blender/animation/limit_playback=true
+blender/animation/limit_playback=false
 blender/animation/always_sample=true
 blender/animation/group_tracks=true
 gltf/naming_version=2
+gltf/texture_map_mode=1

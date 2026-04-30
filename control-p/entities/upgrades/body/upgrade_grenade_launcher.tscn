@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://c8nlemyyq0y21" path="res://entities/upgrades/upgrade.gd" id="1_wcngh"]
 [ext_resource type="Resource" uid="uid://cf7u3gxjd0rum" path="res://resources/res/upgrades/grenade_launcher_upgrade.tres" id="2_784h6"]
-[ext_resource type="PackedScene" uid="uid://bebrxk26c71sh" path="res://models/upgrades/grenade_launcher/grenade_launcher.gltf" id="2_wcngh"]
 [ext_resource type="Script" uid="uid://cgkxrb4pfse0x" path="res://shared_components/rotation_component.gd" id="3_ri7up"]
+[ext_resource type="PackedScene" uid="uid://dbmdtc1tolfh6" path="res://models/blends/grenade_launcher/grenade_launcher.blend" id="4_ri7up"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_q3npr"]
 size = Vector3(1, 1.7, 1)
@@ -16,7 +16,7 @@ upgrade = ExtResource("2_784h6")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 shape = SubResource("BoxShape3D_q3npr")
 
-[node name="blockbench_export" parent="." unique_id=1801819183 instance=ExtResource("2_wcngh")]
+[node name="grenade_launcher" parent="." unique_id=358642770 instance=ExtResource("4_ri7up")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.2437259, 0.36754)
 
 [node name="RotationComponent" type="Node" parent="." unique_id=1734447431]

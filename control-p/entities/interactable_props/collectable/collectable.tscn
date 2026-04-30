@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c1gjg0lovgjuh"]
 
 [ext_resource type="Script" uid="uid://750hv32idgb5" path="res://entities/interactable_props/collectable/collectable.gd" id="1_7wk0w"]
-[ext_resource type="PackedScene" uid="uid://da3e5wrpk61sg" path="res://models/collectable/collectable.gltf" id="2_rx1vq"]
+[ext_resource type="PackedScene" uid="uid://ddu3hqky4w251" path="res://models/blends/secret/secret.blend" id="3_rx1vq"]
 [ext_resource type="Script" uid="uid://cgkxrb4pfse0x" path="res://shared_components/rotation_component.gd" id="3_v706q"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p2vgr"]
@@ -13,7 +13,7 @@ script = ExtResource("1_7wk0w")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=34164125]
 shape = SubResource("BoxShape3D_p2vgr")
 
-[node name="blockbench_export" parent="." unique_id=1858868024 instance=ExtResource("2_rx1vq")]
+[node name="secret" parent="." unique_id=132012358 instance=ExtResource("3_rx1vq")]
 transform = Transform3D(1.333, 0, 0, 0, 1.333, 0, 0, 0, 1.333, 0, 0, 0)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=483232996]
