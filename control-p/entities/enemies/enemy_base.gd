@@ -115,7 +115,7 @@ func _enter_shooting() -> void:
 				_shoot_muzzles.append(muzzle)
 
 
-func _process_shooting(delta: float) -> void:
+func _process_shooting(delta: float, properties: Dictionary[String, Variant]) -> void:
 	if not player:
 		return
 
@@ -123,16 +123,16 @@ func _process_shooting(delta: float) -> void:
 		return
 
 	var target_pos: Vector3 = player.global_position
-	if not enemy_type.shooting_follow_y:
+	if not properties.get("follow_y", false):
 		target_pos.y = global_position.y
 
 	_shoot_muzzle_container.look_at(target_pos)
 
 	_shoot_fire_timer += delta
-	if _shoot_fire_timer >= enemy_type.shooting_fire_rate:
+	if _shoot_fire_timer >= properties.get("fire_rate", 1.0):
 		_shoot_fire_timer = 0.0
 		if is_player_nearby():
-			_shoot()
+			_shoot(properties)
 			# change_state(PostShootState)
 		else:
 			change_state(IdleState)
@@ -142,12 +142,12 @@ func _exit_shooting() -> void:
 	_shoot_fire_timer = 0.0
 
 
-func _shoot() -> void:
+func _shoot(properties: Dictionary[String, Variant]) -> void:
 	if _shoot_muzzles.is_empty():
 		return
 
 	var muzzles_to_shoot: Array[Node3D] = []
-	if enemy_type.shooting_fire_all_at_once:
+	if properties.get("fire_all_at_once", false):
 		for muzzle in _shoot_muzzles:
 			muzzles_to_shoot.append(muzzle)
 	else:
@@ -162,7 +162,7 @@ func _shoot() -> void:
 		var muzzle_pos: Vector3 = muzzle.global_position
 		var target_pos: Vector3 = player.gun.camera.global_position - Vector3(0, 0.1, 0)
 
-		if not enemy_type.shooting_follow_y:
+		if not properties.get("follow_y", false):
 			target_pos.y = muzzle_pos.y
 
 		var direction: Vector3 = (target_pos - muzzle_pos).normalized()

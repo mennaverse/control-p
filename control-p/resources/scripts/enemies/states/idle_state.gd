@@ -7,7 +7,9 @@ enum ConditionStrategies {
 }
 
 
-
+@export var condition_strategy: ConditionStrategies = ConditionStrategies.TIMER
+@export var timer_wait_secs: float = 3.0
+@export var timer_random_diff: float = 1.0
 
 var player: Player = null
 var _time: float = 0.0
@@ -18,13 +20,13 @@ func _enter(enemy: EnemyBase) -> void:
 	if not player:
 		player = enemy.player
 
-	if enemy.enemy_type.idle_condition_strategy == ConditionStrategies.TIMER:
-		_period = enemy.enemy_type.idle_timer_wait_secs + randf_range(-enemy.enemy_type.idle_timer_random_diff, enemy.enemy_type.idle_timer_random_diff)
+	if condition_strategy == ConditionStrategies.TIMER:
+		_period = timer_wait_secs + randf_range(-timer_random_diff, timer_random_diff)
 		_period = maxf(_period, 0.01)
 
 
 func _process(enemy: EnemyBase, delta: float) -> void:
-	if enemy.enemy_type.idle_condition_strategy == ConditionStrategies.TIMER:
+	if condition_strategy == ConditionStrategies.TIMER:
 		_process_timer(enemy, delta)
 
 

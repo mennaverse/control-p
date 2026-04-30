@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dy7mh2vf2i43f"
-path.s3tc="res://.godot/imported/Image_0.png-405741d9641947ccf2d31f06615eb96c.s3tc.ctex"
+path="res://.godot/imported/Image_0.png-405741d9641947ccf2d31f06615eb96c.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://models/blends/parryable_bullet/textures/Image_0.png"
-dest_files=["res://.godot/imported/Image_0.png-405741d9641947ccf2d31f06615eb96c.s3tc.ctex"]
+dest_files=["res://.godot/imported/Image_0.png-405741d9641947ccf2d31f06615eb96c.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=3
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

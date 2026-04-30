@@ -17,3 +17,8 @@ class_properties = Dictionary[String, Variant]({
 "recoverable": false
 })
 auto_apply_to_matching_node_properties = true
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{\"path\": \"models/pickup_ammo_electric.glb\", \"scale\": 16.0 }",
+"size": AABB(-8, -8, -8, 8, 8, 8)
+})

@@ -31,21 +31,3 @@ extends Resource
 @export var shot_effects: Array[StatusEffect] = []
 
 @export var shape: Shape3D
-
-@export_category("States")
-@export_group("Shooting", "shooting")
-@export var shooting_bullet_type: EnemyBulletType
-@export var shooting_fire_all_at_once: bool = false
-@export var shooting_follow_y: bool = false
-@export var shooting_fire_rate: float = 1.0
-@export var shooting_bullet_speed: float = 20.0
-@export var shooting_bullet_lifetime: float = 5.0
-
-@export_group("Idle", "idle")
-@export var idle_condition_strategy: int = 0
-@export var idle_timer_wait_secs: float = 3.0
-@export var idle_timer_random_diff: float = 1.0
-
-@export_group("Wandering", "wandering")
-@export var wandering_wander_radius: float = 10.0
-@export var wandering_speed: float = 7.0

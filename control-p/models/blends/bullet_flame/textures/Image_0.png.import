@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bvghfc8tq88vs"
-path.s3tc="res://.godot/imported/Image_0.png-2679fc7f3866fe464ceaa9fb3bda9d06.s3tc.ctex"
+path="res://.godot/imported/Image_0.png-2679fc7f3866fe464ceaa9fb3bda9d06.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://models/blends/bullet_flame/textures/Image_0.png"
-dest_files=["res://.godot/imported/Image_0.png-2679fc7f3866fe464ceaa9fb3bda9d06.s3tc.ctex"]
+dest_files=["res://.godot/imported/Image_0.png-2679fc7f3866fe464ceaa9fb3bda9d06.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=3
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

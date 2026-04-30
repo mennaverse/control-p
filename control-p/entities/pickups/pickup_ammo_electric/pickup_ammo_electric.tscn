@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bvsdhc3jv2vo1" path="res://entities/pickups/pickup_base.gd" id="1_v1hn0"]
 [ext_resource type="Resource" uid="uid://c0aq2nsoqg56y" path="res://resources/res/pickups/bullet_electric.tres" id="2_r8esf"]
-[ext_resource type="PackedScene" uid="uid://b4d47x6sgyxvm" path="res://models/pickups/ammo_electric/ammo_electric.gltf" id="3_501hx"]
+[ext_resource type="PackedScene" uid="uid://by2q2g307i4w2" path="res://models/blends/ammo_electric/ammo_electric.blend" id="3_v1hn0"]
 [ext_resource type="Script" uid="uid://bu5otlvxlbmv5" path="res://shared_components/transparency_component.gd" id="4_g6amb"]
 [ext_resource type="Script" uid="uid://dkqufkseqycwt" path="res://shared_components/pulse_component.gd" id="5_70wwe"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_3u6b0"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_r8esf"]
 size = Vector3(0.45, 0.45, 0.7)
 
 [node name="PickupAmmoElectric" type="Area3D" unique_id=26514608 node_paths=PackedStringArray("model", "pulse", "transparency", "collision", "recover_timer")]
@@ -19,11 +19,11 @@ collision = NodePath("CollisionShape3D")
 recover_timer = NodePath("RecoverTimer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1024134432]
-shape = SubResource("BoxShape3D_3u6b0")
+shape = SubResource("BoxShape3D_r8esf")
 
 [node name="Model" type="Node3D" parent="." unique_id=1387991794]
 
-[node name="blockbench_export" parent="Model" unique_id=1410324676 instance=ExtResource("3_501hx")]
+[node name="ammo_electric" type="Node3D" parent="Model" unique_id=2009338755 instance=ExtResource("3_v1hn0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 
 [node name="RecoverTimer" type="Timer" parent="." unique_id=569131570]

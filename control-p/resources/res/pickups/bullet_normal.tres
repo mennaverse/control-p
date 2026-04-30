@@ -2,7 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="1_uicrh"]
 [ext_resource type="Script" uid="uid://d3hg4glu8k1lb" path="res://resources/scripts/pickups/ammo_pickup.gd" id="2_2vt71"]
-[ext_resource type="PackedScene" uid="uid://ceqqexvd4t2we" path="res://models/pickups/ammo_normal/ammo_normal.gltf" id="2_k4w3y"]
+[ext_resource type="PackedScene" uid="uid://bwg0132mhwg5k" path="res://models/blends/ammo_normal/ammo_normal.blend" id="2_k4w3y"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_k4w3y"]
 size = Vector3(0.45, 0.45, 0.7)

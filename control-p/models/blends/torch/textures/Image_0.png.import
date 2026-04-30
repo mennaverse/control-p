@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ii3erpqo7xg1"
-path.s3tc="res://.godot/imported/Image_0.png-d5b04e78da02e901e681ea9cdd46949f.s3tc.ctex"
+path="res://.godot/imported/Image_0.png-d5b04e78da02e901e681ea9cdd46949f.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://models/blends/torch/textures/Image_0.png"
-dest_files=["res://.godot/imported/Image_0.png-d5b04e78da02e901e681ea9cdd46949f.s3tc.ctex"]
+dest_files=["res://.godot/imported/Image_0.png-d5b04e78da02e901e681ea9cdd46949f.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=3
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

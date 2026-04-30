@@ -31,7 +31,7 @@
 @SolidClass color(204 204 204) base(Phong, VertexMergeDistance, CullInteriorFaces) = func_detail_illusionary : "Static geometry with no collision. Builds a Node3D with a MeshInstance3D. Does not occlude other VisualInstance3D nodes." []
 
 @SolidClass color(204 204 204) base(Phong, VertexMergeDistance, CullInteriorFaces) = func_illusionary : "Static geometry with no collision. Builds a Node3D with a MeshInstance3D and an Occluder3D to aid in render culling of other VisualInstance3D nodes." []
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/pickup_ammo_dense.glb", "scale": 16.0 }) = pickup_ammo_dense : "pickup_ammo_dense" 
+@PointClass color(204 204 204) model({"path": "models/pickup_ammo_dense.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = pickup_ammo_dense : "pickup_ammo_dense" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 	recover_secs(float) : "" : "5.0"
@@ -42,7 +42,7 @@
 	]
 ]
 
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/pickup_ammo_electric.glb", "scale": 16.0 }) = pickup_ammo_electric : "pickup_ammo_electric" 
+@PointClass color(204 204 204) model({"path": "models/pickup_ammo_electric.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = pickup_ammo_electric : "pickup_ammo_electric" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 	recover_secs(float) : "" : "5.0"
@@ -53,7 +53,7 @@
 	]
 ]
 
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/pickup_ammo_flame.glb", "scale": 16.0 }) = pickup_ammo_flame : "pickup_ammo_flame" 
+@PointClass color(204 204 204) model({"path": "models/pickup_ammo_flame.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = pickup_ammo_flame : "pickup_ammo_flame" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 	recover_secs(float) : "" : "5.0"
@@ -64,7 +64,7 @@
 	]
 ]
 
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/pickup_ammo_normal.glb", "scale": 16.0 }) = pickup_ammo_normal : "pickup_ammo_normal" 
+@PointClass color(204 204 204) model({"path": "models/pickup_ammo_normal.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = pickup_ammo_normal : "pickup_ammo_normal" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 	recover_secs(float) : "" : "5.0"
@@ -192,7 +192,7 @@
 	key_name(string) : "" : ""
 ]
 
-@PointClass color(204 204 204) model({"path": "models/wooden/wooden_door.glb", "scale": 16.0 }) size(-2.0 -16.0 35.0, 3.0 16.0 60.0) = wooden_door : "Wooden door, destroyable by flame bullets" 
+@PointClass color(204 204 204) model({"path": "models/wooden/wooden_door.glb", "scale": 16.0 }) size(-2.0 -16.0 31.0, 3.0 16.0 56.0) = wooden_door : "Wooden door, destroyable by flame bullets" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 ]
@@ -257,7 +257,13 @@
 @PointClass color(204 204 204) model({"path": "models/interactibles/collectable.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = collectable : "Collectable with an ID, to identify which collectable you collected." 
 [
 ]
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/enemy_basic.glb", "scale": 16.0 }) = enemy_basic : "Basic enemy" 
+@PointClass color(204 204 204) model({"path": "models/enemy_basic.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = enemy_basic : "Basic enemy" 
+[
+	angles(string) : "" : "0.0 0.0 0.0"
+	order(integer) : "" : 0
+]
+
+@PointClass color(204 204 204) model({"path": "models/enemy_boss_furnace.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = enemy_boss_furnace : "Furnace Boss Enemy" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 	order(integer) : "" : 0

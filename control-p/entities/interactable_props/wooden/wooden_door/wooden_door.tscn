@@ -22,8 +22,8 @@ collision = NodePath("CollisionShape3D")
 transparency_seconds = 0.6
 shake = NodePath("ShakeComponent")
 
-[node name="WoodenDoor" parent="." unique_id=1764916782 instance=ExtResource("4_tgwwa")]
-transform = Transform3D(3.333, 0, 0, 0, 3.333, 0, 0, 0, 3.333, 0, 0, 0)
+[node name="wooden_door" parent="." unique_id=1899471056 instance=ExtResource("4_tgwwa")]
+transform = Transform3D(3.33, 0, 0, 0, 3.33, 0, 0, 0, 3.33, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2068068320]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5347977, 0)
@@ -48,5 +48,5 @@ draw_pass_1 = SubResource("QuadMesh_tv773")
 [node name="ShakeComponent" type="Node" parent="." unique_id=830535986 node_paths=PackedStringArray("what_to_shake")]
 script = ExtResource("5_basff")
 shake_enabled = true
-what_to_shake = NodePath("../WoodenDoor")
+what_to_shake = NodePath("../wooden_door")
 metadata/_custom_type_script = "uid://b2ytg241eti8e"

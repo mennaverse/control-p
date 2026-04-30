@@ -1,9 +1,8 @@
 [gd_resource type="Resource" script_class="EnemyType" format=3 uid="uid://ugg2gi5bv2nb"]
 
-[ext_resource type="PackedScene" uid="uid://cgpysojbexf6e" path="res://models/upgrades/suspension/suspension.gltf" id="1_0hfnp"]
 [ext_resource type="Script" uid="uid://x1bwxnnbxuv2" path="res://resources/scripts/enemies/states/idle_state.gd" id="1_1r3w2"]
 [ext_resource type="Script" uid="uid://s3r23xjokfoi" path="res://resources/scripts/enemies/enemy_type.gd" id="1_aiodg"]
-[ext_resource type="Resource" uid="uid://beo5d2c2hw3hm" path="res://resources/res/enemy_bullets/parryable.tres" id="4_1r3w2"]
+[ext_resource type="PackedScene" uid="uid://dqrqp7ous0tt8" path="res://models/blends/suspension/suspension.blend" id="2_kw2t0"]
 [ext_resource type="Script" uid="uid://ch118xfpvg7hx" path="res://resources/scripts/bullet_effects/status_effect.gd" id="4_g5q0w"]
 [ext_resource type="Script" uid="uid://f0vnw50ululk" path="res://resources/scripts/enemies/enemy_state.gd" id="6_t5rfq"]
 [ext_resource type="Script" uid="uid://uuvem8vscuv2" path="res://resources/scripts/enemies/states/disabled_state.gd" id="7_t5rfq"]
@@ -35,10 +34,8 @@ display_name = "Basic Enemy"
 initial_state = ExtResource("1_1r3w2")
 states = Array[ExtResource("6_t5rfq")]([SubResource("Resource_1r3w2"), SubResource("Resource_t5rfq"), SubResource("Resource_24vy8"), SubResource("Resource_nwo58")])
 fgd_description = "Basic enemy"
-model_scene = ExtResource("1_0hfnp")
+model_scene = ExtResource("2_kw2t0")
 model_scale = Vector3(1, 1, 1)
 shot_muzzle_positions = Array[Vector3]([Vector3(0.1, 1.5, -0.5), Vector3(-0.1, 1.5, -0.5)])
 shape = SubResource("CapsuleShape3D_0hfnp")
-shooting_bullet_type = ExtResource("4_1r3w2")
-shooting_follow_y = true
 metadata/_custom_type_script = "uid://s3r23xjokfoi"

@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cog62tmfhyx4o"
-path.s3tc="res://.godot/imported/Image_0.png-44c6a15a46294f8affbbdf59a1f334e1.s3tc.ctex"
+path="res://.godot/imported/Image_0.png-44c6a15a46294f8affbbdf59a1f334e1.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://models/blends/grenade_launcher/textures/Image_0.png"
-dest_files=["res://.godot/imported/Image_0.png-44c6a15a46294f8affbbdf59a1f334e1.s3tc.ctex"]
+dest_files=["res://.godot/imported/Image_0.png-44c6a15a46294f8affbbdf59a1f334e1.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=3
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
