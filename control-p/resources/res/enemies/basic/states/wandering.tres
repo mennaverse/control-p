@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_ovloq")
+name = &"wandering"
 metadata/_custom_type_script = "uid://bwr4orjgu3orv"

@@ -47,6 +47,13 @@ func get_thrown(force_vec: Vector3) -> void:
 	velocity = force_vec
 
 
+func knockback_from(source_position: Vector3, force: float) -> void:
+	var direction: Vector3 = (global_position - source_position).normalized()
+	direction.y = 0
+	velocity = direction * force
+	velocity.y = force * 0.5
+
+
 func has_key(key: String) -> bool:
 	return key in keys
 

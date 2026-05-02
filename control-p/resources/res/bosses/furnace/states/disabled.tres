@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="BossFurnaceDisabledState" format=3 uid="uid://chtb4nc2uaby2"]
+[gd_resource type="Resource" script_class="BossFurnaceDisabledState" format=3 uid="uid://erlhbnfc8r1g"]
 
-[ext_resource type="Script" uid="uid://bk4retaocwlca" path="res://resources/scripts/enemies/states/boss_furnace/boss_furnace_disabled_state.gd" id="1_f1idg"]
+[ext_resource type="Script" uid="uid://bk4retaocwlca" path="res://resources/scripts/bosses/furnace/boss_furnace_disabled_state.gd" id="1_mlo4g"]
 
 [resource]
-script = ExtResource("1_f1idg")
+script = ExtResource("1_mlo4g")
+name = &"disabled"
 metadata/_custom_type_script = "uid://bk4retaocwlca"

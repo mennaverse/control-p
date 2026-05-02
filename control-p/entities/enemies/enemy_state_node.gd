@@ -15,12 +15,16 @@ func _enter() -> void:
     if state_resource:
         active = true
         state_resource._enter(enemy)
+        set_process(true)
+        set_physics_process(true)
 
 
 func _exit() -> void:
     if state_resource:
         active = false
         state_resource._exit(enemy)
+        set_process(false)
+        set_physics_process(false)
 
 
 func _physics_process(delta: float) -> void:

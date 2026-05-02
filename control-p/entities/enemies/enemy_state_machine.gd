@@ -13,9 +13,10 @@ func _ready() -> void:
 			child._setup(enemy, child.state_resource)
 
 
-func change_state(state_script: StringName) -> void:
+func change_state(state: StringName) -> void:
 	if current_state:
 		current_state._exit()
 	
-	current_state = enemy.state_map.get(state_script, &"disabled")
-	current_state._enter()
+	current_state = enemy.state_map.get(state, null)
+	if current_state:
+		current_state._enter()

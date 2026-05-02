@@ -1,5 +1,5 @@
 class_name BossFurnaceShootingState
-extends EnemyState
+extends BossState
 
 
 @export var sequence: Array[EnemyBulletType] = []
@@ -12,17 +12,17 @@ extends EnemyState
 var _bullet_index: int = 0
 
 
-func _enter(enemy: EnemyBase) -> void:
+func _enter(enemy: BossBase) -> void:
 	if enemy.animation_player.has_animation(&"shooting"):
 		enemy.animation_player.play(&"shooting")
 	enemy._enter_shooting()
 
 
-func _process(enemy: EnemyBase, delta: float) -> void:
+func _process(enemy: BossBase, delta: float) -> void:
 	enemy._process_shooting(delta, _get_properties_for_shooting)
 
 
-func _exit(enemy: EnemyBase) -> void:
+func _exit(enemy: BossBase) -> void:
 	enemy._exit_shooting()
 
 
@@ -38,7 +38,7 @@ func _get_properties_for_shooting() -> Dictionary[String, Variant]:
 
 
 func get_bullet_type_for_index(index: int) -> EnemyBulletType:
-	var types: Array[EnemyBulletType] = EnemyBulletManager.types
+	var types: Array[EnemyBulletType] = sequence
 	_bullet_index += 1
-	_bullet_index %= EnemyBulletManager.types.size()
+	_bullet_index %= types.size()
 	return types[index % types.size()]

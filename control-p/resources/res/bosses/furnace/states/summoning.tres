@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="BossFurnaceSummoningState" format=3 uid="uid://bmi8yc8ckfpvm"]
+[gd_resource type="Resource" script_class="BossFurnaceSummoningState" format=3 uid="uid://dn7ki427m5b12"]
 
-[ext_resource type="Script" uid="uid://j65ei2d4vivj" path="res://resources/scripts/enemies/states/boss_furnace/boss_furnace_summoning_state.gd" id="1_l1ldb"]
+[ext_resource type="Script" uid="uid://j65ei2d4vivj" path="res://resources/scripts/bosses/furnace/boss_furnace_summoning_state.gd" id="1_l1ldb"]
 
 [resource]
 script = ExtResource("1_l1ldb")
+name = &"summoning"
 metadata/_custom_type_script = "uid://j65ei2d4vivj"

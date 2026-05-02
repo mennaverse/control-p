@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_mmaj4")
+name = &"idle"
 metadata/_custom_type_script = "uid://x1bwxnnbxuv2"

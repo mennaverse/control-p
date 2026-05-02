@@ -2,36 +2,17 @@
 
 [ext_resource type="Script" uid="uid://dqsh5xco3dg1l" path="res://entities/enemies/enemy_base.gd" id="1_5p203"]
 [ext_resource type="Resource" uid="uid://ugg2gi5bv2nb" path="res://resources/res/enemies/basic/basic.tres" id="2_xv7u5"]
-[ext_resource type="Script" uid="uid://x1bwxnnbxuv2" path="res://resources/scripts/enemies/states/basic/enemy_basic_idle_state.gd" id="3_5p203"]
-[ext_resource type="Script" uid="uid://uuvem8vscuv2" path="res://resources/scripts/enemies/states/basic/enemy_basic_disabled_state.gd" id="4_xv7u5"]
-[ext_resource type="Script" uid="uid://bwr4orjgu3orv" path="res://resources/scripts/enemies/states/basic/enemy_basic_wandering_state.gd" id="5_fkrpn"]
-[ext_resource type="Script" uid="uid://um1ocqyac3xv" path="res://resources/scripts/enemies/states/basic/enemy_basic_shooting_state.gd" id="6_77py3"]
+[ext_resource type="Resource" uid="uid://ch51ugimp3o0j" path="res://resources/res/enemies/basic/states/idle.tres" id="6_5p203"]
 [ext_resource type="PackedScene" uid="uid://dqrqp7ous0tt8" path="res://models/blends/suspension/suspension.blend" id="7_5p203"]
+[ext_resource type="Resource" uid="uid://bx1wtu3rawhkk" path="res://resources/res/enemies/basic/states/disabled.tres" id="7_xv7u5"]
 [ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="8_41cp4"]
+[ext_resource type="Resource" uid="uid://bjc2hemwpiuh7" path="res://resources/res/enemies/basic/states/wandering.tres" id="8_fkrpn"]
+[ext_resource type="Resource" uid="uid://dp5y7biogugh4" path="res://resources/res/enemies/basic/states/shooting.tres" id="9_77py3"]
 [ext_resource type="Script" uid="uid://ifk6kxy3q16" path="res://entities/enemies/enemy_state_node.gd" id="9_knq5d"]
 [ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="10_by2lj"]
-[ext_resource type="Resource" uid="uid://beo5d2c2hw3hm" path="res://resources/res/enemy_bullets/parryable.tres" id="10_xv7u5"]
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="11_b54fu"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xv7u5"]
-
-[sub_resource type="Resource" id="Resource_1r3w2"]
-script = ExtResource("3_5p203")
-metadata/_custom_type_script = "uid://x1bwxnnbxuv2"
-
-[sub_resource type="Resource" id="Resource_t5rfq"]
-script = ExtResource("4_xv7u5")
-metadata/_custom_type_script = "uid://uuvem8vscuv2"
-
-[sub_resource type="Resource" id="Resource_24vy8"]
-script = ExtResource("5_fkrpn")
-metadata/_custom_type_script = "uid://bwr4orjgu3orv"
-
-[sub_resource type="Resource" id="Resource_nwo58"]
-script = ExtResource("6_77py3")
-bullet_type = ExtResource("10_xv7u5")
-follow_y = true
-metadata/_custom_type_script = "uid://um1ocqyac3xv"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_prjjb"]
 transparency = 1
@@ -105,10 +86,7 @@ shape = SubResource("CapsuleShape3D_xv7u5")
 [node name="ShootingMuzzles" type="Node3D" parent="." unique_id=772524626]
 
 [node name="Muzzle1" type="Marker3D" parent="ShootingMuzzles" unique_id=178996586]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.5, -0.5)
-
-[node name="Muzzle2" type="Marker3D" parent="ShootingMuzzles" unique_id=2064905492]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.5, -0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.5)
 
 [node name="Model" type="Node3D" parent="." unique_id=1473006264]
 
@@ -126,22 +104,22 @@ metadata/_custom_type_script = "uid://b5tpnxq3gns6o"
 
 [node name="EnemyBasicIdleState" type="Node" parent="EnemyStateMachine" unique_id=935504106 node_paths=PackedStringArray("enemy")]
 script = ExtResource("9_knq5d")
-state_resource = SubResource("Resource_1r3w2")
+state_resource = ExtResource("6_5p203")
 enemy = NodePath("../..")
 
 [node name="EnemyBasicDisabledState" type="Node" parent="EnemyStateMachine" unique_id=1195259090 node_paths=PackedStringArray("enemy")]
 script = ExtResource("9_knq5d")
-state_resource = SubResource("Resource_t5rfq")
+state_resource = ExtResource("7_xv7u5")
 enemy = NodePath("../..")
 
 [node name="EnemyBasicWanderingState" type="Node" parent="EnemyStateMachine" unique_id=138465713 node_paths=PackedStringArray("enemy")]
 script = ExtResource("9_knq5d")
-state_resource = SubResource("Resource_24vy8")
+state_resource = ExtResource("8_fkrpn")
 enemy = NodePath("../..")
 
 [node name="EnemyBasicShootingState" type="Node" parent="EnemyStateMachine" unique_id=384849277 node_paths=PackedStringArray("enemy")]
 script = ExtResource("9_knq5d")
-state_resource = SubResource("Resource_nwo58")
+state_resource = ExtResource("9_77py3")
 enemy = NodePath("../..")
 
 [node name="StatusEffectComponent" type="Node" parent="." unique_id=46626387]

@@ -10,6 +10,7 @@ var _pulsing: bool = false
 var _mesh_instances: Array[MeshInstance3D] = []
 
 @export_category("Properties")
+@export var available_hits: int = 0
 @export var pulse_duration: float = 1.0
 @export var vulnerable: bool = false:
 	set(value):

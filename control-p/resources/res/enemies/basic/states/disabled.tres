@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_pphkc")
+name = &"disabled"
 metadata/_custom_type_script = "uid://uuvem8vscuv2"

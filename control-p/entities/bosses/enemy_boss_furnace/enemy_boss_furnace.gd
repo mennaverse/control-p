@@ -1,32 +1,11 @@
+@tool
 class_name EnemyBossFurnace
 extends BossBase
 
 
-@export_category("Settings")
-@export var shooting_muzzles: Node3D
-
 @export_category("References")
-@export var enemy_type: EnemyType
-@export var model: Node3D
-@export var nav_agent: NavigationAgent3D
-@export var health: HealthComponent
-@export var status_effect: StatusEffectComponent
-@export var state_machine: EnemyStateMachine
-@export var appear_particles: GPUParticles3D
-@export var appear_timer: Timer
-@export var weak_point_areas: Array[WeakPointArea] = []
-@export var state_map: Dictionary[StringName, EnemyStateNode] = {}
-
-var animation_player: AnimationPlayer
-var player: Player
-var enabled: bool = true:
-	set(value):
-		enabled = value
-		if value:
-			_try_acquire_player()
-			show()
-		else:
-			hide()
+@export var shooting_muzzles: Node3D
+@export var wall_collide_area: Area3D
 
 var _shoot_fire_timer: float = 0.0
 var _shoot_muzzle_container: Node3D
@@ -34,21 +13,14 @@ var _shoot_muzzles: Array[Node3D] = []
 var _shoot_current_muzzle_index: int = 0
 
 
-func _ready() -> void:
-	animation_player = model.find_child("AnimationPlayer")
-	appear_timer.timeout.connect(_on_appear_timer_timeout)
-	health.died.connect(_on_death)
-	for weak_point in weak_point_areas:
-		weak_point.vulnerable = true
+func _physics_process(_delta: float) -> void:
+	if not enabled:
+		return
+	
+	if not is_on_floor():
+		velocity.y -= enemy_type.gravity
 
-
-func change_state(state_class: StringName) -> void:
-	state_machine.change_state(state_class)
-
-
-func _on_death() -> void:
-	enabled = false
-	queue_free()
+	move_and_slide()
 
 
 func enemy_shot(bullet: EnemyBullet) -> void:
@@ -68,16 +40,6 @@ func enemy_shot(bullet: EnemyBullet) -> void:
 
 func shot(_bullet: Bullet) -> void:
 	pass
-
-
-func _try_acquire_player() -> void:
-	if player:
-		return
-
-	var p: Player = get_tree().get_first_node_in_group(&"player")
-
-	if p:
-		player = p
 
 
 func _on_appear_timer_timeout() -> void:

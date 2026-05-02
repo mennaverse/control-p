@@ -257,13 +257,12 @@
 @PointClass color(204 204 204) model({"path": "models/interactibles/collectable.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = collectable : "Collectable with an ID, to identify which collectable you collected." 
 [
 ]
-@PointClass color(204 204 204) model({"path": "models/enemy_basic.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = enemy_basic : "Basic enemy" 
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/enemy_basic.glb", "scale": 32.0 }) = enemy_basic : "Basic enemy" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 	order(integer) : "" : 0
 ]
-
-@PointClass color(204 204 204) model({"path": "models/enemy_boss_furnace.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = enemy_boss_furnace : "Furnace Boss Enemy" 
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/enemy_boss_furnace.glb", "scale": 32.0 }) = enemy_boss_furnace : "Furnace Boss Enemy" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 	order(integer) : "" : 0

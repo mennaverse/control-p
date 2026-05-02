@@ -3,6 +3,10 @@ class_name EnemyBase
 extends CharacterBody3D
 
 
+@export_category("Actions")
+@export_tool_button("Setup State Map", "Callable")
+var setup_state_map_button: Callable = _setup_state_map
+
 @export_category("Settings")
 @export var order: int
 @export var shooting_muzzles: Node3D
@@ -66,8 +70,8 @@ func _ready() -> void:
 	health.died.connect(_on_death)
 
 
-func change_state(state_class: StringName) -> void:
-	state_machine.change_state(state_class)
+func change_state(state: StringName) -> void:
+	state_machine.change_state(state)
 
 
 func _on_death() -> void:
@@ -180,3 +184,14 @@ func is_player_nearby() -> bool:
 		return false
 	var distance: float = global_position.distance_to(player.global_position)
 	return distance <= enemy_type.detection_radius
+
+
+func _setup_state_map() -> void:
+	state_map.clear()
+	for state in state_machine.get_children():
+		if state is EnemyStateNode:
+			print("Setting up state: ", state.state_resource.name)
+			state_map[state.state_resource.name] = state
+
+	print("State map for ", name, " set up.")
+	notify_property_list_changed()
