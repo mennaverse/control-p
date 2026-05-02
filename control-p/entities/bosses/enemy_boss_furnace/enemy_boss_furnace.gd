@@ -3,14 +3,31 @@ class_name EnemyBossFurnace
 extends BossBase
 
 
+signal rotation_finished()
+
+
 @export_category("References")
 @export var shooting_muzzles: Node3D
 @export var wall_collide_area: Area3D
 
+var _rotation_requested: float = 0.0
+var _is_rotation_requested: bool = false
 var _shoot_fire_timer: float = 0.0
 var _shoot_muzzle_container: Node3D
 var _shoot_muzzles: Array[Node3D] = []
 var _shoot_current_muzzle_index: int = 0
+
+
+func _process(_delta: float) -> void:
+	if not enabled:
+		return
+
+	if _is_rotation_requested:
+		rotation.y = lerp_angle(rotation.y, _rotation_requested, 0.2)
+		if abs(rotation.y - _rotation_requested) < 0.01:
+			rotation.y = _rotation_requested
+			_is_rotation_requested = false
+			rotation_finished.emit()
 
 
 func _physics_process(_delta: float) -> void:
@@ -40,6 +57,17 @@ func enemy_shot(bullet: EnemyBullet) -> void:
 
 func shot(_bullet: Bullet) -> void:
 	pass
+
+
+func request_rotation_towards_player() -> void:
+	if not player:
+		return
+
+	var direction: Vector3 = (player.global_position - global_position).normalized()
+	direction.y = 0
+
+	_rotation_requested = atan2(direction.x, direction.z)
+	_is_rotation_requested = true
 
 
 func _on_appear_timer_timeout() -> void:

@@ -19,16 +19,18 @@ radius = 0.84814453
 height = 2.6707764
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_m6gmi"]
+radius = 0.37597656
 height = 1.7446289
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ulm55"]
+radius = 0.375
 height = 1.7446289
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_m6gmi"]
 size = Vector3(1.3283691, 1.3701172, 0.62158203)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j3qlx"]
-size = Vector3(2.0876465, 1.8759766, 0.25445557)
+size = Vector3(3.1572266, 1.8759766, 0.5769348)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_prjjb"]
 transparency = 1
@@ -80,6 +82,7 @@ script = ExtResource("1_xt0sv")
 shooting_muzzles = NodePath("ShootingMuzzles")
 wall_collide_area = NodePath("WallCollideArea")
 target_name = &"boss_furnace"
+initial_state = null
 enemy_type = ExtResource("2_31uv2")
 model = NodePath("Model")
 nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
@@ -105,7 +108,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2604713, 0.8215157, -0.3674
 shape = SubResource("CapsuleShape3D_m6gmi")
 
 [node name="RightLegCollisionShape3D" type="CollisionShape3D" parent="." unique_id=33283632]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3088746, 0.8215157, -0.36746305)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2152438, 0.8215157, -0.36746305)
 shape = SubResource("CapsuleShape3D_ulm55")
 
 [node name="WeakPointArea" type="Area3D" parent="." unique_id=342156220 node_paths=PackedStringArray("enemy")]
@@ -120,7 +123,7 @@ shape = SubResource("BoxShape3D_m6gmi")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0770813, 1.0358552)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WallCollideArea" unique_id=2076972848]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.09744263)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.25868225)
 shape = SubResource("BoxShape3D_j3qlx")
 
 [node name="ShootingMuzzles" type="Node3D" parent="." unique_id=772524626]
@@ -130,7 +133,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2314489e-05, 1.1417625, 0.6
 
 [node name="Model" type="Node3D" parent="." unique_id=1473006264]
 
-[node name="furnace" parent="Model" unique_id=2046299070 instance=ExtResource("7_gbv5s")]
+[node name="furnace" parent="Model" unique_id=959422245 instance=ExtResource("7_gbv5s")]
 
 [node name="NavMuzzle" type="Node3D" parent="." unique_id=1479622057]
 

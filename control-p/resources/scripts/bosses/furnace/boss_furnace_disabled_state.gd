@@ -13,6 +13,10 @@ func _enter(_enemy: BossBase) -> void:
 		_enemy.animation_player.play(&"disabled")
 
 
+func _physics_process(_enemy: BossBase, _delta: float) -> void:
+	_enemy.velocity = _enemy.velocity.move_toward(Vector3.ZERO, 0.4)
+
+
 func _process(_enemy: BossBase, delta: float) -> void:
 	_elapsed_time += delta
 	if _elapsed_time >= time_to_recover:
