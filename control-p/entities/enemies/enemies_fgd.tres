@@ -2,9 +2,8 @@
 
 [ext_resource type="Resource" uid="uid://cic1lfunjdgl3" path="res://entities/enemies/enemy_basic/enemy_basic.tres" id="1_e2ddr"]
 [ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="2_4nxrn"]
-[ext_resource type="Resource" uid="uid://ddcwh6pf3kbb1" path="res://entities/enemies/enemy_boss_furnace/enemy_boss_furnace.tres" id="2_pv0lb"]
 
 [resource]
 script = ExtResource("2_4nxrn")
 fgd_name = "Enemies"
-entity_definitions = Array[Resource]([ExtResource("1_e2ddr"), ExtResource("2_pv0lb")])
+entity_definitions = Array[Resource]([ExtResource("1_e2ddr")])

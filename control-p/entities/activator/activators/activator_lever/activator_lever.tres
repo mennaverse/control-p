@@ -16,7 +16,7 @@ base_classes = Array[Resource]([ExtResource("1_2dmvc")])
 auto_apply_to_matching_node_properties = true
 meta_properties = Dictionary[String, Variant]({
 "color": Color(0.8, 0.8, 0.8, 1),
-"model": "{\"path\": \"models/activators/activator_lever.glb\", \"scale\": 16.0 }",
+"model": "{\"path\": \"models/activators/activator_lever.glb\", \"scale\": 32.0 }",
 "size": AABB(-8, -8, -8, 8, 8, 8)
 })
 metadata/_custom_type_script = "uid://ldfqjtq0br35"

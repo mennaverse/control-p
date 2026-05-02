@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyType" format=3 uid="uid://dfjdtqyfyfbjc"]
+
+[ext_resource type="PackedScene" uid="uid://c7im4v4mmhte2" path="res://models/blends/enemies/furnace/furnace.blend" id="2_ctoxv"]
+[ext_resource type="Script" uid="uid://s3r23xjokfoi" path="res://resources/scripts/enemies/enemy_type.gd" id="3_tbhsg"]
+[ext_resource type="Script" uid="uid://ch118xfpvg7hx" path="res://resources/scripts/bullet_effects/status_effect.gd" id="4_overj"]
+[ext_resource type="Script" uid="uid://f0vnw50ululk" path="res://resources/scripts/enemies/enemy_state.gd" id="5_h36ek"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_64iku"]
+height = 2.5
+radius = 1.6
+
+[resource]
+script = ExtResource("3_tbhsg")
+name = &"enemy_boss_furnace"
+display_name = "Furnace Boss"
+health = 200.0
+fgd_description = "Furnace Boss Enemy"
+model_scene = ExtResource("2_ctoxv")
+model_scale = Vector3(1, 1, 1)
+shot_muzzle_positions = Array[Vector3]([Vector3(0.1, 1.5, -0.5)])
+shape = SubResource("CylinderShape3D_64iku")
+metadata/_custom_type_script = "uid://s3r23xjokfoi"

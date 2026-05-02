@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BossFurnaceShootingState" format=3 uid="uid://b5etuoy4q6md3"]
+
+[ext_resource type="Script" uid="uid://bqyf84fwlm5q4" path="res://resources/scripts/enemies/states/boss_furnace/boss_furnace_shooting_state.gd" id="1_d618f"]
+[ext_resource type="Script" uid="uid://drn8qfio5qq48" path="res://resources/scripts/enemies/enemy_bullet_type.gd" id="2_0uval"]
+[ext_resource type="Resource" uid="uid://drqklad4gktus" path="res://resources/res/enemy_bullets/unparryable.tres" id="3_3t5dq"]
+[ext_resource type="Resource" uid="uid://beo5d2c2hw3hm" path="res://resources/res/enemy_bullets/parryable.tres" id="4_ntw7v"]
+
+[resource]
+script = ExtResource("1_d618f")
+sequence = Array[ExtResource("2_0uval")]([ExtResource("3_3t5dq"), ExtResource("3_3t5dq"), ExtResource("3_3t5dq"), ExtResource("3_3t5dq"), ExtResource("4_ntw7v")])
+metadata/_custom_type_script = "uid://bqyf84fwlm5q4"

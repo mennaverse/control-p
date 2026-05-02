@@ -71,7 +71,7 @@ func _generate(obj: EnemyType) -> String:
 			else:
 				state_instance.name = state.get_script().get_global_name()
 
-			instance.state_map[state.get_script()] = state_instance
+			instance.state_map[state_instance.name] = state_instance
 
 	if not obj.shot_muzzle_positions.is_empty():
 		for pos in obj.shot_muzzle_positions:

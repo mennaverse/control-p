@@ -3,6 +3,9 @@ class_name EnemyState
 extends Resource
 
 
+@export var name: StringName
+
+
 func _enter(_enemy: EnemyBase) -> void:
     pass
 

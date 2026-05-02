@@ -17,8 +17,3 @@ class_properties = Dictionary[String, Variant]({
 "order": 0
 })
 auto_apply_to_matching_node_properties = true
-meta_properties = Dictionary[String, Variant]({
-"color": Color(0.8, 0.8, 0.8, 1),
-"model": "{\"path\": \"models/enemy_basic.glb\", \"scale\": 16.0 }",
-"size": AABB(-8, -8, -8, 8, 8, 8)
-})

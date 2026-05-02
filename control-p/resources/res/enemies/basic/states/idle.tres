@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="EnemyBasicIdleState" format=3 uid="uid://ch51ugimp3o0j"]
+
+[ext_resource type="Script" uid="uid://x1bwxnnbxuv2" path="res://resources/scripts/enemies/states/basic/enemy_basic_idle_state.gd" id="1_mmaj4"]
+
+[resource]
+script = ExtResource("1_mmaj4")
+metadata/_custom_type_script = "uid://x1bwxnnbxuv2"

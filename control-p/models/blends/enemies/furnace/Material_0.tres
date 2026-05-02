@@ -1,0 +1,23 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b8fpdet4hg7tj"]
+
+[ext_resource type="Texture2D" uid="uid://beb50v6e35j6s" path="res://models/blends/enemies/furnace/textures/Image_0.png" id="1_jgir3"]
+[ext_resource type="Texture2D" uid="uid://382qy3uljkof" path="res://models/blends/enemies/furnace/textures/emission.png" id="2_1mnf0"]
+
+[resource]
+resource_name = "Material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+specular_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_jgir3")
+metallic = 0.8
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 0.0
+emission_operator = 1
+emission_texture = ExtResource("2_1mnf0")
+texture_filter = 2
+texture_repeat = false
+metadata/_gltf_primary_texture_coord = 0

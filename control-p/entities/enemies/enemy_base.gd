@@ -18,8 +18,9 @@ extends CharacterBody3D
 @export var state_machine: EnemyStateMachine
 @export var appear_particles: GPUParticles3D
 @export var appear_timer: Timer
-@export var state_map: Dictionary[Script, EnemyStateNode] = {}
+@export var state_map: Dictionary[StringName, EnemyStateNode] = {}
 
+var animation_player: AnimationPlayer
 var player: Player
 var enabled: bool = true:
 	set(value):
@@ -27,7 +28,7 @@ var enabled: bool = true:
 		collision.disabled = not value
 		if value:
 			_try_acquire_player()
-			change_state(IdleState)
+			change_state(&"idle")
 			show()
 		else:
 			hide()
@@ -60,11 +61,12 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	
+	animation_player = model.find_child("AnimationPlayer")
 	appear_timer.timeout.connect(_on_appear_timer_timeout)
 	health.died.connect(_on_death)
 
 
-func change_state(state_class: Script) -> void:
+func change_state(state_class: StringName) -> void:
 	state_machine.change_state(state_class)
 
 
@@ -115,12 +117,14 @@ func _enter_shooting() -> void:
 				_shoot_muzzles.append(muzzle)
 
 
-func _process_shooting(delta: float, properties: Dictionary[String, Variant]) -> void:
+func _process_shooting(delta: float, properties_get: Callable) -> void:
 	if not player:
 		return
 
 	if not _shoot_muzzle_container:
 		return
+
+	var properties: Dictionary[String, Variant] = properties_get.call()
 
 	var target_pos: Vector3 = player.global_position
 	if not properties.get("follow_y", false):
@@ -133,9 +137,8 @@ func _process_shooting(delta: float, properties: Dictionary[String, Variant]) ->
 		_shoot_fire_timer = 0.0
 		if is_player_nearby():
 			_shoot(properties)
-			# change_state(PostShootState)
 		else:
-			change_state(IdleState)
+			change_state(&"idle")
 
 
 func _exit_shooting() -> void:
@@ -169,7 +172,7 @@ func _shoot(properties: Dictionary[String, Variant]) -> void:
 
 		bullet.set_deferred("global_position", muzzle_pos)
 		bullet.set_deferred("global_transform.basis", Basis.looking_at(direction))
-		bullet.fire.call_deferred(direction, enemy_type.shooting_bullet_type)
+		bullet.fire.call_deferred(direction, properties.get("bullet_type", null))
 
 
 func is_player_nearby() -> bool:

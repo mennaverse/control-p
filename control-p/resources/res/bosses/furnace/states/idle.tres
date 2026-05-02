@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="BossFurnaceIdleState" format=3 uid="uid://p7p0olmsf00f"]
+
+[ext_resource type="Script" uid="uid://byi54udem3se5" path="res://resources/scripts/enemies/states/boss_furnace/boss_furnace_idle_state.gd" id="1_aqll4"]
+
+[resource]
+script = ExtResource("1_aqll4")
+metadata/_custom_type_script = "uid://byi54udem3se5"

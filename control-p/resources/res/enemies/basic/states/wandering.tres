@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="EnemyBasicWanderingState" format=3 uid="uid://bjc2hemwpiuh7"]
+
+[ext_resource type="Script" uid="uid://bwr4orjgu3orv" path="res://resources/scripts/enemies/states/basic/enemy_basic_wandering_state.gd" id="1_ovloq"]
+
+[resource]
+script = ExtResource("1_ovloq")
+metadata/_custom_type_script = "uid://bwr4orjgu3orv"

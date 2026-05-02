@@ -1,0 +1,2 @@
+class_name BossBase
+extends CharacterBody3D

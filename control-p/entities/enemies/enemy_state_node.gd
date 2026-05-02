@@ -9,7 +9,6 @@ extends Node
 
 func _setup(_enemy: Node, _state_resource: EnemyState) -> void:
     enemy = _enemy
-    state_resource = _state_resource
 
 
 func _enter() -> void:

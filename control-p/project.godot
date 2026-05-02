@@ -12,7 +12,7 @@ config_version=5
 
 config/name="control-p"
 run/main_scene="uid://b032efme7bnto"
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
 [audio]
@@ -68,7 +68,7 @@ folder_colors={
 
 [func_godot]
 
-default_inverse_scale_factor=16.0
+default_inverse_scale_factor=32.0
 
 [global_group]
 

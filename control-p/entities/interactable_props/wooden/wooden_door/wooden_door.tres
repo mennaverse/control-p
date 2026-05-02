@@ -18,7 +18,7 @@ class_properties = Dictionary[String, Variant]({
 auto_apply_to_matching_node_properties = true
 meta_properties = Dictionary[String, Variant]({
 "color": Color(0.8, 0.8, 0.8, 1),
-"model": "{\"path\": \"models/wooden/wooden_door.glb\", \"scale\": 16.0 }",
-"size": AABB(-2, -16, 31, 3, 16, 56)
+"model": "{\"path\": \"models/wooden/wooden_door.glb\", \"scale\": 32.0 }",
+"size": AABB(-4, -32, 63, 7, 32, 113)
 })
 metadata/_custom_type_script = "uid://ldfqjtq0br35"
