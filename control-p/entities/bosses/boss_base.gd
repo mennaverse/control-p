@@ -22,6 +22,7 @@ var setup_state_map_button: Callable = _setup_state_map
 @export var weak_point_areas: Array[WeakPointArea] = []
 @export var state_map: Dictionary[StringName, BossStateNode] = {}
 
+var blackboard: Dictionary[String, Variant] = {}
 var animation_player: AnimationPlayer
 var player: Player
 var enabled: bool = false:
@@ -48,6 +49,11 @@ func _activate(_activator: Activator) -> void:
 		animation_player.play(&"appear")
 	else:
 		change_state(initial_state)
+
+
+func set_vulnerable(vulnerable: bool) -> void:
+	for area in weak_point_areas:
+		area.vulnerable = vulnerable
 
 
 func change_state(state: StringName) -> void:

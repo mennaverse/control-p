@@ -13,7 +13,7 @@ metadata/_custom_type_script = "uid://djf3hdrw7kkwk"
 [resource]
 script = ExtResource("4_vvn3o")
 damage_rules = Array[ExtResource("3_c61o7")]([SubResource("Resource_vvn3o")])
-speed = 10.0
+speed = 15.0
 model_scene = ExtResource("3_vvn3o")
 model_scale = Vector3(1.25, 1.25, 1.25)
 metadata/_custom_type_script = "uid://drn8qfio5qq48"

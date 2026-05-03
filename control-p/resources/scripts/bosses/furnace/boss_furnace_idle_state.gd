@@ -16,4 +16,8 @@ func _enter(_enemy: BossBase) -> void:
 func _process(_enemy: BossBase, _delta: float) -> void:
 	_elapsed_time += _delta
 	if _elapsed_time >= idle_duration:
-		_enemy.change_state(&"running")
+		if _enemy.blackboard.get("idle_from_shooting", false):
+			_enemy.blackboard.set("idle_from_shooting", false)
+			_enemy.change_state(&"running")
+		else:
+			_enemy.change_state(&"shooting")

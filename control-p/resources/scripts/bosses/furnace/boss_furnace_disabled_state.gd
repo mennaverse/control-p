@@ -2,7 +2,7 @@ class_name BossFurnaceDisabledState
 extends BossState
 
 
-@export var time_to_recover: float = 5.0
+@export var time_to_recover: float = 8.0
 
 var _elapsed_time: float = 0.0
 
@@ -11,6 +11,11 @@ func _enter(_enemy: BossBase) -> void:
 	_elapsed_time = 0.0
 	if _enemy.animation_player.has_animation(&"disabled"):
 		_enemy.animation_player.play(&"disabled")
+	_enemy.set_vulnerable(true)
+
+
+func _exit(_enemy: BossBase) -> void:
+	_enemy.set_vulnerable(false)
 
 
 func _physics_process(_enemy: BossBase, _delta: float) -> void:

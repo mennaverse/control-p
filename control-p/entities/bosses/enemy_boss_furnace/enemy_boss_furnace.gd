@@ -83,30 +83,6 @@ func _enter_shooting() -> void:
 				_shoot_muzzles.append(muzzle)
 
 
-func _process_shooting(delta: float, properties_get: Callable) -> void:
-	if not player:
-		return
-
-	if not _shoot_muzzle_container:
-		return
-
-	var properties: Dictionary[String, Variant] = properties_get.call()
-
-	var target_pos: Vector3 = player.global_position
-	if not properties.get("follow_y", false):
-		target_pos.y = global_position.y
-
-	_shoot_muzzle_container.look_at(target_pos)
-
-	_shoot_fire_timer += delta
-	if _shoot_fire_timer >= properties.get("fire_rate", 1.0):
-		_shoot_fire_timer = 0.0
-		if is_player_nearby():
-			_shoot(properties)
-		else:
-			change_state(&"idle")
-
-
 func _exit_shooting() -> void:
 	_shoot_fire_timer = 0.0
 
