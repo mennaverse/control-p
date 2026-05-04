@@ -67,7 +67,7 @@ billboard_mode = 2
 material = SubResource("StandardMaterial3D_m6gmi")
 size = Vector2(0.2, 0.2)
 
-[node name="EnemyBossFurnace" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("shooting_muzzles", "wall_collide_area", "model", "nav_agent", "health", "status_effect", "state_machine", "weak_point_areas", "vulnerable_particles", "state_map") groups=["activatables"]]
+[node name="EnemyBossFurnace" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("shooting_muzzles", "wall_collide_area", "model", "nav_agent", "health", "status_effect", "state_machine", "colliders", "weak_point_areas", "vulnerable_particles", "state_map") groups=["activatables"]]
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_xt0sv")
@@ -80,6 +80,7 @@ nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
 health = NodePath("HealthComponent")
 status_effect = NodePath("StatusEffectComponent")
 state_machine = NodePath("BossStateMachine")
+colliders = [NodePath("BodyCollisionShape3D"), NodePath("LeftLegCollisionShape3D"), NodePath("RightLegCollisionShape3D")]
 weak_point_areas = [NodePath("WeakPointArea")]
 vulnerable_particles = [NodePath("VulnerableParticles")]
 state_map = {
