@@ -7,11 +7,15 @@
 [ext_resource type="Script" uid="uid://uuah6h1e4gmf" path="res://entities/bosses/boss_state_machine.gd" id="7_l01o2"]
 [ext_resource type="Script" uid="uid://dflqsygwjym8a" path="res://entities/bosses/boss_state_node.gd" id="8_krr16"]
 [ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="10_82h4w"]
+[ext_resource type="Resource" uid="uid://co325nsb2ghp0" path="res://resources/res/bosses/furnace/states/asleep.tres" id="10_lc1sj"]
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="11_4qepc"]
+[ext_resource type="Resource" uid="uid://bkv4fsb0ld5kc" path="res://resources/res/bosses/furnace/states/dead.tres" id="11_m6gmi"]
 [ext_resource type="Resource" uid="uid://erlhbnfc8r1g" path="res://resources/res/bosses/furnace/states/disabled.tres" id="11_wmhys"]
 [ext_resource type="Resource" uid="uid://dcujsweietwwt" path="res://resources/res/bosses/furnace/states/idle.tres" id="12_egvps"]
+[ext_resource type="Resource" uid="uid://c08bx5jn0whwr" path="res://resources/res/bosses/furnace/states/dying.tres" id="12_ulm55"]
 [ext_resource type="Resource" uid="uid://hmagn2eqf8dg" path="res://resources/res/bosses/furnace/states/running.tres" id="13_bexga"]
 [ext_resource type="Resource" uid="uid://dp0sugmo0sqv" path="res://resources/res/bosses/furnace/states/shooting.tres" id="14_lqoc2"]
+[ext_resource type="Texture2D" uid="uid://bmicf52ivuabm" path="res://sprites/smoke.png" id="14_wddpj"]
 [ext_resource type="Resource" uid="uid://dn7ki427m5b12" path="res://resources/res/bosses/furnace/states/summoning.tres" id="15_ysehv"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lc1sj"]
@@ -32,50 +36,38 @@ size = Vector3(1.3283691, 1.3701172, 0.62158203)
 [sub_resource type="BoxShape3D" id="BoxShape3D_j3qlx"]
 size = Vector3(3.1572266, 1.8759766, 0.5769348)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_prjjb"]
+[sub_resource type="Curve" id="Curve_xxfav"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_qch15"]
+curve = SubResource("Curve_xxfav")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lc1sj"]
+emission_shape_scale = Vector3(0.55, 0.525, 0.045)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 1.0
+initial_velocity_max = 1.0
+gravity = Vector3(0, 0, 0)
+alpha_curve = SubResource("CurveTexture_qch15")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m6gmi"]
 transparency = 1
 shading_mode = 0
 specular_mode = 2
 vertex_color_use_as_albedo = true
-albedo_color = Color(1, 0.25490198, 1, 1)
+albedo_texture = ExtResource("14_wddpj")
 texture_filter = 2
 billboard_mode = 2
-billboard_keep_scale = true
 
-[sub_resource type="Curve" id="Curve_yc03e"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.75404525, 0), 0.0, 0.0, 0, 0]
-point_count = 2
+[sub_resource type="QuadMesh" id="QuadMesh_ulm55"]
+material = SubResource("StandardMaterial3D_m6gmi")
+size = Vector2(0.2, 0.2)
 
-[sub_resource type="CurveTexture" id="CurveTexture_w28g0"]
-curve = SubResource("Curve_yc03e")
-
-[sub_resource type="Curve" id="Curve_ks5hg"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Curve" id="Curve_ona3f"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.3462783, 1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Curve" id="Curve_4i7ip"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
-point_count = 1
-
-[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_v1r2g"]
-curve_x = SubResource("Curve_ks5hg")
-curve_y = SubResource("Curve_ona3f")
-curve_z = SubResource("Curve_4i7ip")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h3qyl"]
-spread = 0.0
-gravity = Vector3(0, 0, 0)
-scale_curve = SubResource("CurveXYZTexture_v1r2g")
-alpha_curve = SubResource("CurveTexture_w28g0")
-
-[sub_resource type="QuadMesh" id="QuadMesh_xv1a3"]
-size = Vector2(1, 2)
-
-[node name="EnemyBossFurnace" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("shooting_muzzles", "wall_collide_area", "model", "nav_agent", "health", "status_effect", "state_machine", "appear_particles", "weak_point_areas", "state_map") groups=["activatables"]]
+[node name="EnemyBossFurnace" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("shooting_muzzles", "wall_collide_area", "model", "nav_agent", "health", "status_effect", "state_machine", "weak_point_areas", "vulnerable_particles", "state_map") groups=["activatables"]]
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_xt0sv")
@@ -88,8 +80,8 @@ nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
 health = NodePath("HealthComponent")
 status_effect = NodePath("StatusEffectComponent")
 state_machine = NodePath("BossStateMachine")
-appear_particles = NodePath("GPUParticles3D")
 weak_point_areas = [NodePath("WeakPointArea")]
+vulnerable_particles = [NodePath("VulnerableParticles")]
 state_map = {
 &"disabled": NodePath("BossStateMachine/Disabled"),
 &"idle": NodePath("BossStateMachine/Idle"),
@@ -132,7 +124,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2314489e-05, 0.7722967, 1.1
 
 [node name="Model" type="Node3D" parent="." unique_id=1473006264]
 
-[node name="furnace" parent="Model" unique_id=959422245 instance=ExtResource("7_gbv5s")]
+[node name="furnace" parent="Model" unique_id=1282409990 instance=ExtResource("7_gbv5s")]
 
 [node name="NavMuzzle" type="Node3D" parent="." unique_id=1479622057]
 
@@ -157,6 +149,18 @@ boss = NodePath("..")
 script = ExtResource("8_krr16")
 state_resource = ExtResource("11_wmhys")
 
+[node name="Asleep" type="Node" parent="BossStateMachine" unique_id=996185477]
+script = ExtResource("8_krr16")
+state_resource = ExtResource("10_lc1sj")
+
+[node name="Dead" type="Node" parent="BossStateMachine" unique_id=1229183740]
+script = ExtResource("8_krr16")
+state_resource = ExtResource("11_m6gmi")
+
+[node name="Dying" type="Node" parent="BossStateMachine" unique_id=12357811]
+script = ExtResource("8_krr16")
+state_resource = ExtResource("12_ulm55")
+
 [node name="Idle" type="Node" parent="BossStateMachine" unique_id=1531402179]
 script = ExtResource("8_krr16")
 state_resource = ExtResource("12_egvps")
@@ -176,11 +180,10 @@ state_resource = ExtResource("15_ysehv")
 [node name="AppearTimer" type="Timer" parent="." unique_id=1185022458]
 one_shot = true
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=6422213]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = SubResource("StandardMaterial3D_prjjb")
+[node name="VulnerableParticles" type="GPUParticles3D" parent="." unique_id=1193058259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22819, -1.6195639)
 emitting = false
-amount = 1
-one_shot = true
-process_material = SubResource("ParticleProcessMaterial_h3qyl")
-draw_pass_1 = SubResource("QuadMesh_xv1a3")
+amount = 10
+lifetime = 0.6
+process_material = SubResource("ParticleProcessMaterial_lc1sj")
+draw_pass_1 = SubResource("QuadMesh_ulm55")

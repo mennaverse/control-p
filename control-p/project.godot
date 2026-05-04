@@ -40,7 +40,6 @@ gdscript/warnings/untyped_declaration=2
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
-window/size/mode=2
 window/stretch/mode="canvas_items"
 window/stretch/aspect="ignore"
 
@@ -62,6 +61,7 @@ folder_colors={
 "res://resources/": "purple",
 "res://shaders/": "pink",
 "res://shared_components/": "blue",
+"res://sprites/": "green",
 "res://textures/": "teal",
 "res://trenchbroom/": "orange"
 }

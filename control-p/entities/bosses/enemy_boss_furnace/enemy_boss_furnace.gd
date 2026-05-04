@@ -70,11 +70,6 @@ func request_rotation_towards_player() -> void:
 	_is_rotation_requested = true
 
 
-func _on_appear_timer_timeout() -> void:
-	enabled = true
-	appear_particles.restart()
-
-
 func _enter_shooting() -> void:
 	if not _shoot_muzzle_container and shooting_muzzles:
 		_shoot_muzzle_container = shooting_muzzles

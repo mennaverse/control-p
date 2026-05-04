@@ -18,8 +18,9 @@ var setup_state_map_button: Callable = _setup_state_map
 @export var health: HealthComponent
 @export var status_effect: StatusEffectComponent
 @export var state_machine: BossStateMachine
-@export var appear_particles: GPUParticles3D
+@export var colliders: Array[CollisionShape3D] = []
 @export var weak_point_areas: Array[WeakPointArea] = []
+@export var vulnerable_particles: Array[GPUParticles3D] = []
 @export var state_map: Dictionary[StringName, BossStateNode] = {}
 
 var blackboard: Dictionary[String, Variant] = {}
@@ -32,6 +33,7 @@ var enabled: bool = false:
 			_try_acquire_player()
 			show()
 		else:
+			_disable_collisions()
 			hide()
 
 
@@ -49,6 +51,14 @@ func _activate(_activator: Activator) -> void:
 		animation_player.play(&"appear")
 	else:
 		change_state(initial_state)
+
+
+func set_vulnerability_particles(active: bool) -> void:
+	for particles in vulnerable_particles:
+		if active:
+			particles.emitting = true
+		else:
+			particles.emitting = false
 
 
 func set_vulnerable(vulnerable: bool) -> void:
@@ -73,6 +83,11 @@ func _try_acquire_player() -> void:
 func _on_death() -> void:
 	enabled = false
 	queue_free()
+
+
+func _disable_collisions() -> void:
+	for collider in colliders:
+		collider.disabled = true
 
 
 func _setup_state_map() -> void:

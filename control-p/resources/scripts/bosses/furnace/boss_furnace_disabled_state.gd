@@ -12,10 +12,12 @@ func _enter(_enemy: BossBase) -> void:
 	if _enemy.animation_player.has_animation(&"disabled"):
 		_enemy.animation_player.play(&"disabled")
 	_enemy.set_vulnerable(true)
+	_enemy.set_vulnerability_particles(true)
 
 
 func _exit(_enemy: BossBase) -> void:
 	_enemy.set_vulnerable(false)
+	_enemy.set_vulnerability_particles(false)
 
 
 func _physics_process(_enemy: BossBase, _delta: float) -> void:

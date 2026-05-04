@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BossFurnaceAsleepState" format=3 uid="uid://co325nsb2ghp0"]
+
+[ext_resource type="Script" uid="uid://k14xnuf0xusi" path="res://resources/scripts/bosses/furnace/boss_furnace_asleep_state.gd" id="1_6tpew"]
+
+[resource]
+script = ExtResource("1_6tpew")
+name = &"asleep"
+metadata/_custom_type_script = "uid://k14xnuf0xusi"
