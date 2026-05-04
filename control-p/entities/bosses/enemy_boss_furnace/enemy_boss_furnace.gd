@@ -9,6 +9,7 @@ signal rotation_finished()
 @export_category("References")
 @export var shooting_muzzles: Node3D
 @export var wall_collide_area: Area3D
+@export var player_bouncing_areas: Array[Area3D] = []
 
 var _rotation_requested: float = 0.0
 var _is_rotation_requested: bool = false
@@ -16,6 +17,11 @@ var _shoot_fire_timer: float = 0.0
 var _shoot_muzzle_container: Node3D
 var _shoot_muzzles: Array[Node3D] = []
 var _shoot_current_muzzle_index: int = 0
+
+
+func _ready() -> void:
+	for area in player_bouncing_areas:
+		area.body_entered.connect(_on_player_bounce_area_entered)
 
 
 func _process(_delta: float) -> void:
@@ -110,6 +116,11 @@ func _shoot(properties: Dictionary[String, Variant]) -> void:
 		bullet.set_deferred("global_position", muzzle_pos)
 		bullet.set_deferred("global_transform.basis", Basis.looking_at(direction))
 		bullet.fire.call_deferred(direction, properties.get("bullet_type", null))
+
+
+func _on_player_bounce_area_entered(_body: Node) -> void:
+	if _body is Player:
+		_body.knockback_from(global_position, 10.0)
 
 
 func is_player_nearby() -> bool:

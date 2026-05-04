@@ -17,6 +17,7 @@
 [ext_resource type="Resource" uid="uid://dp0sugmo0sqv" path="res://resources/res/bosses/furnace/states/shooting.tres" id="14_lqoc2"]
 [ext_resource type="Texture2D" uid="uid://bmicf52ivuabm" path="res://sprites/smoke.png" id="14_wddpj"]
 [ext_resource type="Resource" uid="uid://dn7ki427m5b12" path="res://resources/res/bosses/furnace/states/summoning.tres" id="15_ysehv"]
+[ext_resource type="PackedScene" uid="uid://cmfjei16j22j1" path="res://entities/bosses/vfx/explosion_player.tscn" id="18_m6gmi"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lc1sj"]
 radius = 0.84814453
@@ -29,6 +30,18 @@ height = 1.7446289
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ulm55"]
 radius = 0.375
 height = 1.7446289
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ulm55"]
+size = Vector3(2.0023804, 1.9793701, 2.1983032)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p16ir"]
+size = Vector3(1.3212891, 1.3046875, 0.6230469)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4bvou"]
+size = Vector3(1.0395508, 1.8532715, 1.7724609)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fe6an"]
+size = Vector3(1.0395508, 1.8532715, 1.7724609)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_m6gmi"]
 size = Vector3(1.3283691, 1.3701172, 0.62158203)
@@ -67,12 +80,13 @@ billboard_mode = 2
 material = SubResource("StandardMaterial3D_m6gmi")
 size = Vector2(0.2, 0.2)
 
-[node name="EnemyBossFurnace" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("shooting_muzzles", "wall_collide_area", "model", "nav_agent", "health", "status_effect", "state_machine", "colliders", "weak_point_areas", "vulnerable_particles", "state_map") groups=["activatables"]]
+[node name="EnemyBossFurnace" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("shooting_muzzles", "wall_collide_area", "player_bouncing_areas", "model", "nav_agent", "health", "status_effect", "state_machine", "explosion_player", "colliders", "weak_point_areas", "vulnerable_particles", "state_map") groups=["activatables"]]
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_xt0sv")
 shooting_muzzles = NodePath("ShootingMuzzles")
 wall_collide_area = NodePath("WallCollideArea")
+player_bouncing_areas = [NodePath("PlayerBouncingArea")]
 target_name = &"boss_furnace"
 enemy_type = ExtResource("2_31uv2")
 model = NodePath("Model")
@@ -80,11 +94,15 @@ nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
 health = NodePath("HealthComponent")
 status_effect = NodePath("StatusEffectComponent")
 state_machine = NodePath("BossStateMachine")
-colliders = [NodePath("BodyCollisionShape3D"), NodePath("LeftLegCollisionShape3D"), NodePath("RightLegCollisionShape3D")]
+explosion_player = NodePath("ExplosionPlayer")
+colliders = [NodePath("BodyCollisionShape3D"), NodePath("LeftLegCollisionShape3D"), NodePath("RightLegCollisionShape3D"), NodePath("PlayerBouncingArea/CollisionShape3D"), NodePath("PlayerBouncingArea/CollisionShape3D2"), NodePath("PlayerBouncingArea/CollisionShape3D3"), NodePath("PlayerBouncingArea/CollisionShape3D4"), NodePath("WeakPointArea/CollisionShape3D"), NodePath("WallCollideArea/CollisionShape3D")]
 weak_point_areas = [NodePath("WeakPointArea")]
 vulnerable_particles = [NodePath("VulnerableParticles")]
 state_map = {
+&"asleep": NodePath("BossStateMachine/Asleep"),
+&"dead": NodePath("BossStateMachine/Dead"),
 &"disabled": NodePath("BossStateMachine/Disabled"),
+&"dying": NodePath("BossStateMachine/Dying"),
 &"idle": NodePath("BossStateMachine/Idle"),
 &"running": NodePath("BossStateMachine/Running"),
 &"shooting": NodePath("BossStateMachine/Shooting"),
@@ -102,6 +120,25 @@ shape = SubResource("CapsuleShape3D_m6gmi")
 [node name="RightLegCollisionShape3D" type="CollisionShape3D" parent="." unique_id=33283632]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2152438, 0.8215157, -0.36746305)
 shape = SubResource("CapsuleShape3D_ulm55")
+
+[node name="PlayerBouncingArea" type="Area3D" parent="." unique_id=606435714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2107928, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerBouncingArea" unique_id=513409540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0039367676, 0.48968506, 0.07675171)
+shape = SubResource("BoxShape3D_ulm55")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="PlayerBouncingArea" unique_id=492088557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0039367676, 0.017118216, -1.2819195)
+shape = SubResource("BoxShape3D_p16ir")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="PlayerBouncingArea" unique_id=870440931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3891479, -0.3818035, -0.0033127666)
+shape = SubResource("BoxShape3D_4bvou")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="PlayerBouncingArea" unique_id=338447919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.389, -0.382, -0.003)
+shape = SubResource("BoxShape3D_fe6an")
 
 [node name="WeakPointArea" type="Area3D" parent="." unique_id=342156220 node_paths=PackedStringArray("enemy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2574071, -1.1903486)
@@ -125,7 +162,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2314489e-05, 0.7722967, 1.1
 
 [node name="Model" type="Node3D" parent="." unique_id=1473006264]
 
-[node name="furnace" parent="Model" unique_id=1282409990 instance=ExtResource("7_gbv5s")]
+[node name="furnace" parent="Model" unique_id=1879392792 instance=ExtResource("7_gbv5s")]
 
 [node name="NavMuzzle" type="Node3D" parent="." unique_id=1479622057]
 
@@ -188,3 +225,5 @@ amount = 10
 lifetime = 0.6
 process_material = SubResource("ParticleProcessMaterial_lc1sj")
 draw_pass_1 = SubResource("QuadMesh_ulm55")
+
+[node name="ExplosionPlayer" parent="." unique_id=1176960693 instance=ExtResource("18_m6gmi")]

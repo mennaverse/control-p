@@ -26,5 +26,8 @@ func _physics_process(_enemy: BossBase, _delta: float) -> void:
 
 func _process(_enemy: BossBase, delta: float) -> void:
 	_elapsed_time += delta
+	if _enemy.health.current_health <= 0:
+		_enemy.change_state(&"dying")
+
 	if _elapsed_time >= time_to_recover:
 		_enemy.change_state(&"idle")

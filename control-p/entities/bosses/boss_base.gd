@@ -18,13 +18,13 @@ var setup_state_map_button: Callable = _setup_state_map
 @export var health: HealthComponent
 @export var status_effect: StatusEffectComponent
 @export var state_machine: BossStateMachine
+@export var explosion_player: ExplosionPlayer
 @export var colliders: Array[CollisionShape3D] = []
 @export var weak_point_areas: Array[WeakPointArea] = []
 @export var vulnerable_particles: Array[GPUParticles3D] = []
 @export var state_map: Dictionary[StringName, BossStateNode] = {}
 
 var blackboard: Dictionary[String, Variant] = {}
-var animation_player: AnimationPlayer
 var player: Player
 var enabled: bool = false:
 	set(value):
@@ -34,14 +34,14 @@ var enabled: bool = false:
 			show()
 		else:
 			_disable_collisions()
-			hide()
+
+@onready var animation_player: AnimationPlayer = model.find_child("AnimationPlayer")
 
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 
-	animation_player = model.find_child("AnimationPlayer")
 	health.died.connect(_on_death)
 
 
@@ -81,8 +81,7 @@ func _try_acquire_player() -> void:
 
 
 func _on_death() -> void:
-	enabled = false
-	queue_free()
+	pass
 
 
 func _disable_collisions() -> void:
