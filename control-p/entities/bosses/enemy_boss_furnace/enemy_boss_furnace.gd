@@ -22,6 +22,9 @@ var _shoot_current_muzzle_index: int = 0
 
 
 func _ready() -> void:
+	if animation_player.has_animation(&"dead"):
+		animation_player.play(&"dead")
+
 	for area in player_bouncing_areas:
 		area.body_entered.connect(_on_player_bounce_area_entered)
 

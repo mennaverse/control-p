@@ -84,11 +84,11 @@ size = Vector2(0.2, 0.2)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_xt0sv")
-gravity = null
 shooting_muzzles = NodePath("ShootingMuzzles")
 wall_collide_area = NodePath("WallCollideArea")
 player_bouncing_areas = [NodePath("PlayerBouncingArea")]
 target_name = &"boss_furnace"
+initial_state = &"asleep"
 boss_type = ExtResource("2_m6gmi")
 model = NodePath("Model")
 nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
@@ -163,7 +163,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2314489e-05, 0.7722967, 1.1
 
 [node name="Model" type="Node3D" parent="." unique_id=1473006264]
 
-[node name="furnace" parent="Model" unique_id=1879392792 instance=ExtResource("7_gbv5s")]
+[node name="furnace" parent="Model" unique_id=1704793651 instance=ExtResource("7_gbv5s")]
+
+[node name="Skeleton3D" parent="Model/furnace" index="0" unique_id=639418906]
+bones/4/position = Vector3(0.5625, -0.53124994, 0.37499997)
+bones/4/rotation = Quaternion(-2.1674417e-08, 5.418605e-09, -1.1744512e-16, 1)
+bones/5/position = Vector3(0.6875, -4.2183645e-11, 1.6793944e-10)
+bones/5/rotation = Quaternion(-0.29686785, -0.072352745, -0.5097163, 0.80425364)
+bones/6/rotation = Quaternion(-0.33820647, -0.15695268, -0.2579732, 0.8913092)
+bones/8/position = Vector3(-0.37499994, -0.53125006, 0.37499994)
+bones/8/rotation = Quaternion(-2.0290939e-08, -1.0145474e-08, 2.058613e-16, 1)
+bones/9/position = Vector3(-0.7343749, -2.9689701e-08, -8.130555e-08)
+bones/9/rotation = Quaternion(-0.54610175, 0.81134284, -0.20215821, -0.051262707)
+bones/10/rotation = Quaternion(-0.7439555, 0.3981136, 0.15996905, 0.51229453)
+
+[node name="AnimationPlayer" parent="Model/furnace" index="1" unique_id=1410528385]
+playback_default_blend_time = 1.0
 
 [node name="NavMuzzle" type="Node3D" parent="." unique_id=1479622057]
 
@@ -228,3 +243,5 @@ process_material = SubResource("ParticleProcessMaterial_lc1sj")
 draw_pass_1 = SubResource("QuadMesh_ulm55")
 
 [node name="ExplosionPlayer" parent="." unique_id=1176960693 instance=ExtResource("18_m6gmi")]
+
+[editable path="Model/furnace"]
