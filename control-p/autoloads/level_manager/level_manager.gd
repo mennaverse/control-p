@@ -7,7 +7,7 @@ signal load_finished()
 @export var use_sub_threads: bool = true
 
 var scene_path: String = ""
-var progress: Array[float] = []
+var progress: Array[float] = [0.0]
 var discovered_secrets: int = 0
 var total_secrets: int = 0
 var total_enemies: int = 0
@@ -15,7 +15,8 @@ var is_loading_scene: bool = false
 
 
 func _ready() -> void:
-	load_finished.connect(_transition_to_level)
+	set_process(false)
+	load_finished.connect(_on_load_finished)
 
 
 func _process(_delta: float) -> void:
@@ -51,8 +52,11 @@ func change_level(level: String) -> void:
 	_trigger_load_scene("res://levels/" + level + ".tscn")
 
 
-func enter_level() -> void:
-	var secrets: Array[Node] = get_tree().current_scene.find_children("*secret*", "Area3D")
+func _load_level() -> void:
+	print("Entering level: %s" % scene_path)
+	total_secrets = 0
+
+	var secrets: Array[Node] = get_tree().get_nodes_in_group(&"secrets")
 	for secret in secrets:
 		if secret is SecretTrigger:
 			total_secrets += 1
@@ -65,16 +69,21 @@ func enter_level() -> void:
 	PlayerManager.can_move = true
 
 
-func _transition_to_level() -> void:
-	_load_scene(scene_path)
+func _on_load_finished() -> void:
+	_enter_scene(scene_path)
 	await Fader.fade_out()
 
-	enter_level()
+	_load_level.call_deferred()
 
 
 func _trigger_load_scene(_scene_path: String) -> void:
 	scene_path = _scene_path
-	var state: int = ResourceLoader.load_threaded_request(_scene_path, "", use_sub_threads)
+	var state: int = ResourceLoader.load_threaded_request(
+		_scene_path,
+		"",
+		use_sub_threads,
+		ResourceLoader.CACHE_MODE_IGNORE
+	)
 	if state == OK:
 		is_loading_scene = true
 		set_process(true)
@@ -83,7 +92,7 @@ func _trigger_load_scene(_scene_path: String) -> void:
 		push_error("Failed to start threaded load for scene: %s" % _scene_path)
 
 
-func _load_scene(_scene_path: String) -> void:
+func _enter_scene(_scene_path: String) -> void:
 	var new_scene: PackedScene = ResourceLoader.load_threaded_get(_scene_path)
 	if new_scene:
 		get_tree().change_scene_to_packed(new_scene)
@@ -100,13 +109,18 @@ func _link_activators_to_activatables() -> void:
 			var targets: PackedStringArray = activator.target_names.split(" ")
 			var filtered_activatables: Array[Node] = activatables.filter(
 				func(a: Node) -> bool:
-					for target in targets:
-						if a.name.contains(target):
+					if not "target_name" in a:
+						push_error("Activatable node %s does not have a target_name property." % a.name)
+						return false
+
+					var a_target_name: String = a.target_name.strip_edges()
+
+					for target: String in targets:
+						if a_target_name == target.strip_edges():
 							return true
-					
+
 					return (
-						"target_name" in a
-						and a.target_name in targets
+						targets.find(a_target_name) > -1
 					)
 			)
 			

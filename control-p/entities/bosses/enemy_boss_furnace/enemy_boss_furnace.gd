@@ -5,6 +5,8 @@ extends BossBase
 
 signal rotation_finished()
 
+@export_category("Properties")
+@export var gravity: float = 10.0
 
 @export_category("References")
 @export var shooting_muzzles: Node3D
@@ -41,7 +43,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	
 	if not is_on_floor():
-		velocity.y -= enemy_type.gravity
+		velocity.y -= gravity
 
 	move_and_slide()
 
@@ -52,7 +54,7 @@ func enemy_shot(bullet: EnemyBullet) -> void:
 
 	var damage_rules: Array[BulletDamageRule] = bullet.current_type.damage_rules.filter(
 		func(r: BulletDamageRule) -> bool:
-			return r.enemy_type == null or r.enemy_type == enemy_type
+			return r.enemy_type == null or r.enemy_type == boss_type
 	)
 
 	for rule in damage_rules:
@@ -61,8 +63,9 @@ func enemy_shot(bullet: EnemyBullet) -> void:
 	bullet.confirm_hit()
 
 
-func shot(_bullet: Bullet) -> void:
-	pass
+# func shot(bullet: Bullet) -> void:
+	# health.take_damage(get_damage_for_bullet(bullet))
+	# pass
 
 
 func request_rotation_towards_player() -> void:
@@ -127,4 +130,4 @@ func is_player_nearby() -> bool:
 	if not player:
 		return false
 	var distance: float = global_position.distance_to(player.global_position)
-	return distance <= enemy_type.detection_radius
+	return distance <= boss_type.detection_radius

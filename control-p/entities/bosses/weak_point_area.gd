@@ -51,7 +51,7 @@ func _process(delta: float) -> void:
 
 func shot(bullet: Bullet) -> void:
 	if _vulnerable:
-		enemy.health.take_damage(bullet.current_type.get_damage_for_enemy(enemy.enemy_type))
+		enemy.health.take_damage(enemy.get_damage_for_bullet(bullet))
 
 
 func _set_vulnerable(value: bool) -> void:

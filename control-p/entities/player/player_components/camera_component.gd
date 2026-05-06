@@ -13,6 +13,10 @@ extends Node
 @export var min_pitch: float = -89.0
 @export var max_pitch: float = 89.0
 
+@export_category("Shake")
+@export var shake_enabled: bool = true
+@export var shake_return_speed: float = 5.0
+
 @export_category("Strafe Tilt")
 @export var strafe_tilt_enabled: bool = true
 @export var auto_strafe_strength: float = 4.0
@@ -32,6 +36,7 @@ extends Node
 @export var ground_speed: float
 
 @export_category("Landing Impact")
+@export var landing_impact_enabled: bool = true
 @export var landing_pitch: float = 4.0
 @export var landing_fov_boost: float = 3.0
 @export var landing_return_speed: float = 18.0
@@ -44,11 +49,16 @@ var camera_origin: Vector3
 var landing_offset: float = 0.0
 var landing_fov_offset: float = 0.0
 var landing_pitch_offset: float = 0.0
+var shake_time_left: float = 0.0
+var shake_total_time: float = 0.0
+var shake_strength: float = 0.0
+var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func _ready() -> void:
 	# TODO: remove
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	rng.randomize()
 	camera_origin = camera.position
 	camera.fov = base_fov
 
@@ -60,7 +70,10 @@ func _process(delta: float) -> void:
 		_handle_head_bob(delta)
 	if dynamic_fov_enabled:
 		_handle_dynamic_fov(delta)
-	_handle_landing_impact(delta)
+	if landing_impact_enabled:
+		_handle_landing_impact(delta)
+	if shake_enabled:
+		_handle_camera_shake(delta)
 	_handle_analog_look(delta)
 
 
@@ -73,6 +86,20 @@ func _unhandled_input(event: InputEvent) -> void:
 func add_landing_impact(fall_speed: float) -> void:
 	var strength: float = clampf(fall_speed / 15.0, 0.0, 1.0)
 	landing_pitch_offset -= landing_pitch * strength
+
+
+func shake_camera(duration: float = 0.2, intensity: float = 0.12) -> void:
+	shake_total_time = maxf(shake_total_time, duration)
+	shake_time_left = maxf(shake_time_left, duration)
+	shake_strength = maxf(shake_strength, intensity)
+
+
+func stop_camera_shake() -> void:
+	shake_time_left = 0.0
+	shake_total_time = 0.0
+	shake_strength = 0.0
+	camera.h_offset = 0.0
+	camera.v_offset = 0.0
 
 
 func _handle_analog_look(delta: float) -> void:
@@ -178,3 +205,24 @@ func _handle_landing_impact(delta: float) -> void:
 	camera.rotation.x = deg_to_rad(
 		pitch + landing_pitch_offset
 	)
+
+
+func _handle_camera_shake(delta: float) -> void:
+	if shake_time_left <= 0.0:
+		camera.h_offset = lerpf(camera.h_offset, 0.0, delta * shake_return_speed)
+		camera.v_offset = lerpf(camera.v_offset, 0.0, delta * shake_return_speed)
+		return
+
+	shake_time_left = maxf(shake_time_left - delta, 0.0)
+
+	var fade: float = 1.0
+	if shake_total_time > 0.0:
+		fade = shake_time_left / shake_total_time
+
+	var current_strength: float = shake_strength * fade
+	camera.h_offset = rng.randf_range(-current_strength, current_strength)
+	camera.v_offset = rng.randf_range(-current_strength, current_strength)
+
+	if shake_time_left == 0.0:
+		shake_total_time = 0.0
+		shake_strength = 0.0

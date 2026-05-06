@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cmfjei16j22j1"]
 
-[ext_resource type="Script" uid="uid://dag0jenmjwc8u" path="res://entities/bosses/explosion_player.gd" id="1_r6e07"]
+[ext_resource type="Script" uid="uid://dag0jenmjwc8u" path="res://entities/bosses/vfx/explosion_player.gd" id="1_r6e07"]
 [ext_resource type="Texture2D" uid="uid://bh7di75v57ien" path="res://sprites/explosion_ring.png" id="2_2lyg3"]
 
 [sub_resource type="Animation" id="Animation_eyrm8"]
@@ -56,6 +56,20 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"spawn_upgrade"
+}]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_in774"]

@@ -2,7 +2,7 @@ class_name BossFurnaceIdleState
 extends BossState
 
 
-@export var idle_duration: float = 4.0
+@export var idle_duration: float = 3.0
 
 var _elapsed_time: float = 0.0
 

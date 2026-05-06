@@ -12,7 +12,6 @@ var set_mesh_config_button: Callable = set_configs
 @export var map: FuncGodotMap
 
 
-
 func build_and_set_configs() -> void:
 	map.build()
 	set_configs()

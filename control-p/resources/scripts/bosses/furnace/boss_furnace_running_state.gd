@@ -6,6 +6,8 @@ extends BossState
 @export var wall_knockback_force: float = 10.0
 @export var wall_collision_activation_delay: float = 0.15
 @export var min_wall_collision_speed: float = 1.0
+@export var camera_shake_duration: float = 0.3
+@export var camera_shake_intensity: float = 0.25
 
 var direction: Vector3 = Vector3.ZERO
 var direction_set: bool = false
@@ -70,8 +72,8 @@ func _on_wall_collide_body_entered(body: Node, enemy: EnemyBossFurnace) -> void:
 	if enemy.velocity.length() < min_wall_collision_speed:
 		return
 
+	enemy.player.shake_camera(camera_shake_duration, camera_shake_intensity)
 	enemy.velocity = Vector3.ZERO
-
 	_knockback_from_wall(enemy)
 
 

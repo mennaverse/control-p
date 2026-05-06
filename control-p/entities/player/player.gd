@@ -54,6 +54,11 @@ func knockback_from(source_position: Vector3, force: float) -> void:
 	velocity.y = force * 0.5
 
 
+func shake_camera(duration: float, intensity: float) -> void:
+	if movement and movement.camera and is_on_floor():
+		movement.camera.shake_camera(duration, intensity)
+
+
 func has_key(key: String) -> bool:
 	return key in keys
 

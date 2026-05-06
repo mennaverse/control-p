@@ -59,6 +59,8 @@ func _enter_tree() -> void:
 	if get_parent() is Node3D:
 		var parent: Node3D = get_parent()
 		parent.set_script(EnemyGroup)
+		if parent is EnemyGroup:
+			parent._ready()
 
 
 func _ready() -> void:

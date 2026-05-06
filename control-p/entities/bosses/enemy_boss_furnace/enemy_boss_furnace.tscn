@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://u5ucse3ugqrr"]
 
 [ext_resource type="Script" uid="uid://bj3iywok3itdt" path="res://entities/bosses/enemy_boss_furnace/enemy_boss_furnace.gd" id="1_xt0sv"]
-[ext_resource type="Resource" uid="uid://dfjdtqyfyfbjc" path="res://resources/res/bosses/furnace/boss_furnace.tres" id="2_31uv2"]
+[ext_resource type="Resource" uid="uid://cnde0gay7hl1v" path="res://resources/res/bosses/furnace/furnace.tres" id="2_m6gmi"]
 [ext_resource type="Script" uid="uid://bk5xackdjdvte" path="res://entities/bosses/weak_point_area.gd" id="3_j3qlx"]
 [ext_resource type="PackedScene" uid="uid://c7im4v4mmhte2" path="res://models/blends/enemies/furnace/furnace.blend" id="7_gbv5s"]
 [ext_resource type="Script" uid="uid://uuah6h1e4gmf" path="res://entities/bosses/boss_state_machine.gd" id="7_l01o2"]
@@ -84,11 +84,12 @@ size = Vector2(0.2, 0.2)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_xt0sv")
+gravity = null
 shooting_muzzles = NodePath("ShootingMuzzles")
 wall_collide_area = NodePath("WallCollideArea")
 player_bouncing_areas = [NodePath("PlayerBouncingArea")]
 target_name = &"boss_furnace"
-enemy_type = ExtResource("2_31uv2")
+boss_type = ExtResource("2_m6gmi")
 model = NodePath("Model")
 nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
 health = NodePath("HealthComponent")

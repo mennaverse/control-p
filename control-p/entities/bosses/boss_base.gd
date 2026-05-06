@@ -6,19 +6,21 @@ extends CharacterBody3D
 @export_category("Properties")
 @export var target_name: StringName = "boss"
 @export var initial_state: StringName = &"idle"
+@export var upgrade_spawn_offset: Vector3 = Vector3(0, 1.5, 0)
 
 @export_category("Actions")
 @export_tool_button("Setup State Map", "Callable")
 var setup_state_map_button: Callable = _setup_state_map
 
 @export_category("References")
-@export var enemy_type: EnemyType
+@export var boss_type: BossType
 @export var model: Node3D
 @export var nav_agent: NavigationAgent3D
 @export var health: HealthComponent
 @export var status_effect: StatusEffectComponent
 @export var state_machine: BossStateMachine
 @export var explosion_player: ExplosionPlayer
+@export var bullet_damage_rules: Array[BossBulletDamageRule] = []
 @export var colliders: Array[CollisionShape3D] = []
 @export var weak_point_areas: Array[WeakPointArea] = []
 @export var vulnerable_particles: Array[GPUParticles3D] = []
@@ -34,6 +36,7 @@ var enabled: bool = false:
 			show()
 		else:
 			_disable_collisions()
+			model.hide()
 
 @onready var animation_player: AnimationPlayer = model.find_child("AnimationPlayer")
 
@@ -70,6 +73,16 @@ func change_state(state: StringName) -> void:
 	state_machine.change_state(state)
 
 
+func get_damage_for_bullet(bullet: Bullet) -> float:
+	var total_damage: float = bullet.current_type.get_damage_for_boss(boss_type)
+
+	for rule in bullet_damage_rules:
+		if rule and rule.matches(boss_type, bullet.current_type):
+			total_damage += rule.apply(self, bullet)
+
+	return total_damage
+
+
 func _try_acquire_player() -> void:
 	if player:
 		return
@@ -82,6 +95,32 @@ func _try_acquire_player() -> void:
 
 func _on_death() -> void:
 	pass
+
+
+func spawn_upgrade(pos: Vector3) -> void:
+	if not boss_type or not boss_type.upgrade_scene:
+		push_warning("Boss upgrade scene is not configured.")
+		return
+
+	var spawn_pos: Vector3 = pos + upgrade_spawn_offset
+	if not spawn_pos.is_finite():
+		push_warning("Invalid spawn position for boss upgrade.")
+		return
+
+	var parent_node: Node = get_parent()
+	if not parent_node:
+		push_warning("Cannot spawn boss upgrade without a parent node.")
+		return
+
+	var instance: Node = boss_type.upgrade_scene.instantiate()
+	if instance is not Node3D:
+		push_error("Boss upgrade scene root must extend Node3D.")
+		instance.queue_free()
+		return
+
+	var upgrade_instance: Node3D = instance as Node3D
+	upgrade_instance.position = spawn_pos
+	parent_node.add_child.call_deferred(upgrade_instance)
 
 
 func _disable_collisions() -> void:

@@ -6,10 +6,9 @@ extends Node
 @export var target_names: String = ""
 @export var parsed_params: Array[String] = []
 @export var already_activated: bool = false
-var parent: CollisionObject3D
 
+var parent: CollisionObject3D
 var targets: Array[Node] = []
-var anim: AnimationPlayer
 
 
 static func spawn(node: Node) -> Activator:
@@ -35,22 +34,16 @@ func _ready() -> void:
 	add_to_group(&"activators")
 	
 	parent = get_parent()
-	anim = parent.get_node_or_null("Model/AnimationPlayer")
-	
-	if anim and anim.has_animation("idle"):
-		anim.play("idle")
-	
 
 
-func use(_player: Player = null) -> void:
+func use(_player: Player = null) -> bool:
 	if already_activated and one_shot:
-		return
+		return false
 	
 	activate_targets()
 	
 	already_activated = true
-	if anim and anim.has_animation("activation"):
-		anim.play("activation")
+	return true
 
 
 func activate_targets() -> void:
