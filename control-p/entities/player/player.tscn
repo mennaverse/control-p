@@ -187,6 +187,8 @@ metadata/_custom_type_script = "uid://xp8cxc25tkoc"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1821594427]
 script = ExtResource("8_26q78")
+max_health = 100.0
+initial_health = 100.0
 metadata/_custom_type_script = "uid://cnm06yi74ecaa"
 
 [node name="ParryComponent" type="Node" parent="." unique_id=1054668305 node_paths=PackedStringArray("player", "shooting_arm", "gun", "parry_flash", "parry_arm")]

@@ -38,6 +38,11 @@ var enabled: bool = false:
 			_disable_collisions()
 			model.hide()
 
+var _shake_origin: Vector3 = Vector3.ZERO
+var _shake_duration: float = 0.0
+var _shake_intensity: float = 0.0
+var _shake_time_left: float = 0.0
+
 @onready var animation_player: AnimationPlayer = model.find_child("AnimationPlayer")
 
 
@@ -45,7 +50,30 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 
+	if model:
+		_shake_origin = model.position
+
 	health.died.connect(_on_death)
+
+
+func _process(delta: float) -> void:
+	if not enabled:
+		return
+
+	if _shake_time_left > 0.0 and model:
+		_shake_time_left -= delta
+
+		var t: float = _shake_time_left / _shake_duration
+		var strength: float = _shake_intensity * t
+		var offset: Vector3 = Vector3(
+			randf_range(-1.0, 1.0),
+			randf_range(-1.0, 1.0),
+			0.0
+		) * strength
+
+		model.position = _shake_origin + offset
+	elif model and model.position != _shake_origin:
+		model.position = _shake_origin
 
 
 func _activate(_activator: Activator) -> void:
@@ -81,6 +109,17 @@ func get_damage_for_bullet(bullet: Bullet) -> float:
 			total_damage += rule.apply(self, bullet)
 
 	return total_damage
+
+
+func shake(duration: float = 0.12, intensity: float = 0.05) -> void:
+	if not model:
+		print("Cannot shake boss without a model.")
+		return
+
+	_shake_origin = model.position
+	_shake_duration = max(duration, 0.001)
+	_shake_intensity = max(intensity, 0.0)
+	_shake_time_left = _shake_duration
 
 
 func _try_acquire_player() -> void:

@@ -43,6 +43,10 @@ func _physics_process(delta: float) -> void:
 
 
 func fire(direction: Vector3, type: EnemyBulletType) -> void:
+	if not type:
+		push_warning("Cannot fire EnemyBullet without a valid EnemyBulletType.")
+		return
+
 	area.set_deferred("monitoring", true)
 	collision.disabled = false
 	is_reflected = false

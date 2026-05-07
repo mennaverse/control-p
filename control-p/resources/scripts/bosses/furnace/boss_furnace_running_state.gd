@@ -2,6 +2,7 @@ class_name BossFurnaceRunningState
 extends BossState
 
 
+@export var attack_damage: float = 15.0
 @export var running_speed: float = 10.0
 @export var wall_knockback_force: float = 10.0
 @export var wall_collision_activation_delay: float = 0.15
@@ -61,6 +62,7 @@ func _on_wall_collide_body_entered(body: Node, enemy: EnemyBossFurnace) -> void:
 	if body is Player:
 		enemy.velocity = Vector3.ZERO
 		body.knockback_from(enemy.global_position, 10.0)
+		body.take_damage(attack_damage)
 		enemy.change_state(&"idle")
 		return
 

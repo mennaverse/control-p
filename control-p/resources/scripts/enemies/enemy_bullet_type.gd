@@ -3,12 +3,12 @@ extends Resource
 
 
 @export var name: StringName = &"parryable"
-@export var damage_rules: Array[BulletDamageRule] = []
 @export var bullet_effects: Array[StatusEffectLogic] = []
 
 @export_group("Bullet", "bullet")
+@export var damage: float = 8.0
 @export var reflectable: bool = true
-@export var speed: float = 20.0
+@export var speed: float = 15.0
 @export var lifetime: float = 5.0
 
 @export_group("Node3D Model", "model")
