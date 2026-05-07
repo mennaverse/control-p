@@ -33,6 +33,7 @@ tracks/1/keys = {
 [sub_resource type="Animation" id="Animation_wdm6h"]
 resource_name = "explosion"
 length = 3.7
+step = 0.01
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -64,11 +65,17 @@ tracks/2/path = NodePath(".")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(2),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0.6, 2, 3.15),
+"transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
+"args": [true],
+"method": &"set_bounce_area_enabled"
+}, {
 "args": [],
 "method": &"spawn_upgrade"
+}, {
+"args": [false],
+"method": &"set_bounce_area_enabled"
 }]
 }
 
@@ -177,9 +184,13 @@ radial_segments = 12
 rings = 6
 is_hemisphere = true
 
-[node name="ExplosionPlayer" type="Node3D" unique_id=1176960693 node_paths=PackedStringArray("animation_player")]
+[sub_resource type="SphereShape3D" id="SphereShape3D_r6e07"]
+radius = 4.316
+
+[node name="ExplosionPlayer" type="Node3D" unique_id=1176960693 node_paths=PackedStringArray("animation_player", "bounce_player_area")]
 script = ExtResource("1_r6e07")
 animation_player = NodePath("AnimationPlayer")
+bounce_player_area = NodePath("BouncePlayerArea")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=468524798]
 libraries/ = SubResource("AnimationLibrary_in774")
@@ -212,3 +223,8 @@ lifetime = 3.0
 one_shot = true
 process_material = SubResource("ParticleProcessMaterial_21561")
 draw_pass_1 = SubResource("SphereMesh_3t0xo")
+
+[node name="BouncePlayerArea" type="Area3D" parent="." unique_id=1226613059]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BouncePlayerArea" unique_id=944809628]
+shape = SubResource("SphereShape3D_r6e07")

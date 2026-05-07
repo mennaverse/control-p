@@ -7,6 +7,7 @@ extends Node3D
 @export var collision: CollisionShape3D
 @export var lifetime_timer: Timer
 @export var models_node: Node3D
+@export var bullet_spawn_position: Marker3D
 @export var reflected_damage_multiplier: float = 1.5
 
 var model_nodes: Dictionary[EnemyBulletType, Node3D] = {}
@@ -18,6 +19,7 @@ var is_reflected: bool = false
 func _ready() -> void:
 	for bt: EnemyBulletType in EnemyBulletManager.types:
 		var model_instance: Node3D = bt.model_scene.instantiate()
+		model_instance.position = bullet_spawn_position.position
 		models_node.add_child(model_instance)
 		model_instance.scale = bt.model_scale
 

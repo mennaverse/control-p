@@ -280,6 +280,15 @@
 ( 880 -112 240 ) ( 881 -112 240 ) ( 880 -112 241 ) porta 0 0 0 1 1
 ( 880 -112 240 ) ( 880 -112 241 ) ( 880 -111 240 ) porta 0 0 0 1 1
 }
+// brush 4
+{
+( 864 -256 16 ) ( 864 -255 16 ) ( 864 -256 17 ) porta 0 0 0 1 1
+( 864 -256 16 ) ( 864 -256 17 ) ( 865 -256 16 ) porta 0 0 0 1 1
+( 864 -256 16 ) ( 865 -256 16 ) ( 864 -255 16 ) porta 0 0 0 1 1
+( 880 -128 224 ) ( 880 -127 224 ) ( 881 -128 224 ) porta 0 0 0 1 1
+( 880 -128 224 ) ( 881 -128 224 ) ( 880 -128 225 ) porta 0 0 0 1 1
+( 880 -128 224 ) ( 880 -128 225 ) ( 880 -127 224 ) porta 0 0 0 1 1
+}
 }
 // entity 3
 {
@@ -298,20 +307,6 @@
 }
 }
 // entity 4
-{
-"classname" "func_door"
-"_tb_group" "33"
-// brush 0
-{
-( 864 -256 16 ) ( 864 -255 16 ) ( 864 -256 17 ) porta 0 0 0 1 1
-( 864 -256 16 ) ( 864 -256 17 ) ( 865 -256 16 ) porta 0 0 0 1 1
-( 864 -256 16 ) ( 865 -256 16 ) ( 864 -255 16 ) porta 0 0 0 1 1
-( 880 -128 224 ) ( 880 -127 224 ) ( 881 -128 224 ) porta 0 0 0 1 1
-( 880 -128 224 ) ( 881 -128 224 ) ( 880 -128 225 ) porta 0 0 0 1 1
-( 880 -128 224 ) ( 880 -128 225 ) ( 880 -127 224 ) porta 0 0 0 1 1
-}
-}
-// entity 5
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -365,7 +360,7 @@
 ( 880 -560 240 ) ( 880 -560 241 ) ( 880 -559 240 ) porta 0 0 0 1 1
 }
 }
-// entity 6
+// entity 5
 {
 "classname" "func_door"
 "height" "12"
@@ -381,7 +376,7 @@
 ( 656 -704 224 ) ( 656 -576 224 ) ( 656 -576 16 ) porta 0 0 0 1 1
 }
 }
-// entity 7
+// entity 6
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -435,7 +430,7 @@
 ( 880 -1008 240 ) ( 880 -1008 241 ) ( 880 -1007 240 ) porta 0 0 0 1 1
 }
 }
-// entity 8
+// entity 7
 {
 "classname" "func_door"
 "height" "12"
@@ -451,7 +446,7 @@
 ( 656 -1152 224 ) ( 656 -1024 224 ) ( 656 -1024 16 ) porta 0 0 0 1 1
 }
 }
-// entity 9
+// entity 8
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -505,7 +500,7 @@
 ( -640 -1168 224 ) ( -640 -1168 225 ) ( -640 -1167 224 ) porta 0 0 0 1 1
 }
 }
-// entity 10
+// entity 9
 {
 "classname" "func_door"
 "height" "12"
@@ -521,7 +516,7 @@
 ( -640 -1024 224 ) ( -640 -1152 16 ) ( -640 -1152 224 ) porta 0 0 0 1 1
 }
 }
-// entity 11
+// entity 10
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -575,7 +570,7 @@
 ( -640 -720 224 ) ( -640 -720 225 ) ( -640 -719 224 ) porta 0 0 0 1 1
 }
 }
-// entity 12
+// entity 11
 {
 "classname" "func_door"
 "height" "12"
@@ -591,7 +586,7 @@
 ( -640 -576 224 ) ( -640 -704 16 ) ( -640 -704 224 ) porta 0 0 0 1 1
 }
 }
-// entity 13
+// entity 12
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -645,7 +640,7 @@
 ( -640 -272 224 ) ( -640 -272 225 ) ( -640 -271 224 ) porta 0 0 0 1 1
 }
 }
-// entity 14
+// entity 13
 {
 "classname" "func_door"
 "height" "12"
@@ -661,7 +656,7 @@
 ( -640 -128 224 ) ( -640 -256 16 ) ( -640 -256 224 ) porta 0 0 0 1 1
 }
 }
-// entity 15
+// entity 14
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -669,49 +664,49 @@
 "_tb_id" "40"
 "_tb_linked_group_id" "{742dd476-f5ed-457e-b4ad-029287eee765}"
 }
-// entity 16
+// entity 15
 {
 "classname" "enemy_basic"
 "origin" "88 104 24"
 "order" "1"
 "_tb_group" "40"
 }
-// entity 17
+// entity 16
 {
 "classname" "enemy_basic"
 "origin" "-8 104 24"
 "order" "3"
 "_tb_group" "40"
 }
-// entity 18
+// entity 17
 {
 "classname" "enemy_basic"
 "origin" "-104 104 24"
 "order" "5"
 "_tb_group" "40"
 }
-// entity 19
+// entity 18
 {
 "classname" "enemy_basic"
 "origin" "-56 104 24"
 "order" "4"
 "_tb_group" "40"
 }
-// entity 20
+// entity 19
 {
 "classname" "enemy_basic"
 "origin" "40 104 24"
 "order" "2"
 "_tb_group" "40"
 }
-// entity 21
+// entity 20
 {
 "classname" "enemy_basic"
 "origin" "136 104 24"
 "order" "0"
 "_tb_group" "40"
 }
-// entity 22
+// entity 21
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -720,49 +715,49 @@
 "_tb_linked_group_id" "{ca9eacc2-5cf2-4808-8566-ff2c345e44a7}"
 "_tb_transformation" "1 0 0 0 0 1 0 96 0 0 1 0 0 0 0 1"
 }
-// entity 23
+// entity 22
 {
 "classname" "enemy_basic"
 "origin" "88 200 24"
 "order" "1"
 "_tb_group" "41"
 }
-// entity 24
+// entity 23
 {
 "classname" "enemy_basic"
 "origin" "-8 200 24"
 "order" "2"
 "_tb_group" "41"
 }
-// entity 25
+// entity 24
 {
 "classname" "enemy_basic"
 "origin" "-104 200 24"
 "order" "0"
 "_tb_group" "41"
 }
-// entity 26
+// entity 25
 {
 "classname" "enemy_basic"
 "origin" "-56 200 24"
 "order" "1"
 "_tb_group" "41"
 }
-// entity 27
+// entity 26
 {
 "classname" "enemy_basic"
 "origin" "40 200 24"
 "order" "2"
 "_tb_group" "41"
 }
-// entity 28
+// entity 27
 {
 "classname" "enemy_basic"
 "origin" "136 200 24"
 "order" "0"
 "_tb_group" "41"
 }
-// entity 29
+// entity 28
 {
 "classname" "func_group"
 "_tb_type" "_tb_layer"
@@ -1001,7 +996,7 @@
 ( 624 -320 224 ) ( 624 -256 224 ) ( 624 -352 16 ) wall_cave 0 0 0 1 1
 }
 }
-// entity 30
+// entity 29
 {
 "classname" "func_group"
 "_tb_type" "_tb_layer"
@@ -1009,14 +1004,14 @@
 "_tb_id" "24"
 "_tb_layer_sort_index" "1"
 }
-// entity 31
+// entity 30
 {
 "classname" "player_spawner"
 "origin" "0 324.002 24"
 "angles" "0 -90 0"
 "_tb_layer" "24"
 }
-// entity 32
+// entity 31
 {
 "classname" "func_level_trigger"
 "level_name_to_load" "level_furnace"
@@ -1031,7 +1026,7 @@
 ( 848 -240 112 ) ( 848 -144 112 ) ( 848 -144 32 ) __TB_empty 0 0 0 1 1
 }
 }
-// entity 33
+// entity 32
 {
 "classname" "activator_area"
 "target_names" "enemy_group01"
@@ -1046,7 +1041,7 @@
 ( 128 400 112 ) ( 128 400 113 ) ( 128 401 112 ) __TB_empty 0 0 0 1 1
 }
 }
-// entity 34
+// entity 33
 {
 "classname" "activator_area"
 "target_names" "enemy_group02"

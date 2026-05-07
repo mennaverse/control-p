@@ -38,10 +38,10 @@ size = Vector3(2.0023804, 1.9793701, 2.1983032)
 size = Vector3(1.3212891, 1.3046875, 0.6230469)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4bvou"]
-size = Vector3(1.0395508, 1.8532715, 1.7724609)
+size = Vector3(0.72631836, 1.8532715, 1.4517822)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fe6an"]
-size = Vector3(1.0395508, 1.8532715, 1.7724609)
+size = Vector3(0.7188721, 1.8532715, 1.5267334)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_m6gmi"]
 size = Vector3(1.3283691, 1.3701172, 0.62158203)
@@ -134,11 +134,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0039367676, 0.017118216, -
 shape = SubResource("BoxShape3D_p16ir")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="PlayerBouncingArea" unique_id=870440931]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3891479, -0.3818035, -0.0033127666)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2325317, -0.3818035, -0.16365212)
 shape = SubResource("BoxShape3D_4bvou")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="PlayerBouncingArea" unique_id=338447919]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.389, -0.382, -0.003)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2286607, -0.38199997, -0.12586378)
 shape = SubResource("BoxShape3D_fe6an")
 
 [node name="WeakPointArea" type="Area3D" parent="." unique_id=342156220 node_paths=PackedStringArray("enemy")]

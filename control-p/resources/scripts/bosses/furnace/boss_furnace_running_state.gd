@@ -30,7 +30,6 @@ func _physics_process(enemy: BossBase, _delta: float) -> void:
 		var furnace: EnemyBossFurnace = enemy as EnemyBossFurnace
 		furnace.request_rotation_towards_player()
 		direction_set = true
-		await furnace.rotation_finished
 		if furnace.player:
 			direction = furnace.player.global_position - furnace.global_position
 			direction.y = 0
@@ -39,9 +38,11 @@ func _physics_process(enemy: BossBase, _delta: float) -> void:
 			direction = -enemy.transform.basis.z
 			direction.y = 0
 			direction = direction.normalized()
+		await furnace.rotation_finished
 
-	enemy.velocity = direction * running_speed
-	enemy.move_and_slide()
+	if direction_set:
+		enemy.velocity = direction * running_speed
+		enemy.move_and_slide()
 
 
 func _exit(enemy: BossBase) -> void:

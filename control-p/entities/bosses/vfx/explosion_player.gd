@@ -7,15 +7,20 @@ signal explosion_finished()
 
 
 @export var animation_player: AnimationPlayer
+@export var bounce_player_area: Area3D
 
 
 func _ready() -> void:
 	animation_player.animation_finished.connect(_on_animation_finished)
+	bounce_player_area.body_entered.connect(_on_bounce_player_area_body_entered)
+	set_bounce_area_enabled(false)
 
 
 func play_explosion() -> void:
 	if animation_player.has_animation(&"explosion"):
 		animation_player.play(&"explosion")
+	else:
+		push_warning("ExplosionPlayer is missing the 'explosion' animation.")
 
 
 func spawn_upgrade() -> void:
@@ -31,3 +36,12 @@ func spawn_upgrade() -> void:
 func _on_animation_finished(_anim_name: StringName) -> void:
 	if _anim_name == &"explosion":
 		explosion_finished.emit()
+
+
+func _on_bounce_player_area_body_entered(body: Node) -> void:
+	if body is Player:
+		body.knockback_from(global_position, 10.0)
+
+
+func set_bounce_area_enabled(enabled: bool) -> void:
+	bounce_player_area.monitoring = enabled

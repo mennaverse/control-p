@@ -36,7 +36,6 @@ func _process(enemy: BossBase, delta: float) -> void:
 		furnace.request_rotation_towards_player()
 		enemy._shoot(_get_properties_for_shooting())
 		if _bullet_index >= sequence.size():
-			enemy.blackboard.set("idle_from_shooting", true)
 			enemy.change_state(&"idle")
 
 

@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ojjooap7pgis"]
+
+[ext_resource type="Texture2D" uid="uid://coxct7j28jkus" path="res://models/blends/ammo_dense/textures/Image_0.png" id="1_ky4vn"]
+
+[resource]
+resource_name = "Material_0"
+transparency = 1
+depth_draw_mode = 1
+specular_mode = 2
+albedo_texture = ExtResource("1_ky4vn")
+metallic = 0.8
+texture_filter = 2
+texture_repeat = false

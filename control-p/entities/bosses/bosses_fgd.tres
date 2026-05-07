@@ -5,5 +5,6 @@
 
 [resource]
 script = ExtResource("2_1oo7b")
+fgd_name = "Bosses"
 entity_definitions = Array[Resource]([ExtResource("1_bsnqf")])
 metadata/_custom_type_script = "uid://drlmgulwbjwqu"

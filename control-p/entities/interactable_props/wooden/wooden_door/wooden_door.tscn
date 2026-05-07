@@ -30,15 +30,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5347977, 0)
 shape = SubResource("BoxShape3D_qi0ch")
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1678739551]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7732224, 0.74311876)
-emitting = false
-amount = 20
-one_shot = true
-process_material = ExtResource("3_2387p")
-draw_pass_1 = SubResource("QuadMesh_tv773")
-
-[node name="GPUParticles3D2" type="GPUParticles3D" parent="." unique_id=1525781351]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.773, -0.776)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7732224, -0.0274328)
 emitting = false
 amount = 20
 one_shot = true

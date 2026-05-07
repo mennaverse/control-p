@@ -15,6 +15,7 @@ func _ready() -> void:
 
 func change_state(state: StringName) -> void:
 	if current_state:
+		boss.blackboard.set("last_state", current_state.state_resource.name)
 		current_state._exit()
 	
 	current_state = boss.state_map.get(state, null)

@@ -1,7 +1,7 @@
 extends Area3D
 
 
-@export var id: StringName
+@export var collectable_name: StringName = &"printer"
 
 
 func _ready() -> void:
@@ -14,5 +14,5 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.has_method("get_collectable"):
-		body.get_collectable(id)
+		body.get_collectable(collectable_name)
 		queue_free()
