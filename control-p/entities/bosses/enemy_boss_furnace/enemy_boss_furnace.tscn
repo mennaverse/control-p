@@ -171,12 +171,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2314489e-05, 1.1313832, 1.1
 
 [node name="Model" type="Node3D" parent="." unique_id=1473006264]
 
-[node name="furnace" parent="Model" unique_id=192327008 instance=ExtResource("7_gbv5s")]
+[node name="furnace" parent="Model" unique_id=2117636811 instance=ExtResource("7_gbv5s")]
 
-[node name="Mesh_0" parent="Model/furnace/Skeleton3D" parent_id_path=PackedInt32Array(192327008, 1431999395) index="0" unique_id=699782854]
+[node name="Mesh_0" parent="Model/furnace/Skeleton3D" parent_id_path=PackedInt32Array(2117636811, 952026837) index="0" unique_id=358268719]
 layers = 2
 
-[node name="AnimationPlayer" parent="Model/furnace" index="1" unique_id=1307070738]
+[node name="AnimationPlayer" parent="Model/furnace" index="1" unique_id=887721900]
 playback_default_blend_time = 1.0
 
 [node name="NavMuzzle" type="Node3D" parent="." unique_id=1479622057]

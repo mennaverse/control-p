@@ -53,7 +53,6 @@ func shot(bullet: Bullet) -> void:
 	if _vulnerable:
 		enemy.health.take_damage(enemy.get_damage_for_bullet(bullet))
 		enemy.shake()
-		print("hit, current health: %f" % enemy.health.current_health)
 		if (
 				enemy.health.current_health <= enemy.health.max_health * 0.5
 				and enemy.blackboard.get("phase", 1) == 1

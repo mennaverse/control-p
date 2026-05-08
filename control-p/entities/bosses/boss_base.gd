@@ -56,6 +56,7 @@ func _ready() -> void:
 	if model:
 		_shake_origin = model.position
 
+	blackboard.set("phase", 1)
 	health.died.connect(_on_death)
 
 

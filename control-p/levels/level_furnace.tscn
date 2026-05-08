@@ -1621,6 +1621,7 @@ environment = ExtResource("1_3sjwn")
 
 [node name="LightmapGI" type="LightmapGI" parent="." unique_id=1188472973]
 interior = true
+denoiser_strength = 1.0
 texel_scale = 0.5
 light_data = ExtResource("3_gr0sw")
 

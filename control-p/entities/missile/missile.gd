@@ -57,10 +57,10 @@ func set_target_position(pos: Vector3) -> void:
 	var result: Dictionary = state.intersect_ray(parameters)
 	if result:
 		_target_position = result.position
-		explosion_decal.global_position = result.position + Vector3.UP
+		explosion_decal.global_position = result.position
 	else:
 		_target_position = pos
-		explosion_decal.global_position = pos + Vector3.UP
+		explosion_decal.global_position = pos
 
 
 func _disappear() -> void:
@@ -73,6 +73,17 @@ func _free() -> void:
 	queue_free()
 
 
+func _explode() -> void:
+	if animation_player.has_animation(&"explosion"):
+		_disappear()
+		animation_player.play(&"explosion")
+		await animation_player.animation_finished
+		_free()
+	else:
+		_disappear()
+		_free()
+
+
 func _on_direct_area_body_entered(body: Node3D) -> void:
 	if body is EnemyBase or body is BossBase:
 		return
@@ -81,21 +92,10 @@ func _on_direct_area_body_entered(body: Node3D) -> void:
 		body.take_damage(direct_damage)
 		body.knockback_from(global_position, 15.0)
 		_direct_hit_player = true
-		if animation_player.has_animation(&"explosion"):
-			animation_player.play(&"explosion")
-			await animation_player.animation_finished
-		_disappear()
-		_free()
+		await _explode()
 		return
 
-	if animation_player.has_animation(&"explosion"):
-		animation_player.play(&"explosion")
-		await animation_player.animation_finished
-		_disappear()
-		_free()
-	else:
-		_disappear()
-		_free()
+	await _explode()
 
 
 func _on_explosion_area_body_entered(body: Node3D) -> void:

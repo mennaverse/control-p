@@ -2,7 +2,7 @@ class_name BossFurnaceDisabledState
 extends BossState
 
 
-@export var time_to_recover: float = 8.0
+@export var time_to_recover: float = 6.0
 
 var _elapsed_time: float = 0.0
 
@@ -32,7 +32,7 @@ func _process(_enemy: BossBase, delta: float) -> void:
 		_enemy.change_state(&"dying")
 		return
 
-	if _elapsed_time >= time_to_recover:
+	if _elapsed_time >= time_to_recover / _enemy.blackboard.get("phase", 1):
 		_enemy.change_state(&"idle")
 
 
