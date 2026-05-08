@@ -17,6 +17,8 @@ var is_reflected: bool = false
 
 
 func _ready() -> void:
+	visibility_changed.connect(_on_visibility_changed)
+
 	for bt: EnemyBulletType in EnemyBulletManager.types:
 		var model_instance: Node3D = bt.model_scene.instantiate()
 		model_instance.position = bullet_spawn_position.position
@@ -38,8 +40,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if visible:
-		global_position += velocity * delta
+	global_position += velocity * delta
 
 
 func fire(direction: Vector3, type: EnemyBulletType) -> void:
@@ -131,6 +132,10 @@ func _on_body_entered(body: Node3D) -> void:
 
 func _on_timeout() -> void:
 	_disappear()
+
+
+func _on_visibility_changed() -> void:
+	set_physics_process(is_visible())
 
 
 func confirm_hit() -> void:

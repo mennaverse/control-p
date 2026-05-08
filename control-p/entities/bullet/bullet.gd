@@ -18,6 +18,8 @@ var velocity: Vector3
 
 
 func _ready() -> void:
+	visibility_changed.connect(_on_visibility_changed)
+
 	for bt: BulletType in BulletManager.types:
 		var instance: Node3D = bt.bullet_model.instantiate()
 		add_child(instance)
@@ -46,8 +48,7 @@ func fire(direction: Vector3, type: BulletType) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if visible:
-		global_position += velocity * delta
+	global_position += velocity * delta
 
 
 func _disappear() -> void:
@@ -78,6 +79,10 @@ func _on_body_entered(body: Node3D) -> void:
 		body.shot(self)
 	else:
 		_find_child_and_get_shot(body)
+
+
+func _on_visibility_changed() -> void:
+	set_physics_process(is_visible())
 
 
 func _on_timeout() -> void:
