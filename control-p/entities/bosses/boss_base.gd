@@ -3,6 +3,9 @@ class_name BossBase
 extends CharacterBody3D
 
 
+signal changed_phase(new_phase: int)
+
+
 @export_category("Properties")
 @export var target_name: StringName = "boss"
 @export var initial_state: StringName = &"idle"
@@ -95,6 +98,11 @@ func set_vulnerability_particles(active: bool) -> void:
 func set_vulnerable(vulnerable: bool) -> void:
 	for area in weak_point_areas:
 		area.vulnerable = vulnerable
+
+
+func change_phase(new_phase: int) -> void:
+	blackboard.set("phase", new_phase)
+	changed_phase.emit(new_phase)
 
 
 func change_state(state: StringName) -> void:

@@ -3,7 +3,7 @@ extends Area3D
 
 
 const NO_ENERGY_MULTIPLIER: float = 0.0
-const ENERGY_MULTIPLIER: float = 4.0
+const ENERGY_MULTIPLIER: float = 0.5
 const MIN_PULSE_DURATION: float = 0.001
 
 var _elapsed_time: float = 0.0
@@ -53,6 +53,13 @@ func shot(bullet: Bullet) -> void:
 	if _vulnerable:
 		enemy.health.take_damage(enemy.get_damage_for_bullet(bullet))
 		enemy.shake()
+		print("hit, current health: %f" % enemy.health.current_health)
+		if (
+				enemy.health.current_health <= enemy.health.max_health * 0.5
+				and enemy.blackboard.get("phase", 1) == 1
+		):
+			enemy.blackboard.set("phase", 2)
+			enemy.change_phase(2)
 
 
 func _set_vulnerable(value: bool) -> void:

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BossFurnaceShootingMissileState" format=3 uid="uid://u7occktrrcj4"]
+
+[ext_resource type="PackedScene" uid="uid://dl73ty5ofh5gj" path="res://entities/missile/missile.tscn" id="1_0or70"]
+[ext_resource type="Script" uid="uid://c07y3kp50qdxp" path="res://resources/scripts/bosses/furnace/boss_furnace_shooting_missile_state.gd" id="1_rparn"]
+
+[resource]
+script = ExtResource("1_rparn")
+missile_scene = ExtResource("1_0or70")
+name = &"shooting_missile"

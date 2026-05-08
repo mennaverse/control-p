@@ -17,6 +17,7 @@
 [ext_resource type="Resource" uid="uid://dp0sugmo0sqv" path="res://resources/res/bosses/furnace/states/shooting.tres" id="14_lqoc2"]
 [ext_resource type="Texture2D" uid="uid://bmicf52ivuabm" path="res://sprites/smoke.png" id="14_wddpj"]
 [ext_resource type="Resource" uid="uid://dn7ki427m5b12" path="res://resources/res/bosses/furnace/states/summoning.tres" id="15_ysehv"]
+[ext_resource type="Resource" uid="uid://u7occktrrcj4" path="res://resources/res/bosses/furnace/states/shooting_missile.tres" id="16_ulm55"]
 [ext_resource type="PackedScene" uid="uid://cmfjei16j22j1" path="res://entities/bosses/vfx/explosion_player.tscn" id="18_m6gmi"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lc1sj"]
@@ -80,10 +81,11 @@ billboard_mode = 2
 material = SubResource("StandardMaterial3D_m6gmi")
 size = Vector2(0.2, 0.2)
 
-[node name="EnemyBossFurnace" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("shooting_muzzle", "wall_collide_area", "player_bouncing_areas", "model", "nav_agent", "health", "status_effect", "state_machine", "explosion_player", "colliders", "weak_point_areas", "vulnerable_particles", "state_map") groups=["activatables"]]
+[node name="EnemyBossFurnace" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("missile_muzzle", "shooting_muzzle", "wall_collide_area", "player_bouncing_areas", "model", "nav_agent", "health", "status_effect", "state_machine", "explosion_player", "colliders", "weak_point_areas", "vulnerable_particles", "state_map") groups=["activatables"]]
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_xt0sv")
+missile_muzzle = NodePath("MissileMuzzle/Marker3D")
 shooting_muzzle = NodePath("ShootingMuzzles/Muzzle1")
 wall_collide_area = NodePath("WallCollideArea")
 player_bouncing_areas = [NodePath("PlayerBouncingArea")]
@@ -107,6 +109,7 @@ state_map = {
 &"idle": NodePath("BossStateMachine/Idle"),
 &"running": NodePath("BossStateMachine/Running"),
 &"shooting": NodePath("BossStateMachine/Shooting"),
+&"shooting_missile": NodePath("BossStateMachine/ShootingMissile"),
 &"summoning": NodePath("BossStateMachine/Summoning")
 }
 
@@ -156,6 +159,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0770813, 1.0358552)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.25868225)
 shape = SubResource("BoxShape3D_j3qlx")
 
+[node name="MissileMuzzle" type="Node3D" parent="." unique_id=1490967835]
+
+[node name="Marker3D" type="Marker3D" parent="MissileMuzzle" unique_id=555437224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0158455, 0)
+
 [node name="ShootingMuzzles" type="Node3D" parent="." unique_id=772524626]
 
 [node name="Muzzle1" type="Marker3D" parent="ShootingMuzzles" unique_id=573707899]
@@ -163,21 +171,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2314489e-05, 1.1313832, 1.1
 
 [node name="Model" type="Node3D" parent="." unique_id=1473006264]
 
-[node name="furnace" parent="Model" unique_id=1704793651 instance=ExtResource("7_gbv5s")]
+[node name="furnace" parent="Model" unique_id=192327008 instance=ExtResource("7_gbv5s")]
 
-[node name="Skeleton3D" parent="Model/furnace" index="0" unique_id=639418906]
-bones/4/position = Vector3(0.5625, -0.53124994, 0.37499997)
-bones/4/rotation = Quaternion(-2.1674417e-08, 5.418605e-09, -1.1744512e-16, 1)
-bones/5/position = Vector3(0.6875, -4.2183645e-11, 1.6793944e-10)
-bones/5/rotation = Quaternion(-0.29686785, -0.072352745, -0.5097163, 0.80425364)
-bones/6/rotation = Quaternion(-0.33820647, -0.15695268, -0.2579732, 0.8913092)
-bones/8/position = Vector3(-0.37499994, -0.53125006, 0.37499994)
-bones/8/rotation = Quaternion(-2.0290939e-08, -1.0145474e-08, 2.058613e-16, 1)
-bones/9/position = Vector3(-0.7343749, -2.9689701e-08, -8.130555e-08)
-bones/9/rotation = Quaternion(-0.54610175, 0.81134284, -0.20215821, -0.051262707)
-bones/10/rotation = Quaternion(-0.7439555, 0.3981136, 0.15996905, 0.51229453)
+[node name="Mesh_0" parent="Model/furnace/Skeleton3D" parent_id_path=PackedInt32Array(192327008, 1431999395) index="0" unique_id=699782854]
+layers = 2
 
-[node name="AnimationPlayer" parent="Model/furnace" index="1" unique_id=1410528385]
+[node name="AnimationPlayer" parent="Model/furnace" index="1" unique_id=1307070738]
 playback_default_blend_time = 1.0
 
 [node name="NavMuzzle" type="Node3D" parent="." unique_id=1479622057]
@@ -226,6 +225,10 @@ state_resource = ExtResource("13_bexga")
 [node name="Shooting" type="Node" parent="BossStateMachine" unique_id=1363469493]
 script = ExtResource("8_krr16")
 state_resource = ExtResource("14_lqoc2")
+
+[node name="ShootingMissile" type="Node" parent="BossStateMachine" unique_id=1539625961]
+script = ExtResource("8_krr16")
+state_resource = ExtResource("16_ulm55")
 
 [node name="Summoning" type="Node" parent="BossStateMachine" unique_id=783818679]
 script = ExtResource("8_krr16")

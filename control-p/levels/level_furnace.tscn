@@ -3506,7 +3506,7 @@ target_names = "boss_furnace"
 [node name="entity_58_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_58_activator_area" unique_id=1759559876]
 shape = SubResource("ConvexPolygonShape3D_8vox7")
 
-[node name="entity_59_enemy_boss_furnace" parent="NavigationRegion3D/FuncGodotMap" unique_id=1903102267 node_paths=PackedStringArray("state_map") instance=ExtResource("49_w5mvh")]
+[node name="entity_59_enemy_boss_furnace" parent="NavigationRegion3D/FuncGodotMap" unique_id=859005601 node_paths=PackedStringArray("state_map") instance=ExtResource("49_w5mvh")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -77, -65.9375, 13)
 state_map = {
 &"asleep": NodePath("BossStateMachine/Asleep"),
@@ -3516,6 +3516,7 @@ state_map = {
 &"idle": NodePath("BossStateMachine/Idle"),
 &"running": NodePath("BossStateMachine/Running"),
 &"shooting": NodePath("BossStateMachine/Shooting"),
+&"shooting_missile": NodePath("BossStateMachine/ShootingMissile"),
 &"summoning": NodePath("BossStateMachine/Summoning")
 }
 

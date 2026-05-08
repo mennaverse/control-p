@@ -9,6 +9,7 @@ signal rotation_finished()
 @export var gravity: float = 10.0
 
 @export_category("References")
+@export var missile_muzzle: Marker3D
 @export var shooting_muzzle: Marker3D
 @export var wall_collide_area: Area3D
 @export var player_bouncing_areas: Array[Area3D] = []

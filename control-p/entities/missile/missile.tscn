@@ -1,0 +1,254 @@
+[gd_scene format=3 uid="uid://dl73ty5ofh5gj"]
+
+[ext_resource type="PackedScene" uid="uid://dowcvwdon3wdq" path="res://models/blends/missile/missile.blend" id="1_6scqb"]
+[ext_resource type="Script" uid="uid://b1xpxxid02j0f" path="res://entities/missile/missile.gd" id="1_mgd4t"]
+[ext_resource type="Texture2D" uid="uid://cx1wvf788lrmh" path="res://sprites/missile_explosion_decal.png" id="3_1yrwp"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1yrwp"]
+radius = 0.29638672
+height = 1.4484863
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wistp"]
+radius = 3.6642873
+
+[sub_resource type="Animation" id="Animation_1yrwp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Decal:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Decal")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ExplosionParticles:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DirectArea:monitoring")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_bx55a"]
+resource_name = "explosion"
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ExplosionParticles:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_free"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DirectArea:monitoring")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_wistp"]
+resource_name = "explosion_decal"
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Decal:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.5019608), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Decal")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 1, 1, 0, 0.707107, 0, 0.707107)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bx55a"]
+_data = {
+&"RESET": SubResource("Animation_1yrwp"),
+&"explosion": SubResource("Animation_bx55a"),
+&"explosion_decal": SubResource("Animation_wistp")
+}
+
+[sub_resource type="Curve" id="Curve_hdhqt"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.29811323, 1), 0.0, 0.0, 0, 0, Vector2(0.86037743, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_eo6uq"]
+curve = SubResource("Curve_hdhqt")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kck4a"]
+particle_flag_rotate_y = true
+angle_min = 1.0728835e-05
+angle_max = 360.00003
+direction = Vector3(0, 0, 0)
+spread = 0.0
+angular_velocity_min = 89.999985
+angular_velocity_max = 89.999985
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_eo6uq")
+sub_emitter_mode = 4
+sub_emitter_amount_at_start = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lrwof"]
+transparency = 1
+albedo_color = Color(1, 0.5411765, 0, 0.5058824)
+
+[sub_resource type="SphereMesh" id="SphereMesh_1yrwp"]
+material = SubResource("StandardMaterial3D_lrwof")
+radius = 4.0
+height = 8.0
+radial_segments = 12
+rings = 6
+
+[sub_resource type="Curve" id="Curve_wd7ta"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.36981133, 1), 0.0, 0.0, 0, 0, Vector2(0.86037743, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_wqcmi"]
+curve = SubResource("Curve_wd7ta")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_21561"]
+particle_flag_rotate_y = true
+angle_min = 1.0728835e-05
+angle_max = 360.00003
+direction = Vector3(0, 0, 0)
+spread = 0.0
+angular_velocity_min = -90.000015
+angular_velocity_max = -90.000015
+gravity = Vector3(0, 0, 0)
+scale_min = 0.9
+scale_max = 0.9
+scale_curve = SubResource("CurveTexture_wqcmi")
+sub_emitter_mode = 4
+sub_emitter_amount_at_start = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lwxdx"]
+transparency = 1
+albedo_color = Color(1, 0.8666667, 0, 0.5058824)
+
+[sub_resource type="SphereMesh" id="SphereMesh_wistp"]
+material = SubResource("StandardMaterial3D_lwxdx")
+radius = 4.0
+height = 8.0
+radial_segments = 12
+rings = 6
+
+[node name="Missile" type="Node3D" unique_id=1202956885 node_paths=PackedStringArray("model", "animation_player", "direct_area", "explosion_area", "explosion_decal")]
+script = ExtResource("1_mgd4t")
+model = NodePath("missile")
+animation_player = NodePath("AnimationPlayer")
+direct_area = NodePath("DirectArea")
+explosion_area = NodePath("ExplosionArea")
+explosion_decal = NodePath("Decal")
+
+[node name="missile" parent="." unique_id=1294391893 instance=ExtResource("1_6scqb")]
+transform = Transform3D(0.24, 0, 0, 0, 3.1472197e-08, 0.24, 0, -0.24, 3.1472197e-08, 0, 0, 0)
+
+[node name="Cube" parent="missile" index="0" unique_id=525135143]
+layers = 2
+gi_mode = 0
+
+[node name="DirectArea" type="Area3D" parent="." unique_id=2116938773]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DirectArea" unique_id=1830312950]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.20537145e-08, 0.7124746)
+shape = SubResource("CapsuleShape3D_1yrwp")
+
+[node name="ExplosionArea" type="Area3D" parent="." unique_id=563550455]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExplosionArea" unique_id=250931279]
+shape = SubResource("SphereShape3D_wistp")
+
+[node name="Decal" type="Decal" parent="." unique_id=1847831279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5331411, 0)
+top_level = true
+size = Vector3(9, 4, 9)
+texture_albedo = ExtResource("3_1yrwp")
+emission_energy = 0.0
+cull_mask = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1648897673]
+libraries/ = SubResource("AnimationLibrary_bx55a")
+
+[node name="ExplosionParticles" type="GPUParticles3D" parent="." unique_id=1975906355]
+layers = 2
+emitting = false
+amount = 1
+sub_emitter = NodePath("../SubExplosionParticles")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_kck4a")
+draw_pass_1 = SubResource("SphereMesh_1yrwp")
+
+[node name="SubExplosionParticles" type="GPUParticles3D" parent="." unique_id=882236495]
+layers = 2
+emitting = false
+amount = 1
+lifetime = 0.9
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_21561")
+draw_pass_1 = SubResource("SphereMesh_wistp")
+
+[editable path="missile"]
