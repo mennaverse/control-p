@@ -3,6 +3,9 @@ class_name EnemyBase
 extends CharacterBody3D
 
 
+@export_category("Properties")
+@export var initial_state: StringName = &"idle"
+
 @export_category("Actions")
 @export_tool_button("Setup State Map", "Callable")
 var setup_state_map_button: Callable = _setup_state_map
@@ -24,15 +27,16 @@ var setup_state_map_button: Callable = _setup_state_map
 @export var appear_timer: Timer
 @export var state_map: Dictionary[StringName, EnemyStateNode] = {}
 
+var blackboard: Dictionary = {}
 var animation_player: AnimationPlayer
 var player: Player
-var enabled: bool = true:
+var enabled: bool = false:
 	set(value):
 		enabled = value
 		collision.disabled = not value
 		if value:
 			_try_acquire_player()
-			change_state(&"idle")
+			change_state(initial_state)
 			show()
 		else:
 			hide()
@@ -70,6 +74,7 @@ func _ready() -> void:
 	animation_player = model.find_child("AnimationPlayer")
 	appear_timer.timeout.connect(_on_appear_timer_timeout)
 	health.died.connect(_on_death)
+	set_deferred("enabled", true)
 
 
 func change_state(state: StringName) -> void:

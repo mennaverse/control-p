@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EnemyFurnaceShooterShootingState" format=3 uid="uid://uxhcsr5ikgxu"]
+
+[ext_resource type="Script" uid="uid://c7i3y0lxs488d" path="res://resources/scripts/enemies/states/furnace/furnace_shooter/enemy_furnace_shooter_shooting_state.gd" id="1_rcrb4"]
+
+[resource]
+script = ExtResource("1_rcrb4")
+name = &"shooting"
+metadata/_custom_type_script = "uid://c7i3y0lxs488d"

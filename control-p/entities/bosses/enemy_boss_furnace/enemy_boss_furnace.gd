@@ -33,7 +33,7 @@ func _process(_delta: float) -> void:
 	super._process(_delta)
 
 	if _is_rotation_requested:
-		rotation.y = lerp_angle(rotation.y, _rotation_requested, 0.2)
+		rotation.y = lerp_angle(rotation.y, _rotation_requested, 0.5)
 		if abs(rotation.y - _rotation_requested) < 0.01:
 			rotation.y = _rotation_requested
 			_is_rotation_requested = false

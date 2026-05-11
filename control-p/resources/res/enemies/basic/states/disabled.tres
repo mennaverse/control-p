@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="EnemyBasicDisabledState" format=3 uid="uid://bx1wtu3rawhkk"]
-
-[ext_resource type="Script" uid="uid://uuvem8vscuv2" path="res://resources/scripts/enemies/states/basic/enemy_basic_disabled_state.gd" id="1_pphkc"]
-
-[resource]
-script = ExtResource("1_pphkc")
-name = &"disabled"
-metadata/_custom_type_script = "uid://uuvem8vscuv2"

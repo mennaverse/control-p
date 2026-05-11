@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://b5q8gm6ri1wbh"]
+
+[ext_resource type="PackedScene" uid="uid://c2qa2dntoyx68" path="res://models/blends/enemies/minions/furnace_shooter/furnace_shooter.blend" id="1_llf02"]
+[ext_resource type="Script" uid="uid://bun6bmc73ui7u" path="res://entities/enemies/furnace/enemy_furnace_shooter/enemy_furnace_shooter.gd" id="1_tyvot"]
+[ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="2_p3lsr"]
+[ext_resource type="Resource" uid="uid://cp0xm10ml7yo8" path="res://resources/res/enemies/furnace/furnace_shooter/furnace_shooter.tres" id="2_tumpk"]
+[ext_resource type="Script" uid="uid://ifk6kxy3q16" path="res://entities/enemies/enemy_state_node.gd" id="3_lp7wp"]
+[ext_resource type="Resource" uid="uid://du4j81iwkh413" path="res://resources/res/enemies/furnace/furnace_shooter/states/jumping.tres" id="6_p3lsr"]
+[ext_resource type="Resource" uid="uid://uxhcsr5ikgxu" path="res://resources/res/enemies/furnace/furnace_shooter/states/shooting.tres" id="7_lp7wp"]
+[ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="8_i4a1i"]
+[ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="9_ir1b2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tcc2e"]
+radius = 0.4350586
+height = 1.3280029
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3aolo"]
+transparency = 1
+shading_mode = 0
+specular_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.25490198, 1, 1)
+texture_filter = 2
+billboard_mode = 2
+billboard_keep_scale = true
+
+[sub_resource type="Curve" id="Curve_w01kc"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.75404525, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_w28g0"]
+curve = SubResource("Curve_w01kc")
+
+[sub_resource type="Curve" id="Curve_wh6pw"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_gpeke"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.3462783, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_bgmks"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_v1r2g"]
+curve_x = SubResource("Curve_wh6pw")
+curve_y = SubResource("Curve_gpeke")
+curve_z = SubResource("Curve_bgmks")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5idsh"]
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveXYZTexture_v1r2g")
+alpha_curve = SubResource("CurveTexture_w28g0")
+
+[sub_resource type="QuadMesh" id="QuadMesh_wguko"]
+size = Vector2(1, 2)
+
+[node name="EnemyFurnaceShooter" type="CharacterBody3D" unique_id=1274110418 node_paths=PackedStringArray("shooting_muzzles", "model", "collision", "nav_agent", "health", "status_effect", "state_machine", "appear_particles", "appear_timer", "state_map")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+script = ExtResource("1_tyvot")
+initial_state = &"jumping"
+shooting_muzzles = NodePath("ShootingMuzzles")
+enemy_type = ExtResource("2_tumpk")
+model = NodePath("Model/furnace_shooter")
+collision = NodePath("CollisionShape3D")
+nav_agent_path = NodePath("NavMuzzle/NavigationAgent3D")
+nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
+health = NodePath("HealthComponent")
+status_effect = NodePath("StatusEffectComponent")
+state_machine = NodePath("EnemyStateMachine")
+appear_particles = NodePath("GPUParticles3D")
+appear_timer = NodePath("AppearTimer")
+state_map = {
+&"jumping": NodePath("EnemyStateMachine/Jumping"),
+&"shooting": NodePath("EnemyStateMachine/Shooting")
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=587131759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66400146, -0.0075098276)
+shape = SubResource("CapsuleShape3D_tcc2e")
+
+[node name="ShootingMuzzles" type="Node3D" parent="." unique_id=627890592]
+
+[node name="Muzzle1" type="Marker3D" parent="ShootingMuzzles" unique_id=677481178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84569234, -0.7452563)
+
+[node name="Model" type="Node3D" parent="." unique_id=2085083028]
+
+[node name="furnace_shooter" parent="Model" unique_id=1942595022 instance=ExtResource("1_llf02")]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Model/furnace_shooter" index="0" unique_id=1324729821]
+bones/1/position = Vector3(-0.011424333, 0.10367482, -0.039564427)
+bones/2/rotation = Quaternion(-0.71714526, 0.000162729, 0.00039322695, 0.6969236)
+bones/3/rotation = Quaternion(0.7146991, 8.519293e-08, 8.544702e-08, 0.69943213)
+bones/4/position = Vector3(-0.001354356, 0.5430916, -0.7448132)
+
+[node name="AnimationPlayer" parent="Model/furnace_shooter" index="1" unique_id=1159243695]
+playback_default_blend_time = 1.0
+
+[node name="NavMuzzle" type="Node3D" parent="." unique_id=1169921425]
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="NavMuzzle" unique_id=1084722419]
+avoidance_enabled = true
+
+[node name="EnemyStateMachine" type="Node" parent="." unique_id=2130720416 node_paths=PackedStringArray("enemy")]
+script = ExtResource("2_p3lsr")
+enemy = NodePath("..")
+metadata/_custom_type_script = "uid://b5tpnxq3gns6o"
+
+[node name="Jumping" type="Node" parent="EnemyStateMachine" unique_id=1963146508]
+script = ExtResource("3_lp7wp")
+state_resource = ExtResource("6_p3lsr")
+metadata/_custom_type_script = "uid://ifk6kxy3q16"
+
+[node name="Shooting" type="Node" parent="EnemyStateMachine" unique_id=615978246]
+script = ExtResource("3_lp7wp")
+state_resource = ExtResource("7_lp7wp")
+metadata/_custom_type_script = "uid://ifk6kxy3q16"
+
+[node name="StatusEffectComponent" type="Node" parent="." unique_id=1021595185]
+script = ExtResource("8_i4a1i")
+metadata/_custom_type_script = "uid://cbwt64fsu8ewr"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=88798190]
+script = ExtResource("9_ir1b2")
+max_health = 25.0
+initial_health = 25.0
+metadata/_custom_type_script = "uid://cnm06yi74ecaa"
+
+[node name="AppearTimer" type="Timer" parent="." unique_id=88501905]
+one_shot = true
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=237100910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = SubResource("StandardMaterial3D_3aolo")
+emitting = false
+amount = 1
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_5idsh")
+draw_pass_1 = SubResource("QuadMesh_wguko")
+
+[editable path="Model/furnace_shooter"]

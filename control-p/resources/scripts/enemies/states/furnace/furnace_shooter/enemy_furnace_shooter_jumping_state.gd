@@ -1,0 +1,58 @@
+class_name EnemyFurnaceShooterJumpingState
+extends EnemyState
+
+
+@export var time_to_jump: float = 0.2
+@export var time_to_shoot: float = 0.8
+@export var speed: float = 3.0
+
+var _jumped: bool = false
+var _elapsed_time: float = 0.0
+var _requested_rotation: float = 0.0
+
+
+func _enter(_enemy: EnemyBase) -> void:
+	_rotate_towards_player(_enemy)
+	if _enemy.animation_player.has_animation(&"jumping"):
+		_enemy.animation_player.play(&"jumping")
+
+
+func _exit(_enemy: EnemyBase) -> void:
+	_jumped = false
+	_elapsed_time = 0.0
+	_requested_rotation = 0.0
+	_enemy.velocity = Vector3.ZERO
+
+
+func _process(_enemy: EnemyBase, _delta: float) -> void:
+	if _requested_rotation != 0.0:
+		var current_rotation: float = _enemy.rotation.y
+		_enemy.rotation.y = lerp_angle(current_rotation, _requested_rotation, 0.2)
+		if absf(_enemy.rotation.y - _requested_rotation) < 0.01:
+			_enemy.rotation.y = _requested_rotation
+			_requested_rotation = 0.0
+
+
+func _physics_process(_enemy: EnemyBase, _delta: float) -> void:
+	_elapsed_time += _delta
+	if _elapsed_time >= time_to_jump and not _jumped:
+		_elapsed_time = 0.0
+		_jumped = true
+		_jump(_enemy)
+	elif _elapsed_time >= time_to_shoot and _jumped:
+		_enemy.change_state(&"shooting")
+
+	_enemy.move_and_slide()
+
+
+func _jump(_enemy: EnemyBase) -> void:
+	var player_pos: Vector3 = _enemy.player.global_position
+	var direction: Vector3 = _enemy.global_position.direction_to(player_pos)
+	direction.y = 0
+	_enemy.velocity = direction * speed
+
+
+func _rotate_towards_player(_enemy: EnemyBase) -> void:
+	var player_pos: Vector3 = _enemy.player.global_position
+	var direction: Vector3 = _enemy.global_position.direction_to(player_pos)
+	_requested_rotation = atan2(-direction.x, -direction.z)

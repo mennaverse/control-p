@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EnemyFurnaceShooterJumpingState" format=3 uid="uid://du4j81iwkh413"]
+
+[ext_resource type="Script" uid="uid://8pi56dxlxere" path="res://resources/scripts/enemies/states/furnace/furnace_shooter/enemy_furnace_shooter_jumping_state.gd" id="1_qhqyx"]
+
+[resource]
+script = ExtResource("1_qhqyx")
+name = &"jumping"
+metadata/_custom_type_script = "uid://8pi56dxlxere"
