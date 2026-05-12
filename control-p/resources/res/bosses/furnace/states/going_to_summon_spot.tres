@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BossFurnaceGoingToSummonSpotState" format=3 uid="uid://ds1tg0q8gohet"]
+
+[ext_resource type="Script" uid="uid://dssjrdrpd3n37" path="res://resources/scripts/bosses/furnace/boss_furnace_going_to_summon_spot.gd" id="1_w0o0t"]
+
+[resource]
+script = ExtResource("1_w0o0t")
+name = &"going_to_summon_spot"
+metadata/_custom_type_script = "uid://dssjrdrpd3n37"

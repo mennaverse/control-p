@@ -1,8 +1,10 @@
 [gd_resource type="Resource" script_class="BossFurnaceSummoningState" format=3 uid="uid://dn7ki427m5b12"]
 
 [ext_resource type="Script" uid="uid://j65ei2d4vivj" path="res://resources/scripts/bosses/furnace/boss_furnace_summoning_state.gd" id="1_l1ldb"]
+[ext_resource type="PackedScene" uid="uid://b5q8gm6ri1wbh" path="res://entities/enemies/furnace/enemy_furnace_shooter/enemy_furnace_shooter.tscn" id="2_3p2eg"]
 
 [resource]
 script = ExtResource("1_l1ldb")
+summon_scene = ExtResource("2_3p2eg")
 name = &"summoning"
 metadata/_custom_type_script = "uid://j65ei2d4vivj"

@@ -14,16 +14,6 @@
 radius = 0.4350586
 height = 1.3280029
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3aolo"]
-transparency = 1
-shading_mode = 0
-specular_mode = 2
-vertex_color_use_as_albedo = true
-albedo_color = Color(1, 0.25490198, 1, 1)
-texture_filter = 2
-billboard_mode = 2
-billboard_keep_scale = true
-
 [sub_resource type="Curve" id="Curve_w01kc"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.75404525, 0), 0.0, 0.0, 0, 0]
 point_count = 2
@@ -36,7 +26,7 @@ _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Curve" id="Curve_gpeke"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.3462783, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.2528302, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Curve" id="Curve_bgmks"]
@@ -54,23 +44,97 @@ gravity = Vector3(0, 0, 0)
 scale_curve = SubResource("CurveXYZTexture_v1r2g")
 alpha_curve = SubResource("CurveTexture_w28g0")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p3lsr"]
+render_priority = 10
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+specular_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.44492796, 0.44154894, 1)
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
 [sub_resource type="QuadMesh" id="QuadMesh_wguko"]
+material = SubResource("StandardMaterial3D_p3lsr")
 size = Vector2(1, 2)
 
-[node name="EnemyFurnaceShooter" type="CharacterBody3D" unique_id=1274110418 node_paths=PackedStringArray("shooting_muzzles", "model", "collision", "nav_agent", "health", "status_effect", "state_machine", "appear_particles", "appear_timer", "state_map")]
+[sub_resource type="Animation" id="Animation_lp7wp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AppearParticle:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AppearParticle:draw_pass_1:size:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(2, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_md3yn"]
+resource_name = "appear"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AppearParticle:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AppearParticle:draw_pass_1:size:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.1, -2, 2, -0.02777778, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.2)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1owch"]
+_data = {
+&"RESET": SubResource("Animation_lp7wp"),
+&"appear": SubResource("Animation_md3yn")
+}
+
+[node name="EnemyFurnaceShooter" type="CharacterBody3D" unique_id=1274110418 node_paths=PackedStringArray("shooting_muzzles", "model", "animation_player", "collisions", "nav_agent", "health", "status_effect", "state_machine", "appear_particles", "appear_timer", "state_map")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
 script = ExtResource("1_tyvot")
+gravity = null
+shooting_muzzles = [NodePath("ShootingMuzzles/Muzzle1")]
 initial_state = &"jumping"
-shooting_muzzles = NodePath("ShootingMuzzles")
 enemy_type = ExtResource("2_tumpk")
 model = NodePath("Model/furnace_shooter")
-collision = NodePath("CollisionShape3D")
+animation_player = NodePath("Model/furnace_shooter/AnimationPlayer")
+collisions = [NodePath("CollisionShape3D")]
 nav_agent_path = NodePath("NavMuzzle/NavigationAgent3D")
 nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
 health = NodePath("HealthComponent")
 status_effect = NodePath("StatusEffectComponent")
 state_machine = NodePath("EnemyStateMachine")
-appear_particles = NodePath("GPUParticles3D")
+appear_particles = NodePath("AppearParticle")
 appear_timer = NodePath("AppearTimer")
 state_map = {
 &"jumping": NodePath("EnemyStateMachine/Jumping"),
@@ -92,10 +156,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84569234, -0.7452563)
 transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0, 0, 0)
 
 [node name="Skeleton3D" parent="Model/furnace_shooter" index="0" unique_id=1324729821]
-bones/1/position = Vector3(-0.011424333, 0.10367482, -0.039564427)
-bones/2/rotation = Quaternion(-0.71714526, 0.000162729, 0.00039322695, 0.6969236)
-bones/3/rotation = Quaternion(0.7146991, 8.519293e-08, 8.544702e-08, 0.69943213)
-bones/4/position = Vector3(-0.001354356, 0.5430916, -0.7448132)
+bones/1/position = Vector3(-0.011424333, -0.019189404, -0.039564427)
+bones/2/rotation = Quaternion(-0.71301794, 8.35831e-08, -8.499838e-08, 0.7011458)
+bones/3/rotation = Quaternion(0.7072012, 8.427707e-08, 8.6350475e-08, 0.7070124)
+bones/4/position = Vector3(-0.0013543488, 0.5432847, -0.7835811)
 
 [node name="AnimationPlayer" parent="Model/furnace_shooter" index="1" unique_id=1159243695]
 playback_default_blend_time = 1.0
@@ -103,7 +167,9 @@ playback_default_blend_time = 1.0
 [node name="NavMuzzle" type="Node3D" parent="." unique_id=1169921425]
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="NavMuzzle" unique_id=1084722419]
+path_desired_distance = 0.5
 avoidance_enabled = true
+radius = 0.8
 
 [node name="EnemyStateMachine" type="Node" parent="." unique_id=2130720416 node_paths=PackedStringArray("enemy")]
 script = ExtResource("2_p3lsr")
@@ -133,13 +199,15 @@ metadata/_custom_type_script = "uid://cnm06yi74ecaa"
 [node name="AppearTimer" type="Timer" parent="." unique_id=88501905]
 one_shot = true
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=237100910]
+[node name="AppearParticle" type="GPUParticles3D" parent="." unique_id=237100910]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = SubResource("StandardMaterial3D_3aolo")
 emitting = false
 amount = 1
 one_shot = true
 process_material = SubResource("ParticleProcessMaterial_5idsh")
 draw_pass_1 = SubResource("QuadMesh_wguko")
+
+[node name="EntityAnimationPlayer" type="AnimationPlayer" parent="." unique_id=1530003753]
+libraries/ = SubResource("AnimationLibrary_1owch")
 
 [editable path="Model/furnace_shooter"]

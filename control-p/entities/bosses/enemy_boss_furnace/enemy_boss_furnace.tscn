@@ -18,7 +18,9 @@
 [ext_resource type="Texture2D" uid="uid://bmicf52ivuabm" path="res://sprites/smoke.png" id="14_wddpj"]
 [ext_resource type="Resource" uid="uid://dn7ki427m5b12" path="res://resources/res/bosses/furnace/states/summoning.tres" id="15_ysehv"]
 [ext_resource type="Resource" uid="uid://u7occktrrcj4" path="res://resources/res/bosses/furnace/states/shooting_missile.tres" id="16_ulm55"]
+[ext_resource type="Resource" uid="uid://ds1tg0q8gohet" path="res://resources/res/bosses/furnace/states/going_to_summon_spot.tres" id="18_4bvou"]
 [ext_resource type="PackedScene" uid="uid://cmfjei16j22j1" path="res://entities/bosses/vfx/explosion_player.tscn" id="18_m6gmi"]
+[ext_resource type="Resource" uid="uid://limvh325rnum" path="res://resources/res/bosses/furnace/states/waiting_summons_die.tres" id="19_fe6an"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lc1sj"]
 radius = 0.84814453
@@ -81,7 +83,7 @@ billboard_mode = 2
 material = SubResource("StandardMaterial3D_m6gmi")
 size = Vector2(0.2, 0.2)
 
-[node name="EnemyBossFurnace" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("missile_muzzle", "shooting_muzzle", "wall_collide_area", "player_bouncing_areas", "model", "nav_agent", "health", "status_effect", "state_machine", "explosion_player", "colliders", "weak_point_areas", "vulnerable_particles", "state_map") groups=["activatables"]]
+[node name="EnemyBossFurnace" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("missile_muzzle", "shooting_muzzle", "wall_collide_area", "player_bouncing_areas", "model", "animation_player", "nav_agent", "health", "status_effect", "state_machine", "explosion_player", "colliders", "weak_point_areas", "vulnerable_particles", "state_map") groups=["activatables"]]
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_xt0sv")
@@ -93,6 +95,7 @@ target_name = &"boss_furnace"
 initial_state = &"asleep"
 boss_type = ExtResource("2_m6gmi")
 model = NodePath("Model")
+animation_player = NodePath("Model/furnace/AnimationPlayer")
 nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
 health = NodePath("HealthComponent")
 status_effect = NodePath("StatusEffectComponent")
@@ -106,11 +109,13 @@ state_map = {
 &"dead": NodePath("BossStateMachine/Dead"),
 &"disabled": NodePath("BossStateMachine/Disabled"),
 &"dying": NodePath("BossStateMachine/Dying"),
+&"going_to_summon_spot": NodePath("BossStateMachine/GoingToSummonSpot"),
 &"idle": NodePath("BossStateMachine/Idle"),
 &"running": NodePath("BossStateMachine/Running"),
 &"shooting": NodePath("BossStateMachine/Shooting"),
 &"shooting_missile": NodePath("BossStateMachine/ShootingMissile"),
-&"summoning": NodePath("BossStateMachine/Summoning")
+&"summoning": NodePath("BossStateMachine/Summoning"),
+&"waiting_summons_die": NodePath("BossStateMachine/WaitingSummonsDie")
 }
 
 [node name="BodyCollisionShape3D" type="CollisionShape3D" parent="." unique_id=2056847563]
@@ -162,21 +167,21 @@ shape = SubResource("BoxShape3D_j3qlx")
 [node name="MissileMuzzle" type="Node3D" parent="." unique_id=1490967835]
 
 [node name="Marker3D" type="Marker3D" parent="MissileMuzzle" unique_id=555437224]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0158455, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 3.0158455, 0)
 
 [node name="ShootingMuzzles" type="Node3D" parent="." unique_id=772524626]
 
 [node name="Muzzle1" type="Marker3D" parent="ShootingMuzzles" unique_id=573707899]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2314489e-05, 1.1313832, 1.199718)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.2314489e-05, 1.1313832, 1.199718)
 
 [node name="Model" type="Node3D" parent="." unique_id=1473006264]
 
 [node name="furnace" parent="Model" unique_id=2117636811 instance=ExtResource("7_gbv5s")]
 
-[node name="Mesh_0" parent="Model/furnace/Skeleton3D" parent_id_path=PackedInt32Array(2117636811, 952026837) index="0" unique_id=358268719]
+[node name="Mesh_0" parent="Model/furnace/Skeleton3D" parent_id_path=PackedInt32Array(2117636811, 166118870) index="0" unique_id=1967331922]
 layers = 2
 
-[node name="AnimationPlayer" parent="Model/furnace" index="1" unique_id=887721900]
+[node name="AnimationPlayer" parent="Model/furnace" index="1" unique_id=18184125]
 playback_default_blend_time = 1.0
 
 [node name="NavMuzzle" type="Node3D" parent="." unique_id=1479622057]
@@ -233,6 +238,14 @@ state_resource = ExtResource("16_ulm55")
 [node name="Summoning" type="Node" parent="BossStateMachine" unique_id=783818679]
 script = ExtResource("8_krr16")
 state_resource = ExtResource("15_ysehv")
+
+[node name="GoingToSummonSpot" type="Node" parent="BossStateMachine" unique_id=80909282]
+script = ExtResource("8_krr16")
+state_resource = ExtResource("18_4bvou")
+
+[node name="WaitingSummonsDie" type="Node" parent="BossStateMachine" unique_id=650614100]
+script = ExtResource("8_krr16")
+state_resource = ExtResource("19_fe6an")
 
 [node name="AppearTimer" type="Timer" parent="." unique_id=1185022458]
 one_shot = true

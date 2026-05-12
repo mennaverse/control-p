@@ -28,7 +28,7 @@ func _ready() -> void:
 			enemies.append(enemy)
 
 
-func _activate(_activator: Activator) -> void:
+func _activate(_activator: Activator = null) -> void:
 	appear()
 
 

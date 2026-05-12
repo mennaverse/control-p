@@ -27,14 +27,13 @@ func _process(enemy: BossBase, delta: float) -> void:
 		_shoot_fire_timer = 0.0
 		var furnace: EnemyBossFurnace = enemy as EnemyBossFurnace
 		furnace.request_rotation_towards_player()
-		enemy._shoot(get_bullet_type_for_index(_bullet_index))
+		enemy._shoot_at_player(get_bullet_type_for_index(_bullet_index))
 		if _bullet_index >= sequence.size():
 			enemy.change_state(&"idle")
 
 
-func _exit(enemy: BossBase) -> void:
+func _exit(_enemy: BossBase) -> void:
 	_bullet_index = 0
-	enemy._exit_shooting()
 
 
 func get_bullet_type_for_index(index: int) -> EnemyBulletType:

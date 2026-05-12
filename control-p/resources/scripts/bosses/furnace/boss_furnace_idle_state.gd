@@ -20,17 +20,22 @@ func _process(_enemy: BossBase, _delta: float) -> void:
 
 
 func _choose_state(_enemy: BossBase) -> StringName:
-	if _enemy.blackboard.get("phase", 1) == 1:
-		if _enemy.blackboard.get("last_state") == "shooting":
+	var phase: int = _enemy.blackboard.get("phase", 1)
+	var last_state: StringName = _enemy.blackboard.get("last_state")
+
+	if phase == 1:
+		if last_state == "shooting":
 			return &"running"
 		else:
 			return &"shooting"
-	elif _enemy.blackboard.get("phase", 1) == 2:
-		if _enemy.blackboard.get("last_state") == "disabled":
+	elif phase == 2:
+		if last_state == "disabled":
 			return &"shooting"
-		elif _enemy.blackboard.get("last_state") == "shooting":
+		elif last_state == "shooting":
 			return &"shooting_missile"
-		elif _enemy.blackboard.get("last_state") == "shooting_missile":
+		elif last_state == "shooting_missile" and randf() < 0.5:
+			return &"going_to_summon_spot"
+		else:
 			return &"running"
 
 	return &"shooting"

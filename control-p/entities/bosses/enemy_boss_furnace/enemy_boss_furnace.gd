@@ -16,7 +16,6 @@ signal rotation_finished()
 
 var _rotation_requested: float = 0.0
 var _is_rotation_requested: bool = false
-var _shoot_fire_timer: float = 0.0
 
 
 func _ready() -> void:
@@ -67,6 +66,14 @@ func enemy_shot(bullet: EnemyBullet) -> void:
 	bullet.confirm_hit()
 
 
+func request_rotation_towards_position(target_position: Vector3) -> void:
+	var direction: Vector3 = (target_position - global_position).normalized()
+	direction.y = 0
+
+	_rotation_requested = atan2(direction.x, direction.z)
+	_is_rotation_requested = true
+
+
 func request_rotation_towards_player() -> void:
 	if not player:
 		return
@@ -78,11 +85,7 @@ func request_rotation_towards_player() -> void:
 	_is_rotation_requested = true
 
 
-func _exit_shooting() -> void:
-	_shoot_fire_timer = 0.0
-
-
-func _shoot(type: EnemyBulletType) -> void:
+func _shoot_at_player(type: EnemyBulletType) -> void:
 	var bullet: EnemyBullet = EnemyBulletManager.get_bullet()
 
 	var muzzle_pos: Vector3 = shooting_muzzle.global_position
@@ -92,6 +95,20 @@ func _shoot(type: EnemyBulletType) -> void:
 		target_pos.y = muzzle_pos.y
 
 	var direction: Vector3 = (target_pos - muzzle_pos).normalized()
+
+	bullet.set_deferred("global_position", muzzle_pos)
+	bullet.set_deferred("global_transform.basis", Basis.looking_at(direction))
+	bullet.fire.call_deferred(direction, type)
+
+
+func _shoot_forward(type: EnemyBulletType) -> void:
+	var bullet: EnemyBullet = EnemyBulletManager.get_bullet()
+
+	var muzzle_pos: Vector3 = shooting_muzzle.global_position
+	# shoot forward but slightly downwards to make it more likely to hit the player, in the player direction
+	var direction: Vector3 = -shooting_muzzle.global_transform.basis.z.normalized()
+	direction.y = -0.05
+	direction = direction.normalized()
 
 	bullet.set_deferred("global_position", muzzle_pos)
 	bullet.set_deferred("global_transform.basis", Basis.looking_at(direction))

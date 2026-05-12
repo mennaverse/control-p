@@ -18,6 +18,7 @@ var setup_state_map_button: Callable = _setup_state_map
 @export_category("References")
 @export var boss_type: BossType
 @export var model: Node3D
+@export var animation_player: AnimationPlayer
 @export var nav_agent: NavigationAgent3D
 @export var health: HealthComponent
 @export var status_effect: StatusEffectComponent
@@ -29,6 +30,7 @@ var setup_state_map_button: Callable = _setup_state_map
 @export var vulnerable_particles: Array[GPUParticles3D] = []
 @export var state_map: Dictionary[StringName, BossStateNode] = {}
 
+var spawn_position: Vector3 = Vector3.ZERO
 var blackboard: Dictionary[String, Variant] = {}
 var player: Player
 var enabled: bool = false:
@@ -46,12 +48,12 @@ var _shake_duration: float = 0.0
 var _shake_intensity: float = 0.0
 var _shake_time_left: float = 0.0
 
-@onready var animation_player: AnimationPlayer = model.find_child("AnimationPlayer")
-
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
+
+	spawn_position = position
 
 	if model:
 		_shake_origin = model.position
