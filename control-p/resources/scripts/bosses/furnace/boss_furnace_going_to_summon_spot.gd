@@ -28,7 +28,7 @@ func _physics_process(enemy: BossBase, _delta: float) -> void:
 
 	if not direction_set:
 		var furnace: EnemyBossFurnace = enemy as EnemyBossFurnace
-		furnace.request_rotation_towards_position(furnace.position)
+		furnace.request_rotation_towards_position(next_position)
 		direction_set = true
 		direction = furnace.global_position.direction_to(next_position)
 		direction.y = 0

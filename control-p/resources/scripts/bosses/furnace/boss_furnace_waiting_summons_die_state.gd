@@ -3,7 +3,7 @@ extends BossState
 
 
 @export var enemy_bullet_type: EnemyBulletType
-@export var fire_rate: float = 0.5
+@export var fire_rate: float = 0.3
 @export var rotation_speed: float = 1.5
 
 var _elapsed_time: float = 0.0

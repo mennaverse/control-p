@@ -94,7 +94,7 @@ func _shoot_at_player(type: EnemyBulletType) -> void:
 	if target_pos.y > muzzle_pos.y:
 		target_pos.y = muzzle_pos.y
 
-	var direction: Vector3 = (target_pos - muzzle_pos).normalized()
+	var direction: Vector3 = muzzle_pos.direction_to(target_pos)
 
 	bullet.set_deferred("global_position", muzzle_pos)
 	bullet.set_deferred("global_transform.basis", Basis.looking_at(direction))
@@ -104,11 +104,14 @@ func _shoot_at_player(type: EnemyBulletType) -> void:
 func _shoot_forward(type: EnemyBulletType) -> void:
 	var bullet: EnemyBullet = EnemyBulletManager.get_bullet()
 
-	var muzzle_pos: Vector3 = shooting_muzzle.global_position
-	# shoot forward but slightly downwards to make it more likely to hit the player, in the player direction
+	var player_pos: Vector3 = player.gun.camera.global_position - Vector3(0, 0.1, 0)
+	var player_dir: Vector3 = shooting_muzzle.global_position.direction_to(player_pos)
+
 	var direction: Vector3 = -shooting_muzzle.global_transform.basis.z.normalized()
-	direction.y = -0.05
-	direction = direction.normalized()
+	if direction.y > player_dir.y:
+		direction.y = player_dir.y
+
+	var muzzle_pos: Vector3 = shooting_muzzle.global_position
 
 	bullet.set_deferred("global_position", muzzle_pos)
 	bullet.set_deferred("global_transform.basis", Basis.looking_at(direction))
