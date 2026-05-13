@@ -45,9 +45,7 @@ Modificações de corpo:
 Inimigos (escolher alguns):
 
 * Robô - não defende
-* Robô - defende horizontal ou vertical
-* Orbe voador - horizontal ou vertical (hitkill)
-* Sentinela de Moldes - troca defesa lentamente
+* Orbe voador - hitkill
 * Operário Caído - morre fácil, vem em número
 * a criar mais
 
