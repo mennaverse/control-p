@@ -3,20 +3,26 @@ class_name AmmoContainer
 extends Control
 
 
+const SELECTED_HEIGHT: float = 0.85
+const DESELECTED_HEIGHT: float = -0.1
+
 @export var texture: Texture2D
+@export var color: Color = Color.GRAY
 
 @onready var texture_rect: TextureRect = %TextureRect
-@onready var panel_fill: Panel = %PanelFill
-@onready var panel: Panel = %Panel
+@onready var panel_fill: ColorRect = %PanelFill
+@onready var panel: ColorRect = %Panel
 
 
 func _ready() -> void:
 	if texture:
 		texture_rect.texture = texture
+	if color:
+		panel_fill.set_instance_shader_parameter("printer_color", color)
 
 
 func set_selected(is_active: bool) -> void:
-	var target_height: float = 0.85 if is_active else -0.1
+	var target_height: float = SELECTED_HEIGHT if is_active else DESELECTED_HEIGHT
 
 	if is_active:
 		fade_out_panel()

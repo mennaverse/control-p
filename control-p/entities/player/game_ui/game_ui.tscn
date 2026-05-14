@@ -154,8 +154,8 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -200.0
-offset_top = -70.0
+offset_left = -230.0
+offset_top = -79.0
 grow_horizontal = 0
 grow_vertical = 0
 size_flags_vertical = 8
@@ -167,22 +167,26 @@ alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control/HBoxContainer/Control4/PanelContainer2/VBoxContainer" unique_id=1451125373]
 layout_mode = 2
-size_flags_vertical = 4
+size_flags_vertical = 3
 theme_override_constants/separation = 0
 alignment = 1
 
 [node name="Normal" parent="Control/HBoxContainer/Control4/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=304300833 instance=ExtResource("5_ptn2p")]
 layout_mode = 2
 texture = SubResource("AtlasTexture_uthpo")
+color = Color(0, 1, 1, 1)
 
 [node name="Flame" parent="Control/HBoxContainer/Control4/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=732286075 instance=ExtResource("5_ptn2p")]
 layout_mode = 2
 texture = SubResource("AtlasTexture_y2kxg")
+color = Color(1, 0, 1, 1)
 
 [node name="Dense" parent="Control/HBoxContainer/Control4/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=1210113058 instance=ExtResource("5_ptn2p")]
 layout_mode = 2
 texture = SubResource("AtlasTexture_ptn2p")
+color = Color(1, 1, 0, 1)
 
 [node name="Electric" parent="Control/HBoxContainer/Control4/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=2106592449 instance=ExtResource("5_ptn2p")]
 layout_mode = 2
 texture = SubResource("AtlasTexture_wsnsb")
+color = Color(0.23392534, 0.23392549, 0.23392543, 1)
