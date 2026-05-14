@@ -8,7 +8,9 @@ const DESELECTED_HEIGHT: float = -0.1
 
 @export var texture: Texture2D
 @export var color: Color = Color.GRAY
+@export var bullet_type: BulletType
 
+@onready var label: Label = %Label
 @onready var texture_rect: TextureRect = %TextureRect
 @onready var panel_fill: ColorRect = %PanelFill
 @onready var panel: ColorRect = %Panel
@@ -19,6 +21,10 @@ func _ready() -> void:
 		texture_rect.texture = texture
 	if color:
 		panel_fill.set_instance_shader_parameter("printer_color", color)
+
+
+func set_ammo(amount: int) -> void:
+	label.text = str(amount) + "/" + str(bullet_type.max_ammo_amount)
 
 
 func set_selected(is_active: bool) -> void:
@@ -61,7 +67,6 @@ func fade_out_panel() -> void:
 func fade_in_panel() -> void:
 	var tween: Tween = create_tween()
 	
-	# Transiciona de volta para a cor normal (completamente opaco)
 	tween.tween_property(panel, "modulate", Color.WHITE, 0.5)\
 		.set_trans(Tween.TRANS_SINE)\
 		.set_ease(Tween.EASE_IN_OUT)

@@ -2,6 +2,7 @@ class_name GunComponent
 extends Node
 
 
+signal bullet_shot(bullet_type: BulletType, amount: int)
 signal bullet_type_upgraded(new_bullet_type: BulletType)
 signal bullet_type_changed(new_bullet_type: BulletType)
 
@@ -69,11 +70,10 @@ func _start_shooting() -> void:
 		return
 	
 	is_shooting = true
-	await get_tree().process_frame
 	
-	shoot()
+	shoot.call_deferred()
 	
-	shoot_timer = 0.0
+	set_deferred("shoot_timer", 0.0)
 
 
 func shoot() -> void:
@@ -102,6 +102,7 @@ func shoot() -> void:
 	bullet.global_transform.basis = Basis.looking_at(target)
 	
 	shooting_arm.shoot()
+	bullet_shot.emit(current_bullet_type, current_bullet_type.remaining_ammo)
 	bullet.fire(target, current_bullet_type)
 
 

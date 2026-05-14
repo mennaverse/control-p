@@ -6,6 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://cac2jdwujrb42" path="res://entities/player/game_ui/ammo_container.tscn" id="5_ptn2p"]
 [ext_resource type="Texture2D" uid="uid://dqyw5xphvtce3" path="res://sprites/ammo_icons.png" id="5_y2kxg"]
 [ext_resource type="Shader" uid="uid://c4ybo62yg6q1f" path="res://shaders/health_bar.gdshader" id="6_uthpo"]
+[ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="7_aa1on"]
+[ext_resource type="Resource" uid="uid://cwnsvggi4ug0d" path="res://resources/res/bullet_types/flame.tres" id="8_s8jlr"]
+[ext_resource type="Resource" uid="uid://c64vkvlxjkfar" path="res://resources/res/bullet_types/dense.tres" id="9_hk34f"]
+[ext_resource type="Resource" uid="uid://dehtwllu1vg5e" path="res://resources/res/bullet_types/electric.tres" id="10_kry05"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y2kxg"]
 bg_color = Color(0.21568628, 0.21568628, 0.21568628, 0.65882355)
@@ -28,7 +32,6 @@ shader_parameter/color = Color(1, 0.1, 0.1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wsnsb"]
 bg_color = Color(0.21568628, 0.21568628, 0.21568628, 0.65882355)
-corner_radius_top_left = 8
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uthpo"]
 atlas = ExtResource("5_y2kxg")
@@ -110,7 +113,7 @@ theme_override_constants/separation = 4
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_t7pis")
 theme_override_font_sizes/font_size = 25
-text = "System Integrity: 100%"
+text = "Integrity: 100%"
 
 [node name="PanelContainer" type="PanelContainer" parent="Control/HBoxContainer/Control/PanelContainer/VBoxContainer" unique_id=321556744]
 layout_mode = 2
@@ -175,18 +178,22 @@ alignment = 1
 layout_mode = 2
 texture = SubResource("AtlasTexture_uthpo")
 color = Color(0, 1, 1, 1)
+bullet_type = ExtResource("7_aa1on")
 
 [node name="Flame" parent="Control/HBoxContainer/Control4/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=732286075 instance=ExtResource("5_ptn2p")]
 layout_mode = 2
 texture = SubResource("AtlasTexture_y2kxg")
 color = Color(1, 0, 1, 1)
+bullet_type = ExtResource("8_s8jlr")
 
 [node name="Dense" parent="Control/HBoxContainer/Control4/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=1210113058 instance=ExtResource("5_ptn2p")]
 layout_mode = 2
 texture = SubResource("AtlasTexture_ptn2p")
 color = Color(1, 1, 0, 1)
+bullet_type = ExtResource("9_hk34f")
 
 [node name="Electric" parent="Control/HBoxContainer/Control4/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=2106592449 instance=ExtResource("5_ptn2p")]
 layout_mode = 2
 texture = SubResource("AtlasTexture_wsnsb")
 color = Color(0.23392534, 0.23392549, 0.23392543, 1)
+bullet_type = ExtResource("10_kry05")

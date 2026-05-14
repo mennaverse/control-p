@@ -24,11 +24,15 @@ func _ready() -> void:
 	health.health_changed.connect(game_ui.set_health)
 	gun.bullet_type_changed.connect(game_ui.set_bullet_type)
 	
+	gun.bullet_shot.connect(game_ui.set_ammo)
 	gun.bullet_type_changed.connect(_on_bullet_type_changed)
 	gun.bullet_type_upgraded.connect(_on_bullet_type_upgraded)
 	
 	gun.set_bullet_type(PlayerManager.current_arm)
+
 	game_ui.set_bullet_type.call_deferred(PlayerManager.current_arm)
+	game_ui.set_health.call_deferred(health.current_health)
+	game_ui.set_ammo.call_deferred(PlayerManager.current_arm, PlayerManager.current_arm.remaining_ammo)
 
 
 func restore_double_jump() -> void:
@@ -85,6 +89,9 @@ func pickup_ammo(type: BulletType, amount: int) -> bool:
 			type.remaining_ammo,
 			type.max_ammo_amount
 	)
+
+	print("Picked up ammo for type: " + str(type) + ", amount: " + str(amount) + ", remaining ammo: " + str(type.remaining_ammo))
+	game_ui.set_ammo(type, type.remaining_ammo)
 	
 	return can_collect
 
