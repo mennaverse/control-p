@@ -28,6 +28,7 @@ func _ready() -> void:
 	gun.bullet_type_upgraded.connect(_on_bullet_type_upgraded)
 	
 	gun.set_bullet_type(PlayerManager.current_arm)
+	game_ui.set_bullet_type.call_deferred(PlayerManager.current_arm)
 
 
 func restore_double_jump() -> void:
@@ -154,6 +155,7 @@ func _on_bullet_type_changed(bullet_type: BulletType) -> void:
 
 func _on_bullet_type_upgraded(bullet_type: BulletType) -> void:
 	PlayerManager.current_arm = bullet_type
+	game_ui.set_bullet_type(PlayerManager.current_arm)
 
 
 # COLLECTABLES

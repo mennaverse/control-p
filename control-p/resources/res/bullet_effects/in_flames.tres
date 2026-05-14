@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://gug03dg0sixg"]
 
 [ext_resource type="Script" uid="uid://ch118xfpvg7hx" path="res://resources/scripts/bullet_effects/status_effect.gd" id="1_c00y2"]
-[ext_resource type="Texture2D" uid="uid://cicax56a43brh" path="res://textures/fire.png" id="1_wthva"]
+[ext_resource type="Texture2D" uid="uid://cicax56a43brh" path="res://sprites/fire.png" id="1_wthva"]
 
 [resource]
 script = ExtResource("1_c00y2")

@@ -2,7 +2,7 @@
 
 # Control-P
 
-**Aluno:** João Menna
+**Aluno:** João Miguel de Castro Menna
 
 **E-mail:** joao.menna@catolica.edu.br
 

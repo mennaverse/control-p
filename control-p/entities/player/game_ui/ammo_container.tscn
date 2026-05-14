@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://cac2jdwujrb42"]
+
+[ext_resource type="Shader" uid="uid://b4h6nlgwlug3k" path="res://shaders/ink_tilt.gdshader" id="1_06j77"]
+[ext_resource type="Script" uid="uid://byl122mhqs41x" path="res://entities/player/game_ui/ammo_container.gd" id="1_s764o"]
+[ext_resource type="Texture2D" uid="uid://dqyw5xphvtce3" path="res://sprites/ammo_icons.png" id="2_s764o"]
+[ext_resource type="FontFile" uid="uid://bcclax40ekhoi" path="res://assets/fonts/DotGothic16/DotGothic16-Regular.ttf" id="3_jxpg5"]
+
+[sub_resource type="Gradient" id="Gradient_aa1on"]
+offsets = PackedFloat32Array(0, 0.48207173)
+colors = PackedColorArray(0, 0, 0, 1, 0.34781694, 0.34781697, 0.3478169, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_s8jlr"]
+gradient = SubResource("Gradient_aa1on")
+
+[sub_resource type="Gradient" id="Gradient_y2kxg"]
+colors = PackedColorArray(0.40069774, 0.40069774, 0.40069768, 1, 0.51718444, 0.5171845, 0.51718444, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ptn2p"]
+gradient = SubResource("Gradient_y2kxg")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hk34f"]
+shader = ExtResource("1_06j77")
+shader_parameter/color_filled = SubResource("GradientTexture1D_s8jlr")
+shader_parameter/second_wave_color_filled = SubResource("GradientTexture1D_ptn2p")
+shader_parameter/wave_amplitude = 0.07
+shader_parameter/speed = 2.0
+shader_parameter/second_wave_offset = 0.2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kry05"]
+bg_color = Color(0.21950099, 0.21950105, 0.21950087, 0.52156866)
+corner_radius_top_left = 8
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wsnsb"]
+atlas = ExtResource("2_s764o")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uthpo"]
+bg_color = Color(0.15294118, 0.15294118, 0.15294118, 0.7372549)
+
+[node name="AmmoContainer" type="Control" unique_id=304300833]
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 3
+script = ExtResource("1_s764o")
+
+[node name="PanelFill" type="Panel" parent="." unique_id=1441553311]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_hk34f")
+layout_mode = 0
+offset_top = -35.0
+offset_right = 50.0
+offset_bottom = 35.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kry05")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=233475912]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1162314111]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer" unique_id=1068993010]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+texture = SubResource("AtlasTexture_wsnsb")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=2086241252]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_jxpg5")
+theme_override_font_sizes/font_size = 15
+text = "67/75"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="." unique_id=983437815]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -35.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uthpo")

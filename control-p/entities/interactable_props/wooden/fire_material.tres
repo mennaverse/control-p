@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://ceqomuwk40my6"]
 
-[ext_resource type="Texture2D" uid="uid://cicax56a43brh" path="res://textures/fire.png" id="1_p3clv"]
+[ext_resource type="Texture2D" uid="uid://cicax56a43brh" path="res://sprites/fire.png" id="1_p3clv"]
 
 [resource]
 render_priority = 10
