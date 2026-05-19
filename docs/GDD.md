@@ -214,7 +214,23 @@ Exemplo:
 
 ## Controles
 
-- diagrama e disposição dos inputs e o que fazem
+| Acao | Teclado/Mouse | Controle |
+|------|----------------|----------|
+| Movimento | W, A, S, D | Analógico esquerdo |
+| Olhar | Mouse | Analógico direito |
+| Pular | Espaco | A |
+| Usar/Interagir | E | X |
+| Atirar | Mouse esquerdo e mouse direito | Trigger direito |
+| Parry | F | Trigger esquerdo |
+| Granada | G | B |
+| Municao anterior | Scroll para baixo | LB |
+| Proxima municao | Scroll para cima | RB |
+| Municao normal | 1 | - |
+| Municao flame | 2 | - |
+| Municao dense | 3 | - |
+| Municao electric | 4 | - |
+
+![controller](images/controller.png)
 
 
 ---
