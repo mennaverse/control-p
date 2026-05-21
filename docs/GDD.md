@@ -187,30 +187,33 @@ Descreva os protótipos realizados durante o desenvolvimento.
 
 ## HUD
 
-Elementos visíveis durante o jogo.
+(Temporário)
 
-*Adicione imagens/prototipos/mockups de tela*
-
-Exemplo:
-
-- barra de vida
-- pontuação
-- timer
+![hud](images/hud_1.png)
 
 ---
 
 ## Menus
 
-*Adicione imagens/prototipos/mockups de tela*
+### Menu Principal
 
-- menu principal
-- pause
-- game over
-- configurações
+![main menu](images/mockups/main_menu.png)
+
+### Configurações
+
+![configuracoes](images/mockups/settings.png)
+
+### Menu de Pausa
+
+![pause menu](images/mockups/pause.png)
+
+### Menu de Game Over
+
+![game over](images/mockups/game_over.png)
 
 ## Flow de menus
 
-- diagrama
+![flow menu](images/menu_flow_1.png)
 
 ## Controles
 
