@@ -257,7 +257,7 @@
 @PointClass color(204 204 204) model({"path": "models/collectable.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = collectable : "Collectable with an ID, to identify which collectable you collected." 
 [
 ]
-@PointClass color(204 204 204) model({"path": "models/enemy_basic.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = enemy_basic : "Basic enemy" 
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/enemy_furnace_shooter.glb", "scale": 32.0 }) = enemy_furnace_shooter : "Shooter (Furnace)" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 	order(integer) : "" : 0
