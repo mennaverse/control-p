@@ -122,7 +122,6 @@ _data = {
 [node name="EnemyFurnaceShooter" type="CharacterBody3D" unique_id=1274110418 node_paths=PackedStringArray("shooting_muzzles", "model", "animation_player", "collisions", "nav_agent", "health", "status_effect", "state_machine", "appear_particles", "appear_timer", "state_map")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
 script = ExtResource("1_tyvot")
-gravity = null
 shooting_muzzles = [NodePath("ShootingMuzzles/Muzzle1")]
 initial_state = &"jumping"
 enemy_type = ExtResource("2_tumpk")
@@ -155,13 +154,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84569234, -0.7452563)
 [node name="furnace_shooter" parent="Model" unique_id=1942595022 instance=ExtResource("1_llf02")]
 transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Model/furnace_shooter" index="0" unique_id=1324729821]
-bones/1/position = Vector3(-0.011424333, -0.019189404, -0.039564427)
-bones/2/rotation = Quaternion(-0.71301794, 8.35831e-08, -8.499838e-08, 0.7011458)
-bones/3/rotation = Quaternion(0.7072012, 8.427707e-08, 8.6350475e-08, 0.7070124)
-bones/4/position = Vector3(-0.0013543488, 0.5432847, -0.7835811)
-
-[node name="AnimationPlayer" parent="Model/furnace_shooter" index="1" unique_id=1159243695]
+[node name="AnimationPlayer" parent="Model/furnace_shooter" index="1" unique_id=2085176289]
 playback_default_blend_time = 1.0
 
 [node name="NavMuzzle" type="Node3D" parent="." unique_id=1169921425]
