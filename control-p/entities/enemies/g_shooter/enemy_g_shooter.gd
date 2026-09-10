@@ -1,5 +1,5 @@
 @tool
-class_name EnemyFurnaceShooter
+class_name EnemyGShooter
 extends EnemyBase
 
 

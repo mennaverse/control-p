@@ -36,7 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://cjflj48l7bpap" path="res://entities/interactable_props/key/key.tscn" id="29_3bhth"]
 [ext_resource type="Script" uid="uid://brn6f7uyx5rl2" path="res://entities/boat/scripts/boat_controller.gd" id="29_fjtwi"]
 [ext_resource type="PackedScene" uid="uid://c1gjg0lovgjuh" path="res://entities/interactable_props/collectable/collectable.tscn" id="39_omg6f"]
-[ext_resource type="PackedScene" uid="uid://b5q8gm6ri1wbh" path="res://entities/enemies/furnace/enemy_furnace_shooter/enemy_furnace_shooter.tscn" id="40_my3y7"]
+[ext_resource type="PackedScene" uid="uid://b5q8gm6ri1wbh" path="res://entities/enemies/g_shooter/enemy_g_shooter.tscn" id="40_my3y7"]
 [ext_resource type="PackedScene" uid="uid://u5ucse3ugqrr" path="res://entities/bosses/enemy_boss_furnace/enemy_boss_furnace.tscn" id="49_w5mvh"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_gr0sw"]
@@ -3571,7 +3571,6 @@ transform = Transform3D(-0.8660254, 0, -0.49999997, 0, 1, 0, 0.49999997, 0, -0.8
 
 [node name="EnemyFurnaceShooter" parent="." unique_id=1274110418 node_paths=PackedStringArray("state_map") instance=ExtResource("40_my3y7")]
 transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, -55.24894, -35.546448, -11.685703)
-gravity = 10.0
 state_map = {
 &"jumping": NodePath("EnemyStateMachine/Jumping"),
 &"shooting": NodePath("EnemyStateMachine/Shooting")

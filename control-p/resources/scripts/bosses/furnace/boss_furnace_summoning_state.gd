@@ -44,7 +44,7 @@ func _summon(_enemy: BossBase) -> void:
 		var summon_instance: Node3D = summon_scene.instantiate() as Node3D
 		summon_instance.position = _enemy.global_position + spawn_position
 
-		if summon_instance is EnemyFurnaceShooter:
+		if summon_instance is EnemyGShooter:
 			summon_instance.rotation.y = atan2(spawn_position.x, spawn_position.z) + PI
 			enemy_group.add_child(summon_instance)
 

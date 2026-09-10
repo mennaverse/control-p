@@ -16,7 +16,7 @@ func _enter(_enemy: EnemyBase) -> void:
 func _process(_enemy: EnemyBase, _delta: float) -> void:
 	_shoot_timer += _delta
 	if _shoot_timer >= shoot_interval:
-		var enemy: EnemyFurnaceShooter = _enemy as EnemyFurnaceShooter
+		var enemy: EnemyGShooter = _enemy as EnemyGShooter
 		enemy.shoot(enemy_bullet_type)
 		enemy.change_state(&"jumping")
 
