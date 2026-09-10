@@ -5,22 +5,26 @@
 [ext_resource type="Script" uid="uid://bk5xackdjdvte" path="res://entities/bosses/weak_point_area.gd" id="3_j3qlx"]
 [ext_resource type="PackedScene" uid="uid://c7im4v4mmhte2" path="res://models/blends/enemies/furnace/furnace.blend" id="7_gbv5s"]
 [ext_resource type="Script" uid="uid://uuah6h1e4gmf" path="res://entities/bosses/boss_state_machine.gd" id="7_l01o2"]
-[ext_resource type="Script" uid="uid://dflqsygwjym8a" path="res://entities/bosses/boss_state_node.gd" id="8_krr16"]
 [ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="10_82h4w"]
-[ext_resource type="Resource" uid="uid://co325nsb2ghp0" path="res://resources/res/bosses/furnace/states/asleep.tres" id="10_lc1sj"]
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="11_4qepc"]
-[ext_resource type="Resource" uid="uid://bkv4fsb0ld5kc" path="res://resources/res/bosses/furnace/states/dead.tres" id="11_m6gmi"]
-[ext_resource type="Resource" uid="uid://erlhbnfc8r1g" path="res://resources/res/bosses/furnace/states/disabled.tres" id="11_wmhys"]
-[ext_resource type="Resource" uid="uid://dcujsweietwwt" path="res://resources/res/bosses/furnace/states/idle.tres" id="12_egvps"]
-[ext_resource type="Resource" uid="uid://c08bx5jn0whwr" path="res://resources/res/bosses/furnace/states/dying.tres" id="12_ulm55"]
-[ext_resource type="Resource" uid="uid://hmagn2eqf8dg" path="res://resources/res/bosses/furnace/states/running.tres" id="13_bexga"]
-[ext_resource type="Resource" uid="uid://dp0sugmo0sqv" path="res://resources/res/bosses/furnace/states/shooting.tres" id="14_lqoc2"]
 [ext_resource type="Texture2D" uid="uid://bmicf52ivuabm" path="res://sprites/smoke.png" id="14_wddpj"]
-[ext_resource type="Resource" uid="uid://dn7ki427m5b12" path="res://resources/res/bosses/furnace/states/summoning.tres" id="15_ysehv"]
-[ext_resource type="Resource" uid="uid://u7occktrrcj4" path="res://resources/res/bosses/furnace/states/shooting_missile.tres" id="16_ulm55"]
-[ext_resource type="Resource" uid="uid://ds1tg0q8gohet" path="res://resources/res/bosses/furnace/states/going_to_summon_spot.tres" id="18_4bvou"]
 [ext_resource type="PackedScene" uid="uid://cmfjei16j22j1" path="res://entities/bosses/vfx/explosion_player.tscn" id="18_m6gmi"]
-[ext_resource type="Resource" uid="uid://limvh325rnum" path="res://resources/res/bosses/furnace/states/waiting_summons_die.tres" id="19_fe6an"]
+[ext_resource type="Script" uid="uid://jbcigv1rs880" path="res://entities/bosses/enemy_boss_furnace/states/boss_furnace_asleep_state.gd" id="bs_aslp"]
+[ext_resource type="Script" uid="uid://drn8qfio5qq48" path="res://resources/scripts/enemies/enemy_bullet_type.gd" id="bs_btyp"]
+[ext_resource type="Script" uid="uid://bm76a087g03wj" path="res://entities/bosses/enemy_boss_furnace/states/boss_furnace_dead_state.gd" id="bs_dead"]
+[ext_resource type="Script" uid="uid://ctgaxfetqk6qh" path="res://entities/bosses/enemy_boss_furnace/states/boss_furnace_disabled_state.gd" id="bs_disb"]
+[ext_resource type="Script" uid="uid://dl7b1680u082k" path="res://entities/bosses/enemy_boss_furnace/states/boss_furnace_dying_state.gd" id="bs_dyng"]
+[ext_resource type="Script" uid="uid://qritk1116j1s" path="res://entities/bosses/enemy_boss_furnace/states/boss_furnace_going_to_summon_spot.gd" id="bs_gtsm"]
+[ext_resource type="Script" uid="uid://dbgvowj45ypde" path="res://entities/bosses/enemy_boss_furnace/states/boss_furnace_idle_state.gd" id="bs_idle"]
+[ext_resource type="PackedScene" uid="uid://dl73ty5ofh5gj" path="res://entities/missile/missile.tscn" id="bs_misl"]
+[ext_resource type="Resource" uid="uid://beo5d2c2hw3hm" path="res://resources/res/enemy_bullets/parryable.tres" id="bs_parb"]
+[ext_resource type="Script" uid="uid://cjji0fk7dt6jn" path="res://entities/bosses/enemy_boss_furnace/states/boss_furnace_running_state.gd" id="bs_runn"]
+[ext_resource type="Script" uid="uid://cse5v2r5pt51f" path="res://entities/bosses/enemy_boss_furnace/states/boss_furnace_shooting_missile_state.gd" id="bs_shtm"]
+[ext_resource type="Script" uid="uid://c4toxu3frmvoi" path="res://entities/bosses/enemy_boss_furnace/states/boss_furnace_shooting_state.gd" id="bs_shtt"]
+[ext_resource type="PackedScene" uid="uid://b5q8gm6ri1wbh" path="res://entities/enemies/g_shooter/enemy_g_shooter.tscn" id="bs_sumi"]
+[ext_resource type="Script" uid="uid://edfmn27ntl8w" path="res://entities/bosses/enemy_boss_furnace/states/boss_furnace_summoning_state.gd" id="bs_sumn"]
+[ext_resource type="Resource" uid="uid://drqklad4gktus" path="res://resources/res/enemy_bullets/unparryable.tres" id="bs_unpb"]
+[ext_resource type="Script" uid="uid://k6d2vbajyrui" path="res://entities/bosses/enemy_boss_furnace/states/boss_furnace_waiting_summons_die_state.gd" id="bs_wtsd"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lc1sj"]
 radius = 0.84814453
@@ -83,7 +87,7 @@ billboard_mode = 2
 material = SubResource("StandardMaterial3D_m6gmi")
 size = Vector2(0.2, 0.2)
 
-[node name="EnemyBossFurnace" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("missile_muzzle", "shooting_muzzle", "wall_collide_area", "player_bouncing_areas", "model", "animation_player", "nav_agent", "health", "status_effect", "state_machine", "explosion_player", "colliders", "weak_point_areas", "vulnerable_particles", "state_map") groups=["activatables"]]
+[node name="EnemyBossFurnace" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("missile_muzzle", "shooting_muzzle", "wall_collide_area", "player_bouncing_areas", "model", "animation_player", "nav_agent", "health", "status_effect", "state_machine", "explosion_player", "colliders", "weak_point_areas", "vulnerable_particles") groups=["activatables"]]
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_xt0sv")
@@ -104,19 +108,6 @@ explosion_player = NodePath("ExplosionPlayer")
 colliders = [NodePath("BodyCollisionShape3D"), NodePath("LeftLegCollisionShape3D"), NodePath("RightLegCollisionShape3D"), NodePath("PlayerBouncingArea/CollisionShape3D"), NodePath("PlayerBouncingArea/CollisionShape3D2"), NodePath("PlayerBouncingArea/CollisionShape3D3"), NodePath("PlayerBouncingArea/CollisionShape3D4"), NodePath("WeakPointArea/CollisionShape3D"), NodePath("WallCollideArea/CollisionShape3D")]
 weak_point_areas = [NodePath("WeakPointArea")]
 vulnerable_particles = [NodePath("VulnerableParticles")]
-state_map = {
-&"asleep": NodePath("BossStateMachine/Asleep"),
-&"dead": NodePath("BossStateMachine/Dead"),
-&"disabled": NodePath("BossStateMachine/Disabled"),
-&"dying": NodePath("BossStateMachine/Dying"),
-&"going_to_summon_spot": NodePath("BossStateMachine/GoingToSummonSpot"),
-&"idle": NodePath("BossStateMachine/Idle"),
-&"running": NodePath("BossStateMachine/Running"),
-&"shooting": NodePath("BossStateMachine/Shooting"),
-&"shooting_missile": NodePath("BossStateMachine/ShootingMissile"),
-&"summoning": NodePath("BossStateMachine/Summoning"),
-&"waiting_summons_die": NodePath("BossStateMachine/WaitingSummonsDie")
-}
 
 [node name="BodyCollisionShape3D" type="CollisionShape3D" parent="." unique_id=2056847563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2786255, 0.062216103)
@@ -126,11 +117,11 @@ shape = SubResource("CapsuleShape3D_lc1sj")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2604713, 0.8215157, -0.36746305)
 shape = SubResource("CapsuleShape3D_m6gmi")
 
-[node name="RightLegCollisionShape3D" type="CollisionShape3D" parent="." unique_id=33283632]
+[node name="RightLegCollisionShape3D" type="CollisionShape3D" parent="." unique_id=33142432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2152438, 0.8215157, -0.36746305)
 shape = SubResource("CapsuleShape3D_ulm55")
 
-[node name="PlayerBouncingArea" type="Area3D" parent="." unique_id=606435714]
+[node name="PlayerBouncingArea" type="Area3D" parent="." unique_id=606405714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2107928, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerBouncingArea" unique_id=513409540]
@@ -145,11 +136,11 @@ shape = SubResource("BoxShape3D_p16ir")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2325317, -0.3818035, -0.16365212)
 shape = SubResource("BoxShape3D_4bvou")
 
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="PlayerBouncingArea" unique_id=338447919]
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="PlayerBouncingArea" unique_id=330336378]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2286607, -0.38199997, -0.12586378)
 shape = SubResource("BoxShape3D_fe6an")
 
-[node name="WeakPointArea" type="Area3D" parent="." unique_id=342156220 node_paths=PackedStringArray("enemy")]
+[node name="WeakPointArea" type="Area3D" parent="." unique_id=34056222 node_paths=PackedStringArray("enemy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2574071, -1.1903486)
 script = ExtResource("3_j3qlx")
 enemy = NodePath("..")
@@ -166,7 +157,7 @@ shape = SubResource("BoxShape3D_j3qlx")
 
 [node name="MissileMuzzle" type="Node3D" parent="." unique_id=1490967835]
 
-[node name="Marker3D" type="Marker3D" parent="MissileMuzzle" unique_id=555437224]
+[node name="Marker3D" type="Marker3D" parent="MissileMuzzle" unique_id=5555712]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 3.0158455, 0)
 
 [node name="ShootingMuzzles" type="Node3D" parent="." unique_id=772524626]
@@ -204,48 +195,42 @@ script = ExtResource("7_l01o2")
 boss = NodePath("..")
 
 [node name="Disabled" type="Node" parent="BossStateMachine" unique_id=231922404]
-script = ExtResource("8_krr16")
-state_resource = ExtResource("11_wmhys")
+script = ExtResource("bs_disb")
 
 [node name="Asleep" type="Node" parent="BossStateMachine" unique_id=996185477]
-script = ExtResource("8_krr16")
-state_resource = ExtResource("10_lc1sj")
+script = ExtResource("bs_aslp")
 
 [node name="Dead" type="Node" parent="BossStateMachine" unique_id=1229183740]
-script = ExtResource("8_krr16")
-state_resource = ExtResource("11_m6gmi")
+script = ExtResource("bs_dead")
 
 [node name="Dying" type="Node" parent="BossStateMachine" unique_id=12357811]
-script = ExtResource("8_krr16")
-state_resource = ExtResource("12_ulm55")
+script = ExtResource("bs_dyng")
 
 [node name="Idle" type="Node" parent="BossStateMachine" unique_id=1531402179]
-script = ExtResource("8_krr16")
-state_resource = ExtResource("12_egvps")
+script = ExtResource("bs_idle")
 
 [node name="Running" type="Node" parent="BossStateMachine" unique_id=1797983563]
-script = ExtResource("8_krr16")
-state_resource = ExtResource("13_bexga")
+script = ExtResource("bs_runn")
 
 [node name="Shooting" type="Node" parent="BossStateMachine" unique_id=1363469493]
-script = ExtResource("8_krr16")
-state_resource = ExtResource("14_lqoc2")
+script = ExtResource("bs_shtt")
+sequence = Array[ExtResource("bs_btyp")]([ExtResource("bs_unpb"), ExtResource("bs_parb"), ExtResource("bs_unpb"), ExtResource("bs_parb"), ExtResource("bs_unpb"), ExtResource("bs_parb"), ExtResource("bs_unpb"), ExtResource("bs_parb"), ExtResource("bs_unpb"), ExtResource("bs_parb"), ExtResource("bs_unpb"), ExtResource("bs_parb"), ExtResource("bs_unpb"), ExtResource("bs_parb"), ExtResource("bs_unpb"), ExtResource("bs_parb")])
+bullet_speed = 15.0
 
 [node name="ShootingMissile" type="Node" parent="BossStateMachine" unique_id=1539625961]
-script = ExtResource("8_krr16")
-state_resource = ExtResource("16_ulm55")
+script = ExtResource("bs_shtm")
+missile_scene = ExtResource("bs_misl")
 
 [node name="Summoning" type="Node" parent="BossStateMachine" unique_id=783818679]
-script = ExtResource("8_krr16")
-state_resource = ExtResource("15_ysehv")
+script = ExtResource("bs_sumn")
+summon_scene = ExtResource("bs_sumi")
 
 [node name="GoingToSummonSpot" type="Node" parent="BossStateMachine" unique_id=80909282]
-script = ExtResource("8_krr16")
-state_resource = ExtResource("18_4bvou")
+script = ExtResource("bs_gtsm")
 
 [node name="WaitingSummonsDie" type="Node" parent="BossStateMachine" unique_id=650614100]
-script = ExtResource("8_krr16")
-state_resource = ExtResource("19_fe6an")
+script = ExtResource("bs_wtsd")
+enemy_bullet_type = ExtResource("bs_parb")
 
 [node name="AppearTimer" type="Timer" parent="." unique_id=1185022458]
 one_shot = true
