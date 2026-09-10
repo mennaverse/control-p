@@ -58,9 +58,11 @@ folder_colors={
 "res://classes/": "purple",
 "res://entities/": "red",
 "res://levels/": "yellow",
+"res://main_scenes/": "yellow",
 "res://maps/": "orange",
 "res://models/": "teal",
 "res://resources/": "purple",
+"res://scenes/": "yellow",
 "res://shaders/": "pink",
 "res://shared_components/": "blue",
 "res://sprites/": "green",
@@ -86,6 +88,7 @@ secrets=""
 [gui]
 
 theme/custom="uid://b0gc18m8m8a6a"
+theme/custom_font="uid://bcclax40ekhoi"
 
 [input]
 
