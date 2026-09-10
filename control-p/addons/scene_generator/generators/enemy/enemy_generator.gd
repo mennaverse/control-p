@@ -57,21 +57,18 @@ func _generate(obj: EnemyType) -> String:
 		instance.model.add_child(model_instance)
 		model_instance.owner = instance
 
-	if not obj.states.is_empty():
-		for state in obj.states:
-			var state_instance: EnemyStateNode = EnemyStateNode.new()
+	if not obj.state_scripts.is_empty():
+		for state_script in obj.state_scripts:
+			var state_node: Node = Node.new()
+			state_node.set_script(state_script)
 
-			instance.state_machine.add_child(state_instance)
-			state_instance._setup(instance, state)
+			instance.state_machine.add_child(state_node)
+			state_node.owner = instance
 
-			state_instance.owner = instance
-
-			if state.get_script().get_global_name().is_empty():
-				state_instance.name = str(state).capitalize()
+			if state_script.get_global_name().is_empty():
+				state_node.name = str(state_script.resource_path.get_file().get_basename()).capitalize()
 			else:
-				state_instance.name = state.get_script().get_global_name()
-
-			instance.state_map[state_instance.name] = state_instance
+				state_node.name = state_script.get_global_name()
 
 	if not obj.shot_muzzle_positions.is_empty():
 		for pos in obj.shot_muzzle_positions:

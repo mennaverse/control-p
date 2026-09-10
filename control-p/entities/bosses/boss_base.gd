@@ -1,4 +1,3 @@
-@tool
 class_name BossBase
 extends CharacterBody3D
 
@@ -10,10 +9,6 @@ signal changed_phase(new_phase: int)
 @export var target_name: StringName = "boss"
 @export var initial_state: StringName = &"idle"
 @export var upgrade_spawn_offset: Vector3 = Vector3(0, 1.5, 0)
-
-@export_category("Actions")
-@export_tool_button("Setup State Map", "Callable")
-var setup_state_map_button: Callable = _setup_state_map
 
 @export_category("References")
 @export var boss_type: BossType
@@ -28,8 +23,8 @@ var setup_state_map_button: Callable = _setup_state_map
 @export var colliders: Array[CollisionShape3D] = []
 @export var weak_point_areas: Array[WeakPointArea] = []
 @export var vulnerable_particles: Array[GPUParticles3D] = []
-@export var state_map: Dictionary[StringName, BossStateNode] = {}
 
+var state_map: Dictionary[StringName, BossStateNode] = {}
 var spawn_position: Vector3 = Vector3.ZERO
 var blackboard: Dictionary[String, Variant] = {}
 var player: Player
@@ -50,8 +45,10 @@ var _shake_time_left: float = 0.0
 
 
 func _ready() -> void:
-	if Engine.is_editor_hint():
-		return
+	for child in state_machine.get_children():
+		if child is BossStateNode:
+			child._setup(state_machine)
+			state_map[child.name.to_snake_case()] = child
 
 	spawn_position = position
 
@@ -109,7 +106,7 @@ func change_phase(new_phase: int) -> void:
 
 
 func change_state(state: StringName) -> void:
-	state_machine.change_state(state)
+	state_machine.change_state(state.to_snake_case())
 
 
 func get_damage_for_bullet(bullet: Bullet) -> float:
@@ -176,14 +173,3 @@ func spawn_upgrade(pos: Vector3) -> void:
 func _disable_collisions() -> void:
 	for collider in colliders:
 		collider.disabled = true
-
-
-func _setup_state_map() -> void:
-	state_map.clear()
-	for state in state_machine.get_children():
-		if state is BossStateNode:
-			print("Setting up state: ", state.state_resource.name)
-			state_map[state.state_resource.name] = state
-
-	print("State map for ", name, " set up.")
-	notify_property_list_changed()

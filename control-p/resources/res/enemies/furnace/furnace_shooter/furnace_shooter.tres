@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://s3r23xjokfoi" path="res://resources/scripts/enemies/enemy_type.gd" id="1_qy4r0"]
 [ext_resource type="Script" uid="uid://ch118xfpvg7hx" path="res://resources/scripts/bullet_effects/status_effect.gd" id="2_0v5qo"]
-[ext_resource type="Script" uid="uid://f0vnw50ululk" path="res://resources/scripts/enemies/enemy_state.gd" id="3_f5rpb"]
 
 [resource]
 script = ExtResource("1_qy4r0")

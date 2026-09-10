@@ -3485,21 +3485,8 @@ target_names = "boss_furnace"
 [node name="entity_56_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_56_activator_area" unique_id=1721475992]
 shape = SubResource("ConvexPolygonShape3D_xskhu")
 
-[node name="entity_57_enemy_boss_furnace" parent="NavigationRegion3D/FuncGodotMap" unique_id=502109960 node_paths=PackedStringArray("state_map") instance=ExtResource("49_w5mvh")]
+[node name="entity_57_enemy_boss_furnace" parent="NavigationRegion3D/FuncGodotMap" unique_id=502109960 instance=ExtResource("49_w5mvh")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -77, -65.9375, 13)
-state_map = {
-&"asleep": NodePath("BossStateMachine/Asleep"),
-&"dead": NodePath("BossStateMachine/Dead"),
-&"disabled": NodePath("BossStateMachine/Disabled"),
-&"dying": NodePath("BossStateMachine/Dying"),
-&"going_to_summon_spot": NodePath("BossStateMachine/GoingToSummonSpot"),
-&"idle": NodePath("BossStateMachine/Idle"),
-&"running": NodePath("BossStateMachine/Running"),
-&"shooting": NodePath("BossStateMachine/Shooting"),
-&"shooting_missile": NodePath("BossStateMachine/ShootingMissile"),
-&"summoning": NodePath("BossStateMachine/Summoning"),
-&"waiting_summons_die": NodePath("BossStateMachine/WaitingSummonsDie")
-}
 
 [node name="entity_58_height_booster" parent="NavigationRegion3D/FuncGodotMap" unique_id=1998568866 instance=ExtResource("27_tll4u")]
 transform = Transform3D(6.3785464e-08, 0.86602545, -0.49999997, -4.3711385e-08, -0.49999997, -0.86602545, -1, 7.709553e-08, 5.96244e-09, -41.375, -49.5, -4.5)
@@ -3569,9 +3556,5 @@ transform = Transform3D(-0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, -0.4
 [node name="entity_75_pickup_ammo_normal" parent="NavigationRegion3D/FuncGodotMap" unique_id=1784617892 instance=ExtResource("14_my3y7")]
 transform = Transform3D(-0.8660254, 0, -0.49999997, 0, 1, 0, 0.49999997, 0, -0.8660254, -54.5, -65.75, -0.25)
 
-[node name="EnemyFurnaceShooter" parent="." unique_id=1274110418 node_paths=PackedStringArray("state_map") instance=ExtResource("40_my3y7")]
+[node name="EnemyFurnaceShooter" parent="." unique_id=1274110418 instance=ExtResource("40_my3y7")]
 transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, -55.24894, -35.546448, -11.685703)
-state_map = {
-&"jumping": NodePath("EnemyStateMachine/Jumping"),
-&"shooting": NodePath("EnemyStateMachine/Shooting")
-}
