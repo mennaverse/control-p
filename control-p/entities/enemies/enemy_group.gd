@@ -1,3 +1,4 @@
+@tool
 class_name EnemyGroup
 extends Node3D
 
@@ -5,6 +6,7 @@ extends Node3D
 signal finished
 
 
+@export var target_name: String = ""
 @export var time_to_appear: float = 0.15
 
 var enemies_left: int = 0
@@ -12,7 +14,11 @@ var enemies: Array[EnemyBase] = []
 
 
 func _ready() -> void:
-	add_to_group(&"activatables")
+	if Engine.is_editor_hint():
+		var group_name: String = "_".join(name.split("_").slice(2))
+		target_name = group_name
+		add_to_group(&"activatables", true)
+		return
 	
 	for enemy in get_children():
 		if enemy is EnemyBase:
@@ -22,7 +28,7 @@ func _ready() -> void:
 			enemies.append(enemy)
 
 
-func _activate(_activator: Activator) -> void:
+func _activate(_activator: Activator = null) -> void:
 	appear()
 
 

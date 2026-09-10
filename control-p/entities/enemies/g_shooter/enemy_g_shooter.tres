@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://03ed0aishmmm"]
+
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_x0aeg"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="2_41llw"]
+[ext_resource type="PackedScene" uid="uid://b5q8gm6ri1wbh" path="res://entities/enemies/g_shooter/enemy_g_shooter.tscn" id="2_opfb1"]
+
+[resource]
+script = ExtResource("2_41llw")
+target_map_editor = 1
+models_sub_folder = "models/"
+rotation_offset = Vector3(0, 180, 0)
+scene_file = ExtResource("2_opfb1")
+classname = "enemy_furnace_shooter"
+description = "Shooter (Furnace)"
+class_properties = Dictionary[String, Variant]({
+"angles": Vector3(0, 0, 0),
+"order": 0
+})
+auto_apply_to_matching_node_properties = true
+metadata/_custom_type_script = "uid://ldfqjtq0br35"

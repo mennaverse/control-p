@@ -24,10 +24,15 @@ func _ready() -> void:
 	health.health_changed.connect(game_ui.set_health)
 	gun.bullet_type_changed.connect(game_ui.set_bullet_type)
 	
+	gun.bullet_shot.connect(game_ui.set_ammo)
 	gun.bullet_type_changed.connect(_on_bullet_type_changed)
 	gun.bullet_type_upgraded.connect(_on_bullet_type_upgraded)
 	
 	gun.set_bullet_type(PlayerManager.current_arm)
+
+	game_ui.set_bullet_type.call_deferred(PlayerManager.current_arm)
+	game_ui.set_health.call_deferred(health.current_health)
+	game_ui.set_ammo.call_deferred(PlayerManager.current_arm, PlayerManager.current_arm.remaining_ammo)
 
 
 func restore_double_jump() -> void:
@@ -45,6 +50,18 @@ func get_thrown_up(force: float) -> void:
 
 func get_thrown(force_vec: Vector3) -> void:
 	velocity = force_vec
+
+
+func knockback_from(source_position: Vector3, force: float) -> void:
+	var direction: Vector3 = (global_position - source_position).normalized()
+	direction.y = 0
+	velocity = direction * force
+	velocity.y = force * 0.5
+
+
+func shake_camera(duration: float, intensity: float, needs_floor: bool = true) -> void:
+	if movement and movement.camera and (not needs_floor or is_on_floor()):
+		movement.camera.shake_camera(duration, intensity)
 
 
 func has_key(key: String) -> bool:
@@ -72,6 +89,9 @@ func pickup_ammo(type: BulletType, amount: int) -> bool:
 			type.remaining_ammo,
 			type.max_ammo_amount
 	)
+
+	print("Picked up ammo for type: " + str(type) + ", amount: " + str(amount) + ", remaining ammo: " + str(type.remaining_ammo))
+	game_ui.set_ammo(type, type.remaining_ammo)
 	
 	return can_collect
 
@@ -79,6 +99,7 @@ func pickup_ammo(type: BulletType, amount: int) -> bool:
 # LIFE
 
 func take_damage(amount: float) -> void:
+	shake_camera(0.1, 0.2, false)
 	health.take_damage(amount)
 
 
@@ -93,22 +114,16 @@ func stop_taking_damage() -> void:
 func enemy_shot(bullet: EnemyBullet) -> void:
 	bullet.collide()
 
-	var rules: Array[BulletDamageRule] = bullet.current_type.damage_rules.filter(func(r: BulletDamageRule) -> bool:
-		return r.enemy_type == null or r.enemy_type == bullet.shooter.enemy_type
-	)
-
 	if can_parry and parry and parry.can_parry:
 		parry.coyote_timer = parry.parry_window
 
 		await get_tree().create_timer(parry.parry_window).timeout
 
 		if bullet and not bullet.is_reflected:
-			for rule in rules:
-				take_damage(rule.calculate_damage())
+			take_damage(bullet.current_type.damage)
 			bullet.confirm_hit()
 	else:
-		for rule in rules:
-			take_damage(rule.calculate_damage())
+		take_damage(bullet.current_type.damage)
 		bullet.confirm_hit()
 
 # COLLECTABLES
@@ -147,6 +162,7 @@ func _on_bullet_type_changed(bullet_type: BulletType) -> void:
 
 func _on_bullet_type_upgraded(bullet_type: BulletType) -> void:
 	PlayerManager.current_arm = bullet_type
+	game_ui.set_bullet_type(PlayerManager.current_arm)
 
 
 # COLLECTABLES

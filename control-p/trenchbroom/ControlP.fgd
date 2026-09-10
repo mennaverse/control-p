@@ -1,4 +1,4 @@
-@BaseClass = Phong
+@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = Phong
 [
 	_phong(choices) : "Phong shading" : 0 = 
 	[
@@ -8,12 +8,12 @@
 	_phong_angle(float) : "Phong smoothing angle" : "89.0"
 ]
 
-@BaseClass = VertexMergeDistance
+@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = VertexMergeDistance
 [
 	_vertex_merge_distance(float) : "Adjustable value to snap vertices to on map build. This can reduce instances of seams between polygons." : "0.03125"
 ]
 
-@BaseClass = CullInteriorFaces
+@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = CullInteriorFaces
 [
 	_cull_interior_faces(choices) : "If true, cull interior faces with matching vertices or faces that are flush within a larger face. Note: This has a performance impact that scales with how many brushes are in the brush entity." : 0 = 
 	[
@@ -31,7 +31,7 @@
 @SolidClass color(204 204 204) base(Phong, VertexMergeDistance, CullInteriorFaces) = func_detail_illusionary : "Static geometry with no collision. Builds a Node3D with a MeshInstance3D. Does not occlude other VisualInstance3D nodes." []
 
 @SolidClass color(204 204 204) base(Phong, VertexMergeDistance, CullInteriorFaces) = func_illusionary : "Static geometry with no collision. Builds a Node3D with a MeshInstance3D and an Occluder3D to aid in render culling of other VisualInstance3D nodes." []
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/pickup_ammo_dense.glb", "scale": 16.0 }) = pickup_ammo_dense : "pickup_ammo_dense" 
+@PointClass color(204 204 204) model({"path": "models/pickup_ammo_dense.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = pickup_ammo_dense : "pickup_ammo_dense" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 	recover_secs(float) : "" : "5.0"
@@ -42,7 +42,7 @@
 	]
 ]
 
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/pickup_ammo_electric.glb", "scale": 16.0 }) = pickup_ammo_electric : "pickup_ammo_electric" 
+@PointClass color(204 204 204) model({"path": "models/pickup_ammo_electric.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = pickup_ammo_electric : "pickup_ammo_electric" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 	recover_secs(float) : "" : "5.0"
@@ -53,7 +53,7 @@
 	]
 ]
 
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/pickup_ammo_flame.glb", "scale": 16.0 }) = pickup_ammo_flame : "pickup_ammo_flame" 
+@PointClass color(204 204 204) model({"path": "models/pickup_ammo_flame.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = pickup_ammo_flame : "pickup_ammo_flame" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 	recover_secs(float) : "" : "5.0"
@@ -64,7 +64,7 @@
 	]
 ]
 
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/pickup_ammo_normal.glb", "scale": 16.0 }) = pickup_ammo_normal : "pickup_ammo_normal" 
+@PointClass color(204 204 204) model({"path": "models/pickup_ammo_normal.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = pickup_ammo_normal : "pickup_ammo_normal" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 	recover_secs(float) : "" : "5.0"
@@ -129,7 +129,7 @@
 	triggerable_by_target_name(string) : "" : "player"
 ]
 
-@PointClass color(204 204 204) model({"path": "models/activators/activator_lever.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(activator) = activator_lever : "Activation lever, to activate doors, boats, etc." []
+@PointClass color(204 204 204) model({"path": "models/activators/activator_lever.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(activator) = activator_lever : "Activation lever, to activate doors, boats, etc." []
 @BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = light
 [
 	angles(string) : "" : "0.0 0.0 0.0"
@@ -142,7 +142,7 @@
 	spot_angle(float) : "" : "45.0"
 ]
 
-@PointClass color(204 204 204) model({"path": "models/lights/light_torch.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(light) = light_torch : "Light, from a torch" 
+@PointClass color(204 204 204) model({"path": "models/lights/light_torch.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(light) = light_torch : "Light, from a torch" 
 [
 	omni_range(float) : "" : "256.0"
 ]
@@ -180,19 +180,19 @@
 	wait(float) : "Wait time to close" : "3.0"
 ]
 
-@PointClass color(204 204 204) model({"path": "models/height_booster/height_booster.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = height_booster : "Height booster, a jump pad with another name." 
+@PointClass color(204 204 204) model({"path": "models/height_booster/height_booster.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = height_booster : "Height booster, a jump pad with another name." 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 	launch_speed(float) : "Speed that the player will be thrown" : "18.0"
 ]
 
-@PointClass color(204 204 204) model({"path": "models/interactibles/key.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = key : "Key, used to open doors. Must have a unique name, as it's used to determine if the player has the key" 
+@PointClass color(204 204 204) model({"path": "models/interactibles/key.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = key : "Key, used to open doors. Must have a unique name, as it's used to determine if the player has the key" 
 [
 	key_color(color255) : "" : "217 189 9"
 	key_name(string) : "" : ""
 ]
 
-@PointClass color(204 204 204) model({"path": "models/wooden/wooden_door.glb", "scale": 16.0 }) size(-2.0 -16.0 35.0, 3.0 16.0 60.0) = wooden_door : "Wooden door, destroyable by flame bullets" 
+@PointClass color(204 204 204) model({"path": "models/wooden/wooden_door.glb", "scale": 32.0 }) size(-4.0 -32.0 48.0, 7.0 32.0 98.0) = wooden_door : "Wooden door, destroyable by flame bullets" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 ]
@@ -215,7 +215,7 @@
 
 @SolidClass color(204 204 204) base(func_illusionary) = func_lava : "Lava, liquid that damages the player" []
 
-@PointClass color(204 204 204) model({"path": "models/interactibles/teleporter_ab.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = teleporter_ab : "Teleporter, from A to B." 
+@PointClass color(204 204 204) model({"path": "models/interactibles/teleporter_ab.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = teleporter_ab : "Teleporter, from A to B." 
 [
 	activatable(choices) : "" : 0 = 
 	[
@@ -238,7 +238,7 @@
 	teleporter_name(string) : "" : "teleporter_01"
 ]
 
-@PointClass color(204 204 204) model({"path": "models/interactibles/teleporter_hub.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = teleporter_hub : "Teleporter to other level" 
+@PointClass color(204 204 204) model({"path": "models/interactibles/teleporter_hub.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = teleporter_hub : "Teleporter to other level" 
 [
 	activatable(choices) : "" : 0 = 
 	[
@@ -254,11 +254,15 @@
 	target_name(string) : "" : "teleporter_level"
 ]
 
-@PointClass color(204 204 204) model({"path": "models/interactibles/collectable.glb", "scale": 16.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = collectable : "Collectable with an ID, to identify which collectable you collected." 
+@PointClass color(204 204 204) model({"path": "models/collectable.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = collectable : "Collectable with an ID, to identify which collectable you collected." 
 [
 ]
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/enemy_basic.glb", "scale": 16.0 }) = enemy_basic : "Basic enemy" 
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/enemy_furnace_shooter.glb", "scale": 32.0 }) = enemy_furnace_shooter : "Shooter (Furnace)" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 	order(integer) : "" : 0
+]
+@PointClass color(204 204 204) model({"path": "models/enemy_boss_furnace.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = enemy_boss_furnace : "Furnace Boss Enemy" 
+[
+	angles(string) : "" : "0.0 0.0 0.0"
 ]

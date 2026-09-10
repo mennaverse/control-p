@@ -66,7 +66,7 @@ omni_range = 13.208
 [node name="Head" type="Node3D" parent="." unique_id=2011579999]
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=729960038]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92840815, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.928, 0)
 cull_mask = 524287
 
 [node name="GunMarker3D" type="Marker3D" parent="Head/Camera3D" unique_id=409502245]
@@ -107,7 +107,6 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=1473676589]
 transparent_bg = true
 handle_input_locally = false
-positional_shadow_atlas_size = 4096
 size = Vector2i(1280, 720)
 render_target_update_mode = 4
 
@@ -132,7 +131,8 @@ transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -0.5806375, -
 [node name="WorldEnvironment" type="WorldEnvironment" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=312025408]
 environment = SubResource("Environment_7thud")
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1095919470]
+[node name="PostProcessing" type="ColorRect" parent="CanvasLayer" unique_id=1095919470]
+visible = false
 material = ExtResource("7_a1qjk")
 anchors_preset = 15
 anchor_right = 1.0
@@ -186,6 +186,8 @@ metadata/_custom_type_script = "uid://xp8cxc25tkoc"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1821594427]
 script = ExtResource("8_26q78")
+max_health = 100.0
+initial_health = 100.0
 metadata/_custom_type_script = "uid://cnm06yi74ecaa"
 
 [node name="ParryComponent" type="Node" parent="." unique_id=1054668305 node_paths=PackedStringArray("player", "shooting_arm", "gun", "parry_flash", "parry_arm")]

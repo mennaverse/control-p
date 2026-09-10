@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="FuncGodotFGDFile" format=3 uid="uid://b8cfe4620touh"]
 
-[ext_resource type="Resource" uid="uid://cic1lfunjdgl3" path="res://entities/enemies/enemy_basic/enemy_basic.tres" id="1_e2ddr"]
+[ext_resource type="Resource" uid="uid://03ed0aishmmm" path="res://entities/enemies/g_shooter/enemy_g_shooter.tres" id="1_e2ddr"]
 [ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="2_4nxrn"]
 
 [resource]

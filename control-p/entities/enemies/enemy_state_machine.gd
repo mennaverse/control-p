@@ -3,13 +3,19 @@ extends Node
 
 
 @export var enemy: EnemyBase
-
 var current_state: EnemyStateNode = null
 
 
-func change_state(state_script: Script) -> void:
+func _ready() -> void:
+	for child in get_children():
+		if child is EnemyStateNode:
+			child._setup(self)
+
+
+func change_state(state: StringName) -> void:
 	if current_state:
+		enemy.blackboard.set("last_state", current_state.name.to_snake_case())
 		current_state._exit()
-	
-	current_state = enemy.state_map.get(state_script, DisabledState)
-	current_state._enter()
+	current_state = enemy.state_map.get(state.to_snake_case(), null) as EnemyStateNode
+	if current_state:
+		current_state._enter()

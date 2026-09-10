@@ -1,0 +1,76 @@
+class_name WeakPointArea
+extends Area3D
+
+
+const NO_ENERGY_MULTIPLIER: float = 0.0
+const ENERGY_MULTIPLIER: float = 0.5
+const MIN_PULSE_DURATION: float = 0.001
+
+var _elapsed_time: float = 0.0
+var _pulsing: bool = false
+var _vulnerable: bool = false
+var _mesh_instances: Array[MeshInstance3D] = []
+var _materials: Array[StandardMaterial3D] = []
+
+@export_category("Properties")
+@export var pulse_duration: float = 1.0
+@export var vulnerable: bool = false:
+	set(value):
+		vulnerable = value
+		_set_vulnerable(value)
+	get:
+		return _vulnerable
+
+@export var enemy: BossBase
+
+
+func _ready() -> void:
+	if not enemy:
+		push_warning("WeakPointArea '%s' has no enemy assigned." % name)
+		return
+
+	for mesh in enemy.find_children("*", "MeshInstance3D"):
+		if mesh is MeshInstance3D:
+			_mesh_instances.append(mesh)
+			var mat: Material = mesh.get_active_material(0)
+			if mat is StandardMaterial3D:
+				_materials.append(mat)
+
+	_apply_vulnerability_visuals()
+
+
+func _process(delta: float) -> void:
+	if _pulsing:
+		_elapsed_time += delta
+		var duration: float = max(pulse_duration, MIN_PULSE_DURATION)
+		var phase: float = (_elapsed_time / duration) * TAU
+		_elapsed_time = fmod(_elapsed_time, TAU)
+		for mat in _materials:
+			mat.emission_energy = ENERGY_MULTIPLIER * (0.5 + 0.5 * sin(phase))
+
+
+func shot(bullet: Bullet) -> void:
+	if _vulnerable:
+		enemy.health.take_damage(enemy.get_damage_for_bullet(bullet))
+		enemy.shake()
+		if (
+				enemy.health.current_health <= enemy.health.max_health * 0.5
+				and enemy.blackboard.get("phase", 1) == 1
+		):
+			enemy.blackboard.set("phase", 2)
+			enemy.change_phase(2)
+
+
+func _set_vulnerable(value: bool) -> void:
+	_vulnerable = value
+	_pulsing = _vulnerable
+	if not _pulsing:
+		_elapsed_time = 0.0
+	_apply_vulnerability_visuals()
+
+
+func _apply_vulnerability_visuals() -> void:
+	for mat in _materials:
+		mat.emission_enabled = _vulnerable
+		if not _vulnerable:
+			mat.emission_energy = NO_ENERGY_MULTIPLIER

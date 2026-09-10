@@ -35,6 +35,8 @@ func _apply(_player: Player) -> bool:
 			bullet_type.remaining_ammo,
 			bullet_type.max_ammo_amount
 	)
+
+	_player.game_ui.set_ammo(bullet_type, bullet_type.remaining_ammo)
 	
 	return true
 

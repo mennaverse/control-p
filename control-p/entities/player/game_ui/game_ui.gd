@@ -2,6 +2,8 @@ class_name GameUI
 extends Control
 
 
+@export var ammo_containers: Array[AmmoContainer] = []
+
 var shader_health: float = 1.0:
 	set(value):
 		shader_health = value
@@ -34,5 +36,17 @@ func set_health(health: float) -> void:
 	).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
 
 
-func set_bullet_type(_bullet_type: BulletType) -> void:
-	pass
+func set_ammo(bullet_type: BulletType, amount: int) -> void:
+	for ac in ammo_containers:
+		if ac.bullet_type == bullet_type:
+			ac.set_ammo(amount)
+			return
+
+
+func set_bullet_type(bullet_type: BulletType) -> void:
+	var idx: int = BulletManager.types.find(bullet_type)
+	for ac in ammo_containers:
+		ac.set_selected(false)	
+
+	ammo_containers[idx].set_selected(true)
+	ammo_containers[idx].set_ammo(bullet_type.remaining_ammo)

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemyType" format=3 uid="uid://cp0xm10ml7yo8"]
+
+[ext_resource type="Script" uid="uid://s3r23xjokfoi" path="res://resources/scripts/enemies/enemy_type.gd" id="1_qy4r0"]
+[ext_resource type="Script" uid="uid://ch118xfpvg7hx" path="res://resources/scripts/bullet_effects/status_effect.gd" id="2_0v5qo"]
+
+[resource]
+script = ExtResource("1_qy4r0")
+name = &"furnace_shooter"
+display_name = "Shooter (Furnace)"
+metadata/_custom_type_script = "uid://s3r23xjokfoi"

@@ -7,10 +7,20 @@ extends Area3D
 @export var one_shot: bool = true
 @export var activator: Activator
 
+var anim: AnimationPlayer
+
 
 func _ready() -> void:
+	anim = find_child("*AnimationPlayer*", true, false)
+	if anim and anim.has_animation("idle"):
+		anim.play("idle")
+
 	activator = Activator.spawn(self)
 
 
 func use(player: Player = null) -> void:
-	activator.use(player)
+	if not activator.use(player):
+		return
+
+	if anim and anim.has_animation("activation"):
+		anim.play("activation")

@@ -1,21 +1,24 @@
 [gd_resource type="Resource" script_class="BulletType" format=3 uid="uid://blloy51yh074f"]
 
 [ext_resource type="PackedScene" uid="uid://cqqydkfyocj35" path="res://models/blends/bullet_normal/bullet_normal.blend" id="1_68vnn"]
+[ext_resource type="Script" uid="uid://dvlckdv2xd4ba" path="res://resources/scripts/bosses/boss_bullet_damage_rule.gd" id="1_hosrw"]
 [ext_resource type="Script" uid="uid://dj3qdqsftcxuc" path="res://resources/scripts/bullet_type.gd" id="1_ntkca"]
-[ext_resource type="PackedScene" uid="uid://b7as68yjt72na" path="res://models/upgrades/normal/shooting_arm.gltf" id="2_2ntra"]
 [ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="2_kclwc"]
-[ext_resource type="Resource" uid="uid://ugg2gi5bv2nb" path="res://resources/res/enemies/basic/basic.tres" id="3_68vnn"]
+[ext_resource type="PackedScene" uid="uid://bipby0lietgj1" path="res://models/blends/shooting_arm_normal/shooting_arm_normal.blend" id="5_68vnn"]
+
+[sub_resource type="Resource" id="Resource_68vnn"]
+metadata/__load_path__ = "res://resources/res/enemies/furnace/basic.tres"
 
 [sub_resource type="Resource" id="Resource_hosrw"]
 script = ExtResource("2_kclwc")
-enemy_type = ExtResource("3_68vnn")
+enemy_type = SubResource("Resource_68vnn")
 metadata/_custom_type_script = "uid://djf3hdrw7kkwk"
 
 [resource]
 script = ExtResource("1_ntkca")
 available = true
 max_ammo_amount = 75
-shooting_arm_model = ExtResource("2_2ntra")
+shooting_arm_model = ExtResource("5_68vnn")
 bullet_model = ExtResource("1_68vnn")
 damage_rules = Array[ExtResource("2_kclwc")]([SubResource("Resource_hosrw")])
 metadata/_custom_type_script = "uid://dj3qdqsftcxuc"

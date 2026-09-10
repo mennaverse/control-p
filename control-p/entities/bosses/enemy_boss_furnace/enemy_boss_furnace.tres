@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://ddcwh6pf3kbb1"]
+
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_kqidm"]
+[ext_resource type="PackedScene" uid="uid://u5ucse3ugqrr" path="res://entities/bosses/enemy_boss_furnace/enemy_boss_furnace.tscn" id="2_dnu6k"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="3_jeonb"]
+
+[resource]
+script = ExtResource("3_jeonb")
+target_map_editor = 1
+models_sub_folder = "models/"
+rotation_offset = Vector3(0, 180, 0)
+scene_file = ExtResource("2_dnu6k")
+classname = "enemy_boss_furnace"
+description = "Furnace Boss Enemy"
+class_properties = Dictionary[String, Variant]({
+"angles": Vector3(0, 0, 0)
+})
+auto_apply_to_matching_node_properties = true
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{\"path\": \"models/enemy_boss_furnace.glb\", \"scale\": 32.0 }",
+"size": AABB(-8, -8, -8, 8, 8, 8)
+})

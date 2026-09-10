@@ -7,6 +7,7 @@ extends Node3D
 @export var collision: CollisionShape3D
 @export var lifetime_timer: Timer
 @export var models_node: Node3D
+@export var bullet_spawn_position: Marker3D
 @export var reflected_damage_multiplier: float = 1.5
 
 var model_nodes: Dictionary[EnemyBulletType, Node3D] = {}
@@ -16,8 +17,11 @@ var is_reflected: bool = false
 
 
 func _ready() -> void:
+	visibility_changed.connect(_on_visibility_changed)
+
 	for bt: EnemyBulletType in EnemyBulletManager.types:
 		var model_instance: Node3D = bt.model_scene.instantiate()
+		model_instance.position = bullet_spawn_position.position
 		models_node.add_child(model_instance)
 		model_instance.scale = bt.model_scale
 
@@ -36,11 +40,14 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if visible:
-		global_position += velocity * delta
+	global_position += velocity * delta
 
 
 func fire(direction: Vector3, type: EnemyBulletType) -> void:
+	if not type:
+		push_warning("Cannot fire EnemyBullet without a valid EnemyBulletType.")
+		return
+
 	area.set_deferred("monitoring", true)
 	collision.disabled = false
 	is_reflected = false
@@ -125,6 +132,10 @@ func _on_body_entered(body: Node3D) -> void:
 
 func _on_timeout() -> void:
 	_disappear()
+
+
+func _on_visibility_changed() -> void:
+	set_physics_process(is_visible())
 
 
 func confirm_hit() -> void:

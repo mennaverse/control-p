@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dyoa46ld5xner"]
 
 [ext_resource type="Script" uid="uid://c8nlemyyq0y21" path="res://entities/upgrades/upgrade.gd" id="1_kxqly"]
-[ext_resource type="PackedScene" uid="uid://cbay76oinpgqu" path="res://models/upgrades/electric/shooting_arm.gltf" id="2_il0pl"]
 [ext_resource type="Resource" uid="uid://cr36836sl0jtj" path="res://resources/res/upgrades/bullet_electric_upgrade.tres" id="2_ilvpn"]
 [ext_resource type="Script" uid="uid://cgkxrb4pfse0x" path="res://shared_components/rotation_component.gd" id="3_il0pl"]
+[ext_resource type="PackedScene" uid="uid://cjp2r46hbt6tj" path="res://models/blends/shooting_arm_electric/shooting_arm_electric.blend" id="4_sywm8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kv1xi"]
 size = Vector3(1, 1.7, 1)
@@ -15,7 +15,7 @@ upgrade = ExtResource("2_ilvpn")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=355709868]
 shape = SubResource("BoxShape3D_kv1xi")
 
-[node name="blockbench_export" parent="." unique_id=1197275818 instance=ExtResource("2_il0pl")]
+[node name="shooting_arm_electric" parent="." unique_id=718755605 instance=ExtResource("4_sywm8")]
 transform = Transform3D(1.5, 0, 0, 0, -1.5, 2.2649371e-07, 0, -2.2649371e-07, -1.5, 0, 0, 0)
 
 [node name="RotationComponent" type="Node" parent="." unique_id=1866127]

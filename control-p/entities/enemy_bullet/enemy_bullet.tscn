@@ -5,17 +5,20 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_rws5k"]
 radius = 0.35
 
-[node name="EnemyBullet" type="Node3D" unique_id=311103744 node_paths=PackedStringArray("area", "collision", "lifetime_timer", "models_node")]
+[node name="EnemyBullet" type="Node3D" unique_id=311103744 node_paths=PackedStringArray("area", "collision", "lifetime_timer", "models_node", "bullet_spawn_position")]
 script = ExtResource("1_rhq6j")
 area = NodePath("Area3D")
 collision = NodePath("Area3D/CollisionShape3D")
 lifetime_timer = NodePath("LifetimeTimer")
 models_node = NodePath("Models")
+bullet_spawn_position = NodePath("BulletSpawnPosition")
+
+[node name="BulletSpawnPosition" type="Marker3D" parent="." unique_id=230571760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35002005, 0)
 
 [node name="Models" type="Node3D" parent="." unique_id=1634278083]
 
 [node name="Area3D" type="Area3D" parent="." unique_id=144674187]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36348313, 0)
 collision_mask = 5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1521116451]

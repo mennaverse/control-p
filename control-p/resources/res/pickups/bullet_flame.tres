@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="AmmoPickup" format=3 uid="uid://ckvw7pdtqfelh"]
 
 [ext_resource type="Resource" uid="uid://cwnsvggi4ug0d" path="res://resources/res/bullet_types/flame.tres" id="1_ymya6"]
-[ext_resource type="PackedScene" uid="uid://draxvusvl5sbu" path="res://models/pickups/ammo_flame/ammo_flame.gltf" id="2_2drml"]
+[ext_resource type="PackedScene" uid="uid://dl6wb27rwaqw1" path="res://models/blends/ammo_flame/ammo_flame.blend" id="2_2drml"]
 [ext_resource type="Script" uid="uid://d3hg4glu8k1lb" path="res://resources/scripts/pickups/ammo_pickup.gd" id="3_8e7ks"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2drml"]

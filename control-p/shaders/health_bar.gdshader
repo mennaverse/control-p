@@ -7,7 +7,7 @@ uniform vec4 color : source_color = vec4(1.0, 0.1, 0.1, 1.0);
 void fragment() {
 	vec2 uv = UV;
 	
-	float diagonal_cut = (health + (uv.y - 0.5) * cut_angle) - 0.04;
+	float diagonal_cut = health + (uv.y - 0.5) * cut_angle;
 	
 	if (uv.x > diagonal_cut) {
 		discard;
