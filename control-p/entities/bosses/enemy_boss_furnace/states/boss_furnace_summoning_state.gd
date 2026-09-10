@@ -1,0 +1,50 @@
+class_name BossFurnaceSummoningState
+extends BossStateNode
+
+
+@export var summon_scene: PackedScene
+@export var summon_count: int = 3
+@export var time_before_summon: float = 1.0
+@export var summon_duration: float = 3.0
+
+var _summon_timer: float = 0.0
+var _summoned: bool = false
+
+
+func _enter_state() -> void:
+	if boss.animation_player.has_animation(&"summoning"):
+		boss.animation_player.play(&"summoning")
+
+
+func _exit_state() -> void:
+	_summon_timer = 0.0
+	_summoned = false
+
+
+func _state_process(delta: float) -> void:
+	_summon_timer += delta
+	if _summon_timer >= time_before_summon and not _summoned:
+		_summon()
+		_summoned = true
+	if _summon_timer >= time_before_summon + summon_duration:
+		boss.change_state(&"waiting_summons_die")
+
+
+func _summon() -> void:
+	print("Summoning minions...")
+	var enemy_group: EnemyGroup = EnemyGroup.new()
+	enemy_group.position = Vector3.ZERO
+	for i in summon_count:
+		var angle: float = (i / float(summon_count)) * TAU
+		var spawn_distance: float = 3.0
+		var spawn_position: Vector3 = Vector3(
+			cos(angle) * spawn_distance, 0, sin(angle) * spawn_distance
+		)
+		var summon_instance: Node3D = summon_scene.instantiate() as Node3D
+		summon_instance.position = boss.global_position + spawn_position
+		if summon_instance is EnemyGShooter:
+			summon_instance.rotation.y = atan2(spawn_position.x, spawn_position.z) + PI
+			enemy_group.add_child(summon_instance)
+	boss.blackboard.set("summon_group", enemy_group)
+	boss.get_parent().add_child(enemy_group)
+	enemy_group.appear()

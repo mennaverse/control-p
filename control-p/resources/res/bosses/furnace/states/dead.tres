@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="BossFurnaceDeadState" format=3 uid="uid://bkv4fsb0ld5kc"]
-
-[ext_resource type="Script" uid="uid://bwhfb2unbfvfv" path="res://resources/scripts/bosses/furnace/boss_furnace_dead_state.gd" id="1_macs0"]
-
-[resource]
-script = ExtResource("1_macs0")
-name = &"dead"
-metadata/_custom_type_script = "uid://bwhfb2unbfvfv"

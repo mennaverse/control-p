@@ -2,37 +2,51 @@ class_name EnemyStateNode
 extends Node
 
 
-@export var active: bool = false
-@export var state_resource: EnemyState
-@export var enemy: Node = null
+var enemy: EnemyBase
+var state_machine: EnemyStateMachine
+var active: bool = false
 
 
-func _setup(_enemy: Node) -> void:
-	enemy = _enemy
-	state_resource = state_resource.duplicate_deep()
+func _setup(_state_machine: EnemyStateMachine) -> void:
+	state_machine = _state_machine
+	enemy = state_machine.enemy
 
 
 func _enter() -> void:
-	if state_resource:
-		active = true
-		state_resource._enter(enemy)
-		set_process(true)
-		set_physics_process(true)
+	active = true
+	set_process(true)
+	set_physics_process(true)
+	_enter_state.call_deferred()
 
 
 func _exit() -> void:
-	if state_resource:
-		active = false
-		state_resource._exit(enemy)
-		set_process(false)
-		set_physics_process(false)
+	active = false
+	set_process(false)
+	set_physics_process(false)
+	_exit_state()
 
 
-func _physics_process(delta: float) -> void:
-	if state_resource and enemy and active:
-		state_resource._physics_process(enemy, delta)
+func _enter_state() -> void:
+	pass
+
+
+func _exit_state() -> void:
+	pass
+
+
+func _state_process(_delta: float) -> void:
+	pass
+
+
+func _state_physics_process(_delta: float) -> void:
+	pass
 
 
 func _process(delta: float) -> void:
-	if state_resource and enemy and active:
-		state_resource._process(enemy, delta)
+	if active:
+		_state_process(delta)
+
+
+func _physics_process(delta: float) -> void:
+	if active:
+		_state_physics_process(delta)

@@ -11,8 +11,8 @@ extends Resource
 
 @export_category("State Machine")
 @export var detection_radius: float = 200.0
-@export var initial_state: EnemyState
-@export var states: Array[EnemyState] = []
+@export var initial_state: StringName = &"idle"
+@export var state_scripts: Array[Script] = []
 
 @export_category("Generation")
 @export_group("FGD", "fgd_")

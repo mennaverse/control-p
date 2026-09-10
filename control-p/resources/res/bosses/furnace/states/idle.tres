@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="BossFurnaceIdleState" format=3 uid="uid://dcujsweietwwt"]
-
-[ext_resource type="Script" uid="uid://byi54udem3se5" path="res://resources/scripts/bosses/furnace/boss_furnace_idle_state.gd" id="1_aqll4"]
-
-[resource]
-script = ExtResource("1_aqll4")
-name = &"idle"
-metadata/_custom_type_script = "uid://byi54udem3se5"
