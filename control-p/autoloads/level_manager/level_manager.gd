@@ -6,7 +6,7 @@ signal load_finished()
 signal level_changed()
 
 
-@export var use_sub_threads: bool = true
+@export var use_sub_threads: bool = false
 
 var scene_path: String = ""
 var progress: Array[float] = [0.0]

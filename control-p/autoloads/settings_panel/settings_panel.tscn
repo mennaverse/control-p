@@ -9,7 +9,7 @@ bg_color = Color(0.18039216, 0.18039216, 0.18039216, 0.39215687)
 [sub_resource type="FontVariation" id="FontVariation_t5r01"]
 base_font = ExtResource("2_mo3ix")
 
-[node name="Control" type="Control" unique_id=1849806610 node_paths=PackedStringArray("inner_panel", "back_button", "render_scaling_slider")]
+[node name="Control" type="Control" unique_id=1849806610 node_paths=PackedStringArray("inner_panel", "back_button", "render_scaling_slider", "render_scaling_label")]
 z_index = 1000
 layout_mode = 3
 anchors_preset = 15
@@ -24,6 +24,7 @@ script = ExtResource("1_w3qjg")
 inner_panel = NodePath("SettingsPanel/MarginContainer")
 back_button = NodePath("SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/BackButton")
 render_scaling_slider = NodePath("SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/HBoxContainer/VBoxContainer/RenderScalingSlider")
+render_scaling_label = NodePath("SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/HBoxContainer/RenderScalingLabel")
 
 [node name="SettingsPanel" type="PanelContainer" parent="." unique_id=1803383081]
 layout_mode = 1
@@ -116,10 +117,12 @@ layout_mode = 2
 size_flags_horizontal = 3
 min_value = 0.25
 max_value = 1.0
-step = 0.5
+step = 0.05
 value = 1.0
 
-[node name="Label" type="Label" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/HBoxContainer" unique_id=1067839388]
+[node name="RenderScalingLabel" type="Label" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/HBoxContainer" unique_id=1067839388]
+custom_minimum_size = Vector2(76, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "1.0"
+horizontal_alignment = 1
