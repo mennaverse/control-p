@@ -1,9 +1,8 @@
 class_name MainMenu
-extends Node3D
+extends Control
 
 
 @export_file("*.tscn") var game_scene: String
-@export_file("*.tscn") var settings_scene: String
 @export var play_button: Button
 @export var settings_button: Button
 @export var exit_button: Button
@@ -20,7 +19,7 @@ func _on_play_button_pressed() -> void:
 
 
 func _on_settings_button_pressed() -> void:
-	SettingsPanel.appear()
+	SettingsPanel.appear.call_deferred()
 
 
 func _on_exit_button_pressed() -> void:

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://2b164d6shjqk"]
 
-[node name="Control" type="Control" unique_id=161386810]
+[ext_resource type="Script" uid="uid://d37o0eqpbt0m7" path="res://main_scenes/main_menu/main_menu.gd" id="1_pq8uq"]
+
+[node name="Control" type="Control" unique_id=161386810 node_paths=PackedStringArray("play_button", "settings_button", "exit_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -9,8 +11,13 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+script = ExtResource("1_pq8uq")
+play_button = NodePath("MarginContainer/VBoxContainer/PlayButton")
+settings_button = NodePath("MarginContainer/VBoxContainer/SettingsButton")
+exit_button = NodePath("MarginContainer/VBoxContainer/ExitButton")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1667130692]
+z_index = -100
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,6 +27,7 @@ grow_vertical = 2
 stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1805277272]
+transparent_bg = true
 handle_input_locally = false
 size = Vector2i(1920, 1080)
 render_target_update_mode = 4
@@ -29,8 +37,8 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -40.0
-offset_right = 40.0
+offset_top = -136.0
+offset_right = 288.0
 grow_vertical = 0
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
@@ -41,10 +49,8 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 
 [node name="PlayButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1482731179]
-custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 text = "Play"
-alignment = 0
 
 [node name="SettingsButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=980104946]
 layout_mode = 2
