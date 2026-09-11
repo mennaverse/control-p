@@ -90,10 +90,6 @@ corner_detail = 5
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mm40d"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rvk8j"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6l7md"]
-
 [sub_resource type="SphereMesh" id="SphereMesh_ns5tp"]
 
 [node name="ShaderPreviewer" type="PanelContainer" unique_id=1958964742 node_paths=PackedStringArray("preview_mesh", "label", "move_view_button", "floating_button", "sphere_shape_button", "cube_shape_button", "quad_shape_button", "light_1_button", "light_2_button")]
@@ -308,8 +304,6 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_n82db")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_mm40d")
-theme_override_styles/background = SubResource("StyleBoxEmpty_rvk8j")
-theme_override_styles/fill = SubResource("StyleBoxEmpty_6l7md")
 bbcode_enabled = true
 text = "Select a line in your shader to get started!"
 autowrap_mode = 2

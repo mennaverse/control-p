@@ -3,6 +3,7 @@ extends Node3D
 
 
 @export_file("*.tscn") var game_scene: String
+@export_file("*.tscn") var settings_scene: String
 @export var play_button: Button
 @export var settings_button: Button
 @export var exit_button: Button
