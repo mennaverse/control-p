@@ -5,6 +5,7 @@ extends RefCounted
 var parent: Node
 var bullet_scene: PackedScene
 var bullets: Array[Node3D] = []
+var _busy_bullets: Dictionary[Node3D, bool] = {}
 
 
 func _init(_default_bullet_instances: int, _parent: Node, _bullet_scene: PackedScene) -> void:
@@ -15,17 +16,25 @@ func _init(_default_bullet_instances: int, _parent: Node, _bullet_scene: PackedS
 
 
 func get_bullet() -> Node3D:
-	var remaining_bullets: Array[Node3D] = bullets.filter(
-		func(b: Node3D) -> bool: return not b.visible
-	)
-	
-	var bullet: Node3D
-	if remaining_bullets.is_empty():
+	var bullet: Node3D = _find_idle_bullet()
+	if bullet == null:
 		bullet = _instantiate_bullet()
-	else:
-		bullet = remaining_bullets[0]
+	
+	bullet.set_meta(&"bullet_pool", self)
+	_busy_bullets[bullet] = true
 	
 	return bullet
+
+
+func release_bullet(bullet: Node3D) -> void:
+	_busy_bullets.erase(bullet)
+
+
+func _find_idle_bullet() -> Node3D:
+	for bullet: Node3D in bullets:
+		if not bullet.visible and not _busy_bullets.has(bullet):
+			return bullet
+	return null
 
 
 func _instantiate_bullet() -> Node3D:
