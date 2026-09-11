@@ -9,7 +9,7 @@ bg_color = Color(0.18039216, 0.18039216, 0.18039216, 0.39215687)
 [sub_resource type="FontVariation" id="FontVariation_t5r01"]
 base_font = ExtResource("2_mo3ix")
 
-[node name="Control" type="Control" unique_id=1849806610 node_paths=PackedStringArray("inner_panel")]
+[node name="Control" type="Control" unique_id=1849806610 node_paths=PackedStringArray("inner_panel", "back_button", "render_scaling_slider")]
 z_index = 1000
 layout_mode = 3
 anchors_preset = 15
@@ -22,6 +22,8 @@ size_flags_vertical = 3
 mouse_behavior_recursive = 2
 script = ExtResource("1_w3qjg")
 inner_panel = NodePath("SettingsPanel/MarginContainer")
+back_button = NodePath("SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/BackButton")
+render_scaling_slider = NodePath("SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/HBoxContainer/VBoxContainer/RenderScalingSlider")
 
 [node name="SettingsPanel" type="PanelContainer" parent="." unique_id=1803383081]
 layout_mode = 1
@@ -63,7 +65,7 @@ theme_override_constants/separation = 16
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Button" type="Button" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=887068713]
+[node name="BackButton" type="Button" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=887068713]
 custom_minimum_size = Vector2(76, 42)
 layout_mode = 2
 size_flags_vertical = 4
@@ -98,14 +100,26 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 22
 text = "3D Resolution"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=1875111855]
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=2085002853]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/HBoxContainer" unique_id=1875111855]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="HSlider" type="HSlider" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1302648098]
+[node name="RenderScalingSlider" type="HSlider" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/HBoxContainer/VBoxContainer" unique_id=1302648098]
 layout_mode = 2
 size_flags_horizontal = 3
 min_value = 0.25
 max_value = 1.0
+step = 0.5
 value = 1.0
+
+[node name="Label" type="Label" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/HBoxContainer" unique_id=1067839388]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "1.0"

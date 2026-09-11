@@ -53,7 +53,12 @@ func _process(_delta: float) -> void:
 func change_level(level: String, _is_level: bool = true) -> void:
 	await Fader.fade_in()
 	is_level = _is_level
-	_trigger_load_scene("res://levels/" + level + ".tscn")
+	var level_path: String = "res://levels/%s/%s.tscn" % [level, level]
+
+	if is_level:
+		_trigger_load_scene(level_path)
+	else:
+		_trigger_load_scene(level)
 
 
 func _load_level() -> void:

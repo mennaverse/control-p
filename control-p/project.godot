@@ -32,6 +32,7 @@ CollectableManager="*uid://bjaxrb1a3e3ft"
 BulletManager="*uid://b542s4hw56m3v"
 PlayerManager="*uid://pmjs2wfpl3a0"
 EnemyBulletManager="*uid://dletpwn3qnbm6"
+SettingsManager="*uid://lmax30ivwelv"
 SettingsPanel="*uid://cpt3f60qyp6ty"
 
 [debug]

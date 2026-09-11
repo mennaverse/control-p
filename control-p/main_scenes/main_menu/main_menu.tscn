@@ -12,6 +12,7 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_pq8uq")
+game_scene = "level_hub"
 play_button = NodePath("MarginContainer/VBoxContainer/PlayButton")
 settings_button = NodePath("MarginContainer/VBoxContainer/SettingsButton")
 exit_button = NodePath("MarginContainer/VBoxContainer/ExitButton")

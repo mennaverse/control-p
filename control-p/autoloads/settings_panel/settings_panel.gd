@@ -6,14 +6,27 @@ const POSITION_OFFSET: Vector2 = Vector2(0.0, 1.0)
 
 
 @export var inner_panel: Control
+@export var back_button: Button
+@export var render_scaling_slider: HSlider
 
 
 func _ready() -> void:
 	hide.call_deferred()
 	inner_panel.offset_transform_enabled = true
+	back_button.pressed.connect(disappear)
+
+	render_scaling_slider.value_changed.connect(_on_render_scaling_changed)
+	render_scaling_slider.value = SettingsManager.settings.render_scaling
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		if event.pressed and event.keycode == KEY_ESCAPE:
+			disappear()
 
 
 func appear() -> void:
+	move_to_front()
 	visible = true
 
 	var tween: Tween = get_tree().create_tween().set_parallel(true)
@@ -65,3 +78,8 @@ func disappear() -> void:
 
 func _on_disappeared() -> void:
 	visible = false
+
+
+func _on_render_scaling_changed(value: float) -> void:
+	SettingsManager.settings.render_scaling = value
+	SettingsManager.save_settings()

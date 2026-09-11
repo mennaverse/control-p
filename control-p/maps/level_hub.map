@@ -1,5 +1,6 @@
 // Game: ControlP
 // Format: Standard
+// Generator: TrenchBroom 2026.2 (Build v2026.2 Release Win64)
 // entity 0
 {
 "wad" ""
@@ -913,7 +914,7 @@
 // entity 17
 {
 "classname" "func_level_trigger"
-"level_name_to_load" "level_furnace"
+"level_name_to_load" "level_furnace_3"
 "_tb_layer" "24"
 // brush 0
 {
