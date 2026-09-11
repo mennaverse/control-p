@@ -6,10 +6,6 @@ extends CharacterBody3D
 @export_category("Properties")
 @export var initial_state: StringName = &"idle"
 
-@export_category("Actions")
-@export_tool_button("Setup State Map", "Callable")
-var setup_state_map_button: Callable = _setup_state_map
-
 @export_category("Settings")
 @export var order: int
 
@@ -25,8 +21,8 @@ var setup_state_map_button: Callable = _setup_state_map
 @export var state_machine: EnemyStateMachine
 @export var appear_particles: GPUParticles3D
 @export var appear_timer: Timer
-@export var state_map: Dictionary[StringName, EnemyStateNode] = {}
 
+var state_map: Dictionary[StringName, EnemyStateNode] = {}
 var blackboard: Dictionary = {}
 var player: Player
 var enabled: bool = false:
@@ -65,15 +61,17 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
-	
+
+	for child in state_machine.get_children():
+		if child is EnemyStateNode:
+			state_map[child.name.to_lower()] = child
+
 	appear_timer.timeout.connect(_on_appear_timer_timeout)
 	health.died.connect(_on_death)
-	# TODO: remove this
-	# set_deferred("enabled", true)
 
 
 func change_state(state: StringName) -> void:
-	state_machine.change_state(state)
+	state_machine.change_state(state.to_snake_case())
 
 
 func _on_death() -> void:
@@ -120,14 +118,3 @@ func is_player_nearby() -> bool:
 		return false
 	var distance: float = global_position.distance_to(player.global_position)
 	return distance <= enemy_type.detection_radius
-
-
-func _setup_state_map() -> void:
-	state_map.clear()
-	for state in state_machine.get_children():
-		if state is EnemyStateNode:
-			print("Setting up state: ", state.state_resource.name)
-			state_map[state.state_resource.name] = state
-
-	print("State map for ", name, " set up.")
-	notify_property_list_changed()

@@ -1,4 +1,3 @@
-@tool
 class_name EnemyBossFurnace
 extends BossBase
 
@@ -45,8 +44,6 @@ func _physics_process(_delta: float) -> void:
 	
 	if not is_on_floor():
 		velocity.y -= gravity
-
-	move_and_slide()
 
 
 func enemy_shot(bullet: EnemyBullet) -> void:

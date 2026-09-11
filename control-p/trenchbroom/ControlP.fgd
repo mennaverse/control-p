@@ -1,4 +1,4 @@
-@BaseClass = Phong
+@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = Phong
 [
 	_phong(choices) : "Phong shading" : 0 = 
 	[
@@ -8,12 +8,12 @@
 	_phong_angle(float) : "Phong smoothing angle" : "89.0"
 ]
 
-@BaseClass = VertexMergeDistance
+@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = VertexMergeDistance
 [
 	_vertex_merge_distance(float) : "Adjustable value to snap vertices to on map build. This can reduce instances of seams between polygons." : "0.03125"
 ]
 
-@BaseClass = CullInteriorFaces
+@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = CullInteriorFaces
 [
 	_cull_interior_faces(choices) : "If true, cull interior faces with matching vertices or faces that are flush within a larger face. Note: This has a performance impact that scales with how many brushes are in the brush entity." : 0 = 
 	[
