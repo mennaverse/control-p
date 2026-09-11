@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://cpt3f60qyp6ty"]
+
+[ext_resource type="Script" uid="uid://txpk4q7qegmc" path="res://autoloads/settings_panel/settings_panel.gd" id="1_w3qjg"]
+[ext_resource type="FontFile" uid="uid://bcclax40ekhoi" path="res://assets/fonts/DotGothic16/DotGothic16-Regular.ttf" id="2_mo3ix"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wh6rv"]
+bg_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_t5r01"]
+base_font = ExtResource("2_mo3ix")
+
+[node name="Control" type="Control" unique_id=1849806610 node_paths=PackedStringArray("inner_panel")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 1
+mouse_behavior_recursive = 2
+script = ExtResource("1_w3qjg")
+inner_panel = NodePath("SettingsPanel/MarginContainer")
+
+[node name="SettingsPanel" type="PanelContainer" parent="." unique_id=1803383081]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_wh6rv")
+
+[node name="MarginContainer" type="MarginContainer" parent="SettingsPanel" unique_id=2137359480]
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/margin_left = 256
+theme_override_constants/margin_top = 128
+theme_override_constants/margin_right = 256
+theme_override_constants/margin_bottom = 128
+
+[node name="PanelContainer" type="PanelContainer" parent="SettingsPanel/MarginContainer" unique_id=807166592]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="SettingsPanel/MarginContainer/PanelContainer" unique_id=16664877]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer" unique_id=389364779]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Label" type="Label" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=770682508]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_t5r01")
+theme_override_font_sizes/font_size = 40
+text = "Settings"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=641571286]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer" unique_id=784880452]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1696686786]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Graphics"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1276319329]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=386934162]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "3D Resolution"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=1875111855]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="HSlider" type="HSlider" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1302648098]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.25
+max_value = 1.0
+value = 1.0

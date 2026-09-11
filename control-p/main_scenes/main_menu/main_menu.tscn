@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" uid="uid://d37o0eqpbt0m7" path="res://main_scenes/main_menu/main_menu.gd" id="1_pq8uq"]
 
-[node name="MainMenu" type="Node3D" unique_id=1488006382]
+[node name="MainMenu" type="Node3D" unique_id=1488006382 node_paths=PackedStringArray("play_button", "settings_button", "exit_button")]
 script = ExtResource("1_pq8uq")
+play_button = NodePath("CanvasLayer/Control/MarginContainer/VBoxContainer/PlayButton")
+settings_button = NodePath("CanvasLayer/Control/MarginContainer/VBoxContainer/SettingsButton")
+exit_button = NodePath("CanvasLayer/Control/MarginContainer/VBoxContainer/ExitButton")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=841435761]
 

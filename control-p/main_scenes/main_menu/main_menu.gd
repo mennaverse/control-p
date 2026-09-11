@@ -19,7 +19,7 @@ func _on_play_button_pressed() -> void:
 
 
 func _on_settings_button_pressed() -> void:
-	print("Settings button pressed")
+	SettingsPanel.appear()
 
 
 func _on_exit_button_pressed() -> void:

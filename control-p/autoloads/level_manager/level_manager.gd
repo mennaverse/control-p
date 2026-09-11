@@ -50,7 +50,7 @@ func _process(_delta: float) -> void:
 			load_finished.emit()
 
 
-func change_level(level: String, _is_level: bool) -> void:
+func change_level(level: String, _is_level: bool = true) -> void:
 	await Fader.fade_in()
 	is_level = _is_level
 	_trigger_load_scene("res://levels/" + level + ".tscn")
