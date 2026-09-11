@@ -12,6 +12,7 @@ extends EnemyBase
 
 
 func _ready() -> void:
+	super._ready()
 	knockback_player_area.body_entered.connect(_on_knockback_player_area_body_entered)
 
 
