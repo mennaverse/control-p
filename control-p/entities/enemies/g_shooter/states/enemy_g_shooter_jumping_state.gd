@@ -42,10 +42,21 @@ func _state_physics_process(delta: float) -> void:
 	if _elapsed_time >= time_to_jump and not _jumped:
 		_elapsed_time = 0.0
 		_jumped = true
-		_jump()
+		if _can_reach_player():
+			_jump()
+		else:
+			_enemy.velocity = Vector3.ZERO
+			_rotate_towards_player()
 	elif _elapsed_time >= time_to_shoot and _jumped:
 		state_machine.change_state(&"shooting")
 	_enemy.move_and_slide()
+
+
+func _can_reach_player() -> bool:
+	if not _enemy.player:
+		return false
+	var path: PackedVector3Array = _enemy.nav_agent.get_current_navigation_path()
+	return path.size() > 1
 
 
 func _jump() -> void:
@@ -58,5 +69,13 @@ func _jump() -> void:
 func _rotate_towards_path() -> void:
 	var next_path_position: Vector3 = _enemy.nav_agent.get_next_path_position()
 	var direction: Vector3 = _enemy.global_position.direction_to(next_path_position)
+	direction.y = 0
+	_requested_rotation = atan2(-direction.x, -direction.z)
+
+
+func _rotate_towards_player() -> void:
+	if not _enemy.player:
+		return
+	var direction: Vector3 = _enemy.global_position.direction_to(_enemy.player.global_position)
 	direction.y = 0
 	_requested_rotation = atan2(-direction.x, -direction.z)
