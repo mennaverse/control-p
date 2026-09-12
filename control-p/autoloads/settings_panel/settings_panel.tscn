@@ -9,7 +9,7 @@ bg_color = Color(0.18039216, 0.18039216, 0.18039216, 0.39215687)
 [sub_resource type="FontVariation" id="FontVariation_t5r01"]
 base_font = ExtResource("2_mo3ix")
 
-[node name="Control" type="Control" unique_id=1849806610 node_paths=PackedStringArray("inner_panel", "back_button", "render_scaling_slider", "render_scaling_label")]
+[node name="Control" type="Control" unique_id=1849806610 node_paths=PackedStringArray("inner_panel", "back_button", "render_scaling_slider", "render_scaling_label", "master_volume_slider", "master_volume_label", "music_volume_slider", "music_volume_label", "sound_volume_slider", "sound_volume_label")]
 z_index = 1000
 layout_mode = 3
 anchors_preset = 15
@@ -23,8 +23,14 @@ mouse_behavior_recursive = 2
 script = ExtResource("1_w3qjg")
 inner_panel = NodePath("SettingsPanel/MarginContainer")
 back_button = NodePath("SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/BackButton")
-render_scaling_slider = NodePath("SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/HBoxContainer/VBoxContainer/RenderScalingSlider")
-render_scaling_label = NodePath("SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/HBoxContainer/RenderScalingLabel")
+render_scaling_slider = NodePath("SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ResolutionContainer/HBoxContainer/VBoxContainer/RenderScalingSlider")
+render_scaling_label = NodePath("SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ResolutionContainer/HBoxContainer/RenderScalingLabel")
+master_volume_slider = NodePath("SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MasterVolumeContainer/HBoxContainer/VBoxContainer/MasterVolumeSlider")
+master_volume_label = NodePath("SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MasterVolumeContainer/HBoxContainer/MasterVolumeLabel")
+music_volume_slider = NodePath("SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MusicVolumeContainer/HBoxContainer/VBoxContainer/MusicVolumeSlider")
+music_volume_label = NodePath("SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MusicVolumeContainer/HBoxContainer/MusicVolumeLabel")
+sound_volume_slider = NodePath("SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SoundVolumeContainer/HBoxContainer/VBoxContainer/SoundVolumeSlider")
+sound_volume_label = NodePath("SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SoundVolumeContainer/HBoxContainer/SoundVolumeLabel")
 
 [node name="SettingsPanel" type="PanelContainer" parent="." unique_id=1803383081]
 layout_mode = 1
@@ -42,10 +48,10 @@ layout_mode = 2
 offset_transform_enabled = true
 mouse_filter = 0
 mouse_behavior_recursive = 2
-theme_override_constants/margin_left = 256
-theme_override_constants/margin_top = 128
-theme_override_constants/margin_right = 256
-theme_override_constants/margin_bottom = 128
+theme_override_constants/margin_left = 148
+theme_override_constants/margin_top = 96
+theme_override_constants/margin_right = 148
+theme_override_constants/margin_bottom = 96
 
 [node name="PanelContainer" type="PanelContainer" parent="SettingsPanel/MarginContainer" unique_id=807166592]
 layout_mode = 2
@@ -92,27 +98,27 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Graphics"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1276319329]
+[node name="ResolutionContainer" type="HBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1276319329]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=386934162]
+[node name="Label" type="Label" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ResolutionContainer" unique_id=386934162]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 22
 text = "3D Resolution"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=2085002853]
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ResolutionContainer" unique_id=2085002853]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/HBoxContainer" unique_id=1875111855]
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ResolutionContainer/HBoxContainer" unique_id=1875111855]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="RenderScalingSlider" type="HSlider" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/HBoxContainer/VBoxContainer" unique_id=1302648098]
+[node name="RenderScalingSlider" type="HSlider" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ResolutionContainer/HBoxContainer/VBoxContainer" unique_id=1302648098]
 layout_mode = 2
 size_flags_horizontal = 3
 min_value = 0.25
@@ -120,7 +126,114 @@ max_value = 1.0
 step = 0.05
 value = 1.0
 
-[node name="RenderScalingLabel" type="Label" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/HBoxContainer" unique_id=1067839388]
+[node name="RenderScalingLabel" type="Label" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ResolutionContainer/HBoxContainer" unique_id=1067839388]
+custom_minimum_size = Vector2(76, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "1.0"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1418125118]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Audio"
+
+[node name="MasterVolumeContainer" type="HBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1142196605]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MasterVolumeContainer" unique_id=1562942639]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Master volume"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MasterVolumeContainer" unique_id=1597750629]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MasterVolumeContainer/HBoxContainer" unique_id=1403272618]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="MasterVolumeSlider" type="HSlider" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MasterVolumeContainer/HBoxContainer/VBoxContainer" unique_id=244720185]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MasterVolumeLabel" type="Label" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MasterVolumeContainer/HBoxContainer" unique_id=652316639]
+custom_minimum_size = Vector2(76, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "1.0"
+horizontal_alignment = 1
+
+[node name="MusicVolumeContainer" type="HBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1583614212]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MusicVolumeContainer" unique_id=1799897987]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Music volume"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MusicVolumeContainer" unique_id=178909276]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MusicVolumeContainer/HBoxContainer" unique_id=1514170554]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="MusicVolumeSlider" type="HSlider" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MusicVolumeContainer/HBoxContainer/VBoxContainer" unique_id=338529443]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MusicVolumeLabel" type="Label" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MusicVolumeContainer/HBoxContainer" unique_id=1003151415]
+custom_minimum_size = Vector2(76, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "1.0"
+horizontal_alignment = 1
+
+[node name="SoundVolumeContainer" type="HBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1057981985]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SoundVolumeContainer" unique_id=2134804372]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Sound volume"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SoundVolumeContainer" unique_id=208223203]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SoundVolumeContainer/HBoxContainer" unique_id=1656256218]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="SoundVolumeSlider" type="HSlider" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SoundVolumeContainer/HBoxContainer/VBoxContainer" unique_id=411633579]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SoundVolumeLabel" type="Label" parent="SettingsPanel/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SoundVolumeContainer/HBoxContainer" unique_id=1543307819]
 custom_minimum_size = Vector2(76, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
