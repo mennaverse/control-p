@@ -224,9 +224,11 @@ missile_scene = ExtResource("bs_misl")
 [node name="Summoning" type="Node" parent="BossStateMachine" unique_id=783818679]
 script = ExtResource("bs_sumn")
 summon_scene = ExtResource("bs_sumi")
+summon_count = 5
 
 [node name="GoingToSummonSpot" type="Node" parent="BossStateMachine" unique_id=80909282]
 script = ExtResource("bs_gtsm")
+running_speed = 10.0
 
 [node name="WaitingSummonsDie" type="Node" parent="BossStateMachine" unique_id=650614100]
 script = ExtResource("bs_wtsd")
