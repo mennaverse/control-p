@@ -6,10 +6,9 @@ extends Node
 @export var movement: MovementComponent
 @export var player: Player
 @export var camera: Camera3D
+@export var pcam: PhantomCamera3D
 
 @export_category("Settings")
-@export var mouse_sensitivity: float = 0.05
-@export var analog_sensitivity: float = 150.0
 @export var min_pitch: float = -89.0
 @export var max_pitch: float = 89.0
 
@@ -45,7 +44,7 @@ var pitch: float = 0.0
 var mouse_x: float = 0.0
 var current_roll: float = 0.0
 var bob_time: float = 0.0
-var camera_origin: Vector3
+var pcam_origin: Vector3
 var landing_offset: float = 0.0
 var landing_fov_offset: float = 0.0
 var landing_pitch_offset: float = 0.0
@@ -59,7 +58,7 @@ func _ready() -> void:
 	# TODO: remove
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	rng.randomize()
-	camera_origin = camera.position
+	pcam_origin = pcam.position
 	camera.fov = base_fov
 
 
@@ -109,24 +108,25 @@ func _handle_analog_look(delta: float) -> void:
 	if look_vector.length_squared() < 0.001:
 		return
 	mouse_x = look_vector.x
-	var yaw: float = -look_vector.x * analog_sensitivity * delta
-	var pitch_delta: float = -look_vector.y * analog_sensitivity * delta
+	var yaw: float = -look_vector.x * PlayerManager.analog_sensitivity * delta
+	var pitch_delta: float = -look_vector.y * PlayerManager.analog_sensitivity * delta
 	player.rotate_y(deg_to_rad(yaw))
 	pitch = clamp(pitch + pitch_delta, min_pitch, max_pitch)
-	camera.rotation.x = deg_to_rad(pitch)
+	pcam.rotation.x = deg_to_rad(pitch)
 
 
 func _handle_mouse(mouse_delta: Vector2) -> void:
 	if not PlayerManager.can_move:
 		return
 	
-	var yaw: float = -mouse_delta.x * mouse_sensitivity
-	var pitch_delta: float = -mouse_delta.y * mouse_sensitivity
+	var sens: float = PlayerManager.mouse_sensitivity / 10.0
+	var yaw: float = -mouse_delta.x * sens
+	var pitch_delta: float = -mouse_delta.y * sens
 	
 	player.rotate_y(deg_to_rad(yaw))
 	
 	pitch = clamp(pitch + pitch_delta, min_pitch, max_pitch)
-	camera.rotation.x = deg_to_rad(pitch)
+	pcam.rotation.x = deg_to_rad(pitch)
 
 
 func _handle_strafe_tilt(delta: float) -> void:
@@ -148,7 +148,7 @@ func _handle_strafe_tilt(delta: float) -> void:
 		delta * auto_strafe_strength
 	)
 	
-	camera.rotation.z = deg_to_rad(current_roll)
+	pcam.rotation.z = deg_to_rad(current_roll)
 
 
 func _handle_head_bob(delta: float) -> void:
@@ -165,10 +165,10 @@ func _handle_head_bob(delta: float) -> void:
 		
 		var bob_y: float = sin(bob_time) * bob_amplitude
 		
-		camera.position = camera_origin + Vector3(0, bob_y, 0)
+		pcam.position = pcam_origin + Vector3(0, bob_y, 0)
 	else:
-		camera.position = camera.position.lerp(
-			camera_origin, delta * bob_return_speed
+		pcam.position = pcam.position.lerp(
+			pcam_origin, delta * bob_return_speed
 		)
 
 
@@ -202,7 +202,7 @@ func _handle_landing_impact(delta: float) -> void:
 		delta * landing_return_speed
 	)
 	
-	camera.rotation.x = deg_to_rad(
+	pcam.rotation.x = deg_to_rad(
 		pitch + landing_pitch_offset
 	)
 

@@ -14,6 +14,7 @@ extends CharacterBody3D
 @export var gun: GunComponent
 @export var parry: ParryComponent
 @export var grenade_launcher: GrenadeLauncherComponent
+@export var death: DeathComponent
 
 var keys: Array[String] = []
 
@@ -21,6 +22,7 @@ var keys: Array[String] = []
 func _ready() -> void:
 	game_ui.max_health = health.max_health
 	
+	health.died.connect(_on_died)
 	health.health_changed.connect(game_ui.set_health)
 	gun.bullet_type_changed.connect(game_ui.set_bullet_type)
 	
@@ -147,8 +149,13 @@ func get_collectable(id: StringName) -> void:
 
 # PRIVATE METHODS
 
-# UPGRADES
+# DEATH
 
+func _on_died() -> void:
+	death.handle_death()
+
+
+# UPGRADES
 
 func _play_upgrade_body_animation(upgrade: Upgrade) -> void:
 	upgrade._animation(self)

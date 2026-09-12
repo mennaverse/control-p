@@ -5,6 +5,8 @@ signal upgraded(upgrade: Upgrade)
 
 
 @export var upgrades: Dictionary[Upgrade, bool] = {}
+@export var mouse_sensitivity: float = 0.5
+@export var analog_sensitivity: float = 150.0
 
 var can_move: bool = true
 var current_arm: BulletType
