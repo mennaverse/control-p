@@ -34,6 +34,7 @@ PlayerManager="*uid://pmjs2wfpl3a0"
 EnemyBulletManager="*uid://dletpwn3qnbm6"
 SettingsManager="*uid://lmax30ivwelv"
 SettingsPanel="*uid://cpt3f60qyp6ty"
+PhantomCameraManager="*uid://duq6jhf6unyis"
 
 [debug]
 
@@ -51,7 +52,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/func_godot/plugin.cfg")
+enabled=PackedStringArray("res://addons/func_godot/plugin.cfg", "res://addons/phantom_camera/plugin.cfg")
 
 [file_customization]
 
