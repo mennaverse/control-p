@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdbmco83nsjxw"
-path="res://.godot/imported/health_bar_fill.png-4610469280fa7b8e4ba5f074565e1984.ctex"
+uid="uid://bjfg3v40l7jnk"
+path="res://.godot/imported/closing_screen_1.png-7f3d2332fbc094052c0e7efb7dab0695.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/sprites/ui/health_bar_fill.png"
-dest_files=["res://.godot/imported/health_bar_fill.png-4610469280fa7b8e4ba5f074565e1984.ctex"]
+source_file="res://sprites/closing_screen/closing_screen_1.png"
+dest_files=["res://.godot/imported/closing_screen_1.png-7f3d2332fbc094052c0e7efb7dab0695.ctex"]
 
 [params]
 

@@ -2,27 +2,31 @@ class_name DeathComponent
 extends Node
 
 
+const DEATH_ANIMATION_NAME: String = "died"
+
+
 @export var player: Player
 @export var death_pcam: PhantomCamera3D
 @export var shooting_arm: ShootingArm
 
 
 func handle_death() -> void:
-	var has_died_animation: bool = shooting_arm.anim.has_animation("died")
+	var has_died_animation: bool = shooting_arm.anim.has_animation(DEATH_ANIMATION_NAME)
 
 	PlayerManager.can_move = false
+	player.game_ui.set_process(true)
 
 	if has_died_animation:
-		shooting_arm.anim.animation_finished.connect(_on_death_animation_finished)
-		shooting_arm.anim.play("died")
+		shooting_arm.anim.animation_finished.connect(_on_death_animation_finished, ConnectFlags.CONNECT_ONE_SHOT)
+		shooting_arm.anim.play(DEATH_ANIMATION_NAME)
 
 	death_pcam.priority = 200
 
-	if has_died_animation:
-		_on_death_animation_finished()
+	if not has_died_animation:
+		_on_death_animation_finished(DEATH_ANIMATION_NAME)
 
 
 
-func _on_death_animation_finished() -> void:
+func _on_death_animation_finished(_anim_name: String) -> void:
 	var ui: GameUI = player.game_ui
-	# TODO: Implement UI updates for death.
+	ui.show_death_screen()

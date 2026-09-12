@@ -10,7 +10,7 @@ fader = NodePath("CanvasLayer/Fader")
 progress_bar = NodePath("CanvasLayer/Fader/TextureProgressBar")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=706883813]
-layer = 1000
+layer = 1100
 
 [node name="Fader" type="Control" parent="CanvasLayer" unique_id=131724778]
 z_index = 1000

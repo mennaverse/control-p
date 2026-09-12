@@ -8,6 +8,8 @@ signal upgraded(upgrade: Upgrade)
 @export var mouse_sensitivity: float = 0.5
 @export var analog_sensitivity: float = 150.0
 
+var should_spawn_at_checkpoint: bool = false
+var checkpoint: Vector3
 var can_move: bool = true
 var current_arm: BulletType
 

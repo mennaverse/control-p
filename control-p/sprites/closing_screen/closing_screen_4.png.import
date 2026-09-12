@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dnhg6bmp5pg56"
-path="res://.godot/imported/crosshair.png-3102a8c07fafd953b74731bbd3f7d0f7.ctex"
+uid="uid://cctace8wb22jn"
+path="res://.godot/imported/closing_screen_4.png-2d9555829212c3c2359a4ac82b7d71af.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/sprites/crosshair.png"
-dest_files=["res://.godot/imported/crosshair.png-3102a8c07fafd953b74731bbd3f7d0f7.ctex"]
+source_file="res://sprites/closing_screen/closing_screen_4.png"
+dest_files=["res://.godot/imported/closing_screen_4.png-2d9555829212c3c2359a4ac82b7d71af.ctex"]
 
 [params]
 

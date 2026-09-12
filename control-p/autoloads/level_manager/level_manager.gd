@@ -51,6 +51,7 @@ func _process(_delta: float) -> void:
 
 
 func change_level(level: String, _is_level: bool = true) -> void:
+	DeathScreen.close()
 	await Fader.fade_in()
 	is_level = _is_level
 	var level_path: String = "res://levels/%s/%s.tscn" % [level, level]
@@ -59,6 +60,10 @@ func change_level(level: String, _is_level: bool = true) -> void:
 		_trigger_load_scene(level_path)
 	else:
 		_trigger_load_scene(level)
+
+
+func reload_level() -> void:
+	_trigger_load_scene(scene_path)
 
 
 func _load_level() -> void:
@@ -84,8 +89,12 @@ func _load_level() -> void:
 
 
 func _on_load_finished() -> void:
+	DeathScreen.open()
+
 	_enter_scene(scene_path)
+
 	await Fader.fade_out()
+	DeathScreen.hide()
 
 	_load_level.call_deferred()
 

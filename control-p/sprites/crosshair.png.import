@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0uisgkq4k2nh"
-path="res://.godot/imported/health_bar_ghost.png-cb52352285461ae9e98fc1f3759a212e.ctex"
+uid="uid://dnhg6bmp5pg56"
+path="res://.godot/imported/crosshair.png-1281ee32d6777347e0f43a202c603c1b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/sprites/ui/health_bar_ghost.png"
-dest_files=["res://.godot/imported/health_bar_ghost.png-cb52352285461ae9e98fc1f3759a212e.ctex"]
+source_file="res://sprites/crosshair.png"
+dest_files=["res://.godot/imported/crosshair.png-1281ee32d6777347e0f43a202c603c1b.ctex"]
 
 [params]
 

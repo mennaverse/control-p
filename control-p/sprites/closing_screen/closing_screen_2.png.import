@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bhsiinx78144x"
-path="res://.godot/imported/health_and_ammo_container.png-ecbbc8f6a16cb6143ce9fd70227cdd4d.ctex"
+uid="uid://dnaetycaw5mg4"
+path="res://.godot/imported/closing_screen_2.png-feafcb2c76fa67ab19b4b3bd9e0799f1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/sprites/ui/health_and_ammo_container.png"
-dest_files=["res://.godot/imported/health_and_ammo_container.png-ecbbc8f6a16cb6143ce9fd70227cdd4d.ctex"]
+source_file="res://sprites/closing_screen/closing_screen_2.png"
+dest_files=["res://.godot/imported/closing_screen_2.png-feafcb2c76fa67ab19b4b3bd9e0799f1.ctex"]
 
 [params]
 
