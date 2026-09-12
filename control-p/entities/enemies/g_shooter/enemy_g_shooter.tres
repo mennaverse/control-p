@@ -8,7 +8,6 @@
 script = ExtResource("2_41llw")
 target_map_editor = 1
 models_sub_folder = "models/"
-rotation_offset = Vector3(0, 180, 0)
 scene_file = ExtResource("2_opfb1")
 classname = "enemy_furnace_shooter"
 description = "Shooter (Furnace)"
@@ -17,4 +16,9 @@ class_properties = Dictionary[String, Variant]({
 "order": 0
 })
 auto_apply_to_matching_node_properties = true
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{\"path\": \"models/enemy_furnace_shooter.glb\", \"scale\": 32.0 }",
+"size": AABB(-8, -8, -8, 8, 8, 8)
+})
 metadata/_custom_type_script = "uid://ldfqjtq0br35"

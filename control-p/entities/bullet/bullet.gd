@@ -54,6 +54,14 @@ func _physics_process(delta: float) -> void:
 func _disappear() -> void:
 	area.set_deferred("monitoring", false)
 	hide()
+	_release_from_pool()
+
+
+func _release_from_pool() -> void:
+	if not has_meta(&"bullet_pool"):
+		return
+	var bullet_pool: BulletPool = get_meta(&"bullet_pool")
+	bullet_pool.release_bullet(self)
 
 
 func _find_child_and_get_shot(node: Node3D) -> void:

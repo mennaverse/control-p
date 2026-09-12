@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyBulletType" format=3 uid="uid://drqklad4gktus"]
 
 [ext_resource type="Script" uid="uid://ihd3e7ljl8w0" path="res://resources/scripts/bullet_effects/status_effect_logic.gd" id="1_167ts"]
-[ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="2_j4wlm"]
 [ext_resource type="Script" uid="uid://drn8qfio5qq48" path="res://resources/scripts/enemies/enemy_bullet_type.gd" id="3_7cwok"]
 [ext_resource type="PackedScene" uid="uid://b76qbqio3tpjm" path="res://models/blends/enemy_unparryable_bullet/enemy_unparryable_bullet.blend" id="3_j4wlm"]
 
@@ -9,7 +8,6 @@
 script = ExtResource("3_7cwok")
 name = &"unparryable"
 reflectable = false
-speed = 15.0
 model_scene = ExtResource("3_j4wlm")
 model_scale = Vector3(1.25, 1.25, 1.25)
 metadata/_custom_type_script = "uid://drn8qfio5qq48"

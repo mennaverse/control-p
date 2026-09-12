@@ -169,10 +169,10 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.23
 
 [node name="furnace" parent="Model" unique_id=2117636811 instance=ExtResource("7_gbv5s")]
 
-[node name="Mesh_0" parent="Model/furnace/Skeleton3D" parent_id_path=PackedInt32Array(2117636811, 166118870) index="0" unique_id=1967331922]
+[node name="Mesh_0" parent="Model/furnace/Skeleton3D" parent_id_path=PackedInt32Array(2117636811, 154140600) index="0" unique_id=1144209802]
 layers = 2
 
-[node name="AnimationPlayer" parent="Model/furnace" index="1" unique_id=18184125]
+[node name="AnimationPlayer" parent="Model/furnace" index="1" unique_id=1448289271]
 playback_default_blend_time = 1.0
 
 [node name="NavMuzzle" type="Node3D" parent="." unique_id=1479622057]
@@ -224,9 +224,11 @@ missile_scene = ExtResource("bs_misl")
 [node name="Summoning" type="Node" parent="BossStateMachine" unique_id=783818679]
 script = ExtResource("bs_sumn")
 summon_scene = ExtResource("bs_sumi")
+summon_count = 5
 
 [node name="GoingToSummonSpot" type="Node" parent="BossStateMachine" unique_id=80909282]
 script = ExtResource("bs_gtsm")
+running_speed = 10.0
 
 [node name="WaitingSummonsDie" type="Node" parent="BossStateMachine" unique_id=650614100]
 script = ExtResource("bs_wtsd")

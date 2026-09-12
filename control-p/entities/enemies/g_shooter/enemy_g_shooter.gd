@@ -8,6 +8,12 @@ extends EnemyBase
 
 @export_category("References")
 @export var shooting_muzzles: Array[Marker3D] = []
+@export var knockback_player_area: Area3D
+
+
+func _ready() -> void:
+	super._ready()
+	knockback_player_area.body_entered.connect(_on_knockback_player_area_body_entered)
 
 
 func _physics_process(_delta: float) -> void:
@@ -33,3 +39,9 @@ func shoot(type: EnemyBulletType) -> void:
 		bullet.set_deferred("global_position", muzzle_pos)
 		bullet.set_deferred("global_transform.basis", Basis.looking_at(direction))
 		bullet.fire.call_deferred(direction, type)
+
+
+func _on_knockback_player_area_body_entered(body: Node) -> void:
+	if body is Player:
+		body.knockback_from(position, 5.0)
+		body.take_damage(7.0)

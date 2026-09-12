@@ -3,8 +3,10 @@ extends Node
 
 signal progress_changed(progress: float)
 signal load_finished()
+signal level_changed()
 
-@export var use_sub_threads: bool = true
+
+@export var use_sub_threads: bool = false
 
 var scene_path: String = ""
 var progress: Array[float] = [0.0]
@@ -12,6 +14,7 @@ var discovered_secrets: int = 0
 var total_secrets: int = 0
 var total_enemies: int = 0
 var is_loading_scene: bool = false
+var is_level: bool = true
 
 
 func _ready() -> void:
@@ -47,13 +50,23 @@ func _process(_delta: float) -> void:
 			load_finished.emit()
 
 
-func change_level(level: String) -> void:
+func change_level(level: String, _is_level: bool = true) -> void:
 	await Fader.fade_in()
-	_trigger_load_scene("res://levels/" + level + ".tscn")
+	is_level = _is_level
+	var level_path: String = "res://levels/%s/%s.tscn" % [level, level]
+
+	if is_level:
+		_trigger_load_scene(level_path)
+	else:
+		_trigger_load_scene(level)
 
 
 func _load_level() -> void:
 	print("Entering level: %s" % scene_path)
+	if not is_level:
+		level_changed.emit()
+		return
+
 	total_secrets = 0
 
 	var secrets: Array[Node] = get_tree().get_nodes_in_group(&"secrets")
@@ -67,6 +80,7 @@ func _load_level() -> void:
 	_link_activators_to_activatables()
 	
 	PlayerManager.can_move = true
+	level_changed.emit()
 
 
 func _on_load_finished() -> void:

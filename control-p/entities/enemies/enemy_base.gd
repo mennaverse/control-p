@@ -64,7 +64,7 @@ func _ready() -> void:
 
 	for child in state_machine.get_children():
 		if child is EnemyStateNode:
-			state_map[child.name.to_lower()] = child
+			state_map[child.name.to_snake_case()] = child
 
 	appear_timer.timeout.connect(_on_appear_timer_timeout)
 	health.died.connect(_on_death)

@@ -10,6 +10,9 @@
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="9_uiby6"]
 [ext_resource type="Resource" uid="uid://beo5d2c2hw3hm" path="res://resources/res/enemy_bullets/parryable.tres" id="10_parry"]
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wh6rv"]
+height = 1.4274902
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tcc2e"]
 radius = 0.4555664
 height = 1.3676147
@@ -119,15 +122,16 @@ _data = {
 &"appear": SubResource("Animation_md3yn")
 }
 
-[node name="EnemyGShooter" type="CharacterBody3D" unique_id=1274110418 node_paths=PackedStringArray("shooting_muzzles", "model", "animation_player", "collisions", "nav_agent", "health", "status_effect", "state_machine", "appear_particles", "appear_timer")]
+[node name="EnemyGShooter" type="CharacterBody3D" unique_id=1274110418 node_paths=PackedStringArray("shooting_muzzles", "knockback_player_area", "model", "animation_player", "collisions", "nav_agent", "health", "status_effect", "state_machine", "appear_particles", "appear_timer")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
 script = ExtResource("1_o6tg8")
 shooting_muzzles = [NodePath("ShootingMuzzles/Muzzle1")]
+knockback_player_area = NodePath("KnockbackPlayerArea3D")
 initial_state = &"jumping"
 enemy_type = ExtResource("2_hrj4i")
 model = NodePath("Model/gshooter")
 animation_player = NodePath("Model/gshooter/AnimationPlayer")
-collisions = [NodePath("CollisionShape3D")]
+collisions = [NodePath("CollisionShape3D"), NodePath("KnockbackPlayerArea3D/CollisionShape3D")]
 nav_agent_path = NodePath("NavMuzzle/NavigationAgent3D")
 nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
 health = NodePath("HealthComponent")
@@ -135,6 +139,12 @@ status_effect = NodePath("StatusEffectComponent")
 state_machine = NodePath("EnemyStateMachine")
 appear_particles = NodePath("AppearParticle")
 appear_timer = NodePath("AppearTimer")
+
+[node name="KnockbackPlayerArea3D" type="Area3D" parent="." unique_id=506805341]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KnockbackPlayerArea3D" unique_id=1696134918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7324463, 0)
+shape = SubResource("CapsuleShape3D_wh6rv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=587131759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6838074, -0.0075098276)
