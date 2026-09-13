@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://b5q8gm6ri1wbh"]
 
 [ext_resource type="Script" uid="uid://bun6bmc73ui7u" path="res://entities/enemies/g_shooter/enemy_g_shooter.gd" id="1_o6tg8"]
-[ext_resource type="Resource" uid="uid://cp0xm10ml7yo8" path="res://resources/res/enemies/furnace/furnace_shooter/furnace_shooter.tres" id="2_hrj4i"]
 [ext_resource type="PackedScene" uid="uid://b51ogrpntatyx" path="res://models/blends/enemies/minions/gshooter/gshooter.blend" id="3_tatd7"]
 [ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="4_d43x7"]
 [ext_resource type="Script" uid="uid://bml5b6c0et6f4" path="res://entities/enemies/g_shooter/states/enemy_g_shooter_jumping_state.gd" id="5_jmpst"]
@@ -128,7 +127,6 @@ script = ExtResource("1_o6tg8")
 shooting_muzzles = [NodePath("ShootingMuzzles/Muzzle1")]
 knockback_player_area = NodePath("KnockbackPlayerArea3D")
 initial_state = &"jumping"
-enemy_type = ExtResource("2_hrj4i")
 model = NodePath("Model/gshooter")
 animation_player = NodePath("Model/gshooter/AnimationPlayer")
 collisions = [NodePath("CollisionShape3D"), NodePath("KnockbackPlayerArea3D/CollisionShape3D")]
@@ -138,7 +136,7 @@ health = NodePath("HealthComponent")
 status_effect = NodePath("StatusEffectComponent")
 state_machine = NodePath("EnemyStateMachine")
 appear_particles = NodePath("AppearParticle")
-appear_timer = NodePath("AppearTimer")
+appear_timer = NodePath("AppearParticle/AppearTimer")
 
 [node name="KnockbackPlayerArea3D" type="Area3D" parent="." unique_id=506805341]
 
@@ -167,17 +165,20 @@ path_desired_distance = 0.5
 avoidance_enabled = true
 radius = 0.8
 
-[node name="EnemyStateMachine" type="Node" parent="." unique_id=2130720416 node_paths=PackedStringArray("enemy")]
-script = ExtResource("4_d43x7")
-enemy = NodePath("..")
-metadata/_custom_type_script = "uid://b5tpnxq3gns6o"
+[node name="AppearParticle" type="GPUParticles3D" parent="." unique_id=16228853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+emitting = false
+amount = 1
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_5idsh")
+draw_pass_1 = SubResource("QuadMesh_wguko")
 
-[node name="Jumping" type="Node" parent="EnemyStateMachine" unique_id=1963146508]
-script = ExtResource("5_jmpst")
+[node name="AppearTimer" type="Timer" parent="AppearParticle" unique_id=2029118653]
+one_shot = true
 
-[node name="Shooting" type="Node" parent="EnemyStateMachine" unique_id=615978246]
-script = ExtResource("6_shpst")
-enemy_bullet_type = ExtResource("10_parry")
+[node name="EntityAnimationPlayer" type="AnimationPlayer" parent="AppearParticle" unique_id=314456264]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_1owch")
 
 [node name="StatusEffectComponent" type="Node" parent="." unique_id=1021595185]
 script = ExtResource("8_wy4t3")
@@ -189,18 +190,16 @@ max_health = 25.0
 initial_health = 25.0
 metadata/_custom_type_script = "uid://cnm06yi74ecaa"
 
-[node name="AppearTimer" type="Timer" parent="." unique_id=88501905]
-one_shot = true
+[node name="EnemyStateMachine" type="Node" parent="." unique_id=2130720416 node_paths=PackedStringArray("enemy")]
+script = ExtResource("4_d43x7")
+enemy = NodePath("..")
+metadata/_custom_type_script = "uid://b5tpnxq3gns6o"
 
-[node name="AppearParticle" type="GPUParticles3D" parent="." unique_id=237100910]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-emitting = false
-amount = 1
-one_shot = true
-process_material = SubResource("ParticleProcessMaterial_5idsh")
-draw_pass_1 = SubResource("QuadMesh_wguko")
+[node name="Jumping" type="Node" parent="EnemyStateMachine" unique_id=1963146508]
+script = ExtResource("5_jmpst")
 
-[node name="EntityAnimationPlayer" type="AnimationPlayer" parent="." unique_id=1530003753]
-libraries/ = SubResource("AnimationLibrary_1owch")
+[node name="Shooting" type="Node" parent="EnemyStateMachine" unique_id=615978246]
+script = ExtResource("6_shpst")
+enemy_bullet_type = ExtResource("10_parry")
 
 [editable path="Model/gshooter"]

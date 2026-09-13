@@ -2421,23 +2421,23 @@ occluder = SubResource("ArrayOccluder3D_5k7n0")
 script = ExtResource("14_6d62l")
 target_name = "enemy_group100"
 
-[node name="entity_76_enemy_furnace_shooter" parent="NavigationRegion3D/FuncGodotMap/group_52_enemy_group100" unique_id=1274110418 instance=ExtResource("38_8b4p1")]
+[node name="entity_76_enemy_g_shooter" parent="NavigationRegion3D/FuncGodotMap/group_52_enemy_group100" unique_id=1274110418 instance=ExtResource("38_8b4p1")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -54.25, -35.75, -29.75)
 
-[node name="entity_77_enemy_furnace_shooter" parent="NavigationRegion3D/FuncGodotMap/group_52_enemy_group100" unique_id=1412259561 instance=ExtResource("38_8b4p1")]
+[node name="entity_77_enemy_g_shooter" parent="NavigationRegion3D/FuncGodotMap/group_52_enemy_group100" unique_id=1412259561 instance=ExtResource("38_8b4p1")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -54.25, -35.75, -26.75)
 
-[node name="entity_78_enemy_furnace_shooter" parent="NavigationRegion3D/FuncGodotMap/group_52_enemy_group100" unique_id=728835406 instance=ExtResource("38_8b4p1")]
+[node name="entity_78_enemy_g_shooter" parent="NavigationRegion3D/FuncGodotMap/group_52_enemy_group100" unique_id=728835406 instance=ExtResource("38_8b4p1")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -54.25, -35.75, -23.25)
 
 [node name="group_53_enemy_group200" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=441338330 groups=["activatables"]]
 script = ExtResource("14_6d62l")
 target_name = "enemy_group200"
 
-[node name="entity_80_enemy_furnace_shooter" parent="NavigationRegion3D/FuncGodotMap/group_53_enemy_group200" unique_id=663259838 instance=ExtResource("38_8b4p1")]
+[node name="entity_80_enemy_g_shooter" parent="NavigationRegion3D/FuncGodotMap/group_53_enemy_group200" unique_id=663259838 instance=ExtResource("38_8b4p1")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -44.25, -42.75, 14.25)
 
-[node name="entity_81_enemy_furnace_shooter" parent="NavigationRegion3D/FuncGodotMap/group_53_enemy_group200" unique_id=902580707 instance=ExtResource("38_8b4p1")]
+[node name="entity_81_enemy_g_shooter" parent="NavigationRegion3D/FuncGodotMap/group_53_enemy_group200" unique_id=902580707 instance=ExtResource("38_8b4p1")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -44.25, -42.75, 11.75)
 
 [node name="layer_11_Walls" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=108210849]

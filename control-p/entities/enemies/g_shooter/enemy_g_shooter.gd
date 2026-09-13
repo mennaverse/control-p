@@ -10,6 +10,8 @@ extends EnemyBase
 @export var shooting_muzzles: Array[Marker3D] = []
 @export var knockback_player_area: Area3D
 
+var character: CharacterBody3D
+
 
 func _ready() -> void:
 	super._ready()

@@ -1,6 +1,6 @@
 @tool
 class_name EnemyBase
-extends CharacterBody3D
+extends Node3D
 
 
 @export_category("Properties")
@@ -14,8 +14,6 @@ extends CharacterBody3D
 @export var model: Node3D
 @export var animation_player: AnimationPlayer
 @export var collisions: Array[CollisionShape3D] = []
-@export var nav_agent_path: NodePath
-@export var nav_agent: NavigationAgent3D
 @export var health: HealthComponent
 @export var status_effect: StatusEffectComponent
 @export var state_machine: EnemyStateMachine
@@ -41,8 +39,6 @@ var enabled: bool = false:
 func _enter_tree() -> void:
 	if not Engine.is_editor_hint():
 		return
-	
-	nav_agent = get_node_or_null(nav_agent_path)
 	
 	if (
 			get_parent() is EnemyGroup
