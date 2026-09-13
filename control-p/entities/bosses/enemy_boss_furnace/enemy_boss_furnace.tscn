@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bj3iywok3itdt" path="res://entities/bosses/enemy_boss_furnace/enemy_boss_furnace.gd" id="1_xt0sv"]
 [ext_resource type="Resource" uid="uid://cnde0gay7hl1v" path="res://resources/res/bosses/furnace/furnace.tres" id="2_m6gmi"]
+[ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="2_yp4am"]
+[ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="3_iavo0"]
 [ext_resource type="Script" uid="uid://bk5xackdjdvte" path="res://entities/bosses/weak_point_area.gd" id="3_j3qlx"]
 [ext_resource type="PackedScene" uid="uid://c7im4v4mmhte2" path="res://models/blends/enemies/furnace/furnace.blend" id="7_gbv5s"]
 [ext_resource type="Script" uid="uid://uuah6h1e4gmf" path="res://entities/bosses/boss_state_machine.gd" id="7_l01o2"]
@@ -25,6 +27,11 @@
 [ext_resource type="Script" uid="uid://edfmn27ntl8w" path="res://entities/bosses/enemy_boss_furnace/states/boss_furnace_summoning_state.gd" id="bs_sumn"]
 [ext_resource type="Resource" uid="uid://drqklad4gktus" path="res://resources/res/enemy_bullets/unparryable.tres" id="bs_unpb"]
 [ext_resource type="Script" uid="uid://k6d2vbajyrui" path="res://entities/bosses/enemy_boss_furnace/states/boss_furnace_waiting_summons_die_state.gd" id="bs_wtsd"]
+
+[sub_resource type="Resource" id="Resource_6ckbn"]
+script = ExtResource("2_yp4am")
+bullet_type = ExtResource("3_iavo0")
+metadata/_custom_type_script = "uid://djf3hdrw7kkwk"
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lc1sj"]
 radius = 0.84814453
@@ -91,6 +98,7 @@ size = Vector2(0.2, 0.2)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_xt0sv")
+damage_rules = Array[ExtResource("2_yp4am")]([SubResource("Resource_6ckbn")])
 missile_muzzle = NodePath("MissileMuzzle/Marker3D")
 shooting_muzzle = NodePath("ShootingMuzzles/Muzzle1")
 wall_collide_area = NodePath("WallCollideArea")
@@ -169,10 +177,10 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.23
 
 [node name="furnace" parent="Model" unique_id=2117636811 instance=ExtResource("7_gbv5s")]
 
-[node name="Mesh_0" parent="Model/furnace/Skeleton3D" parent_id_path=PackedInt32Array(2117636811, 154140600) index="0" unique_id=1144209802]
+[node name="Mesh_0" parent="Model/furnace/Skeleton3D" parent_id_path=PackedInt32Array(2117636811, 70071391) index="0" unique_id=448474422]
 layers = 2
 
-[node name="AnimationPlayer" parent="Model/furnace" index="1" unique_id=1448289271]
+[node name="AnimationPlayer" parent="Model/furnace" index="1" unique_id=964567261]
 playback_default_blend_time = 1.0
 
 [node name="NavMuzzle" type="Node3D" parent="." unique_id=1479622057]

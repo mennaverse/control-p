@@ -47,18 +47,6 @@ func _physics_process(_delta: float) -> void:
 		velocity.y -= gravity
 
 
-func enemy_shot(bullet: EnemyBullet) -> void:
-	if not bullet.is_reflected:
-		return
-
-	for rule in damage_rules:
-		health.take_damage(rule.calculate_damage() * bullet.reflected_damage_multiplier)
-
-	shake()
-
-	bullet.confirm_hit()
-
-
 func request_rotation_towards_position(target_position: Vector3) -> void:
 	var direction: Vector3 = (target_position - global_position).normalized()
 	direction.y = 0

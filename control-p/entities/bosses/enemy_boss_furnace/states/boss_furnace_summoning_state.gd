@@ -44,7 +44,7 @@ func _summon() -> void:
 		summon_instance.position = boss.global_position + spawn_position
 		if summon_instance is EnemyGShooter:
 			summon_instance.rotation.y = atan2(spawn_position.x, spawn_position.z) + PI
-			summon_instance.order = i
+			summon_instance.base.order = i
 			enemy_group.add_child(summon_instance)
 	boss.blackboard.set("summon_group", enemy_group)
 	boss.get_parent().add_child(enemy_group)

@@ -160,11 +160,11 @@ shape = SubResource("SphereShape3D_wh6rv")
 
 [node name="agnomalis" parent="." unique_id=2091277190 instance=ExtResource("2_qx58t")]
 
-[node name="Icosphere" parent="agnomalis" index="0" unique_id=1789102169]
+[node name="Icosphere" parent="agnomalis" index="0" unique_id=190388317]
 transform = Transform3D(0.9999741, 0, 0.0072048074, 0, 1, 0, -0.0072048074, 0, 0.9999741, 0, 1.5, 0)
 "blend_shapes/Key 1" = 0.0032592597
 
-[node name="Sphere" parent="agnomalis" index="1" unique_id=1295484959]
+[node name="Sphere" parent="agnomalis" index="1" unique_id=1342857122]
 transform = Transform3D(0.9999935, 0, -0.0036024281, 0, 1, 0, 0.0036024281, 0, 0.9999935, 0, 1.5, 0)
 
 [node name="AppearParticle" type="GPUParticles3D" parent="." unique_id=16228853]
@@ -183,8 +183,8 @@ libraries/ = SubResource("AnimationLibrary_q0ft2")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1005077508]
 script = ExtResource("3_qx58t")
-max_health = 80.0
-initial_health = 80.0
+max_health = 100.0
+initial_health = 100.0
 metadata/_custom_type_script = "uid://cnm06yi74ecaa"
 
 [node name="StatusEffectComponent" type="Node" parent="." unique_id=1644788398]

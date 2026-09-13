@@ -15,6 +15,5 @@ extends Resource
 
 @export_category("Combat")
 @export var damage_base: float = 7.0
-@export var damage_multiplier: float = 1.0
 
 var remaining_ammo: int

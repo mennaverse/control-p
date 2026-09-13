@@ -2484,6 +2484,7 @@
 {
 "classname" "enemy_boss_furnace"
 "origin" "416 -2464 -2110"
+"angles" "0 0 0"
 }
 // entity 69
 {
@@ -2704,6 +2705,7 @@
 {
 "classname" "enemy_agnomalis"
 "origin" "576 -1376 -1560"
+"order" "1"
 "_tb_group" "53"
 }
 // entity 97

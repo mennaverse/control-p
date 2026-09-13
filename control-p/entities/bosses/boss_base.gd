@@ -8,6 +8,7 @@ signal changed_phase(new_phase: int)
 @export_category("Properties")
 @export var target_name: StringName = "boss"
 @export var initial_state: StringName = &"idle"
+@export var phases: int = 2
 @export var upgrade_spawn_offset: Vector3 = Vector3(0, 1.5, 0)
 
 @export_category("References")
@@ -19,7 +20,6 @@ signal changed_phase(new_phase: int)
 @export var status_effect: StatusEffectComponent
 @export var state_machine: BossStateMachine
 @export var explosion_player: ExplosionPlayer
-@export var bullet_damage_rules: Array[BulletDamageRule] = []
 @export var colliders: Array[CollisionShape3D] = []
 @export var weak_point_areas: Array[WeakPointArea] = []
 @export var vulnerable_particles: Array[GPUParticles3D] = []
@@ -107,16 +107,6 @@ func change_phase(new_phase: int) -> void:
 
 func change_state(state: StringName) -> void:
 	state_machine.change_state(state.to_snake_case())
-
-
-func get_damage_for_bullet(bullet: Bullet) -> float:
-	var total_damage: float = 0.0
-
-	for rule in bullet_damage_rules:
-		if not rule.bullet_type or rule.bullet_type == bullet.current_type:
-			total_damage += rule.calculate_damage()
-
-	return total_damage
 
 
 func shake(duration: float = 0.12, intensity: float = 0.05) -> void:
