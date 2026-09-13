@@ -66,8 +66,12 @@ func recover() -> void:
 
 func hide_launcher() -> void:
 	var tween: Tween = create_tween()
-	var pos: Vector3 = Vector3(0, 0, base_pos.z + 1.0)
-	tween.tween_property(launcher_model, "position", base_pos + pos, 0.2)
+	tween.tween_property(
+		launcher_model,
+		"position",
+		base_pos + Vector3(0, 0, 1.0),
+		0.2
+	)
 	await tween.finished
 
 

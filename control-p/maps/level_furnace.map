@@ -2628,21 +2628,21 @@
 {
 "classname" "enemy_g_shooter"
 "origin" "-952 -1736 -1144"
-"angles" "0 90 0"
+"angles" "0 -90 0"
 "_tb_group" "52"
 }
 // entity 89
 {
 "classname" "enemy_g_shooter"
 "origin" "-744 -1736 -1144"
-"angles" "0 90 0"
+"angles" "0 -90 0"
 "_tb_group" "52"
 }
 // entity 90
 {
 "classname" "enemy_g_shooter"
 "origin" "-856 -1736 -1144"
-"angles" "0 90 0"
+"angles" "0 -90 0"
 "_tb_group" "52"
 }
 // entity 91

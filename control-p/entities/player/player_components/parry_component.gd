@@ -20,7 +20,8 @@ var coyote_timer: float = 0.0
 
 func _ready() -> void:
 	anim = parry_arm.find_child("AnimationPlayer")
-	anim.animation_finished.connect(_on_animation_finished)
+	if anim:
+		anim.animation_finished.connect(_on_animation_finished)
 	parry_arm.hide()
 	parry_flash.hide()
 
@@ -30,7 +31,8 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"parry") and has_upgrade and can_parry:
 		can_parry = false
 		parry_arm.show()
-		anim.play(&"parry")
+		if anim and anim.has_animation(&"parry"):
+			anim.play(&"parry")
 		shooting_arm.hide_arm()
 		parry_buffer_timer = parry_window
 		if coyote_timer > 0:
@@ -76,6 +78,7 @@ func check_for_projectiles_in_range(only_nearby: bool = false) -> Array[EnemyBul
 
 
 func execute_parry(projectiles: Array[EnemyBullet]) -> void:
+	parry_buffer_timer = 0.0
 	apply_hitstop(0.1, 0.25)
 	for bullet in projectiles:
 		var to_bullet: Vector3 = gun.get_aim_direction()

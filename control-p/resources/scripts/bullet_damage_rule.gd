@@ -2,7 +2,7 @@ class_name BulletDamageRule
 extends Resource
 
 
-@export var enemy_type: EnemyType
+@export var bullet_type: BulletType
 @export var damage: float = 10.0
 @export var multiplier: float = 1.0
 

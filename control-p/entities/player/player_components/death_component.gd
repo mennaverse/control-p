@@ -11,14 +11,15 @@ const DEATH_ANIMATION_NAME: String = "died"
 
 
 func handle_death() -> void:
-	var has_died_animation: bool = shooting_arm.anim.has_animation(DEATH_ANIMATION_NAME)
+	var anim: AnimationPlayer = shooting_arm.anim
+	var has_died_animation: bool = anim != null and anim.has_animation(DEATH_ANIMATION_NAME)
 
 	PlayerManager.can_move = false
 	player.game_ui.set_process(true)
 
 	if has_died_animation:
-		shooting_arm.anim.animation_finished.connect(_on_death_animation_finished, ConnectFlags.CONNECT_ONE_SHOT)
-		shooting_arm.anim.play(DEATH_ANIMATION_NAME)
+		anim.animation_finished.connect(_on_death_animation_finished, ConnectFlags.CONNECT_ONE_SHOT)
+		anim.play(DEATH_ANIMATION_NAME)
 
 	death_pcam.priority = 200
 

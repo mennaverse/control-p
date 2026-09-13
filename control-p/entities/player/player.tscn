@@ -208,12 +208,11 @@ camera = NodePath("../Head/Camera3D")
 pcam = NodePath("../Head/MainPhantomCamera3D")
 metadata/_custom_type_script = "uid://beglcrjgmeth"
 
-[node name="GunComponent" type="Node" parent="." unique_id=1531585540 node_paths=PackedStringArray("camera", "muzzle", "player", "bullets_node", "sub_viewport_camera", "shooting_arm")]
+[node name="GunComponent" type="Node" parent="." unique_id=1531585540 node_paths=PackedStringArray("camera", "muzzle", "bullets_node", "sub_viewport_camera", "shooting_arm")]
 script = ExtResource("4_bls4j")
 bullet_scene = ExtResource("5_fkugw")
 camera = NodePath("../Head/Camera3D")
 muzzle = NodePath("../Head/Camera3D/GunMarker3D")
-player = NodePath("..")
 bullets_node = NodePath("../Bullets")
 sub_viewport_camera = NodePath("../CanvasLayer/SubViewportContainer/SubViewport/Camera3D")
 shooting_arm = NodePath("../CanvasLayer/SubViewportContainer/SubViewport/Camera3D/ShootingArm")

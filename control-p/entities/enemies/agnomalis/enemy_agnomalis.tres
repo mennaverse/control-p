@@ -15,7 +15,6 @@ class_properties = Dictionary[String, Variant]({
 "angles": Vector3(0, 0, 0),
 "order": 0
 })
-auto_apply_to_matching_node_properties = true
 meta_properties = Dictionary[String, Variant]({
 "color": Color(0.8, 0.8, 0.8, 1),
 "model": "{\"path\": \"models/enemy_agnomalis.glb\", \"scale\": 32.0 }",

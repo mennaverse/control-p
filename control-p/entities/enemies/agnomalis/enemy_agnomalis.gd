@@ -1,7 +1,15 @@
 @tool
 class_name EnemyAgnomalis
-extends EnemyBase
+extends Node3D
 
 
-func _ready() -> void:
-	super._ready()
+@export var base: EnemyBase
+@export var animation_player: AnimationPlayer
+
+
+func _func_godot_apply_properties(entity_properties: Dictionary) -> void:
+	FuncGodotUtils.apply_properties(entity_properties, base)
+
+
+func _func_godot_build_complete() -> void:
+	FuncGodotUtils.build_complete(get_parent(), base)

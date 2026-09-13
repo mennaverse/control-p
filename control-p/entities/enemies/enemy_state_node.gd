@@ -2,7 +2,7 @@ class_name EnemyStateNode
 extends Node
 
 
-var enemy: EnemyBase
+var enemy: Node3D
 var state_machine: EnemyStateMachine
 var active: bool = false
 

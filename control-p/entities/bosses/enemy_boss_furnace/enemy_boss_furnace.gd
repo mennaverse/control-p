@@ -6,6 +6,7 @@ signal rotation_finished()
 
 @export_category("Properties")
 @export var gravity: float = 10.0
+@export var damage_rules: Array[BulletDamageRule] = []
 
 @export_category("References")
 @export var missile_muzzle: Marker3D
@@ -49,11 +50,6 @@ func _physics_process(_delta: float) -> void:
 func enemy_shot(bullet: EnemyBullet) -> void:
 	if not bullet.is_reflected:
 		return
-
-	var damage_rules: Array[BulletDamageRule] = bullet.current_type.damage_rules.filter(
-		func(r: BulletDamageRule) -> bool:
-			return r.enemy_type == null or r.enemy_type == boss_type
-	)
 
 	for rule in damage_rules:
 		health.take_damage(rule.calculate_damage() * bullet.reflected_damage_multiplier)

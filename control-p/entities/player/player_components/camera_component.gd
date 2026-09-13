@@ -41,12 +41,9 @@ extends Node
 @export var landing_return_speed: float = 18.0
 
 var pitch: float = 0.0
-var mouse_x: float = 0.0
 var current_roll: float = 0.0
 var bob_time: float = 0.0
 var pcam_origin: Vector3
-var landing_offset: float = 0.0
-var landing_fov_offset: float = 0.0
 var landing_pitch_offset: float = 0.0
 var shake_time_left: float = 0.0
 var shake_total_time: float = 0.0
@@ -78,7 +75,6 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		mouse_x = event.relative.x
 		_handle_mouse(event.relative)
 
 
@@ -107,7 +103,6 @@ func _handle_analog_look(delta: float) -> void:
 	var look_vector: Vector2 = Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	if look_vector.length_squared() < 0.001:
 		return
-	mouse_x = look_vector.x
 	var yaw: float = -look_vector.x * PlayerManager.analog_sensitivity * delta
 	var pitch_delta: float = -look_vector.y * PlayerManager.analog_sensitivity * delta
 	player.rotate_y(deg_to_rad(yaw))

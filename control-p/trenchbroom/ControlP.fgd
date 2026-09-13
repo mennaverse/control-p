@@ -263,7 +263,7 @@
 	order(integer) : "" : 0
 ]
 
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/enemy_agnomalis.glb", "scale": 32.0 }) = enemy_agnomalis : "Agnomalis" 
+@PointClass color(204 204 204) model({"path": "models/enemy_agnomalis.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = enemy_agnomalis : "Agnomalis" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 	order(integer) : "" : 0

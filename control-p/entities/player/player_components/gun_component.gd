@@ -11,7 +11,6 @@ signal bullet_type_changed(new_bullet_type: BulletType)
 @export var bullet_scene: PackedScene
 @export var camera: Camera3D
 @export var muzzle: Marker3D
-@export var player: Player
 @export var bullets_node: Node3D
 @export var sub_viewport_camera: Camera3D
 @export var shooting_arm: ShootingArm
@@ -52,35 +51,35 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
-	sub_viewport_camera.global_transform = player.global_transform
-	
 	if not is_shooting:
 		# TODO: play no ammo sound
 		return
 	
 	shoot_timer += delta
-	if shoot_timer > shoot_frequency:
+	if shoot_timer >= shoot_frequency:
 		shoot()
 		shoot_timer = 0.0
 
 
 func _start_shooting() -> void:
-	if current_bullet_type.remaining_ammo <= 0:
+	if not _has_ammo():
 		# TODO: play sound of no have that ammo type
 		return
 	
 	is_shooting = true
-	
-	shoot.call_deferred()
-	
-	set_deferred("shoot_timer", 0.0)
+	shoot_timer = 0.0
+	shoot()
+
+
+func _has_ammo() -> bool:
+	return current_bullet_type != null and current_bullet_type.remaining_ammo > 0
 
 
 func shoot() -> void:
 	if shooting_arm.arm_hidden:
 		return
 	
-	if current_bullet_type.remaining_ammo <= 0:
+	if not _has_ammo():
 		# TODO: play sound no ammo for this type
 		return
 	
