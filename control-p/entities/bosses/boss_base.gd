@@ -19,7 +19,7 @@ signal changed_phase(new_phase: int)
 @export var status_effect: StatusEffectComponent
 @export var state_machine: BossStateMachine
 @export var explosion_player: ExplosionPlayer
-@export var bullet_damage_rules: Array[BossBulletDamageRule] = []
+@export var bullet_damage_rules: Array[BulletDamageRule] = []
 @export var colliders: Array[CollisionShape3D] = []
 @export var weak_point_areas: Array[WeakPointArea] = []
 @export var vulnerable_particles: Array[GPUParticles3D] = []
@@ -110,11 +110,11 @@ func change_state(state: StringName) -> void:
 
 
 func get_damage_for_bullet(bullet: Bullet) -> float:
-	var total_damage: float = bullet.current_type.get_damage_for_boss(boss_type)
+	var total_damage: float = 0.0
 
 	for rule in bullet_damage_rules:
-		if rule and rule.matches(boss_type, bullet.current_type):
-			total_damage += rule.apply(self, bullet)
+		if not rule.bullet_type or rule.bullet_type == bullet.current_type:
+			total_damage += rule.calculate_damage()
 
 	return total_damage
 

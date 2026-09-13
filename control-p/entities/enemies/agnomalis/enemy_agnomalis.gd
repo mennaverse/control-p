@@ -3,8 +3,16 @@ class_name EnemyAgnomalis
 extends Node3D
 
 
+const COLLISION_DAMAGE: int = 10
+const COLLISION_KNOCKBACK: float = 8.0
+
+
 @export var base: EnemyBase
 @export var animation_player: AnimationPlayer
+@export var area: Area3D
+@export var shooting_muzzle: Marker3D
+
+var vulnerable: bool = false
 
 
 func _func_godot_apply_properties(entity_properties: Dictionary) -> void:
@@ -13,3 +21,39 @@ func _func_godot_apply_properties(entity_properties: Dictionary) -> void:
 
 func _func_godot_build_complete() -> void:
 	FuncGodotUtils.build_complete(get_parent(), base)
+
+
+func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
+	area.body_entered.connect(_on_body_entered)
+
+
+func shot(bullet: Bullet) -> void:
+	if vulnerable:
+		for rule in base.damage_rules:
+			if not rule.bullet_type or rule.bullet_type == bullet.current_type:
+				base.health.take_damage(rule.calculate_damage())
+	else:
+		bullet.bounce()
+
+
+func shoot(bullet_type: EnemyBulletType) -> void:
+	var muzzle: Marker3D = shooting_muzzle
+	var bullet: EnemyBullet = EnemyBulletManager.get_bullet()
+
+	var muzzle_pos: Vector3 = muzzle.global_position
+	var target_pos: Vector3 = base.player.gun.camera.global_position - Vector3(0, 0.1, 0)
+
+	var direction: Vector3 = (target_pos - muzzle_pos).normalized()
+
+	bullet.set_deferred("global_position", muzzle_pos)
+	bullet.set_deferred("global_transform.basis", Basis.looking_at(direction))
+	bullet.fire.call_deferred(direction, bullet_type)
+
+
+func _on_body_entered(body: Node3D) -> void:
+	if body is Player:
+		body.take_damage(COLLISION_DAMAGE)
+		body.knockback_from(global_position, COLLISION_KNOCKBACK)

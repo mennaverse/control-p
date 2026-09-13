@@ -20,4 +20,9 @@ func _state_process(delta: float) -> void:
 	_elapsed_time += delta
 	if _elapsed_time >= time_to_shoot:
 		_elapsed_time = 0.0
-		state_machine.change_state(&"expanding")
+
+		var last_state: String = _enemy.base.blackboard.get("last_state", "")
+		if last_state == "shooting":
+			state_machine.change_state(&"shooting_2")
+		else:
+			state_machine.change_state(&"shooting")

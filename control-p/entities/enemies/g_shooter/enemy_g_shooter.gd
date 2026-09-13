@@ -34,7 +34,7 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if not base.enabled:
+	if not base or not base.enabled:
 		return
 	
 	if not is_on_floor():

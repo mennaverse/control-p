@@ -78,7 +78,7 @@ func change_state(state: StringName) -> void:
 
 func _on_death() -> void:
 	enabled = false
-	queue_free()
+	get_parent().queue_free()
 
 
 func _try_acquire_player() -> void:

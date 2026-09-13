@@ -47,6 +47,10 @@ func fire(direction: Vector3, type: BulletType) -> void:
 	show()
 
 
+func bounce() -> void:
+	velocity = -velocity
+
+
 func _physics_process(delta: float) -> void:
 	global_position += velocity * delta
 
@@ -64,6 +68,14 @@ func _release_from_pool() -> void:
 	bullet_pool.release_bullet(self)
 
 
+func _find_parent_and_get_shot(node: Node3D) -> void:
+	var parent: Node3D = node.get_parent()
+	if parent is Node:
+		if parent.has_method("shot"):
+			parent.shot(self)
+			_disappear()
+
+
 func _find_child_and_get_shot(node: Node3D) -> void:
 	for child in node.get_children():
 		if child is Node:
@@ -78,6 +90,7 @@ func _on_area_entered(_area: Area3D) -> void:
 		_disappear()
 	else:
 		_find_child_and_get_shot(_area)
+		_find_parent_and_get_shot(_area)
 
 
 func _on_body_entered(body: Node3D) -> void:
@@ -87,6 +100,7 @@ func _on_body_entered(body: Node3D) -> void:
 		body.shot(self)
 	else:
 		_find_child_and_get_shot(body)
+		_find_parent_and_get_shot(body)
 
 
 func _on_visibility_changed() -> void:
