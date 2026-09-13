@@ -3,8 +3,11 @@
 [ext_resource type="Script" uid="uid://2cvcyg53oyc4" path="res://entities/player/player.gd" id="1_7thud"]
 [ext_resource type="PackedScene" uid="uid://ilkf1bdh1a4a" path="res://entities/player/game_ui/game_ui.tscn" id="2_7thud"]
 [ext_resource type="PackedScene" uid="uid://cwhvjk6pyowsj" path="res://entities/collectable_wrapper/collectable_wrapper.tscn" id="2_mtric"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_221hk"]
 [ext_resource type="Script" uid="uid://btfafnnnacwm5" path="res://entities/player/viewmodel_camera.gd" id="3_bectd"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_mtric"]
 [ext_resource type="Script" uid="uid://xp8cxc25tkoc" path="res://entities/player/player_components/gun_component.gd" id="4_bls4j"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_ghoj8"]
 [ext_resource type="PackedScene" uid="uid://bmpmv4v73cvt5" path="res://models/arm/grenade_launcher/grenade_launcher.gltf" id="4_we0b7"]
 [ext_resource type="Script" uid="uid://lf4kuabr4c4n" path="res://entities/player/shooting_arm.gd" id="5_7thud"]
 [ext_resource type="PackedScene" uid="uid://bu1byuyakgcqj" path="res://entities/bullet/bullet.tscn" id="5_fkugw"]
@@ -19,6 +22,15 @@
 [ext_resource type="Script" uid="uid://b61rbk0irle8g" path="res://entities/player/player_components/grenade_launcher_component.gd" id="17_3wlsy"]
 [ext_resource type="PackedScene" uid="uid://crg4qt5yrywb" path="res://entities/grenade/grenade.tscn" id="18_b2kln"]
 [ext_resource type="Resource" uid="uid://cf7u3gxjd0rum" path="res://resources/res/upgrades/grenade_launcher_upgrade.tres" id="21_221hk"]
+[ext_resource type="Script" uid="uid://cw3kr5ub6s68y" path="res://entities/player/player_components/death_component.gd" id="23_ghoj8"]
+
+[sub_resource type="Resource" id="Resource_t1t22"]
+script = ExtResource("4_ghoj8")
+transition = 9
+ease = 1
+
+[sub_resource type="Resource" id="Resource_50fht"]
+script = ExtResource("4_ghoj8")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5lq1w"]
 radius = 0.25
@@ -45,7 +57,7 @@ adjustment_enabled = true
 adjustment_contrast = 1.25
 adjustment_saturation = 1.3
 
-[node name="Player" type="CharacterBody3D" unique_id=100168762 node_paths=PackedStringArray("game_ui", "health", "movement", "gun", "parry", "grenade_launcher") groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=100168762 node_paths=PackedStringArray("game_ui", "health", "movement", "gun", "parry", "grenade_launcher", "death") groups=["player"]]
 collision_mask = 5
 script = ExtResource("1_7thud")
 collectable_wrapper = ExtResource("2_mtric")
@@ -55,6 +67,7 @@ movement = NodePath("MovementComponent")
 gun = NodePath("GunComponent")
 parry = NodePath("ParryComponent")
 grenade_launcher = NodePath("GrenadeLauncherComponent")
+death = NodePath("DeathComponent")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2086832011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7323501, 0)
@@ -65,8 +78,23 @@ omni_range = 13.208
 
 [node name="Head" type="Node3D" parent="." unique_id=2011579999]
 
+[node name="DeathPhantomCamera3D" type="Node3D" parent="Head" unique_id=1697006009]
+transform = Transform3D(0.18051912, -0.9835714, 0, 0.98357147, 0.1805191, 0, 0, 0, 0.99999994, 0, 0.2698676, 0)
+script = ExtResource("3_221hk")
+tween_resource = SubResource("Resource_t1t22")
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="MainPhantomCamera3D" type="Node3D" parent="Head" unique_id=1948173618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, 0)
+script = ExtResource("3_221hk")
+priority = 100
+tween_resource = SubResource("Resource_50fht")
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=729960038]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.928, 0)
+physics_interpolation_mode = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, 0)
+top_level = true
 cull_mask = 524287
 
 [node name="GunMarker3D" type="Marker3D" parent="Head/Camera3D" unique_id=409502245]
@@ -74,6 +102,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.745622, -0.35379744, -0.988
 
 [node name="GrenadeMarker3D" type="Marker3D" parent="Head/Camera3D" unique_id=2013460303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3671139, 0.26797342, -0.93542814)
+
+[node name="PhantomCameraHost" type="Node" parent="Head/Camera3D" unique_id=1347284232]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("3_mtric")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="UseRayCast3D" type="RayCast3D" parent="Head" unique_id=519932489]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.793645, 0)
@@ -107,7 +141,7 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=1473676589]
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(1920, 1080)
+size = Vector2i(1280, 720)
 render_target_update_mode = 4
 
 [node name="Camera3D" type="Camera3D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=570673553 node_paths=PackedStringArray("source_camera")]
@@ -166,19 +200,19 @@ use_raycast = NodePath("../Head/UseRayCast3D")
 camera = NodePath("../CameraComponent")
 metadata/_custom_type_script = "uid://dhn74bi1v71hq"
 
-[node name="CameraComponent" type="Node" parent="." unique_id=1226102313 node_paths=PackedStringArray("movement", "player", "camera")]
+[node name="CameraComponent" type="Node" parent="." unique_id=1226102313 node_paths=PackedStringArray("movement", "player", "camera", "pcam")]
 script = ExtResource("8_afbqv")
 movement = NodePath("../MovementComponent")
 player = NodePath("..")
 camera = NodePath("../Head/Camera3D")
+pcam = NodePath("../Head/MainPhantomCamera3D")
 metadata/_custom_type_script = "uid://beglcrjgmeth"
 
-[node name="GunComponent" type="Node" parent="." unique_id=1531585540 node_paths=PackedStringArray("camera", "muzzle", "player", "bullets_node", "sub_viewport_camera", "shooting_arm")]
+[node name="GunComponent" type="Node" parent="." unique_id=1531585540 node_paths=PackedStringArray("camera", "muzzle", "bullets_node", "sub_viewport_camera", "shooting_arm")]
 script = ExtResource("4_bls4j")
 bullet_scene = ExtResource("5_fkugw")
 camera = NodePath("../Head/Camera3D")
 muzzle = NodePath("../Head/Camera3D/GunMarker3D")
-player = NodePath("..")
 bullets_node = NodePath("../Bullets")
 sub_viewport_camera = NodePath("../CanvasLayer/SubViewportContainer/SubViewport/Camera3D")
 shooting_arm = NodePath("../CanvasLayer/SubViewportContainer/SubViewport/Camera3D/ShootingArm")
@@ -211,3 +245,10 @@ player = NodePath("..")
 gun = NodePath("../GunComponent")
 grenade_timer = NodePath("../GrenadeTimer")
 metadata/_custom_type_script = "uid://b61rbk0irle8g"
+
+[node name="DeathComponent" type="Node" parent="." unique_id=1240416635 node_paths=PackedStringArray("player", "death_pcam", "shooting_arm")]
+script = ExtResource("23_ghoj8")
+player = NodePath("..")
+death_pcam = NodePath("../Head/DeathPhantomCamera3D")
+shooting_arm = NodePath("../CanvasLayer/SubViewportContainer/SubViewport/Camera3D/ShootingArm")
+metadata/_custom_type_script = "uid://cw3kr5ub6s68y"

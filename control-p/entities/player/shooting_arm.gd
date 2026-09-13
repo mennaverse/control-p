@@ -89,6 +89,9 @@ func change_arm_from_changed(bullet_type: BulletType) -> void:
 func change_arm(
 		bullet_type: BulletType,
 ) -> void:
+	if not models.has(bullet_type):
+		return
+	
 	for model: Node3D in models.values():
 		model.hide()
 	
@@ -102,12 +105,13 @@ func change_arm(
 	skeleton = current_model.find_child("Skeleton3D")
 	anim = current_model.get_node_or_null("AnimationPlayer")
 	
-	if not anim.animation_finished.is_connected(_on_animation_finished):
+	if anim and not anim.animation_finished.is_connected(_on_animation_finished):
 		anim.animation_finished.connect(_on_animation_finished)
 
 
 func shoot() -> void:
-	anim.play(&"shoot")
+	if anim and anim.has_animation(&"shoot"):
+		anim.play(&"shoot")
 
 
 func hide_arm() -> void:
@@ -126,8 +130,10 @@ func show_arm() -> void:
 
 func _on_animation_finished(anim_name: StringName) -> void:
 	if anim_name == &"shoot":
-		anim.play(&"idle")
+		if anim and anim.has_animation(&"idle"):
+			anim.play(&"idle")
 	elif anim_name == &"picked_up":
 		await hide_arm()
-		anim.play(&"idle")
+		if anim and anim.has_animation(&"idle"):
+			anim.play(&"idle")
 		show_arm()

@@ -85,7 +85,7 @@ func _explode() -> void:
 
 
 func _on_direct_area_body_entered(body: Node3D) -> void:
-	if body is EnemyBase or body is BossBase:
+	if body is BossBase:
 		return
 
 	if body is Player:

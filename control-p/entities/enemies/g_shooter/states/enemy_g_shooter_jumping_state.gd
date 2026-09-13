@@ -7,7 +7,7 @@ extends EnemyStateNode
 @export var speed: float = 1.0
 @export var jump_force: float = 5.0
 
-var _enemy: EnemyBase
+var _enemy: EnemyGShooter
 var _jumped: bool = false
 var _elapsed_time: float = 0.0
 var _requested_rotation: float = 0.0
@@ -15,7 +15,7 @@ var _requested_rotation: float = 0.0
 
 func _enter_state() -> void:
 	_enemy = state_machine.enemy
-	_enemy.nav_agent.target_position = _enemy.player.global_position
+	_enemy.nav_agent.target_position = _enemy.base.player.global_position
 	_rotate_towards_path()
 	if _enemy.animation_player.has_animation(&"jumping"):
 		_enemy.animation_player.play(&"jumping")
@@ -53,7 +53,7 @@ func _state_physics_process(delta: float) -> void:
 
 
 func _can_reach_player() -> bool:
-	if not _enemy.player:
+	if not _enemy.base.player:
 		return false
 	var path: PackedVector3Array = _enemy.nav_agent.get_current_navigation_path()
 	return path.size() > 1
@@ -70,12 +70,12 @@ func _rotate_towards_path() -> void:
 	var next_path_position: Vector3 = _enemy.nav_agent.get_next_path_position()
 	var direction: Vector3 = _enemy.global_position.direction_to(next_path_position)
 	direction.y = 0
-	_requested_rotation = atan2(-direction.x, -direction.z)
+	_requested_rotation = atan2(direction.x, direction.z)
 
 
 func _rotate_towards_player() -> void:
-	if not _enemy.player:
+	if not _enemy.base.player:
 		return
-	var direction: Vector3 = _enemy.global_position.direction_to(_enemy.player.global_position)
+	var direction: Vector3 = _enemy.global_position.direction_to(_enemy.base.player.global_position)
 	direction.y = 0
-	_requested_rotation = atan2(-direction.x, -direction.z)
+	_requested_rotation = atan2(direction.x, direction.z)

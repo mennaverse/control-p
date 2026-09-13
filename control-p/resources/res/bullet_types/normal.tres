@@ -6,19 +6,15 @@
 [ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="2_kclwc"]
 [ext_resource type="PackedScene" uid="uid://bipby0lietgj1" path="res://models/blends/shooting_arm_normal/shooting_arm_normal.blend" id="5_68vnn"]
 
-[sub_resource type="Resource" id="Resource_68vnn"]
-metadata/__load_path__ = "res://resources/res/enemies/furnace/basic.tres"
-
-[sub_resource type="Resource" id="Resource_hosrw"]
-script = ExtResource("2_kclwc")
-enemy_type = SubResource("Resource_68vnn")
-metadata/_custom_type_script = "uid://djf3hdrw7kkwk"
-
 [resource]
 script = ExtResource("1_ntkca")
+type = null
 available = true
+infinite_ammo = null
 max_ammo_amount = 75
+default_ammo_amount = null
 shooting_arm_model = ExtResource("5_68vnn")
 bullet_model = ExtResource("1_68vnn")
-damage_rules = Array[ExtResource("2_kclwc")]([SubResource("Resource_hosrw")])
+damage_base = null
+damage_multiplier = null
 metadata/_custom_type_script = "uid://dj3qdqsftcxuc"

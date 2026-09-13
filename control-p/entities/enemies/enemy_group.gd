@@ -21,11 +21,12 @@ func _ready() -> void:
 		return
 	
 	for enemy in get_children():
-		if enemy is EnemyBase:
+		var enemy_base: EnemyBase = enemy.find_child("EnemyBase")
+		if enemy_base is EnemyBase:
 			enemies_left += 1
-			enemy.health.died.connect(_on_enemy_dead)
-			enemy.enabled = false
-			enemies.append(enemy)
+			enemy_base.health.died.connect(_on_enemy_dead)
+			enemy_base.enabled = false
+			enemies.append(enemy_base)
 
 
 func _activate(_activator: Activator = null) -> void:

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ilkf1bdh1a4a"]
 
 [ext_resource type="Script" uid="uid://6c7ag1ttjvoj" path="res://entities/player/game_ui/game_ui.gd" id="1_k7047"]
-[ext_resource type="Texture2D" uid="uid://dnhg6bmp5pg56" path="res://textures/sprites/crosshair.png" id="2_t7pis"]
+[ext_resource type="Texture2D" uid="uid://dnhg6bmp5pg56" path="res://sprites/crosshair.png" id="2_t7pis"]
 [ext_resource type="FontFile" uid="uid://bcclax40ekhoi" path="res://assets/fonts/DotGothic16/DotGothic16-Regular.ttf" id="3_t7pis"]
 [ext_resource type="PackedScene" uid="uid://cac2jdwujrb42" path="res://entities/player/game_ui/ammo_container.tscn" id="5_ptn2p"]
 [ext_resource type="Texture2D" uid="uid://dqyw5xphvtce3" path="res://sprites/ammo_icons.png" id="5_y2kxg"]
@@ -49,7 +49,8 @@ region = Rect2(0, 32, 32, 32)
 atlas = ExtResource("5_y2kxg")
 region = Rect2(32, 32, 32, 32)
 
-[node name="GameUI" type="Control" unique_id=1180999203 node_paths=PackedStringArray("ammo_containers")]
+[node name="GameUI" type="Control" unique_id=1180999203 node_paths=PackedStringArray("ammo_containers", "health_bar_fill", "health_bar_ghost")]
+process_mode = 3
 z_index = 10
 layout_mode = 3
 anchors_preset = 15
@@ -60,7 +61,9 @@ grow_vertical = 2
 mouse_filter = 2
 mouse_behavior_recursive = 2
 script = ExtResource("1_k7047")
-ammo_containers = [NodePath("Control/HBoxContainer/Control4/PanelContainer2/VBoxContainer/HBoxContainer/Normal"), NodePath("Control/HBoxContainer/Control4/PanelContainer2/VBoxContainer/HBoxContainer/Flame"), NodePath("Control/HBoxContainer/Control4/PanelContainer2/VBoxContainer/HBoxContainer/Dense"), NodePath("Control/HBoxContainer/Control4/PanelContainer2/VBoxContainer/HBoxContainer/Electric")]
+ammo_containers = [NodePath("HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer/Normal"), NodePath("HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer/Flame"), NodePath("HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer/Dense"), NodePath("HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer/Electric")]
+health_bar_fill = NodePath("HBoxContainer/PanelContainer/VBoxContainer/PanelContainer/Control/HealthBarFill")
+health_bar_ghost = NodePath("HBoxContainer/PanelContainer/VBoxContainer/PanelContainer/Control/HealthBarGhost")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=2027646812]
 layout_mode = 1
@@ -72,61 +75,58 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Crosshair" type="Sprite2D" parent="CenterContainer" unique_id=1759225942]
+[node name="TextureRect" type="TextureRect" parent="CenterContainer" unique_id=615287078]
+layout_mode = 2
 texture = ExtResource("2_t7pis")
 
-[node name="Control" type="CanvasLayer" parent="." unique_id=329221362]
-layer = 100
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=683912151]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=683912151]
+layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -64.0
+offset_top = -73.0
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_horizontal = 3
 
-[node name="Control" type="Control" parent="Control/HBoxContainer" unique_id=1302727108]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 8
-
-[node name="PanelContainer" type="PanelContainer" parent="Control/HBoxContainer/Control" unique_id=388351427]
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer" unique_id=388351427]
 custom_minimum_size = Vector2(360, 0)
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -73.0
-offset_right = 470.0
-grow_vertical = 0
+layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_y2kxg")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/HBoxContainer/Control/PanelContainer" unique_id=817153412]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/PanelContainer" unique_id=817153412]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Label" type="Label" parent="Control/HBoxContainer/Control/PanelContainer/VBoxContainer" unique_id=1470153218]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/PanelContainer/VBoxContainer" unique_id=1309537879]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1470153218]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_t7pis")
 theme_override_font_sizes/font_size = 25
-text = "Integrity: 100%"
+text = "Integrity:"
 
-[node name="PanelContainer" type="PanelContainer" parent="Control/HBoxContainer/Control/PanelContainer/VBoxContainer" unique_id=321556744]
+[node name="IntegrityLabel" type="Label" parent="HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=621569417]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_t7pis")
+theme_override_font_sizes/font_size = 25
+text = "100%"
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer/PanelContainer/VBoxContainer" unique_id=321556744]
 layout_mode = 2
 size_flags_vertical = 10
 theme_override_styles/panel = SubResource("StyleBoxFlat_ptn2p")
 
-[node name="Control" type="Control" parent="Control/HBoxContainer/Control/PanelContainer/VBoxContainer/PanelContainer" unique_id=1626901501]
+[node name="Control" type="Control" parent="HBoxContainer/PanelContainer/VBoxContainer/PanelContainer" unique_id=1626901501]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
 
-[node name="HealthBarGhost" type="ColorRect" parent="Control/HBoxContainer/Control/PanelContainer/VBoxContainer/PanelContainer/Control" unique_id=1791333976]
+[node name="HealthBarGhost" type="ColorRect" parent="HBoxContainer/PanelContainer/VBoxContainer/PanelContainer/Control" unique_id=1791333976]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_t7pis")
 layout_mode = 1
@@ -136,7 +136,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HealthBarFill" type="ColorRect" parent="Control/HBoxContainer/Control/PanelContainer/VBoxContainer/PanelContainer/Control" unique_id=1493896257]
+[node name="HealthBarFill" type="ColorRect" parent="HBoxContainer/PanelContainer/VBoxContainer/PanelContainer/Control" unique_id=1493896257]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_s8jlr")
 layout_mode = 1
@@ -146,53 +146,44 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Control4" type="Control" parent="Control/HBoxContainer" unique_id=1458028023]
+[node name="Separator" type="Control" parent="HBoxContainer" unique_id=1302727108]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+
+[node name="PanelContainer2" type="PanelContainer" parent="HBoxContainer" unique_id=1930525069]
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="PanelContainer2" type="PanelContainer" parent="Control/HBoxContainer/Control4" unique_id=1930525069]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -230.0
-offset_top = -79.0
-grow_horizontal = 0
-grow_vertical = 0
-size_flags_vertical = 8
 theme_override_styles/panel = SubResource("StyleBoxFlat_wsnsb")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/HBoxContainer/Control4/PanelContainer2" unique_id=805064197]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/PanelContainer2" unique_id=805064197]
 layout_mode = 2
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control/HBoxContainer/Control4/PanelContainer2/VBoxContainer" unique_id=1451125373]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/PanelContainer2/VBoxContainer" unique_id=1451125373]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 0
 alignment = 1
 
-[node name="Normal" parent="Control/HBoxContainer/Control4/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=304300833 instance=ExtResource("5_ptn2p")]
+[node name="Normal" parent="HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=304300833 instance=ExtResource("5_ptn2p")]
 layout_mode = 2
 texture = SubResource("AtlasTexture_uthpo")
 color = Color(0, 1, 1, 1)
 bullet_type = ExtResource("7_aa1on")
 
-[node name="Flame" parent="Control/HBoxContainer/Control4/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=732286075 instance=ExtResource("5_ptn2p")]
+[node name="Flame" parent="HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=732286075 instance=ExtResource("5_ptn2p")]
 layout_mode = 2
 texture = SubResource("AtlasTexture_y2kxg")
 color = Color(1, 0, 1, 1)
 bullet_type = ExtResource("8_s8jlr")
 
-[node name="Dense" parent="Control/HBoxContainer/Control4/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=1210113058 instance=ExtResource("5_ptn2p")]
+[node name="Dense" parent="HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=1210113058 instance=ExtResource("5_ptn2p")]
 layout_mode = 2
 texture = SubResource("AtlasTexture_ptn2p")
 color = Color(1, 1, 0, 1)
 bullet_type = ExtResource("9_hk34f")
 
-[node name="Electric" parent="Control/HBoxContainer/Control4/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=2106592449 instance=ExtResource("5_ptn2p")]
+[node name="Electric" parent="HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=2106592449 instance=ExtResource("5_ptn2p")]
 layout_mode = 2
 texture = SubResource("AtlasTexture_wsnsb")
 color = Color(0.23392534, 0.23392549, 0.23392543, 1)

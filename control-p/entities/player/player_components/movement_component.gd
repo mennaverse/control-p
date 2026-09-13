@@ -34,7 +34,6 @@ var last_vertical_velocity: float = 0.0
 var was_on_floor: int = 0
 var jump_buffer_until: int = 0
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
-var keys: Array[String] = []
 
 
 func _ready() -> void:

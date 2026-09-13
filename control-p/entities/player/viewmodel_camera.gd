@@ -9,16 +9,37 @@ extends Camera3D
 @export var weapon_bob_speed := 12.0
 
 var weapon_bob_time := 0.0
+var _player: CharacterBody3D
+
+
+func _ready() -> void:
+	_player = get_tree().get_first_node_in_group(&"player") as CharacterBody3D
 
 
 func _process(delta: float) -> void:
-	weapon_bob_time = fmod(weapon_bob_time + delta * weapon_bob_speed, TAU)
+	if not source_camera:
+		return
 	
-	var offset := Vector3(
+	var is_moving: bool = (
+		_player
+		and _player.is_on_floor()
+		and _player.velocity.length() > 0.25
+	)
+	
+	if is_moving:
+		weapon_bob_time = fmod(weapon_bob_time + delta * weapon_bob_speed, TAU)
+	else:
+		weapon_bob_time = 0.0
+	
+	var bob_offset: Vector3 = Vector3(
 		sin(weapon_bob_time) * weapon_bob_amplitude.x,
 		cos(weapon_bob_time) * weapon_bob_amplitude.y,
 		0
 	)
 	
-	global_position += global_transform.basis * offset
-	fov = (source_camera.fov + fov_offset) * 0.95
+	var t: Transform3D = source_camera.global_transform
+	t.origin += t.basis * (position_offset + bob_offset)
+	t.basis = t.basis * Basis.from_euler(rotation_offset)
+	
+	global_transform = t
+	fov = source_camera.fov + fov_offset

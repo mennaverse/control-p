@@ -1,0 +1,231 @@
+[gd_scene format=3 uid="uid://du37fqrenkf0p"]
+
+[ext_resource type="Script" uid="uid://dfgw5aknl7svm" path="res://entities/enemies/agnomalis/enemy_agnomalis.gd" id="1_klcxb"]
+[ext_resource type="PackedScene" uid="uid://dk6wemm678lj7" path="res://models/blends/enemies/minions/agnomalis/agnomalis.blend" id="2_qx58t"]
+[ext_resource type="Script" uid="uid://dqsh5xco3dg1l" path="res://entities/enemies/enemy_base.gd" id="2_wscvr"]
+[ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="3_8xdix"]
+[ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="3_qx58t"]
+[ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="4_53myp"]
+[ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="5_dkmv6"]
+[ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="6_q0ft2"]
+[ext_resource type="Script" uid="uid://bw4sfk7eg3wde" path="res://entities/enemies/agnomalis/states/enemy_agnomalis_idle_state.gd" id="7_dkmv6"]
+[ext_resource type="Script" uid="uid://dcv35pn22yeq" path="res://entities/enemies/agnomalis/states/enemy_agnomalis_shooting_state.gd" id="8_q0ft2"]
+[ext_resource type="Resource" uid="uid://beo5d2c2hw3hm" path="res://resources/res/enemy_bullets/parryable.tres" id="9_d0y73"]
+[ext_resource type="Script" uid="uid://c6v357ag4bkm5" path="res://entities/enemies/agnomalis/states/enemy_agnomalis_expanding_state.gd" id="9_i6cnk"]
+[ext_resource type="Script" uid="uid://ba11bugmen40f" path="res://entities/enemies/agnomalis/states/enemy_agnomalis_shooting_charged_state.gd" id="10_d0y73"]
+[ext_resource type="Script" uid="uid://cixlvepfouuiu" path="res://entities/enemies/agnomalis/states/enemy_agnomalis_charging_state.gd" id="11_5uypb"]
+[ext_resource type="Script" uid="uid://blqy6lylqrqg" path="res://entities/enemies/agnomalis/states/enemy_agnomalis_retracting_state.gd" id="11_e0om5"]
+[ext_resource type="Resource" uid="uid://drqklad4gktus" path="res://resources/res/enemy_bullets/unparryable.tres" id="12_e0om5"]
+
+[sub_resource type="Resource" id="Resource_5uypb"]
+script = ExtResource("3_8xdix")
+bullet_type = ExtResource("4_53myp")
+metadata/_custom_type_script = "uid://djf3hdrw7kkwk"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wh6rv"]
+radius = 0.94926697
+
+[sub_resource type="Curve" id="Curve_w01kc"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.75404525, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_w28g0"]
+curve = SubResource("Curve_w01kc")
+
+[sub_resource type="Curve" id="Curve_wh6pw"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_gpeke"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.2528302, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_bgmks"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_v1r2g"]
+curve_x = SubResource("Curve_wh6pw")
+curve_y = SubResource("Curve_gpeke")
+curve_z = SubResource("Curve_bgmks")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5idsh"]
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveXYZTexture_v1r2g")
+alpha_curve = SubResource("CurveTexture_w28g0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p3lsr"]
+render_priority = 10
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+specular_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.44492796, 0.44154894, 1)
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_f43ru"]
+material = SubResource("StandardMaterial3D_p3lsr")
+size = Vector2(3, 2)
+center_offset = Vector3(0, 1.5, 0)
+
+[sub_resource type="Animation" id="Animation_wscvr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AppearParticle:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AppearParticle:draw_pass_1:size:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(2, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_dkmv6"]
+resource_name = "appear"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AppearParticle:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AppearParticle:draw_pass_1:size:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.1, -2, 3, -0.02777778, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.2)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q0ft2"]
+_data = {
+&"RESET": SubResource("Animation_wscvr"),
+&"appear": SubResource("Animation_dkmv6")
+}
+
+[node name="EnemyAgnomalis" type="Node3D" unique_id=1698405661 node_paths=PackedStringArray("base", "animation_player", "area", "shooting_muzzle")]
+script = ExtResource("1_klcxb")
+base = NodePath("EnemyBase")
+animation_player = NodePath("agnomalis/AnimationPlayer")
+area = NodePath("Area3D")
+shooting_muzzle = NodePath("ShootingMuzzle")
+
+[node name="EnemyBase" type="Node" parent="." unique_id=1615884910 node_paths=PackedStringArray("model", "collisions", "health", "state_machine", "appear_particles", "appear_timer")]
+script = ExtResource("2_wscvr")
+damage_rules = Array[ExtResource("3_8xdix")]([SubResource("Resource_5uypb")])
+model = NodePath("../agnomalis")
+collisions = [NodePath("../Area3D/CollisionShape3D")]
+health = NodePath("../HealthComponent")
+state_machine = NodePath("../EnemyStateMachine")
+appear_particles = NodePath("../AppearParticle")
+appear_timer = NodePath("../AppearParticle/AppearTimer")
+metadata/_custom_type_script = "uid://dqsh5xco3dg1l"
+
+[node name="ShootingMuzzle" type="Marker3D" parent="." unique_id=898414872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4995203, 0)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=50246308]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1251403452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("SphereShape3D_wh6rv")
+
+[node name="agnomalis" parent="." unique_id=2091277190 instance=ExtResource("2_qx58t")]
+
+[node name="Icosphere" parent="agnomalis" index="0" unique_id=1789102169]
+transform = Transform3D(0.9999741, 0, 0.0072048074, 0, 1, 0, -0.0072048074, 0, 0.9999741, 0, 1.5, 0)
+"blend_shapes/Key 1" = 0.0032592597
+
+[node name="Sphere" parent="agnomalis" index="1" unique_id=1295484959]
+transform = Transform3D(0.9999935, 0, -0.0036024281, 0, 1, 0, 0.0036024281, 0, 0.9999935, 0, 1.5, 0)
+
+[node name="AppearParticle" type="GPUParticles3D" parent="." unique_id=16228853]
+emitting = false
+amount = 1
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_5idsh")
+draw_pass_1 = SubResource("QuadMesh_f43ru")
+
+[node name="AppearTimer" type="Timer" parent="AppearParticle" unique_id=2029118653]
+one_shot = true
+
+[node name="EntityAnimationPlayer" type="AnimationPlayer" parent="AppearParticle" unique_id=314456264]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_q0ft2")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1005077508]
+script = ExtResource("3_qx58t")
+max_health = 80.0
+initial_health = 80.0
+metadata/_custom_type_script = "uid://cnm06yi74ecaa"
+
+[node name="StatusEffectComponent" type="Node" parent="." unique_id=1644788398]
+script = ExtResource("5_dkmv6")
+metadata/_custom_type_script = "uid://cbwt64fsu8ewr"
+
+[node name="EnemyStateMachine" type="Node" parent="." unique_id=758170573 node_paths=PackedStringArray("enemy")]
+script = ExtResource("6_q0ft2")
+enemy = NodePath("..")
+metadata/_custom_type_script = "uid://b5tpnxq3gns6o"
+
+[node name="Idle" type="Node" parent="EnemyStateMachine" unique_id=197789623]
+script = ExtResource("7_dkmv6")
+metadata/_custom_type_script = "uid://bw4sfk7eg3wde"
+
+[node name="Shooting" type="Node" parent="EnemyStateMachine" unique_id=249206826]
+script = ExtResource("8_q0ft2")
+bullet_type = ExtResource("9_d0y73")
+
+[node name="Idle2" type="Node" parent="EnemyStateMachine" unique_id=1120269863]
+script = ExtResource("7_dkmv6")
+metadata/_custom_type_script = "uid://bw4sfk7eg3wde"
+
+[node name="Shooting2" type="Node" parent="EnemyStateMachine" unique_id=672813428]
+script = ExtResource("8_q0ft2")
+bullet_type = ExtResource("9_d0y73")
+
+[node name="Expanding" type="Node" parent="EnemyStateMachine" unique_id=1137800343]
+script = ExtResource("9_i6cnk")
+metadata/_custom_type_script = "uid://c6v357ag4bkm5"
+
+[node name="Charging" type="Node" parent="EnemyStateMachine" unique_id=1233658791]
+script = ExtResource("11_5uypb")
+metadata/_custom_type_script = "uid://cixlvepfouuiu"
+
+[node name="ShootingCharged" type="Node" parent="EnemyStateMachine" unique_id=1427557513]
+script = ExtResource("10_d0y73")
+bullet_type = ExtResource("12_e0om5")
+metadata/_custom_type_script = "uid://ba11bugmen40f"
+
+[node name="Retracting" type="Node" parent="EnemyStateMachine" unique_id=1902832687]
+script = ExtResource("11_e0om5")
+
+[editable path="agnomalis"]

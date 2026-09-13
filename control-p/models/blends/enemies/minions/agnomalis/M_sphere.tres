@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cc63xk5updux8"]
+
+[ext_resource type="Texture2D" uid="uid://cu8ykyx0gpnrf" path="res://models/blends/enemies/minions/agnomalis/textures/sphere.png" id="1_xug0v"]
+
+[resource]
+resource_name = "M_sphere"
+cull_mode = 2
+albedo_color = Color(0, 0, 0, 1)
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 25.0
+emission_operator = 1
+emission_texture = ExtResource("1_xug0v")

@@ -17,7 +17,7 @@ func save_settings() -> void:
 
 	config.save(SETTINGS_FILE_PATH)
 
-	get_viewport().scaling_3d_scale = settings.render_scaling
+	apply_settings()
 
 
 func load_settings() -> void:
@@ -28,3 +28,10 @@ func load_settings() -> void:
 	else:
 		settings = Settings.new()
 		settings.to_config(ConfigFile.new())
+
+
+func apply_settings() -> void:
+	get_viewport().scaling_3d_scale = settings.render_scaling
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), settings.master_volume)
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Music"), settings.music_volume)
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("SFX"), settings.sound_volume)

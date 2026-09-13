@@ -14,6 +14,7 @@ extends CharacterBody3D
 @export var gun: GunComponent
 @export var parry: ParryComponent
 @export var grenade_launcher: GrenadeLauncherComponent
+@export var death: DeathComponent
 
 var keys: Array[String] = []
 
@@ -21,6 +22,7 @@ var keys: Array[String] = []
 func _ready() -> void:
 	game_ui.max_health = health.max_health
 	
+	health.died.connect(_on_died)
 	health.health_changed.connect(game_ui.set_health)
 	gun.bullet_type_changed.connect(game_ui.set_bullet_type)
 	
@@ -78,22 +80,18 @@ func pickup_upgrade(upgrade: Upgrade) -> void:
 # AMMO
 
 func pickup_ammo(type: BulletType, amount: int) -> bool:
-	var can_collect: bool = true
+	if type.remaining_ammo >= type.max_ammo_amount:
+		return false
 	
-	if type.remaining_ammo == type.max_ammo_amount:
-		can_collect = false
-		return can_collect
-	
-	type.remaining_ammo += amount
 	type.remaining_ammo = mini(
-			type.remaining_ammo,
+			type.remaining_ammo + amount,
 			type.max_ammo_amount
 	)
 
 	print("Picked up ammo for type: " + str(type) + ", amount: " + str(amount) + ", remaining ammo: " + str(type.remaining_ammo))
 	game_ui.set_ammo(type, type.remaining_ammo)
 	
-	return can_collect
+	return true
 
 
 # LIFE
@@ -136,22 +134,26 @@ func get_collectable(id: StringName) -> void:
 	
 	gun.sub_viewport_camera.add_child(model)
 	
-	model.external_skeleton = gun.shooting_arm.skeleton.get_path()
-	model.bone_name = &"hand"
+	var skeleton: Skeleton3D = gun.shooting_arm.skeleton
+	if skeleton:
+		model.external_skeleton = skeleton.get_path()
+		model.bone_name = &"hand"
 	
 	var anim: AnimationPlayer = gun.shooting_arm.anim
-	if anim.has_animation(&"picked_collectable"):
+	if anim and anim.has_animation(&"picked_collectable"):
+		anim.animation_finished.connect(
+			_on_animation_finished_picked_collectable.bind(model),
+			ConnectFlags.CONNECT_ONE_SHOT
+		)
 		anim.play(&"picked_collectable")
-	anim.animation_finished.connect(_on_animation_finished_picked_collectable.bind(model))
 
 
 # PRIVATE METHODS
 
-# UPGRADES
+# DEATH
 
-
-func _play_upgrade_body_animation(upgrade: Upgrade) -> void:
-	upgrade._animation(self)
+func _on_died() -> void:
+	death.handle_death()
 
 
 # BULLET TYPE
@@ -173,4 +175,3 @@ func _on_animation_finished_picked_collectable(
 ) -> void:
 	gun.shooting_arm.change_arm_from_changed(PlayerManager.current_arm)
 	model.queue_free()
-	gun.shooting_arm.anim.animation_finished.disconnect(_on_animation_finished_picked_collectable)

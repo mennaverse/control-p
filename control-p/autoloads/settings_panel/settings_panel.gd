@@ -7,8 +7,18 @@ const POSITION_OFFSET: Vector2 = Vector2(0.0, 1.0)
 
 @export var inner_panel: Control
 @export var back_button: Button
+
 @export var render_scaling_slider: HSlider
 @export var render_scaling_label: Label
+
+@export var master_volume_slider: HSlider
+@export var master_volume_label: Label
+
+@export var music_volume_slider: HSlider
+@export var music_volume_label: Label
+
+@export var sound_volume_slider: HSlider
+@export var sound_volume_label: Label
 
 
 func _ready() -> void:
@@ -19,6 +29,18 @@ func _ready() -> void:
 	render_scaling_slider.value_changed.connect(_on_render_scaling_changed)
 	render_scaling_slider.value = SettingsManager.settings.render_scaling
 	render_scaling_label.text = str(SettingsManager.settings.render_scaling)
+
+	master_volume_slider.value_changed.connect(_on_master_volume_changed)
+	master_volume_slider.value = SettingsManager.settings.master_volume
+	master_volume_label.text = str(SettingsManager.settings.master_volume)
+
+	music_volume_slider.value_changed.connect(_on_music_volume_changed)
+	music_volume_slider.value = SettingsManager.settings.music_volume
+	music_volume_label.text = str(SettingsManager.settings.music_volume)
+
+	sound_volume_slider.value_changed.connect(_on_sound_volume_changed)
+	sound_volume_slider.value = SettingsManager.settings.sound_volume
+	sound_volume_label.text = str(SettingsManager.settings.sound_volume)
 
 
 func _input(event: InputEvent) -> void:
@@ -86,3 +108,21 @@ func _on_render_scaling_changed(value: float) -> void:
 	SettingsManager.settings.render_scaling = value
 	SettingsManager.save_settings()
 	render_scaling_label.text = str(value)
+
+
+func _on_master_volume_changed(value: float) -> void:
+	SettingsManager.settings.master_volume = value
+	SettingsManager.save_settings()
+	master_volume_label.text = str(value)
+
+
+func _on_music_volume_changed(value: float) -> void:
+	SettingsManager.settings.music_volume = value
+	SettingsManager.save_settings()
+	music_volume_label.text = str(value)
+
+
+func _on_sound_volume_changed(value: float) -> void:
+	SettingsManager.settings.sound_volume = value
+	SettingsManager.save_settings()
+	sound_volume_label.text = str(value)

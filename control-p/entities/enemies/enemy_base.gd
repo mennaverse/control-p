@@ -1,6 +1,6 @@
 @tool
 class_name EnemyBase
-extends CharacterBody3D
+extends Node
 
 
 @export_category("Properties")
@@ -8,16 +8,13 @@ extends CharacterBody3D
 
 @export_category("Settings")
 @export var order: int
+@export var parried_damage: float = 10.0
+@export var damage_rules: Array[BulletDamageRule] = []
 
 @export_category("References")
-@export var enemy_type: EnemyType
 @export var model: Node3D
-@export var animation_player: AnimationPlayer
 @export var collisions: Array[CollisionShape3D] = []
-@export var nav_agent_path: NodePath
-@export var nav_agent: NavigationAgent3D
 @export var health: HealthComponent
-@export var status_effect: StatusEffectComponent
 @export var state_machine: EnemyStateMachine
 @export var appear_particles: GPUParticles3D
 @export var appear_timer: Timer
@@ -33,29 +30,34 @@ var enabled: bool = false:
 		if value:
 			_try_acquire_player()
 			change_state(initial_state)
-			show()
+			model.show()
 		else:
-			hide()
+			model.hide()
 
 
-func _enter_tree() -> void:
+func set_parent_group(group_node: Node) -> void:
 	if not Engine.is_editor_hint():
 		return
-	
-	nav_agent = get_node_or_null(nav_agent_path)
-	
+
 	if (
-			get_parent() is EnemyGroup
-			or get_parent() is FuncGodotMap
-			or get_tree().root == self
+			group_node is EnemyGroup
+			or group_node is FuncGodotMap
+			or group_node == get_tree().root
 	):
 		return
 	
-	if get_parent() is Node3D:
-		var parent: Node3D = get_parent()
-		parent.set_script(EnemyGroup)
-		if parent is EnemyGroup:
-			parent._ready()
+	if group_node is Node3D:
+		group_node.set_script(EnemyGroup)
+		if group_node is EnemyGroup:
+			group_node._ready()
+
+
+func set_rotation_from_angles(angles: Vector3) -> void:
+	get_parent().rotation = Vector3(
+			deg_to_rad(angles.x),
+			deg_to_rad(angles.y),
+			deg_to_rad(angles.z)
+	)
 
 
 func _ready() -> void:
@@ -76,26 +78,7 @@ func change_state(state: StringName) -> void:
 
 func _on_death() -> void:
 	enabled = false
-	queue_free()
-
-
-func enemy_shot(bullet: EnemyBullet) -> void:
-	if not bullet.is_reflected:
-		return
-
-	var damage_rules: Array[BulletDamageRule] = bullet.current_type.damage_rules.filter(
-		func(r: BulletDamageRule) -> bool:
-			return r.enemy_type == null or r.enemy_type == enemy_type
-	)
-
-	for rule in damage_rules:
-		health.take_damage(rule.calculate_damage() * bullet.reflected_damage_multiplier)
-
-	bullet.confirm_hit()
-
-
-func shot(bullet: Bullet) -> void:
-	health.take_damage(bullet.current_type.get_damage_for_enemy(enemy_type))
+	get_parent().queue_free()
 
 
 func _try_acquire_player() -> void:
@@ -111,10 +94,3 @@ func _try_acquire_player() -> void:
 func _on_appear_timer_timeout() -> void:
 	enabled = true
 	appear_particles.restart()
-
-
-func is_player_nearby() -> bool:
-	if not player:
-		return false
-	var distance: float = global_position.distance_to(player.global_position)
-	return distance <= enemy_type.detection_radius
