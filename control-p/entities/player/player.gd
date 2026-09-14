@@ -20,6 +20,8 @@ var keys: Array[String] = []
 
 
 func _ready() -> void:
+	PlayerManager.alive_changed.emit(true)
+
 	game_ui.max_health = health.max_health
 	
 	health.died.connect(_on_died)

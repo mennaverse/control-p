@@ -62,7 +62,9 @@ func change_level(level: String, _is_level: bool = true) -> void:
 		_trigger_load_scene(level)
 
 
-func reload_level() -> void:
+func reload_level(need_to_close: bool = false) -> void:
+	if need_to_close:
+		await DeathScreen.close()
 	_trigger_load_scene(scene_path)
 
 
@@ -78,7 +80,6 @@ func _load_level() -> void:
 	for secret in secrets:
 		if secret is SecretTrigger:
 			total_secrets += 1
-			secret.discovered.connect(_on_secret_discovered)
 	
 	total_enemies = get_tree().get_node_count_in_group(&"enemies")
 	
@@ -153,7 +154,3 @@ func _link_activators_to_activatables() -> void:
 				push_warning("Unused activator: %s" % activator.get_parent().name)
 		else:
 			push_error("Non-activator node in activators group: %s" % activator.name)
-
-
-func _on_secret_discovered() -> void:
-	discovered_secrets += 1

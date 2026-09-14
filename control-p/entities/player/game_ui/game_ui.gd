@@ -21,28 +21,6 @@ var _restart_timer: float = 0.0
 var _restart_checkpoint: bool = false
 
 
-func _ready() -> void:
-	set_process(false)
-
-
-func _process(delta: float) -> void:
-	if Input.is_action_pressed("restart_checkpoint"):
-		_restart_checkpoint = true
-		_restart_timer += delta
-	elif Input.is_action_pressed("restart_map"):
-		_restart_checkpoint = false
-		_restart_timer += delta
-	else:
-		_restart_timer = 0.0
-
-	if _restart_timer >= restart_threshold:
-		PlayerManager.should_spawn_at_checkpoint = _restart_checkpoint
-
-		get_tree().paused = false
-		LevelManager.reload_level()
-		set_process(false)
-
-
 func set_health(health: float) -> void:
 	var tween: Tween = get_tree().create_tween().set_parallel(true)
 	
@@ -78,5 +56,6 @@ func set_bullet_type(bullet_type: BulletType) -> void:
 
 
 func show_death_screen() -> void:
-	DeathScreen.close()
+	if not DeathScreen.pressed_restart_early:
+		DeathScreen.close(true)
 	get_tree().paused = true

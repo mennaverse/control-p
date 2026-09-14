@@ -2,6 +2,10 @@ extends Node
 
 
 signal upgraded(upgrade: Upgrade)
+@warning_ignore("unused_signal")
+signal alive_changed(alive: bool)
+@warning_ignore("unused_signal")
+signal boss_entered(base: BossBase)
 
 
 @export var upgrades: Dictionary[Upgrade, bool] = {}
