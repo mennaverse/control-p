@@ -25,6 +25,7 @@ func _state_process(delta: float) -> void:
 		_elapsed_time = 0.0
 		_shots_fired += 1
 
+		_enemy.animation_player.play(&"shooting")
 		_enemy.shoot(bullet_type)
 
 		if _shots_fired >= times_to_shoot:

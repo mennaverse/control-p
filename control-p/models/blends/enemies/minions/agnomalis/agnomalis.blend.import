@@ -39,7 +39,20 @@ import_script/path=""
 materials/extract=1
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"M_icosphere": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/blends/enemies/minions/agnomalis/M_icosphere.tres",
+"use_external/path": "uid://r7tddnx27wyq"
+},
+"M_sphere": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/blends/enemies/minions/agnomalis/M_sphere.tres",
+"use_external/path": "uid://cc63xk5updux8"
+}
+}
+}
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
 blender/nodes/punctual_lights=true

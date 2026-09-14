@@ -51,14 +51,25 @@ func _process(delta: float) -> void:
 
 func shot(bullet: Bullet) -> void:
 	if _vulnerable:
-		enemy.health.take_damage(enemy.get_damage_for_bullet(bullet))
+		enemy.health.take_damage(bullet.current_type.damage_base)
 		enemy.shake()
 		if (
-				enemy.health.current_health <= enemy.health.max_health * 0.5
+				enemy.health.current_health <= enemy.health.max_health / enemy.phases
 				and enemy.blackboard.get("phase", 1) == 1
 		):
 			enemy.blackboard.set("phase", 2)
 			enemy.change_phase(2)
+
+
+func enemy_shot(bullet: EnemyBullet) -> void:
+	if not bullet.is_reflected:
+		return
+
+	enemy.health.take_damage(bullet.current_type.damage * bullet.reflected_damage_multiplier)
+
+	enemy.shake()
+
+	bullet.confirm_hit()
 
 
 func _set_vulnerable(value: bool) -> void:

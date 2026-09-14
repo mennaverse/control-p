@@ -23,7 +23,7 @@ bullet_type = ExtResource("4_53myp")
 metadata/_custom_type_script = "uid://djf3hdrw7kkwk"
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_wh6rv"]
-radius = 0.94926697
+radius = 1.245736
 
 [sub_resource type="Curve" id="Curve_w01kc"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.75404525, 0), 0.0, 0.0, 0, 0]
@@ -158,14 +158,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4995203, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("SphereShape3D_wh6rv")
 
-[node name="agnomalis" parent="." unique_id=2091277190 instance=ExtResource("2_qx58t")]
+[node name="agnomalis" parent="." unique_id=1053933283 instance=ExtResource("2_qx58t")]
 
-[node name="Icosphere" parent="agnomalis" index="0" unique_id=1789102169]
-transform = Transform3D(0.9999741, 0, 0.0072048074, 0, 1, 0, -0.0072048074, 0, 0.9999741, 0, 1.5, 0)
-"blend_shapes/Key 1" = 0.0032592597
+[node name="Icosphere" parent="agnomalis/Empty" parent_id_path=PackedInt32Array(1053933283, 2129890095) index="0" unique_id=361893932]
+"blend_shapes/Key 1" = 1.0
 
-[node name="Sphere" parent="agnomalis" index="1" unique_id=1295484959]
-transform = Transform3D(0.9999935, 0, -0.0036024281, 0, 1, 0, 0.0036024281, 0, 0.9999935, 0, 1.5, 0)
+[node name="Sphere" parent="agnomalis/Empty" parent_id_path=PackedInt32Array(1053933283, 2129890095) index="1" unique_id=1570063388]
+transform = Transform3D(1.000172, 0, 0, 0, 1.000172, 0, 0, 0, 1.000172, 0, 1.5, 0)
+
+[node name="AnimationPlayer" parent="agnomalis" index="1" unique_id=238374837]
+playback_default_blend_time = 0.1
 
 [node name="AppearParticle" type="GPUParticles3D" parent="." unique_id=16228853]
 emitting = false
@@ -183,8 +185,8 @@ libraries/ = SubResource("AnimationLibrary_q0ft2")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1005077508]
 script = ExtResource("3_qx58t")
-max_health = 80.0
-initial_health = 80.0
+max_health = 100.0
+initial_health = 100.0
 metadata/_custom_type_script = "uid://cnm06yi74ecaa"
 
 [node name="StatusEffectComponent" type="Node" parent="." unique_id=1644788398]
