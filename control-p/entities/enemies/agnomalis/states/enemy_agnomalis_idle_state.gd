@@ -10,6 +10,8 @@ var _elapsed_time: float = 0.0
 
 func _enter_state() -> void:
 	_enemy = state_machine.enemy
+	if _enemy.animation_player.has_animation(&"idle"):
+		_enemy.animation_player.play(&"idle")
 
 
 func _exit_state() -> void:

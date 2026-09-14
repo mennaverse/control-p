@@ -13,8 +13,6 @@ var _shots_fired: int = 0
 
 func _enter_state() -> void:
 	_enemy = state_machine.enemy
-	if _enemy.animation_player.has_animation(&"shooting_charged"):
-		_enemy.animation_player.play(&"shooting_charged")
 	_enemy.vulnerable = true
 
 
@@ -28,6 +26,8 @@ func _state_process(delta: float) -> void:
 		_elapsed_time = 0.0
 		_shots_fired += 1
 		_enemy.shoot(bullet_type)
+		if _enemy.animation_player.has_animation(&"shooting_charged"):
+			_enemy.animation_player.play(&"shooting_charged")
 
 		if _shots_fired >= times_to_shoot:
 			_shots_fired = 0
