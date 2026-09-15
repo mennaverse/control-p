@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dmjst4rs7rira"]
+
+[ext_resource type="Script" uid="uid://dj8y8paxmxpv" path="res://entities/player/game_ui/components/boss_health_container.gd" id="1_t3pex"]
+[ext_resource type="FontFile" uid="uid://bcclax40ekhoi" path="res://assets/fonts/DotGothic16/DotGothic16-Regular.ttf" id="2_4gkpx"]
+[ext_resource type="Shader" uid="uid://c4ybo62yg6q1f" path="res://shaders/health_bar.gdshader" id="3_pn6op"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y2kxg"]
+bg_color = Color(0.21568628, 0.21568628, 0.21568628, 0.65882355)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ptn2p"]
+bg_color = Color(0.34901962, 0.21960784, 0.21960784, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t7pis"]
+shader = ExtResource("3_pn6op")
+shader_parameter/cut_angle = 4.7499999933364734e-08
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s8jlr"]
+shader = ExtResource("3_pn6op")
+shader_parameter/cut_angle = 4.7499999933364734e-08
+
+[node name="BossHealthContainer" type="PanelContainer" unique_id=1528754899 node_paths=PackedStringArray("boss_name_label", "health_bar_ghost", "health_bar_fill")]
+custom_minimum_size = Vector2(720, 0)
+offset_right = 720.0
+offset_bottom = 38.0
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_y2kxg")
+script = ExtResource("1_t3pex")
+boss_name_label = NodePath("VBoxContainer/BossNameLabel")
+health_bar_ghost = NodePath("VBoxContainer/PanelContainer/Control/HealthBarGhost")
+health_bar_fill = NodePath("VBoxContainer/PanelContainer/Control/HealthBarFill")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=538168371]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="BossNameLabel" type="Label" parent="VBoxContainer" unique_id=1998433655]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_4gkpx")
+theme_override_font_sizes/font_size = 14
+text = "BOSS NAME"
+horizontal_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=264113277]
+custom_maximum_size = Vector2(-1, 16)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_ptn2p")
+
+[node name="Control" type="Control" parent="VBoxContainer/PanelContainer" unique_id=439054410]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+
+[node name="HealthBarGhost" type="ColorRect" parent="VBoxContainer/PanelContainer/Control" unique_id=987451236]
+material = SubResource("ShaderMaterial_t7pis")
+instance_shader_parameters/color = Color(1, 0.654902, 0.2784314, 1)
+instance_shader_parameters/health = 0.800000038
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HealthBarFill" type="ColorRect" parent="VBoxContainer/PanelContainer/Control" unique_id=281852660]
+material = SubResource("ShaderMaterial_s8jlr")
+instance_shader_parameters/color = Color(1, 0.19215687, 0.16078432, 1)
+instance_shader_parameters/health = 0.6000000285
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cac2jdwujrb42"]
 
 [ext_resource type="Shader" uid="uid://b4h6nlgwlug3k" path="res://shaders/ink_tilt.gdshader" id="1_06j77"]
-[ext_resource type="Script" uid="uid://byl122mhqs41x" path="res://entities/player/game_ui/ammo_container.gd" id="1_s764o"]
+[ext_resource type="Script" uid="uid://byl122mhqs41x" path="res://entities/player/game_ui/components/ammo_container.gd" id="1_s764o"]
 [ext_resource type="Texture2D" uid="uid://dqyw5xphvtce3" path="res://sprites/ammo_icons.png" id="2_s764o"]
 [ext_resource type="FontFile" uid="uid://bcclax40ekhoi" path="res://assets/fonts/DotGothic16/DotGothic16-Regular.ttf" id="3_jxpg5"]
 

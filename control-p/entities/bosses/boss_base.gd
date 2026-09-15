@@ -81,12 +81,22 @@ func _process(delta: float) -> void:
 
 
 func _activate(_activator: Activator) -> void:
-	enabled = true
-	PlayerManager.boss_entered.emit(self)
-	if animation_player.has_animation(&"appear"):
-		animation_player.play(&"appear")
-	else:
-		change_state(initial_state)
+	var bosses: Array[BossBase] = []
+
+	for boss in get_tree().get_nodes_in_group(&"bosses"):
+		if boss.enabled:
+			return
+
+		boss.enabled = true
+		bosses.append(boss)
+
+	PlayerManager.boss_entered.emit(bosses)
+
+	for boss in bosses:
+		if boss.animation_player.has_animation(&"appear"):
+			boss.animation_player.play(&"appear")
+		else:
+			boss.change_state(initial_state)
 
 
 func set_vulnerability_particles(active: bool) -> void:
@@ -133,7 +143,7 @@ func _try_acquire_player() -> void:
 
 
 func _on_death() -> void:
-	pass
+	PlayerManager.boss_died.emit(self)
 
 
 func spawn_upgrade(pos: Vector3) -> void:
