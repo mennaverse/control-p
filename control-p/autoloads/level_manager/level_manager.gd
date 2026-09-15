@@ -6,11 +6,17 @@ signal load_finished()
 signal level_changed()
 
 
+const PLAYER_INPUT_GATE_ACTIONS: Array[String] = [
+	"move_forward", "move_back", "move_left", "move_right",
+	"jump", "shoot",
+	"restart_checkpoint", "restart_map",
+]
+
+
 @export var use_sub_threads: bool = false
 
 var scene_path: String = ""
 var progress: Array[float] = [0.0]
-var discovered_secrets: int = 0
 var total_secrets: int = 0
 var total_enemies: int = 0
 var is_loading_scene: bool = false
@@ -62,12 +68,16 @@ func change_level(level: String, _is_level: bool = true) -> void:
 		_trigger_load_scene(level)
 
 
-func reload_level() -> void:
+func reload_level(need_to_close: bool = false) -> void:
+	if need_to_close:
+		await DeathScreen.close()
 	_trigger_load_scene(scene_path)
 
 
 func _load_level() -> void:
 	print("Entering level: %s" % scene_path)
+	PlayerManager.can_move = false
+	Input.flush_buffered_events()
 	if not is_level:
 		level_changed.emit()
 		return
@@ -78,19 +88,19 @@ func _load_level() -> void:
 	for secret in secrets:
 		if secret is SecretTrigger:
 			total_secrets += 1
-			secret.discovered.connect(_on_secret_discovered)
 	
 	total_enemies = get_tree().get_node_count_in_group(&"enemies")
 	
 	_link_activators_to_activatables()
 	
-	PlayerManager.can_move = true
 	level_changed.emit()
+	PlayerManager.can_move = true
 
 
 func _on_load_finished() -> void:
 	DeathScreen.open()
 
+	PlayerManager.can_move = false
 	_enter_scene(scene_path)
 
 	await Fader.fade_out()
@@ -153,7 +163,3 @@ func _link_activators_to_activatables() -> void:
 				push_warning("Unused activator: %s" % activator.get_parent().name)
 		else:
 			push_error("Non-activator node in activators group: %s" % activator.name)
-
-
-func _on_secret_discovered() -> void:
-	discovered_secrets += 1

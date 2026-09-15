@@ -6,6 +6,7 @@ signal changed_phase(new_phase: int)
 
 
 @export_category("Properties")
+@export var title_name: String = "Boss"
 @export var target_name: StringName = "boss"
 @export var initial_state: StringName = &"idle"
 @export var phases: int = 2
@@ -81,6 +82,7 @@ func _process(delta: float) -> void:
 
 func _activate(_activator: Activator) -> void:
 	enabled = true
+	PlayerManager.boss_entered.emit(self)
 	if animation_player.has_animation(&"appear"):
 		animation_player.play(&"appear")
 	else:

@@ -11,11 +11,11 @@ const DEATH_ANIMATION_NAME: String = "died"
 
 
 func handle_death() -> void:
+	PlayerManager.alive_changed.emit(false)
 	var anim: AnimationPlayer = shooting_arm.anim
 	var has_died_animation: bool = anim != null and anim.has_animation(DEATH_ANIMATION_NAME)
 
 	PlayerManager.can_move = false
-	player.game_ui.set_process(true)
 
 	if has_died_animation:
 		anim.animation_finished.connect(_on_death_animation_finished, ConnectFlags.CONNECT_ONE_SHOT)

@@ -103,6 +103,7 @@ missile_muzzle = NodePath("MissileMuzzle/Marker3D")
 shooting_muzzle = NodePath("ShootingMuzzles/Muzzle1")
 wall_collide_area = NodePath("WallCollideArea")
 player_bouncing_areas = [NodePath("PlayerBouncingArea")]
+title_name = "Furnace"
 target_name = &"boss_furnace"
 initial_state = &"asleep"
 boss_type = ExtResource("2_m6gmi")
