@@ -6,6 +6,13 @@ signal load_finished()
 signal level_changed()
 
 
+const PLAYER_INPUT_GATE_ACTIONS: Array[String] = [
+	"move_forward", "move_back", "move_left", "move_right",
+	"jump", "shoot",
+	"restart_checkpoint", "restart_map",
+]
+
+
 @export var use_sub_threads: bool = false
 
 var scene_path: String = ""
@@ -70,6 +77,8 @@ func reload_level(need_to_close: bool = false) -> void:
 
 func _load_level() -> void:
 	print("Entering level: %s" % scene_path)
+	PlayerManager.can_move = false
+	Input.flush_buffered_events()
 	if not is_level:
 		level_changed.emit()
 		return
@@ -85,13 +94,14 @@ func _load_level() -> void:
 	
 	_link_activators_to_activatables()
 	
-	PlayerManager.can_move = true
 	level_changed.emit()
+	PlayerManager.can_move = true
 
 
 func _on_load_finished() -> void:
 	DeathScreen.open()
 
+	PlayerManager.can_move = false
 	_enter_scene(scene_path)
 
 	await Fader.fade_out()

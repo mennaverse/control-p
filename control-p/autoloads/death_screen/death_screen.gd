@@ -21,6 +21,7 @@ var _already_restarted: bool = false
 var _restart_checkpoint: bool = false
 var _alive: bool = true
 var pressed_restart_early: bool = false
+var _close_played: bool = false
 
 
 func _ready() -> void:
@@ -33,21 +34,27 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if LevelManager.is_loading_scene:
+		return
+
 	if Input.is_action_just_released("restart_checkpoint") or Input.is_action_just_released("restart_map"):
 		_already_restarted = false
 		restart_timer = NO_TIMER_VALUE
 		_update_restart_progress_bar(restart_timer)
 		return
 
-	if Input.is_action_pressed("restart_checkpoint") and not _already_restarted:
+	if _already_restarted:
+		return
+
+	if Input.is_action_pressed("restart_checkpoint"):
 		_restart_checkpoint = true
 		if _alive:
 			restart_timer += delta
 			_update_restart_progress_bar(restart_timer)
 		else:
-			restart_timer = restart_threshold
 			pressed_restart_early = true
-	elif Input.is_action_pressed("restart_map") and not _already_restarted:
+			_trigger_restart()
+	elif Input.is_action_pressed("restart_map"):
 		_restart_checkpoint = false
 		restart_timer += delta
 		_update_restart_progress_bar(restart_timer)
@@ -55,22 +62,31 @@ func _process(delta: float) -> void:
 		restart_timer = NO_TIMER_VALUE
 		_update_restart_progress_bar(restart_timer)
 
-	if restart_timer >= restart_threshold and not _already_restarted:
-		if pressed_restart_early:
-			pressed_restart_early = false
-			await close()
-		_already_restarted = true
-		PlayerManager.should_spawn_at_checkpoint = _restart_checkpoint
+	if restart_timer >= restart_threshold:
+		_trigger_restart()
 
-		get_tree().paused = false
-		LevelManager.reload_level(_alive)
-		restart_timer = NO_TIMER_VALUE
-		restarted.emit(_restart_checkpoint)
+
+func _trigger_restart() -> void:
+	if _already_restarted:
+		return
+
+	_already_restarted = true
+	restart_timer = NO_TIMER_VALUE
+	_update_restart_progress_bar(NO_TIMER_VALUE)
+
+	PlayerManager.should_spawn_at_checkpoint = _restart_checkpoint
+	get_tree().paused = false
+
+	LevelManager.reload_level(_alive or not _close_played)
+	restarted.emit(_restart_checkpoint)
 
 
 func open() -> void:
 	death_screen.visible = true
 	anim.play_backwards("close")
+
+	pressed_restart_early = false
+	_close_played = false
 
 	var has_to_hide_elements: bool = not _alive
 	if has_to_hide_elements:
@@ -83,6 +99,8 @@ func open() -> void:
 func close(show_elements: bool = false) -> void:
 	death_screen.visible = true
 	elements.visible = show_elements
+	_close_played = true
+
 	anim.play("close")
 
 	if show_elements:
@@ -92,8 +110,6 @@ func close(show_elements: bool = false) -> void:
 
 	await anim.animation_finished
 
-	pressed_restart_early = false
-
 
 func hide() -> void:
 	death_screen.visible = false
@@ -102,6 +118,8 @@ func hide() -> void:
 
 func _on_alive_changed(alive: bool) -> void:
 	_alive = alive
+	if alive:
+		pressed_restart_early = false
 
 
 func _update_restart_progress_bar(_timer: float) -> void:

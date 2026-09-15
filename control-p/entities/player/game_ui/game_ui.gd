@@ -56,6 +56,7 @@ func set_bullet_type(bullet_type: BulletType) -> void:
 
 
 func show_death_screen() -> void:
-	if not DeathScreen.pressed_restart_early:
-		DeathScreen.close(true)
+	if DeathScreen.pressed_restart_early:
+		return
+	DeathScreen.close(true)
 	get_tree().paused = true
