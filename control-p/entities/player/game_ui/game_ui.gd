@@ -17,9 +17,6 @@ var shader_damage: float = 1.0:
 		health_bar_ghost.material.set_shader_parameter("health", value)
 var max_health: float
 
-var _restart_timer: float = 0.0
-var _restart_checkpoint: bool = false
-
 
 func set_health(health: float) -> void:
 	var tween: Tween = get_tree().create_tween().set_parallel(true)
