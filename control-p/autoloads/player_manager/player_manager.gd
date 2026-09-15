@@ -5,7 +5,11 @@ signal upgraded(upgrade: Upgrade)
 @warning_ignore("unused_signal")
 signal alive_changed(alive: bool)
 @warning_ignore("unused_signal")
-signal boss_entered(base: BossBase)
+signal boss_entered(bosses: Array[BossBase])
+@warning_ignore("unused_signal")
+signal boss_damage(boss: BossBase, current_health: float)
+@warning_ignore("unused_signal")
+signal boss_died(boss: BossBase)
 
 
 @export var upgrades: Dictionary[Upgrade, bool] = {}

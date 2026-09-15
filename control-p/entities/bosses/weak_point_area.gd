@@ -52,7 +52,11 @@ func _process(delta: float) -> void:
 func shot(bullet: Bullet) -> void:
 	if _vulnerable:
 		enemy.health.take_damage(bullet.current_type.damage_base)
+
+		PlayerManager.boss_damage.emit(enemy, enemy.health.current_health)
+
 		enemy.shake()
+
 		if (
 				enemy.health.current_health <= enemy.health.max_health / enemy.phases
 				and enemy.blackboard.get("phase", 1) == 1

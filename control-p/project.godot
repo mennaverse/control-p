@@ -90,6 +90,7 @@ not_explodable="Not explodables"
 enemies="Enemies group"
 activators=""
 secrets=""
+bosses="Where all the bosses should be"
 
 [gui]
 

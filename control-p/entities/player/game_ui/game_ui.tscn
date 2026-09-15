@@ -3,32 +3,28 @@
 [ext_resource type="Script" uid="uid://6c7ag1ttjvoj" path="res://entities/player/game_ui/game_ui.gd" id="1_k7047"]
 [ext_resource type="Texture2D" uid="uid://dnhg6bmp5pg56" path="res://sprites/crosshair.png" id="2_t7pis"]
 [ext_resource type="FontFile" uid="uid://bcclax40ekhoi" path="res://assets/fonts/DotGothic16/DotGothic16-Regular.ttf" id="3_t7pis"]
-[ext_resource type="PackedScene" uid="uid://cac2jdwujrb42" path="res://entities/player/game_ui/ammo_container.tscn" id="5_ptn2p"]
+[ext_resource type="PackedScene" uid="uid://cac2jdwujrb42" path="res://entities/player/game_ui/components/ammo_container.tscn" id="5_ptn2p"]
 [ext_resource type="Texture2D" uid="uid://dqyw5xphvtce3" path="res://sprites/ammo_icons.png" id="5_y2kxg"]
 [ext_resource type="Shader" uid="uid://c4ybo62yg6q1f" path="res://shaders/health_bar.gdshader" id="6_uthpo"]
 [ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="7_aa1on"]
 [ext_resource type="Resource" uid="uid://cwnsvggi4ug0d" path="res://resources/res/bullet_types/flame.tres" id="8_s8jlr"]
 [ext_resource type="Resource" uid="uid://c64vkvlxjkfar" path="res://resources/res/bullet_types/dense.tres" id="9_hk34f"]
 [ext_resource type="Resource" uid="uid://dehtwllu1vg5e" path="res://resources/res/bullet_types/electric.tres" id="10_kry05"]
+[ext_resource type="PackedScene" uid="uid://dmjst4rs7rira" path="res://entities/player/game_ui/components/boss_health_container.tscn" id="11_s8jlr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y2kxg"]
 bg_color = Color(0.21568628, 0.21568628, 0.21568628, 0.65882355)
-corner_radius_top_right = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ptn2p"]
 bg_color = Color(0.34901962, 0.21960784, 0.21960784, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_t7pis"]
 shader = ExtResource("6_uthpo")
-shader_parameter/health = 0.82000003895
 shader_parameter/cut_angle = 4.7499999933364734e-08
-shader_parameter/color = Color(1, 0.60784316, 0.101960786, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s8jlr"]
 shader = ExtResource("6_uthpo")
-shader_parameter/health = 0.66000003135
 shader_parameter/cut_angle = 4.7499999933364734e-08
-shader_parameter/color = Color(1, 0.1, 0.1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wsnsb"]
 bg_color = Color(0.21568628, 0.21568628, 0.21568628, 0.65882355)
@@ -49,7 +45,7 @@ region = Rect2(0, 32, 32, 32)
 atlas = ExtResource("5_y2kxg")
 region = Rect2(32, 32, 32, 32)
 
-[node name="GameUI" type="Control" unique_id=1180999203 node_paths=PackedStringArray("ammo_containers", "health_bar_fill", "health_bar_ghost")]
+[node name="GameUI" type="Control" unique_id=1180999203 node_paths=PackedStringArray("ammo_containers", "bosses_health_container", "integrity_label", "health_bar_fill", "health_bar_ghost")]
 process_mode = 3
 z_index = 10
 layout_mode = 3
@@ -61,7 +57,10 @@ grow_vertical = 2
 mouse_filter = 2
 mouse_behavior_recursive = 2
 script = ExtResource("1_k7047")
+boss_health_container_scene = ExtResource("11_s8jlr")
 ammo_containers = [NodePath("HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer/Normal"), NodePath("HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer/Flame"), NodePath("HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer/Dense"), NodePath("HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer/Electric")]
+bosses_health_container = NodePath("BossesHealthContainer")
+integrity_label = NodePath("HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/IntegrityLabel")
 health_bar_fill = NodePath("HBoxContainer/PanelContainer/VBoxContainer/PanelContainer/Control/HealthBarFill")
 health_bar_ghost = NodePath("HBoxContainer/PanelContainer/VBoxContainer/PanelContainer/Control/HealthBarGhost")
 
@@ -127,8 +126,9 @@ size_flags_horizontal = 3
 size_flags_vertical = 8
 
 [node name="HealthBarGhost" type="ColorRect" parent="HBoxContainer/PanelContainer/VBoxContainer/PanelContainer/Control" unique_id=1791333976]
-unique_name_in_owner = true
 material = SubResource("ShaderMaterial_t7pis")
+instance_shader_parameters/color = Color(0.9999998, 0.65321255, 0.2775389, 1)
+instance_shader_parameters/health = 0.800000038
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -137,8 +137,9 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="HealthBarFill" type="ColorRect" parent="HBoxContainer/PanelContainer/VBoxContainer/PanelContainer/Control" unique_id=1493896257]
-unique_name_in_owner = true
 material = SubResource("ShaderMaterial_s8jlr")
+instance_shader_parameters/color = Color(0.99978906, 0.19292098, 0.16235748, 1)
+instance_shader_parameters/health = 0.6000000285
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -188,3 +189,16 @@ layout_mode = 2
 texture = SubResource("AtlasTexture_wsnsb")
 color = Color(0.23392534, 0.23392549, 0.23392543, 1)
 bullet_type = ExtResource("10_kry05")
+
+[node name="BossesHealthContainer" type="VBoxContainer" parent="." unique_id=1286934833]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -360.0
+offset_right = 360.0
+offset_bottom = 48.0
+grow_horizontal = 2
+offset_transform_enabled = true
+alignment = 2
