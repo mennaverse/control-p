@@ -17,7 +17,6 @@ const PLAYER_INPUT_GATE_ACTIONS: Array[String] = [
 
 var scene_path: String = ""
 var progress: Array[float] = [0.0]
-var discovered_secrets: int = 0
 var total_secrets: int = 0
 var total_enemies: int = 0
 var is_loading_scene: bool = false
