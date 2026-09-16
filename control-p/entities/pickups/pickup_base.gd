@@ -18,7 +18,8 @@ func _ready() -> void:
 	
 	pickup._on_spawn(self)
 	body_entered.connect(_on_body_entered)
-	recover_timer.timeout.connect(_on_recover)
+	if recover_timer:
+		recover_timer.timeout.connect(_on_recover)
 	
 	PlayerManager.upgraded.connect(_on_upgraded)
 

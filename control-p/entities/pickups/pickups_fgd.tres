@@ -5,8 +5,9 @@
 [ext_resource type="Resource" uid="uid://chmsui5umee01" path="res://entities/pickups/pickup_ammo_flame/pickup_ammo_flame.tres" id="3_0elfy"]
 [ext_resource type="Resource" uid="uid://cjf78hdc753xs" path="res://entities/pickups/pickup_ammo_normal/pickup_ammo_normal.tres" id="4_gymyp"]
 [ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="5_ak7yi"]
+[ext_resource type="Resource" uid="uid://i8mm1iovvncj" path="res://entities/pickups/pickup_life/pickup_life.tres" id="5_x7a6p"]
 
 [resource]
 script = ExtResource("5_ak7yi")
 fgd_name = "Pickups"
-entity_definitions = Array[Resource]([ExtResource("1_xf7yn"), ExtResource("2_x7a6p"), ExtResource("3_0elfy"), ExtResource("4_gymyp")])
+entity_definitions = Array[Resource]([ExtResource("1_xf7yn"), ExtResource("2_x7a6p"), ExtResource("3_0elfy"), ExtResource("4_gymyp"), ExtResource("5_x7a6p")])
