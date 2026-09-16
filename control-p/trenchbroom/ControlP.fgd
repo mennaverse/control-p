@@ -74,6 +74,11 @@
 		1 : "Yes"
 	]
 ]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/pickup_life.glb", "scale": 32.0 }) = pickup_life : "pickup_life" 
+[
+	angles(string) : "" : "0.0 0.0 0.0"
+]
 @SolidClass color(204 204 204) = func_level_trigger : "Level Trigger" 
 [
 	level_name_to_load(string) : "Level to load" : ""

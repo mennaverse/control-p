@@ -160,13 +160,7 @@ shape = SubResource("SphereShape3D_wh6rv")
 
 [node name="agnomalis" parent="." unique_id=1053933283 instance=ExtResource("2_qx58t")]
 
-[node name="Icosphere" parent="agnomalis/Empty" parent_id_path=PackedInt32Array(1053933283, 2129890095) index="0" unique_id=361893932]
-"blend_shapes/Key 1" = 1.0
-
-[node name="Sphere" parent="agnomalis/Empty" parent_id_path=PackedInt32Array(1053933283, 2129890095) index="1" unique_id=1570063388]
-transform = Transform3D(1.000172, 0, 0, 0, 1.000172, 0, 0, 0, 1.000172, 0, 1.5, 0)
-
-[node name="AnimationPlayer" parent="agnomalis" index="1" unique_id=238374837]
+[node name="AnimationPlayer" parent="agnomalis" index="1" unique_id=1023435459]
 playback_default_blend_time = 0.1
 
 [node name="AppearParticle" type="GPUParticles3D" parent="." unique_id=16228853]
