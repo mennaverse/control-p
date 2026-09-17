@@ -95,7 +95,6 @@ bosses="Where all the bosses should be"
 [gui]
 
 theme/custom="uid://b0gc18m8m8a6a"
-theme/custom_font="uid://bcclax40ekhoi"
 
 [input]
 

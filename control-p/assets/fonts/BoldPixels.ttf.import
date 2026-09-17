@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://bcclax40ekhoi"
-path="res://.godot/imported/DotGothic16-Regular.ttf-9c298f882163bc930b2c68661a5d2935.fontdata"
+uid="uid://wtvnyydjuk1f"
+path="res://.godot/imported/BoldPixels.ttf-6fe788ea4c27bfb2a01304d648eb7c0e.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/DotGothic16/DotGothic16-Regular.ttf"
-dest_files=["res://.godot/imported/DotGothic16-Regular.ttf-9c298f882163bc930b2c68661a5d2935.fontdata"]
+source_file="res://assets/fonts/BoldPixels.ttf"
+dest_files=["res://.godot/imported/BoldPixels.ttf-6fe788ea4c27bfb2a01304d648eb7c0e.fontdata"]
 
 [params]
 
@@ -22,7 +22,7 @@ msdf_size=48
 allow_system_fallback=true
 force_autohinter=false
 modulate_color_glyphs=false
-hinting=1
+hinting=3
 subpixel_positioning=4
 keep_rounding_remainders=true
 oversampling=0.0

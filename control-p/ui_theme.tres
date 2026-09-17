@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://b0gc18m8m8a6a"]
 
-[ext_resource type="FontFile" uid="uid://bcclax40ekhoi" path="res://assets/fonts/DotGothic16/DotGothic16-Regular.ttf" id="1_touxu"]
+[ext_resource type="FontFile" uid="uid://wtvnyydjuk1f" path="res://assets/fonts/BoldPixels.ttf" id="2_2pn01"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2pn01"]
 content_margin_left = 4.0
@@ -147,9 +147,6 @@ content_margin_top = 4.0
 content_margin_right = 6.0
 content_margin_bottom = 4.0
 
-[sub_resource type="FontVariation" id="FontVariation_wh6rv"]
-base_font = ExtResource("1_touxu")
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i0d7v"]
 
 [sub_resource type="DPITexture" id="DPITexture_66752"]
@@ -284,19 +281,6 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 corner_detail = 6
 
-[sub_resource type="FontVariation" id="FontVariation_f51of"]
-base_font = ExtResource("1_touxu")
-variation_embolden = 1.2
-
-[sub_resource type="FontVariation" id="FontVariation_qai2p"]
-base_font = ExtResource("1_touxu")
-variation_embolden = 1.2
-variation_transform = Transform2D(1, 0.2, 0, 1, 0, 0)
-
-[sub_resource type="FontVariation" id="FontVariation_irthi"]
-base_font = ExtResource("1_touxu")
-variation_transform = Transform2D(1, 0.2, 0, 1, 0, 0)
-
 [sub_resource type="Image" id="Image_touxu"]
 data = {
 "data": PackedByteArray(255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255),
@@ -338,8 +322,8 @@ Button/constants/align_to_largest_stylebox = 0
 Button/constants/h_separation = 4
 Button/constants/icon_max_width = 0
 Button/constants/outline_size = 0
-Button/font_sizes/font_size = 16
-Button/fonts/font = ExtResource("1_touxu")
+Button/font_sizes/font_size = 24
+Button/fonts/font = ExtResource("2_2pn01")
 Button/styles/disabled = SubResource("StyleBoxFlat_2pn01")
 Button/styles/focus = SubResource("StyleBoxFlat_tbeor")
 Button/styles/hover = SubResource("StyleBoxFlat_mk0s6")
@@ -358,7 +342,7 @@ CheckBox/constants/check_v_offset = 0
 CheckBox/constants/h_separation = 4
 CheckBox/constants/outline_size = 0
 CheckBox/font_sizes/font_size = 16
-CheckBox/fonts/font = ExtResource("1_touxu")
+CheckBox/fonts/font = ExtResource("2_2pn01")
 CheckBox/icons/checked = SubResource("DPITexture_tpf0h")
 CheckBox/icons/checked_disabled = SubResource("DPITexture_5y56j")
 CheckBox/icons/radio_checked = SubResource("DPITexture_g4wr8")
@@ -386,7 +370,7 @@ CheckButton/constants/check_v_offset = 0
 CheckButton/constants/h_separation = 4
 CheckButton/constants/outline_size = 0
 CheckButton/font_sizes/font_size = 16
-CheckButton/fonts/font = ExtResource("1_touxu")
+CheckButton/fonts/font = ExtResource("2_2pn01")
 CheckButton/icons/checked = SubResource("DPITexture_yuc8m")
 CheckButton/icons/checked_disabled = SubResource("DPITexture_fdstn")
 CheckButton/icons/checked_disabled_mirrored = SubResource("DPITexture_x2bbx")
@@ -410,7 +394,7 @@ Label/constants/shadow_offset_x = 1
 Label/constants/shadow_offset_y = 1
 Label/constants/shadow_outline_size = 1
 Label/font_sizes/font_size = 16
-Label/fonts/font = SubResource("FontVariation_wh6rv")
+Label/fonts/font = ExtResource("2_2pn01")
 Label/styles/focus = SubResource("StyleBoxFlat_tbeor")
 Label/styles/normal = SubResource("StyleBoxEmpty_i0d7v")
 LinkButton/colors/font_color = Color(0.875, 0.875, 0.875, 1)
@@ -421,7 +405,7 @@ LinkButton/colors/font_pressed_color = Color(1, 1, 1, 1)
 LinkButton/constants/outline_size = 0
 LinkButton/constants/underline_spacing = 2
 LinkButton/font_sizes/font_size = 16
-LinkButton/fonts/font = ExtResource("1_touxu")
+LinkButton/fonts/font = ExtResource("2_2pn01")
 LinkButton/styles/focus = SubResource("StyleBoxFlat_tbeor")
 MenuBar/colors/font_color = Color(0.875, 0.875, 0.875, 1)
 MenuBar/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
@@ -433,7 +417,7 @@ MenuBar/colors/font_pressed_color = Color(1, 1, 1, 1)
 MenuBar/constants/h_separation = 4
 MenuBar/constants/outline_size = 0
 MenuBar/font_sizes/font_size = 16
-MenuBar/fonts/font = ExtResource("1_touxu")
+MenuBar/fonts/font = ExtResource("2_2pn01")
 MenuBar/styles/disabled = SubResource("StyleBoxFlat_2pn01")
 MenuBar/styles/hover = SubResource("StyleBoxFlat_mk0s6")
 MenuBar/styles/normal = SubResource("StyleBoxFlat_5kxjo")
@@ -447,7 +431,7 @@ MenuButton/colors/font_pressed_color = Color(1, 1, 1, 1)
 MenuButton/constants/h_separation = 4
 MenuButton/constants/outline_size = 0
 MenuButton/font_sizes/font_size = 16
-MenuButton/fonts/font = ExtResource("1_touxu")
+MenuButton/fonts/font = ExtResource("2_2pn01")
 MenuButton/styles/disabled = SubResource("StyleBoxFlat_2pn01")
 MenuButton/styles/focus = SubResource("StyleBoxFlat_tbeor")
 MenuButton/styles/hover = SubResource("StyleBoxFlat_mk0s6")
@@ -465,7 +449,7 @@ OptionButton/constants/h_separation = 4
 OptionButton/constants/modulate_arrow = 0
 OptionButton/constants/outline_size = 0
 OptionButton/font_sizes/font_size = 16
-OptionButton/fonts/font = ExtResource("1_touxu")
+OptionButton/fonts/font = ExtResource("2_2pn01")
 OptionButton/icons/arrow = SubResource("DPITexture_66752")
 OptionButton/styles/disabled = SubResource("StyleBoxFlat_e2auk")
 OptionButton/styles/disabled_mirrored = SubResource("StyleBoxFlat_iyv3r")
@@ -481,7 +465,7 @@ ProgressBar/colors/font_color = Color(0.95, 0.95, 0.95, 1)
 ProgressBar/colors/font_outline_color = Color(0, 0, 0, 1)
 ProgressBar/constants/outline_size = 0
 ProgressBar/font_sizes/font_size = 16
-ProgressBar/fonts/font = ExtResource("1_touxu")
+ProgressBar/fonts/font = ExtResource("2_2pn01")
 ProgressBar/styles/background = SubResource("StyleBoxFlat_yinx6")
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_nvinv")
 RichTextLabel/colors/default_color = Color(1, 1, 1, 1)
@@ -509,11 +493,11 @@ RichTextLabel/font_sizes/bold_italics_font_size = 16
 RichTextLabel/font_sizes/italics_font_size = 16
 RichTextLabel/font_sizes/mono_font_size = 16
 RichTextLabel/font_sizes/normal_font_size = 16
-RichTextLabel/fonts/bold_font = SubResource("FontVariation_f51of")
-RichTextLabel/fonts/bold_italics_font = SubResource("FontVariation_qai2p")
-RichTextLabel/fonts/italics_font = SubResource("FontVariation_irthi")
-RichTextLabel/fonts/mono_font = ExtResource("1_touxu")
-RichTextLabel/fonts/normal_font = ExtResource("1_touxu")
+RichTextLabel/fonts/bold_font = ExtResource("2_2pn01")
+RichTextLabel/fonts/bold_italics_font = ExtResource("2_2pn01")
+RichTextLabel/fonts/italics_font = ExtResource("2_2pn01")
+RichTextLabel/fonts/mono_font = ExtResource("2_2pn01")
+RichTextLabel/fonts/normal_font = ExtResource("2_2pn01")
 RichTextLabel/icons/horizontal_rule = SubResource("ImageTexture_c0vnd")
 RichTextLabel/styles/focus = SubResource("StyleBoxFlat_tbeor")
 RichTextLabel/styles/normal = SubResource("StyleBoxEmpty_2bn35")

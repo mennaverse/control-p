@@ -9,6 +9,7 @@ extends Control
 @export var integrity_label: Label
 @export var health_bar_fill: ColorRect
 @export var health_bar_ghost: ColorRect
+@export var interaction_container: Control
 
 var max_health: float
 var shader_health: float = 1.0:
@@ -74,6 +75,10 @@ func show_death_screen() -> void:
 		return
 	DeathScreen.close(true)
 	get_tree().paused = true
+
+
+func set_interaction_visible(_collider: Node3D, _visible: bool) -> void:
+	interaction_container.visible = _visible
 
 
 func _update_integrity_label(percentage: float) -> void:

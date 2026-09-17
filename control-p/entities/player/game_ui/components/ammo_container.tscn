@@ -3,7 +3,6 @@
 [ext_resource type="Shader" uid="uid://b4h6nlgwlug3k" path="res://shaders/ink_tilt.gdshader" id="1_06j77"]
 [ext_resource type="Script" uid="uid://byl122mhqs41x" path="res://entities/player/game_ui/components/ammo_container.gd" id="1_s764o"]
 [ext_resource type="Texture2D" uid="uid://dqyw5xphvtce3" path="res://sprites/ammo_icons.png" id="2_s764o"]
-[ext_resource type="FontFile" uid="uid://bcclax40ekhoi" path="res://assets/fonts/DotGothic16/DotGothic16-Regular.ttf" id="3_jxpg5"]
 
 [sub_resource type="Gradient" id="Gradient_aa1on"]
 offsets = PackedFloat32Array(0, 0.48207173)
@@ -77,8 +76,7 @@ stretch_mode = 5
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("3_jxpg5")
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 24
 text = "67/75"
 horizontal_alignment = 1
 

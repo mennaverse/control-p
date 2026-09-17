@@ -15,6 +15,7 @@ extends CharacterBody3D
 @export var parry: ParryComponent
 @export var grenade_launcher: GrenadeLauncherComponent
 @export var death: DeathComponent
+@export var use: UseComponent
 
 var keys: Array[String] = []
 
@@ -23,6 +24,10 @@ func _ready() -> void:
 	PlayerManager.alive_changed.emit(true)
 
 	game_ui.max_health = health.max_health
+
+	game_ui.set_interaction_visible(null, false)
+	use.collided.connect(game_ui.set_interaction_visible.bind(true))
+	use.uncollided.connect(game_ui.set_interaction_visible.bind(null, false))
 	
 	health.died.connect(_on_died)
 	health.health_changed.connect(game_ui.set_health)
@@ -125,6 +130,7 @@ func enemy_shot(bullet: EnemyBullet) -> void:
 	else:
 		take_damage(bullet.current_type.damage)
 		bullet.confirm_hit()
+
 
 # COLLECTABLES
 
