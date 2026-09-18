@@ -2,6 +2,13 @@ class_name PauseContainer
 extends Control
 
 
+@export var resume_button: Button
+@export var collectables_button: Button
+@export var settings_button: Button
+@export var quit_menu_button: Button
+@export var quit_desktop_button: Button
+
+
 func appear() -> void:
 	visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
