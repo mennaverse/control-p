@@ -10,6 +10,7 @@ extends Control
 @export var health_bar_fill: ColorRect
 @export var health_bar_ghost: ColorRect
 @export var interaction_container: Control
+@export var pause_container: PauseContainer
 
 var max_health: float
 var shader_health: float = 1.0:
@@ -28,7 +29,19 @@ var _current_boss_containers: Array[BossHealthContainer] = []
 func _ready() -> void:
 	PlayerManager.boss_entered.connect(_on_boss_entered)
 	PlayerManager.boss_died.connect(_on_boss_died)
+	interaction_container.visible = false
+	pause_container.disappear()
 	_last_health = max_health
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		var is_paused: bool = pause_container.visible
+		get_tree().paused = not is_paused
+		if is_paused:
+			pause_container.disappear()
+		else:
+			pause_container.appear()
 
 
 func set_health(health: float) -> void:
