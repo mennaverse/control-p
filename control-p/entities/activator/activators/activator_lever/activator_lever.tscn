@@ -1,17 +1,23 @@
 [gd_scene format=3 uid="uid://nc2knfgiwwj7"]
 
 [ext_resource type="Script" uid="uid://cypo3o7ib1543" path="res://entities/activator/activators/activator_lever/activator_lever.gd" id="1_poio2"]
-[ext_resource type="PackedScene" uid="uid://dne72t43k0sf7" path="res://models/activators/activator_lever.gltf" id="2_l5c1p"]
+[ext_resource type="PackedScene" uid="uid://d36jv845ltphe" path="res://models/blends/activator_lever/activator_lever.blend" id="2_k5gx0"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7ka7c"]
 size = Vector3(1.667, 2.667, 1.333)
 
-[node name="ActivatorLever" type="Area3D" unique_id=1038247863]
+[node name="ActivatorLever" type="Area3D" unique_id=1038247863 node_paths=PackedStringArray("anim")]
 script = ExtResource("1_poio2")
+anim = NodePath("activator_lever/AnimationPlayer")
 
-[node name="Model" parent="." unique_id=886485357 instance=ExtResource("2_l5c1p")]
-transform = Transform3D(1.333, 0, 0, 0, 1.333, 0, 0, 0, 1.333, 0, -0.5854933, 0)
+[node name="activator_lever" parent="." unique_id=1368536957 instance=ExtResource("2_k5gx0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+
+[node name="Skeleton3D" parent="activator_lever/Cylinder/Armature" parent_id_path=PackedInt32Array(1368536957, 293902021) index="0" unique_id=1365033550]
+bones/1/rotation = Quaternion(0, 0, -0.4226183, 0.90630776)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1210319213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7683809, 0)
 shape = SubResource("BoxShape3D_7ka7c")
+
+[editable path="activator_lever"]

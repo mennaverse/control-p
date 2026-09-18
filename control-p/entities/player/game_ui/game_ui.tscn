@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://6c7ag1ttjvoj" path="res://entities/player/game_ui/game_ui.gd" id="1_k7047"]
 [ext_resource type="Texture2D" uid="uid://dnhg6bmp5pg56" path="res://sprites/crosshair.png" id="2_t7pis"]
-[ext_resource type="FontFile" uid="uid://bcclax40ekhoi" path="res://assets/fonts/DotGothic16/DotGothic16-Regular.ttf" id="3_t7pis"]
+[ext_resource type="Texture2D" uid="uid://maq0rr0pn6tf" path="res://assets/images/keyboard.png" id="4_s8jlr"]
 [ext_resource type="PackedScene" uid="uid://cac2jdwujrb42" path="res://entities/player/game_ui/components/ammo_container.tscn" id="5_ptn2p"]
 [ext_resource type="Texture2D" uid="uid://dqyw5xphvtce3" path="res://sprites/ammo_icons.png" id="5_y2kxg"]
 [ext_resource type="Shader" uid="uid://c4ybo62yg6q1f" path="res://shaders/health_bar.gdshader" id="6_uthpo"]
@@ -11,6 +11,10 @@
 [ext_resource type="Resource" uid="uid://c64vkvlxjkfar" path="res://resources/res/bullet_types/dense.tres" id="9_hk34f"]
 [ext_resource type="Resource" uid="uid://dehtwllu1vg5e" path="res://resources/res/bullet_types/electric.tres" id="10_kry05"]
 [ext_resource type="PackedScene" uid="uid://dmjst4rs7rira" path="res://entities/player/game_ui/components/boss_health_container.tscn" id="11_s8jlr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wh6rv"]
+atlas = ExtResource("4_s8jlr")
+region = Rect2(119, 12, 24, 25)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y2kxg"]
 bg_color = Color(0.21568628, 0.21568628, 0.21568628, 0.65882355)
@@ -45,7 +49,7 @@ region = Rect2(0, 32, 32, 32)
 atlas = ExtResource("5_y2kxg")
 region = Rect2(32, 32, 32, 32)
 
-[node name="GameUI" type="Control" unique_id=1180999203 node_paths=PackedStringArray("ammo_containers", "bosses_health_container", "integrity_label", "health_bar_fill", "health_bar_ghost")]
+[node name="GameUI" type="Control" unique_id=1180999203 node_paths=PackedStringArray("ammo_containers", "bosses_health_container", "integrity_label", "health_bar_fill", "health_bar_ghost", "interaction_container")]
 process_mode = 3
 z_index = 10
 layout_mode = 3
@@ -63,6 +67,7 @@ bosses_health_container = NodePath("BossesHealthContainer")
 integrity_label = NodePath("HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/IntegrityLabel")
 health_bar_fill = NodePath("HBoxContainer/PanelContainer/VBoxContainer/PanelContainer/Control/HealthBarFill")
 health_bar_ghost = NodePath("HBoxContainer/PanelContainer/VBoxContainer/PanelContainer/Control/HealthBarGhost")
+interaction_container = NodePath("InteractionContainer")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=2027646812]
 layout_mode = 1
@@ -77,6 +82,33 @@ grow_vertical = 2
 [node name="TextureRect" type="TextureRect" parent="CenterContainer" unique_id=615287078]
 layout_mode = 2
 texture = ExtResource("2_t7pis")
+
+[node name="InteractionContainer" type="VBoxContainer" parent="." unique_id=1674246549]
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -12.0
+offset_right = 36.0
+offset_bottom = 151.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="InteractionTexture" type="TextureRect" parent="InteractionContainer" unique_id=721270454]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+texture = SubResource("AtlasTexture_wh6rv")
+stretch_mode = 5
+
+[node name="InteractionLabel" type="Label" parent="InteractionContainer" unique_id=1769055274]
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "INTERACT"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=683912151]
 layout_mode = 1
@@ -97,20 +129,21 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_y2kxg")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/PanelContainer" unique_id=817153412]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/PanelContainer/VBoxContainer" unique_id=1309537879]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
 
 [node name="Label" type="Label" parent="HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1470153218]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_t7pis")
 theme_override_font_sizes/font_size = 25
-text = "Integrity:"
+text = "INTEGRITY:"
 
 [node name="IntegrityLabel" type="Label" parent="HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=621569417]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_t7pis")
 theme_override_font_sizes/font_size = 25
 text = "100%"
 

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dmjst4rs7rira"]
 
 [ext_resource type="Script" uid="uid://dj8y8paxmxpv" path="res://entities/player/game_ui/components/boss_health_container.gd" id="1_t3pex"]
-[ext_resource type="FontFile" uid="uid://bcclax40ekhoi" path="res://assets/fonts/DotGothic16/DotGothic16-Regular.ttf" id="2_4gkpx"]
 [ext_resource type="Shader" uid="uid://c4ybo62yg6q1f" path="res://shaders/health_bar.gdshader" id="3_pn6op"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y2kxg"]
@@ -34,12 +33,14 @@ layout_mode = 2
 theme_override_constants/separation = 0
 
 [node name="BossNameLabel" type="Label" parent="VBoxContainer" unique_id=1998433655]
+custom_minimum_size = Vector2(0, 21)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("2_4gkpx")
-theme_override_font_sizes/font_size = 14
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 24
 text = "BOSS NAME"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=264113277]
 custom_maximum_size = Vector2(-1, 16)

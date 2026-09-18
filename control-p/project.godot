@@ -53,7 +53,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/func_godot/plugin.cfg", "res://addons/phantom_camera/plugin.cfg")
+enabled=PackedStringArray("res://addons/func_godot/plugin.cfg", "res://addons/gut/plugin.cfg", "res://addons/phantom_camera/plugin.cfg")
 
 [file_customization]
 
@@ -95,7 +95,6 @@ bosses="Where all the bosses should be"
 [gui]
 
 theme/custom="uid://b0gc18m8m8a6a"
-theme/custom_font="uid://bcclax40ekhoi"
 
 [input]
 
