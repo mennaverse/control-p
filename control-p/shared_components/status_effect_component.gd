@@ -8,11 +8,11 @@ var active: Dictionary[StatusEffect, StatusEffectInstance] = {}
 
 
 func apply(effect: StatusEffect) -> void:
-	if active.has(effect.id):
-		_stack(active[effect.id], effect)
+	if active.has(effect):
+		_stack(active[effect], effect)
 	else:
 		var inst: StatusEffectInstance = StatusEffectInstance.new(effect, get_parent())
-		active[effect.id] = inst
+		active[effect] = inst
 		inst.effect.logic._on_apply(inst)
 
 
