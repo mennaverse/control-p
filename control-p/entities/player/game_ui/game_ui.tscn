@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://c64vkvlxjkfar" path="res://resources/res/bullet_types/dense.tres" id="9_hk34f"]
 [ext_resource type="Resource" uid="uid://dehtwllu1vg5e" path="res://resources/res/bullet_types/electric.tres" id="10_kry05"]
 [ext_resource type="PackedScene" uid="uid://dmjst4rs7rira" path="res://entities/player/game_ui/components/boss_health_container.tscn" id="11_s8jlr"]
+[ext_resource type="PackedScene" uid="uid://h0t8lwuv78ay" path="res://entities/player/game_ui/components/pause_container.tscn" id="12_hk34f"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wh6rv"]
 atlas = ExtResource("4_s8jlr")
@@ -49,7 +50,7 @@ region = Rect2(0, 32, 32, 32)
 atlas = ExtResource("5_y2kxg")
 region = Rect2(32, 32, 32, 32)
 
-[node name="GameUI" type="Control" unique_id=1180999203 node_paths=PackedStringArray("ammo_containers", "bosses_health_container", "integrity_label", "health_bar_fill", "health_bar_ghost", "interaction_container")]
+[node name="GameUI" type="Control" unique_id=1180999203 node_paths=PackedStringArray("ammo_containers", "bosses_health_container", "integrity_label", "health_bar_fill", "health_bar_ghost", "interaction_container", "pause_container")]
 process_mode = 3
 z_index = 10
 layout_mode = 3
@@ -68,6 +69,7 @@ integrity_label = NodePath("HBoxContainer/PanelContainer/VBoxContainer/HBoxConta
 health_bar_fill = NodePath("HBoxContainer/PanelContainer/VBoxContainer/PanelContainer/Control/HealthBarFill")
 health_bar_ghost = NodePath("HBoxContainer/PanelContainer/VBoxContainer/PanelContainer/Control/HealthBarGhost")
 interaction_container = NodePath("InteractionContainer")
+pause_container = NodePath("CenterContainer2/PauseContainer")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=2027646812]
 layout_mode = 1
@@ -97,6 +99,7 @@ offset_right = 36.0
 offset_bottom = 151.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 8
 alignment = 2
 
 [node name="InteractionTexture" type="TextureRect" parent="InteractionContainer" unique_id=721270454]
@@ -235,3 +238,15 @@ offset_bottom = 48.0
 grow_horizontal = 2
 offset_transform_enabled = true
 alignment = 2
+
+[node name="CenterContainer2" type="CenterContainer" parent="." unique_id=462294143]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseContainer" parent="CenterContainer2" unique_id=101655320 instance=ExtResource("12_hk34f")]
+visible = false
+layout_mode = 2

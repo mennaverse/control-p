@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://h0t8lwuv78ay"]
+
+[ext_resource type="Texture2D" uid="uid://b1lis1lkeoapw" path="res://sprites/menu_patches.png" id="1_1hi0i"]
+[ext_resource type="Script" uid="uid://h6g61he1srdx" path="res://entities/player/game_ui/components/pause_container.gd" id="2_hhcin"]
+
+[node name="PauseContainer" type="NinePatchRect" unique_id=26751913]
+process_mode = 3
+custom_minimum_size = Vector2(256, 256)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+offset_transform_enabled = true
+texture = ExtResource("1_1hi0i")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+script = ExtResource("2_hhcin")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=494491078]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer" unique_id=934573347]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MarginContainer" unique_id=1033928268]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ResumeButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=1433424460]
+layout_mode = 2
+text = "Resume"
+
+[node name="CollectablesButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=1520516381]
+layout_mode = 2
+text = "Collectables"
+
+[node name="SettingsButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=835679140]
+layout_mode = 2
+text = "Settings"
+
+[node name="QuitMenuButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=1137817058]
+layout_mode = 2
+text = "Quit to main menu"
+
+[node name="QuitDesktopButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=354766876]
+layout_mode = 2
+text = "Quit to desktop"

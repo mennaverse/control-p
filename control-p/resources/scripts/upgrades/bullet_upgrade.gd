@@ -14,8 +14,9 @@ func _apply(_player: Player) -> void:
 
 func _remove(_player: Player) -> void:
 	var idx: int = BulletManager.types.find_custom(func(bt: BulletType) -> bool:
-		return bt.name == bullet_type.name)
-	BulletManager.types[idx].available = false
+		return bt == bullet_type)
+	if idx >= 0:
+		BulletManager.types[idx].available = false
 
 
 func _animation(player: Player) -> void:

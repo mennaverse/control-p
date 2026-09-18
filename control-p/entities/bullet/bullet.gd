@@ -69,11 +69,12 @@ func _release_from_pool() -> void:
 
 
 func _find_parent_and_get_shot(node: Node3D) -> void:
-	var parent: Node3D = node.get_parent()
-	if parent is Node:
-		if parent.has_method("shot"):
-			parent.shot(self)
-			_disappear()
+	var parent: Node = node.get_parent()
+	if not parent:
+		return
+	if parent.has_method(&"shot"):
+		parent.shot(self)
+		_disappear()
 
 
 func _find_child_and_get_shot(node: Node3D) -> void:

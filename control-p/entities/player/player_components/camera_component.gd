@@ -52,8 +52,6 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func _ready() -> void:
-	# TODO: remove
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	rng.randomize()
 	pcam_origin = pcam.position
 	camera.fov = base_fov
