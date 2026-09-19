@@ -1,10 +1,11 @@
-extends Control
+extends Node
 
 
 const TWEEN_DURATION: float = 0.3
 const POSITION_OFFSET: Vector2 = Vector2(0.0, 1.0)
 
 
+@export var main_panel: Control
 @export var inner_panel: Control
 @export var back_button: Button
 
@@ -20,9 +21,12 @@ const POSITION_OFFSET: Vector2 = Vector2(0.0, 1.0)
 @export var sound_volume_slider: HSlider
 @export var sound_volume_label: Label
 
+@export var mouse_sensitivity_slider: HSlider
+@export var mouse_sensitivity_label: Label
+
 
 func _ready() -> void:
-	hide.call_deferred()
+	main_panel.hide.call_deferred()
 	inner_panel.offset_transform_enabled = true
 	back_button.pressed.connect(disappear)
 
@@ -42,6 +46,10 @@ func _ready() -> void:
 	sound_volume_slider.value = SettingsManager.settings.sound_volume
 	sound_volume_label.text = str(SettingsManager.settings.sound_volume)
 
+	mouse_sensitivity_slider.value_changed.connect(_on_mouse_sensitivity_changed)
+	mouse_sensitivity_slider.value = SettingsManager.settings.mouse_sensitivity
+	mouse_sensitivity_label.text = str(SettingsManager.settings.mouse_sensitivity)
+
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
@@ -50,13 +58,12 @@ func _input(event: InputEvent) -> void:
 
 
 func appear() -> void:
-	move_to_front()
-	visible = true
+	main_panel.visible = true
 
 	var tween: Tween = get_tree().create_tween().set_parallel(true)
 
 	tween.tween_property(
-			self,
+			main_panel,
 			"modulate",
 			Color.WHITE,
 			TWEEN_DURATION
@@ -79,7 +86,7 @@ func disappear() -> void:
 	var tween: Tween = get_tree().create_tween().set_parallel(true)
 
 	tween.tween_property(
-			self,
+			main_panel,
 			"modulate",
 			Color.TRANSPARENT,
 			TWEEN_DURATION
@@ -101,7 +108,7 @@ func disappear() -> void:
 
 
 func _on_disappeared() -> void:
-	visible = false
+	main_panel.visible = false
 
 
 func _on_render_scaling_changed(value: float) -> void:
@@ -126,3 +133,9 @@ func _on_sound_volume_changed(value: float) -> void:
 	SettingsManager.settings.sound_volume = value
 	SettingsManager.save_settings()
 	sound_volume_label.text = str(value)
+
+
+func _on_mouse_sensitivity_changed(value: float) -> void:
+	SettingsManager.settings.mouse_sensitivity = value
+	SettingsManager.save_settings()
+	mouse_sensitivity_label.text = str(value)
