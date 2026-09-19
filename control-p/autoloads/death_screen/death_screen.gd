@@ -6,7 +6,6 @@ signal restarted(from_checkpoint: bool)
 
 const NO_TIMER_VALUE: float = 0.0
 
-
 @export var restart_threshold: float = 1.0
 @export var death_screen: Control
 @export var anim: AnimationPlayer
@@ -25,6 +24,7 @@ var _close_played: bool = false
 
 
 func _ready() -> void:
+	restarted.connect(_on_restarted)
 	_update_restart_progress_bar(NO_TIMER_VALUE)
 	PlayerManager.alive_changed.connect(_on_alive_changed)
 	death_screen.visible = false
@@ -120,6 +120,13 @@ func _on_alive_changed(alive: bool) -> void:
 	_alive = alive
 	if alive:
 		pressed_restart_early = false
+
+
+func _on_restarted(_from_checkpoint: bool) -> void:
+	Input.action_release("restart_checkpoint")
+	Input.action_release("restart_map")
+	_already_restarted = false
+	_restart_checkpoint = false
 
 
 func _update_restart_progress_bar(_timer: float) -> void:

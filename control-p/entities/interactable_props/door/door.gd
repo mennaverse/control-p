@@ -3,6 +3,7 @@ extends StaticBody3D
 
 
 @export var can_open: bool = true
+@export var interactable: bool = true
 @export var height: float = 10.0
 @export var speed: float = 10.0
 @export var key: String = ""
@@ -91,8 +92,8 @@ func open() -> void:
 	_is_open = true
 	
 	if wait > 0 and not keep_open:
-		await get_tree().create_timer(wait).timeout
-		close()
+		var tween: Tween = create_tween()
+		tween.tween_callback(close).set_delay(wait)
 
 
 func close() -> void:

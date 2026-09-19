@@ -18,5 +18,5 @@ class_properties = Dictionary[String, Variant]({
 "rotate_speed": 5.0
 })
 auto_apply_to_matching_node_properties = true
-node_class = "StaticBody3D"
+node_class = "AnimatableBody3D"
 metadata/_custom_type_script = "uid://5cow84q03m6a"

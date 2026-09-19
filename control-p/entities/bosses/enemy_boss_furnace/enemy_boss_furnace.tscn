@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://u5ucse3ugqrr"]
 
 [ext_resource type="Script" uid="uid://bj3iywok3itdt" path="res://entities/bosses/enemy_boss_furnace/enemy_boss_furnace.gd" id="1_xt0sv"]
-[ext_resource type="Resource" uid="uid://cnde0gay7hl1v" path="res://resources/res/bosses/furnace/furnace.tres" id="2_m6gmi"]
 [ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="2_yp4am"]
 [ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="3_iavo0"]
 [ext_resource type="Script" uid="uid://bk5xackdjdvte" path="res://entities/bosses/weak_point_area.gd" id="3_j3qlx"]
+[ext_resource type="PackedScene" uid="uid://daupm3lsm6exe" path="res://entities/upgrades/bullets/upgrade_flame.tscn" id="4_yp4am"]
 [ext_resource type="PackedScene" uid="uid://c7im4v4mmhte2" path="res://models/blends/enemies/furnace/furnace.blend" id="7_gbv5s"]
 [ext_resource type="Script" uid="uid://uuah6h1e4gmf" path="res://entities/bosses/boss_state_machine.gd" id="7_l01o2"]
 [ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="10_82h4w"]
@@ -106,7 +106,7 @@ player_bouncing_areas = [NodePath("PlayerBouncingArea")]
 title_name = "Furnace"
 target_name = &"boss_furnace"
 initial_state = &"asleep"
-boss_type = ExtResource("2_m6gmi")
+upgrade_scene = ExtResource("4_yp4am")
 model = NodePath("Model")
 animation_player = NodePath("Model/furnace/AnimationPlayer")
 nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
@@ -178,10 +178,10 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.23
 
 [node name="furnace" parent="Model" unique_id=2117636811 instance=ExtResource("7_gbv5s")]
 
-[node name="Mesh_0" parent="Model/furnace/Skeleton3D" parent_id_path=PackedInt32Array(2117636811, 70071391) index="0" unique_id=448474422]
+[node name="Mesh_0" parent="Model/furnace/Skeleton3D" parent_id_path=PackedInt32Array(2117636811, 588073955) index="0" unique_id=913209460]
 layers = 2
 
-[node name="AnimationPlayer" parent="Model/furnace" index="1" unique_id=964567261]
+[node name="AnimationPlayer" parent="Model/furnace" index="1" unique_id=2023092807]
 playback_default_blend_time = 1.0
 
 [node name="NavMuzzle" type="Node3D" parent="." unique_id=1479622057]

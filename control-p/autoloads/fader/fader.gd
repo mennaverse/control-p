@@ -21,7 +21,8 @@ func fade_out() -> void:
 
 
 func _fade(color: Color) -> void:
-	var tween: PropertyTweener = get_tree().create_tween().tween_property(
+	var tween: Tween = create_tween()
+	tween.tween_property(
 		fader,
 		"modulate",
 		color,

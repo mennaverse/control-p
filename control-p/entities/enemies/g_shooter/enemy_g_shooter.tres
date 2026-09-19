@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://03ed0aishmmm"]
 
+[ext_resource type="Resource" uid="uid://tuyeaio1s7fu" path="res://entities/enemies/common/enemy_base.tres" id="1_g3dw3"]
 [ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_x0aeg"]
 [ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="2_41llw"]
 [ext_resource type="PackedScene" uid="uid://b5q8gm6ri1wbh" path="res://entities/enemies/g_shooter/enemy_g_shooter.tscn" id="2_opfb1"]
@@ -8,13 +9,11 @@
 script = ExtResource("2_41llw")
 target_map_editor = 1
 models_sub_folder = "models/"
+rotation_offset = Vector3(0, 180, 0)
 scene_file = ExtResource("2_opfb1")
 classname = "enemy_g_shooter"
 description = "GShooter"
-class_properties = Dictionary[String, Variant]({
-"angles": Vector3(0, 0, 0),
-"order": 0
-})
+base_classes = Array[Resource]([ExtResource("1_g3dw3")])
 meta_properties = Dictionary[String, Variant]({
 "color": Color(0.8, 0.8, 0.8, 1),
 "model": "{\"path\": \"models/enemy_g_shooter.glb\", \"scale\": 32.0 }",

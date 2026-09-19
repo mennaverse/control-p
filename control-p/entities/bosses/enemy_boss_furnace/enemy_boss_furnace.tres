@@ -8,6 +8,7 @@
 script = ExtResource("3_jeonb")
 target_map_editor = 1
 models_sub_folder = "models/"
+generate_size_property = true
 rotation_offset = Vector3(0, 180, 0)
 scene_file = ExtResource("2_dnu6k")
 classname = "enemy_boss_furnace"
@@ -15,9 +16,11 @@ description = "Furnace Boss Enemy"
 class_properties = Dictionary[String, Variant]({
 "angles": Vector3(0, 0, 0)
 })
-auto_apply_to_matching_node_properties = true
+class_property_descriptions = Dictionary[String, Variant]({
+"angles": "Angle"
+})
 meta_properties = Dictionary[String, Variant]({
 "color": Color(0.8, 0.8, 0.8, 1),
 "model": "{\"path\": \"models/enemy_boss_furnace.glb\", \"scale\": 32.0 }",
-"size": AABB(-8, -8, -8, 8, 8, 8)
+"size": AABB(-57, -110, 12, 26, 110, 127)
 })

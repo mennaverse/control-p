@@ -33,7 +33,7 @@ func _process(_delta: float) -> void:
 
 	if _is_rotation_requested:
 		rotation.y = lerp_angle(rotation.y, _rotation_requested, 0.5)
-		if abs(rotation.y - _rotation_requested) < 0.01:
+		if absf(rotation.y - _rotation_requested) < 0.01:
 			rotation.y = _rotation_requested
 			_is_rotation_requested = false
 			rotation_finished.emit()
@@ -103,10 +103,3 @@ func _on_player_bounce_area_entered(_body: Node) -> void:
 	if _body is Player:
 		_body.knockback_from(global_position, 10.0)
 		_body.take_damage(10.0)
-
-
-func is_player_nearby() -> bool:
-	if not player:
-		return false
-	var distance: float = global_position.distance_to(player.global_position)
-	return distance <= boss_type.detection_radius

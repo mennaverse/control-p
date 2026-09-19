@@ -51,16 +51,10 @@ func _ready() -> void:
 	mouse_sensitivity_label.text = str(SettingsManager.settings.mouse_sensitivity)
 
 
-func _input(event: InputEvent) -> void:
-	if event is InputEventKey:
-		if event.pressed and event.keycode == KEY_ESCAPE:
-			disappear()
-
-
 func appear() -> void:
 	main_panel.visible = true
 
-	var tween: Tween = get_tree().create_tween().set_parallel(true)
+	var tween: Tween = create_tween().set_parallel(true)
 
 	tween.tween_property(
 			main_panel,
@@ -83,7 +77,7 @@ func appear() -> void:
 
 
 func disappear() -> void:
-	var tween: Tween = get_tree().create_tween().set_parallel(true)
+	var tween: Tween = create_tween().set_parallel(true)
 
 	tween.tween_property(
 			main_panel,
@@ -104,7 +98,7 @@ func disappear() -> void:
 		.set_ease(Tween.EASE_IN_OUT) \
 		.set_trans(Tween.TRANS_CIRC)
 
-	tween.finished.connect(_on_disappeared)
+	tween.tween_callback(_on_disappeared).set_delay(TWEEN_DURATION)
 
 
 func _on_disappeared() -> void:

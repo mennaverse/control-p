@@ -37,7 +37,6 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		var is_paused: bool = pause_container.visible
-		get_tree().paused = not is_paused
 		if is_paused:
 			pause_container.disappear()
 		else:

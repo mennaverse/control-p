@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDBaseClass" format=3 uid="uid://tuyeaio1s7fu"]
+
+[ext_resource type="Script" uid="uid://ck575aqs1sbrb" path="res://addons/func_godot/src/fgd/func_godot_fgd_base_class.gd" id="1_kqn4i"]
+
+[resource]
+script = ExtResource("1_kqn4i")
+classname = "enemy_base"
+class_properties = Dictionary[String, Variant]({
+"angles": Vector3(0, 0, 0),
+"order": 0
+})
+metadata/_custom_type_script = "uid://ck575aqs1sbrb"

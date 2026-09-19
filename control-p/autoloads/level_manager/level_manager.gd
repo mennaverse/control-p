@@ -100,13 +100,15 @@ func _load_level() -> void:
 func _on_load_finished() -> void:
 	DeathScreen.open()
 
+	get_tree().paused = false
 	PlayerManager.can_move = false
 	_enter_scene(scene_path)
 
 	await Fader.fade_out()
 	DeathScreen.hide()
 
-	_load_level.call_deferred()
+	if is_level:
+		_load_level.call_deferred()
 
 
 func _trigger_load_scene(_scene_path: String) -> void:

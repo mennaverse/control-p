@@ -20,6 +20,7 @@ patch_margin_top = 16
 patch_margin_right = 16
 patch_margin_bottom = 16
 script = ExtResource("2_hhcin")
+main_menu_scene_path = "uid://2b164d6shjqk"
 resume_button = NodePath("MarginContainer/VBoxContainer/ResumeButton")
 collectables_button = NodePath("MarginContainer/VBoxContainer/CollectablesButton")
 settings_button = NodePath("MarginContainer/VBoxContainer/SettingsButton")

@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://y44w6vrs71p4" path="res://assets/sounds/player/player_shoot.wav" id="4_7y0dm"]
 
 [node name="AudioReferences" type="Node" unique_id=142928511]
+process_mode = 3
 script = ExtResource("1_g0hef")
 
 [node name="Player" type="Node" parent="." unique_id=1656449711]

@@ -18,6 +18,8 @@ func _process(_delta: float) -> void:
 	if use_raycast.is_colliding():
 		var collider: Node3D = use_raycast.get_collider()
 		if collider and collider.has_method("use"):
+			if "interactable" in collider and not collider.interactable:
+				return
 			if not last_collided:
 				collided.emit(collider)
 			last_collided = true

@@ -75,7 +75,7 @@
 	]
 ]
 
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) model({"path": "models/pickup_life.glb", "scale": 32.0 }) = pickup_life : "pickup_life" 
+@PointClass color(204 204 204) model({"path": "models/pickup_life.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = pickup_life : "pickup_life" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 ]
@@ -183,6 +183,11 @@
 		1 : "Yes"
 	]
 	wait(float) : "Wait time to close" : "3.0"
+	interactable(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 ]
 
 @PointClass color(204 204 204) model({"path": "models/height_booster/height_booster.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = height_booster : "Height booster, a jump pad with another name." 
@@ -261,19 +266,12 @@
 
 @PointClass color(204 204 204) model({"path": "models/collectable.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = collectable : "Collectable with an ID, to identify which collectable you collected." 
 [
+	collectable_name(string) : "" : "printer"
 ]
-@PointClass color(204 204 204) model({"path": "models/enemy_g_shooter.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = enemy_g_shooter : "GShooter" 
-[
-	angles(string) : "" : "0.0 0.0 0.0"
-	order(integer) : "" : 0
-]
+@PointClass color(204 204 204) model({"path": "models/enemy_g_shooter.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(enemy_base) = enemy_g_shooter : "GShooter" []
 
-@PointClass color(204 204 204) model({"path": "models/enemy_agnomalis.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = enemy_agnomalis : "Agnomalis" 
+@PointClass color(204 204 204) model({"path": "models/enemy_agnomalis.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(enemy_base) = enemy_agnomalis : "Agnomalis" []
+@PointClass color(204 204 204) model({"path": "models/enemy_boss_furnace.glb", "scale": 32.0 }) size(-57.0 -110.0 12.0, 26.0 110.0 127.0) = enemy_boss_furnace : "Furnace Boss Enemy" 
 [
-	angles(string) : "" : "0.0 0.0 0.0"
-	order(integer) : "" : 0
-]
-@PointClass color(204 204 204) model({"path": "models/enemy_boss_furnace.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = enemy_boss_furnace : "Furnace Boss Enemy" 
-[
-	angles(string) : "" : "0.0 0.0 0.0"
+	angles(string) : "Angle" : "0.0 0.0 0.0"
 ]
