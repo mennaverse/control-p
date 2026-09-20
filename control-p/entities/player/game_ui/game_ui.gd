@@ -11,6 +11,7 @@ extends Control
 @export var health_bar_ghost: ColorRect
 @export var interaction_container: Control
 @export var pause_container: PauseContainer
+@export var checkpoint_reached_container: CheckpointReachedContainer
 
 var max_health: float
 var shader_health: float = 1.0:
@@ -47,7 +48,7 @@ func set_health(health: float) -> void:
 	var last_percentage: float = _last_health / max_health
 	var current_percentage: float = health / max_health
 
-	var tween: Tween = get_tree().create_tween().set_parallel(true)
+	var tween: Tween = create_tween().set_parallel(true)
 
 	tween.tween_method(_update_integrity_label, last_percentage, current_percentage, 0.15)
 	
@@ -80,6 +81,10 @@ func set_bullet_type(bullet_type: BulletType) -> void:
 
 	ammo_containers[idx].set_selected(true)
 	ammo_containers[idx].set_ammo(bullet_type.remaining_ammo)
+
+
+func show_checkpoint_reached() -> void:
+	checkpoint_reached_container.appear()
 
 
 func show_death_screen() -> void:

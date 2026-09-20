@@ -2,6 +2,9 @@ class_name Player
 extends CharacterBody3D
 
 
+signal checkpoint_reached()
+
+
 @export_category("Settings")
 @export var can_teleport: bool = true
 @export var can_parry: bool = false
@@ -25,6 +28,7 @@ func _ready() -> void:
 
 	game_ui.max_health = health.max_health
 
+	checkpoint_reached.connect(game_ui.show_checkpoint_reached)
 	game_ui.set_interaction_visible(null, false)
 	use.collided.connect(game_ui.set_interaction_visible.bind(true))
 	use.uncollided.connect(game_ui.set_interaction_visible.bind(null, false))
@@ -42,6 +46,10 @@ func _ready() -> void:
 	game_ui.set_bullet_type.call_deferred(PlayerManager.current_arm)
 	game_ui.set_health.call_deferred(health.current_health)
 	game_ui.set_ammo.call_deferred(PlayerManager.current_arm, PlayerManager.current_arm.remaining_ammo)
+
+
+func checkpoint() -> void:
+	checkpoint_reached.emit()
 
 
 func restore_double_jump() -> void:

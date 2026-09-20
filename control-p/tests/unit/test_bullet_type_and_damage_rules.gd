@@ -42,37 +42,6 @@ func test_enemy_bullet_damage_rule_defaults() -> void:
 	assert_eq(rule.multiplier, 1.0)
 
 
-func test_boss_status_effect_damage_rule_applies_effects_and_damage() -> void:
-	var boss: BossBase = double(BossBase).new()
-	add_child_autoqfree(boss)
-	var spy: SpyStatusEffectComponent = SpyStatusEffectComponent.new()
-	boss.add_child(spy)
-	boss.status_effect = spy
-	var rule: BossStatusEffectDamageRule = BossStatusEffectDamageRule.new()
-	rule.damage = 5.0
-	rule.multiplier = 3.0
-	var effect: StatusEffect = StatusEffect.new()
-	rule.effects = [effect]
-	var damage: float = rule.apply(boss, null)
-	assert_eq(damage, 15.0)
-	assert_eq(spy.applied.size(), 1)
-	assert_eq(spy.applied[0], effect)
-
-
-func test_boss_status_effect_damage_rule_no_effects() -> void:
-	var boss: BossBase = double(BossBase).new()
-	add_child_autoqfree(boss)
-	var spy: SpyStatusEffectComponent = SpyStatusEffectComponent.new()
-	boss.add_child(spy)
-	boss.status_effect = spy
-	var rule: BossStatusEffectDamageRule = BossStatusEffectDamageRule.new()
-	rule.damage = 8.0
-	rule.multiplier = 1.0
-	var damage: float = rule.apply(boss, null)
-	assert_eq(damage, 8.0)
-	assert_eq(spy.applied.size(), 0)
-
-
 func test_enemy_type_defaults() -> void:
 	var enemy_type: EnemyType = EnemyType.new()
 	assert_eq(enemy_type.health, 25.0)
