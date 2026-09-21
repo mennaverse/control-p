@@ -51,8 +51,28 @@ func has_upgrade(upgrade: Upgrade) -> bool:
 	return upgrades.has(upgrade)
 
 
+func has_bullet_upgrade(bullet_type: BulletType) -> bool:
+	for upgrade in upgrades:
+		if upgrade is BulletUpgrade:
+			if upgrade.bullet_type == bullet_type:
+				return true
+	return false
+
+
+func find_bullet_upgrade(bullet_type: BulletType) -> BulletUpgrade:
+	for upgrade in upgrades:
+		if upgrade is BulletUpgrade:
+			if upgrade.bullet_type == bullet_type:
+				return upgrade
+	return null
+
+
 func _ready_filter_current_arm(bt: BulletType) -> bool:
-	return bt.available
+	for upgrade in upgrades:
+		if upgrade is BulletUpgrade:
+			if upgrade.bullet_type == bt:
+				return true
+	return false
 
 
 func _on_checkpoint_reached(_checkpoint: Checkpoint) -> void:

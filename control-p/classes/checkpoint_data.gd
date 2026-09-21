@@ -4,6 +4,7 @@ class_name CheckpointData
 var health: float = 100.0
 var position: Vector3 = Vector3.ZERO
 var rotation: Vector3 = Vector3.ZERO
+var scene_path: String = ""
 var checkpoint_name: String = ""
 var bullet_types_ammo: Dictionary = {} # Dictionary[StringName, int]
 var keys_collected: Array = [] # Array[String]
@@ -12,10 +13,11 @@ var enemy_groups_defeated: Array = [] # Array[String]
 var triggered_events: Array = [] # Array[String]
 
 
-func _init(_health: float, pos: Vector3, rot: Vector3, name: String = "") -> void:
+func _init(_health: float, pos: Vector3, rot: Vector3, scene: String = "", name: String = "") -> void:
 	health = _health
 	position = pos
 	rotation = rot
+	scene_path = scene
 	checkpoint_name = name
 
 
@@ -35,6 +37,7 @@ static func from_dict(data: Dictionary) -> CheckpointData:
 		data.get("health", 100.0),
 		data.get("position", Vector3.ZERO),
 		data.get("rotation", Vector3.ZERO),
+		data.get("scene_path", ""),
 		data.get("checkpoint_name", "")
 	)
 

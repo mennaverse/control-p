@@ -135,7 +135,7 @@ func _handle_bullet_type_input(event: InputEvent) -> void:
 	for action: StringName in bullet_type_input_map.keys():
 		var bt: BulletType = bullet_type_input_map[action]
 		
-		if event.is_action_pressed(action) and bt.available:
+		if event.is_action_pressed(action) and PlayerManager.has_bullet_upgrade(bt):
 			current_bullet_type = bt
 			current_bullet_type_index = bullet_types.find(bt)
 			break
@@ -158,7 +158,7 @@ func _bullet_type_previous() -> void:
 		
 		var prev_type: BulletType = bullet_types[current_bullet_type_index]
 		
-		if prev_type.available:
+		if PlayerManager.has_bullet_upgrade(prev_type):
 			set_bullet_type(prev_type)
 			return
 		
@@ -173,7 +173,7 @@ func _bullet_type_next() -> void:
 		current_bullet_type_index = (current_bullet_type_index + 1) % bullet_types.size()
 		var next_type: BulletType = bullet_types[current_bullet_type_index]
 		
-		if next_type.available:
+		if PlayerManager.has_bullet_upgrade(next_type):
 			set_bullet_type(next_type)
 			return
 		

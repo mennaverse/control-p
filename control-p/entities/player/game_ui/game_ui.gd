@@ -76,12 +76,13 @@ func set_ammo(bullet_type: BulletType, amount: int) -> void:
 
 
 func set_bullet_type(bullet_type: BulletType) -> void:
-	var idx: int = BulletManager.types.find(bullet_type)
+	var upgrade: BulletUpgrade = PlayerManager.find_bullet_upgrade(bullet_type)
 	for ammo_container in ammo_containers:
 		ammo_container.set_selected(false)	
 
-	ammo_containers[idx].set_selected(true)
-	ammo_containers[idx].set_ammo(bullet_type.remaining_ammo)
+	ammo_containers[ammo_containers.find(upgrade)].set_selected(true)
+	if bullet_type:
+		ammo_containers[ammo_containers.find(upgrade)].set_ammo(bullet_type.remaining_ammo)
 
 
 func show_death_screen() -> void:

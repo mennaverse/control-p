@@ -6,6 +6,7 @@ const DEFAULT_BULLET_POOL_INSTANCES: int = 50
 @export_category("References")
 @export var bullet_scene: PackedScene
 @export var types: Array[BulletType] = []
+@export var bullet_upgrades: Array[BulletUpgrade] = []
 
 @export_category("Ammo")
 @export var infinite_ammo_general: bool = false
@@ -27,12 +28,10 @@ func _ready() -> void:
 
 
 func has_bullet_type(bullet_type: BulletType) -> bool:
-	var idx: int = types.find(bullet_type)
+	var idx: int = bullet_upgrades.find_custom(func(upgrade: BulletUpgrade) -> bool:
+		return upgrade.bullet_type == bullet_type)
 	
-	if idx < 0:
-		return false
-	
-	return types[idx].available
+	return idx >= 0
 
 
 func get_bullet_count(bullet_type: BulletType) -> int:
@@ -59,10 +58,9 @@ func get_bullet() -> Node3D:
 
 func get_bullet_types_ammo() -> Dictionary:
 	var ammo_dict: Dictionary = {}
-	for bullet_type in types:
-		if not bullet_type.available:
-			continue
-		ammo_dict[bullet_type.type] = bullet_type.remaining_ammo
+	for upgrade: Upgrade in PlayerManager.upgrades:
+		if upgrade is BulletUpgrade:
+			ammo_dict[upgrade.bullet_type.type] = upgrade.bullet_type.remaining_ammo
 	return ammo_dict
 
 
