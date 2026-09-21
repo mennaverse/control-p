@@ -4,17 +4,19 @@ class_name CheckpointData
 var health: float = 100.0
 var position: Vector3 = Vector3.ZERO
 var rotation: Vector3 = Vector3.ZERO
+var checkpoint_name: String = ""
 var bullet_types_ammo: Dictionary = {} # Dictionary[StringName, int]
 var keys_collected: Array = [] # Array[String]
-var upgrades_unlocked: Array = [] # Array[StringName]
+var upgrades: Array = [] # Array[String]
 var enemy_groups_defeated: Array = [] # Array[String]
 var triggered_events: Array = [] # Array[String]
 
 
-func _init(_health: float, pos: Vector3, rot: Vector3) -> void:
+func _init(_health: float, pos: Vector3, rot: Vector3, name: String = "") -> void:
 	health = _health
 	position = pos
 	rotation = rot
+	checkpoint_name = name
 
 
 func reset() -> void:
@@ -23,7 +25,7 @@ func reset() -> void:
 	rotation = Vector3.ZERO
 	bullet_types_ammo.clear()
 	keys_collected.clear()
-	upgrades_unlocked.clear()
+	upgrades.clear()
 	enemy_groups_defeated.clear()
 	triggered_events.clear()
 
@@ -32,12 +34,13 @@ static func from_dict(data: Dictionary) -> CheckpointData:
 	var checkpoint: CheckpointData = CheckpointData.new(
 		data.get("health", 100.0),
 		data.get("position", Vector3.ZERO),
-		data.get("rotation", Vector3.ZERO)
+		data.get("rotation", Vector3.ZERO),
+		data.get("checkpoint_name", "")
 	)
 
 	checkpoint.bullet_types_ammo = data.get("bullet_types_ammo", {})
 	checkpoint.keys_collected = data.get("keys_collected", [])
-	checkpoint.upgrades_unlocked = data.get("upgrades_unlocked", [])
+	checkpoint.upgrades = data.get("upgrades", [])
 	checkpoint.enemy_groups_defeated = data.get("enemy_groups_defeated", [])
 	checkpoint.triggered_events = data.get("triggered_events", [])
 

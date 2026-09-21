@@ -20,7 +20,7 @@ func _ready() -> void:
 		add_to_group(&"activatables", true)
 		return
 
-	if PlayerManager.enemy_groups_defeated.has(target_name):
+	if PlayerManager.checkpoint and PlayerManager.checkpoint.enemy_groups_defeated.has(target_name):
 		queue_free()
 		return
 	

@@ -14,7 +14,7 @@ func _ready() -> void:
 	if parent is Node3D:
 		var new_position: Vector3 = position_marker.global_position
 		var player: Player = player_scene.instantiate()
-		if PlayerManager.checkpoint and PlayerManager.checkpoint.position != Vector3.ZERO:
+		if PlayerManager.checkpoint:
 			player.position = parent.to_local(PlayerManager.checkpoint.position)
 			player.rotation = PlayerManager.checkpoint.rotation
 		else:

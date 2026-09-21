@@ -41,6 +41,9 @@ func _ready() -> void:
 	game_ui.set_health.call_deferred(health.current_health)
 	game_ui.set_ammo.call_deferred(PlayerManager.current_arm, PlayerManager.current_arm.remaining_ammo)
 
+	if PlayerManager.checkpoint:
+		health.set_deferred("current_health", PlayerManager.checkpoint.health)
+
 
 func restore_double_jump() -> void:
 	movement.can_double_jump = true

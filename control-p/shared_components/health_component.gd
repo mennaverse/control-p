@@ -22,6 +22,10 @@ var alive: bool = true
 		health_changed.emit(value)
 
 
+func _ready() -> void:
+	set_process(false)
+
+
 func _process(delta: float) -> void:
 	if not taking_damage:
 		return
@@ -46,12 +50,14 @@ func start_take_damage_slowly(amount: float, every_x_seconds: float) -> void:
 	damage_cooldown = every_x_seconds
 	taking_damage_amount = amount
 	taking_damage_cooldown = 0.0
+	set_process(true)
 
 
 func stop_take_damage_slowly() -> void:
 	taking_damage = false
 	taking_damage_amount = 0
 	taking_damage_cooldown = 0.0
+	set_process(false)
 
 
 func take_damage(amount: float) -> void:

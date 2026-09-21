@@ -2,5 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cm0y2ejhh7gj4" path="res://entities/interactable_props/checkpoint/checkpoint.gd" id="1_4jvxr"]
 
-[node name="Checkpoint" type="Marker3D" unique_id=83498710 groups=["activatables"]]
+[node name="Node3D" type="Node3D" unique_id=1750982928 node_paths=PackedStringArray("pivot") groups=["activatables"]]
 script = ExtResource("1_4jvxr")
+pivot = NodePath("Checkpoint")
+
+[node name="Checkpoint" type="Marker3D" parent="." unique_id=83498710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)

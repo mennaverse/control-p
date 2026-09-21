@@ -37,7 +37,7 @@ func _process(delta: float) -> void:
 	if LevelManager.is_loading_scene:
 		return
 
-	if Input.is_action_just_released("restart_checkpoint") or Input.is_action_just_released("restart_map"):
+	if not Input.is_action_pressed("restart_checkpoint") and not Input.is_action_pressed("restart_map"):
 		_already_restarted = false
 		restart_timer = NO_TIMER_VALUE
 		_update_restart_progress_bar(restart_timer)
@@ -76,8 +76,8 @@ func _trigger_restart() -> void:
 
 	get_tree().paused = false
 
-	LevelManager.reload_level(_alive or not _close_played)
 	restarted.emit(_restart_checkpoint)
+	LevelManager.reload_level(_alive or not _close_played)
 
 
 func open() -> void:
@@ -121,10 +121,11 @@ func _on_alive_changed(alive: bool) -> void:
 		pressed_restart_early = false
 
 
-func _on_restarted(_from_checkpoint: bool) -> void:
+func _on_restarted(from_checkpoint: bool) -> void:
 	Input.action_release("restart_checkpoint")
 	Input.action_release("restart_map")
-	_already_restarted = false
+	if not from_checkpoint:
+		PlayerManager.checkpoint = null
 	_restart_checkpoint = false
 
 

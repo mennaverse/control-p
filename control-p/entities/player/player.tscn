@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bmpmv4v73cvt5" path="res://models/arm/grenade_launcher/grenade_launcher.gltf" id="4_we0b7"]
 [ext_resource type="Script" uid="uid://lf4kuabr4c4n" path="res://entities/player/shooting_arm.gd" id="5_7thud"]
 [ext_resource type="PackedScene" uid="uid://bu1byuyakgcqj" path="res://entities/bullet/bullet.tscn" id="5_fkugw"]
+[ext_resource type="Texture2D" uid="uid://555g0kwxwwcr" path="res://sprites/shadow_decal.png" id="6_50fht"]
 [ext_resource type="PackedScene" uid="uid://c3ihnpkhskgwm" path="res://models/arm/parry/parry_arm.gltf" id="6_a1qjk"]
 [ext_resource type="Material" uid="uid://7q8620pfveid" path="res://shaders/post_process_shadow.tres" id="7_a1qjk"]
 [ext_resource type="Script" uid="uid://dhn74bi1v71hq" path="res://entities/player/player_components/movement_component.gd" id="7_j3ovn"]
@@ -70,6 +71,14 @@ parry = NodePath("ParryComponent")
 grenade_launcher = NodePath("GrenadeLauncherComponent")
 death = NodePath("DeathComponent")
 use = NodePath("UseComponent")
+
+[node name="Decal" type="Decal" parent="." unique_id=2088534494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7, 0)
+size = Vector3(0.7, 15, 0.7)
+texture_albedo = ExtResource("6_50fht")
+emission_energy = 0.0
+modulate = Color(1, 1, 1, 0.78431374)
+cull_mask = 524287
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2086832011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7323501, 0)
@@ -192,13 +201,12 @@ color = Color(1, 1, 1, 0.4509804)
 [node name="GrenadeTimer" type="Timer" parent="." unique_id=390920303]
 one_shot = true
 
-[node name="MovementComponent" type="Node" parent="." unique_id=737484975 node_paths=PackedStringArray("body", "stair_ahead_raycast", "stair_below_raycast", "use_raycast", "camera")]
+[node name="MovementComponent" type="Node" parent="." unique_id=737484975 node_paths=PackedStringArray("body", "stair_ahead_raycast", "stair_below_raycast", "camera")]
 script = ExtResource("7_j3ovn")
 double_jump_required_upgrade = ExtResource("14_eyb6c")
 body = NodePath("..")
 stair_ahead_raycast = NodePath("../StairAheadRayCast3D")
 stair_below_raycast = NodePath("../StairBelowRayCast3D")
-use_raycast = NodePath("../Head/UseRayCast3D")
 camera = NodePath("../CameraComponent")
 metadata/_custom_type_script = "uid://dhn74bi1v71hq"
 

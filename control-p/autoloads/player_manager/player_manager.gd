@@ -13,7 +13,8 @@ signal boss_died(boss: BossBase)
 signal checkpoint_reached(checkpoint: Checkpoint)
 
 
-@export var upgrades: Dictionary[Upgrade, bool] = {}
+@export var existing_upgrades: Array[Upgrade] = []
+@export var upgrades: Array[Upgrade] = []
 @export var mouse_sensitivity: float = 0.5
 @export var analog_sensitivity: float = 150.0
 
@@ -37,17 +38,17 @@ func unlock_upgrade(upgrade: Upgrade) -> void:
 	if not upgrades.has(upgrade):
 		return
 	
-	upgrades[upgrade] = true
+	upgrades.append(upgrade)
 	upgraded.emit(upgrade)
 
 
 func lock_upgrade(upgrade: Upgrade) -> void:
 	if upgrades.has(upgrade):
-		upgrades[upgrade] = false
+		upgrades.erase(upgrade)
 
 
 func has_upgrade(upgrade: Upgrade) -> bool:
-	return upgrades[upgrade]
+	return upgrades.has(upgrade)
 
 
 func _ready_filter_current_arm(bt: BulletType) -> bool:
@@ -55,10 +56,20 @@ func _ready_filter_current_arm(bt: BulletType) -> bool:
 
 
 func _on_checkpoint_reached(_checkpoint: Checkpoint) -> void:
+	triggered_events.append(_checkpoint.target_name)
 	var checkpoint_dict: Dictionary = _checkpoint.to_dict()
 	checkpoint = CheckpointData.from_dict(checkpoint_dict)
 
 
 func _on_restarted(_from_checkpoint: bool) -> void:
-	if not _from_checkpoint:
-		checkpoint = null
+	if checkpoint:
+		upgrades = existing_upgrades.filter(func(upgrade: Upgrade) -> bool:
+			return checkpoint.upgrades.has(upgrade.name))
+		keys_collected = checkpoint.keys_collected.duplicate_deep()
+		enemy_groups_defeated = checkpoint.enemy_groups_defeated.duplicate_deep()
+		triggered_events = checkpoint.triggered_events.duplicate_deep()
+	else:
+		upgrades.clear()
+		keys_collected.clear()
+		enemy_groups_defeated.clear()
+		triggered_events.clear()

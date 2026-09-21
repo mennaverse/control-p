@@ -33,9 +33,10 @@ static func spawn(node: Node) -> Activator:
 func _ready() -> void:
 	add_to_group(&"activators")
 
-	if PlayerManager.checkpoint:
-		for target_name in target_names.split(" "):
-			var is_enemy_group: bool = target_name.begins_with("enemy_")
+	if PlayerManager.checkpoint and one_shot:
+		for target in targets:
+			var is_enemy_group: bool = target is EnemyGroup
+			var target_name: String = target.name
 			if is_enemy_group and PlayerManager.checkpoint.enemy_groups_defeated.has(target_name):
 				already_activated = true
 			elif not is_enemy_group and PlayerManager.checkpoint.triggered_events.has(target_name):
