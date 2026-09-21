@@ -170,6 +170,11 @@
 		1 : "Yes"
 	]
 	height(float) : "Movement height" : "10.0"
+	interactable(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 	keep_open(choices) : "" : 0 = 
 	[
 		0 : "No"
@@ -183,11 +188,6 @@
 		1 : "Yes"
 	]
 	wait(float) : "Wait time to close" : "3.0"
-	interactable(choices) : "" : 1 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
 ]
 
 @PointClass color(204 204 204) model({"path": "models/height_booster/height_booster.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = height_booster : "Height booster, a jump pad with another name." 
@@ -267,6 +267,12 @@
 @PointClass color(204 204 204) model({"path": "models/collectable.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = collectable : "Collectable with an ID, to identify which collectable you collected." 
 [
 	collectable_name(string) : "" : "printer"
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = checkpoint : "Checkpoint, activated by an activator area." 
+[
+	angle(float) : "" : "0.0"
+	target_name(string) : "" : "checkpoint_cavern_entry"
 ]
 @PointClass color(204 204 204) model({"path": "models/enemy_g_shooter.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(enemy_base) = enemy_g_shooter : "GShooter" []
 

@@ -13,8 +13,12 @@ func _ready() -> void:
 
 	if parent is Node3D:
 		var new_position: Vector3 = position_marker.global_position
-		var player: CharacterBody3D = player_scene.instantiate()
-		player.position = parent.to_local(new_position)
-		player.rotation = global_rotation
+		var player: Player = player_scene.instantiate()
+		if PlayerManager.checkpoint and PlayerManager.checkpoint.position != Vector3.ZERO:
+			player.position = parent.to_local(PlayerManager.checkpoint.position)
+			player.rotation = PlayerManager.checkpoint.rotation
+		else:
+			player.position = parent.to_local(new_position)
+			player.rotation = global_rotation
 	
 		parent.add_child.call_deferred(player)

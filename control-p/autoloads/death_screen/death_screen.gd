@@ -74,7 +74,6 @@ func _trigger_restart() -> void:
 	restart_timer = NO_TIMER_VALUE
 	_update_restart_progress_bar(NO_TIMER_VALUE)
 
-	PlayerManager.should_spawn_at_checkpoint = _restart_checkpoint
 	get_tree().paused = false
 
 	LevelManager.reload_level(_alive or not _close_played)

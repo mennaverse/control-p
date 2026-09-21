@@ -57,5 +57,14 @@ func get_bullet() -> Node3D:
 	return pool.get_bullet()
 
 
+func get_bullet_types_ammo() -> Dictionary:
+	var ammo_dict: Dictionary = {}
+	for bullet_type in types:
+		if not bullet_type.available:
+			continue
+		ammo_dict[bullet_type.type] = bullet_type.remaining_ammo
+	return ammo_dict
+
+
 func _on_level_changed() -> void:
 	pool.reset()

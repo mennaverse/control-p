@@ -2,9 +2,6 @@ class_name Player
 extends CharacterBody3D
 
 
-signal checkpoint_reached()
-
-
 @export_category("Settings")
 @export var can_teleport: bool = true
 @export var can_parry: bool = false
@@ -20,15 +17,12 @@ signal checkpoint_reached()
 @export var death: DeathComponent
 @export var use: UseComponent
 
-var keys: Array[String] = []
-
 
 func _ready() -> void:
 	PlayerManager.alive_changed.emit(true)
 
 	game_ui.max_health = health.max_health
 
-	checkpoint_reached.connect(game_ui.show_checkpoint_reached)
 	game_ui.set_interaction_visible(null, false)
 	use.collided.connect(game_ui.set_interaction_visible.bind(true))
 	use.uncollided.connect(game_ui.set_interaction_visible.bind(null, false))
@@ -48,16 +42,12 @@ func _ready() -> void:
 	game_ui.set_ammo.call_deferred(PlayerManager.current_arm, PlayerManager.current_arm.remaining_ammo)
 
 
-func checkpoint() -> void:
-	checkpoint_reached.emit()
-
-
 func restore_double_jump() -> void:
 	movement.can_double_jump = true
 
 
 func get_key(key: String) -> void:
-	keys.append(key)
+	PlayerManager.keys_collected.append(key)
 
 
 func get_thrown_up(force: float) -> void:
@@ -82,7 +72,7 @@ func shake_camera(duration: float, intensity: float, needs_floor: bool = true) -
 
 
 func has_key(key: String) -> bool:
-	return key in keys
+	return key in PlayerManager.keys_collected
 
 # UPGRADES
 

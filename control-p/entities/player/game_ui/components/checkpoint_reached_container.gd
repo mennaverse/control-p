@@ -2,7 +2,11 @@ class_name CheckpointReachedContainer
 extends Control
 
 
-const TWEEN_DURATION: float = 0.8
+const TWEEN_DURATION: float = 2.0
+
+
+func _ready() -> void:
+	hide()
 
 
 func appear() -> void:

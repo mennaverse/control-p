@@ -53,7 +53,7 @@ region = Rect2(0, 32, 32, 32)
 atlas = ExtResource("5_y2kxg")
 region = Rect2(32, 32, 32, 32)
 
-[node name="GameUI" type="Control" unique_id=1180999203 node_paths=PackedStringArray("ammo_containers", "bosses_health_container", "integrity_label", "health_bar_fill", "health_bar_ghost", "interaction_container", "pause_container")]
+[node name="GameUI" type="Control" unique_id=1180999203 node_paths=PackedStringArray("ammo_containers", "bosses_health_container", "integrity_label", "health_bar_fill", "health_bar_ghost", "interaction_container", "pause_container", "checkpoint_reached_container")]
 process_mode = 3
 z_index = 10
 layout_mode = 3
@@ -73,6 +73,7 @@ health_bar_fill = NodePath("HBoxContainer/PanelContainer/VBoxContainer/PanelCont
 health_bar_ghost = NodePath("HBoxContainer/PanelContainer/VBoxContainer/PanelContainer/Control/HealthBarGhost")
 interaction_container = NodePath("InteractionContainer")
 pause_container = NodePath("PauseOuterContainer/PauseContainer")
+checkpoint_reached_container = NodePath("CheckpointReachedContainer")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=2027646812]
 layout_mode = 1

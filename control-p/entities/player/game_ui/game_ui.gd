@@ -28,6 +28,7 @@ var _current_boss_containers: Array[BossHealthContainer] = []
 
 
 func _ready() -> void:
+	PlayerManager.checkpoint_reached.connect(_on_checkpoint_reached)
 	PlayerManager.boss_entered.connect(_on_boss_entered)
 	PlayerManager.boss_died.connect(_on_boss_died)
 	interaction_container.visible = false
@@ -83,10 +84,6 @@ func set_bullet_type(bullet_type: BulletType) -> void:
 	ammo_containers[idx].set_ammo(bullet_type.remaining_ammo)
 
 
-func show_checkpoint_reached() -> void:
-	checkpoint_reached_container.appear()
-
-
 func show_death_screen() -> void:
 	if DeathScreen.pressed_restart_early:
 		return
@@ -100,6 +97,10 @@ func set_interaction_visible(_collider: Node3D, _visible: bool) -> void:
 
 func _update_integrity_label(percentage: float) -> void:
 	integrity_label.text = str(round(percentage * 100)) + "%"
+
+
+func _on_checkpoint_reached(_checkpoint: Checkpoint) -> void:
+	checkpoint_reached_container.appear()
 
 
 func _on_boss_entered(bosses: Array[BossBase]) -> void:

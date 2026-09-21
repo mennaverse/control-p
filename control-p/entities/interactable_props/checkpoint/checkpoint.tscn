@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://611snmfmwtcu"]
+
+[ext_resource type="Script" uid="uid://cm0y2ejhh7gj4" path="res://entities/interactable_props/checkpoint/checkpoint.gd" id="1_4jvxr"]
+
+[node name="Checkpoint" type="Marker3D" unique_id=83498710 groups=["activatables"]]
+script = ExtResource("1_4jvxr")

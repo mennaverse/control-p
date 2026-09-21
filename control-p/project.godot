@@ -68,10 +68,10 @@ folder_colors={
 "res://maps/": "orange",
 "res://models/": "teal",
 "res://resources/": "purple",
-"res://scenes/": "yellow",
 "res://shaders/": "pink",
 "res://shared_components/": "blue",
-"res://sprites/": "green",
+"res://sprites/": "teal",
+"res://tests/": "green",
 "res://textures/": "teal",
 "res://trenchbroom/": "orange"
 }
