@@ -19,6 +19,8 @@ const DESELECTED_HEIGHT: float = -0.1
 @export var panel: ColorRect
 @export var blackout_panel: ColorRect
 
+var player_has_bullet_upgrade: bool = false
+
 
 func _ready() -> void:
 	if texture:
@@ -37,6 +39,7 @@ func set_ammo(amount: int) -> void:
 
 
 func set_blackout_visible(_is_visible: bool) -> void:
+	player_has_bullet_upgrade = not _is_visible
 	var tween: Tween = create_tween()
 	if _is_visible:
 		tween.tween_property(blackout_panel, "offset_transform_position_ratio:x", 0.0, APPEAR_TWEEN_DURATION) \

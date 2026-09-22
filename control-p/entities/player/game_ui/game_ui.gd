@@ -31,9 +31,11 @@ func _ready() -> void:
 	PlayerManager.checkpoint_reached.connect(_on_checkpoint_reached)
 	PlayerManager.boss_entered.connect(_on_boss_entered)
 	PlayerManager.boss_died.connect(_on_boss_died)
+	PlayerManager.upgraded.connect(_on_upgraded)
 	interaction_container.visible = false
 	pause_container.disappear()
 	_last_health = max_health
+	update_ammo_blackouts.call_deferred()
 
 
 func _input(event: InputEvent) -> void:
@@ -73,6 +75,16 @@ func set_ammo(bullet_type: BulletType, amount: int) -> void:
 		if ac.bullet_type == bullet_type:
 			ac.set_ammo(amount)
 			return
+
+
+func update_ammo_blackouts() -> void:
+	for ammo_container in ammo_containers:
+		if PlayerManager.has_bullet_upgrade(ammo_container.bullet_type) and not ammo_container.player_has_bullet_upgrade:
+			ammo_container.set_blackout_visible(false)
+
+
+func _on_upgraded(_upgrade: Upgrade) -> void:
+	update_ammo_blackouts()
 
 
 func set_bullet_type(bullet_type: BulletType) -> void:
