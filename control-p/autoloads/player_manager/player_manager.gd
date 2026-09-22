@@ -101,10 +101,6 @@ func _on_level_changed(from_restart: bool) -> void:
 	if not from_restart:
 		checkpoint = null
 
-	var bullet_types: Array[BulletType] = get_bullet_types()
-	if not bullet_types.is_empty():
-		current_bullet_type = bullet_types[0]
-
 	if checkpoint:
 		upgrades = existing_upgrades.filter(func(upgrade: Upgrade) -> bool:
 			return checkpoint.upgrades.has(upgrade.name))
@@ -120,6 +116,7 @@ func _on_level_changed(from_restart: bool) -> void:
 	else:
 		upgrades.clear()
 		upgrades.append_array(default_upgrades)
+
 		for bullet_type: BulletType in BulletManager.types:
 			if has_bullet_upgrade(bullet_type):
 				bullet_type.remaining_ammo = bullet_type.default_ammo_amount
@@ -127,3 +124,7 @@ func _on_level_changed(from_restart: bool) -> void:
 		keys_collected.clear()
 		enemy_groups_defeated.clear()
 		triggered_events.clear()
+
+	var bullet_types: Array[BulletType] = get_bullet_types()
+	if current_bullet_type == null and not bullet_types.is_empty():
+		current_bullet_type = bullet_types[0]

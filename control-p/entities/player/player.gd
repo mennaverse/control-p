@@ -26,14 +26,15 @@ func _ready() -> void:
 	game_ui.set_interaction_visible(null, false)
 	use.collided.connect(game_ui.set_interaction_visible.bind(true))
 	use.uncollided.connect(game_ui.set_interaction_visible.bind(null, false))
-	
+
 	health.died.connect(_on_died)
 	health.health_changed.connect(game_ui.set_health)
 
 	gun.bullet_shot.connect(game_ui.set_ammo)
 	gun.bullet_type_changed.connect(game_ui.set_bullet_type)
+	gun.bullet_type_upgraded.connect(game_ui.set_bullet_type)
 	gun.bullet_type_upgraded.connect(_on_bullet_type_upgraded)
-	
+
 	game_ui.set_health.call_deferred(health.current_health)
 	if PlayerManager.checkpoint:
 		health.set_deferred("current_health", PlayerManager.checkpoint.health)
@@ -42,9 +43,10 @@ func _ready() -> void:
 		gun.set_bullet_type.call_deferred(PlayerManager.current_bullet_type)
 		game_ui.set_ammo.call_deferred(PlayerManager.current_bullet_type, PlayerManager.current_bullet_type.remaining_ammo)
 	else:
-		if PlayerManager.upgrades.size() == 0:
+		var bullet_types: Array[BulletType] = PlayerManager.get_bullet_types()
+		if bullet_types.is_empty():
 			return
-		var first_bullet_type: BulletType = PlayerManager.upgrades[0].bullet_type
+		var first_bullet_type: BulletType = bullet_types[0]
 		PlayerManager.current_bullet_type = first_bullet_type
 		gun.set_bullet_type.call_deferred(PlayerManager.current_bullet_type)
 		game_ui.set_bullet_type.call_deferred(first_bullet_type)
@@ -176,7 +178,6 @@ func _on_died() -> void:
 
 func _on_bullet_type_upgraded(bullet_type: BulletType) -> void:
 	PlayerManager.current_bullet_type = bullet_type
-	game_ui.set_bullet_type(PlayerManager.current_bullet_type)
 
 
 # COLLECTABLES

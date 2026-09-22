@@ -17,6 +17,7 @@ const DESELECTED_HEIGHT: float = -0.1
 @export var texture_rect: TextureRect
 @export var panel_fill: ColorRect
 @export var panel: ColorRect
+@export var blackout_panel: ColorRect
 
 
 func _ready() -> void:
@@ -24,6 +25,8 @@ func _ready() -> void:
 		texture_rect.texture = texture
 	if color:
 		panel_fill.set_instance_shader_parameter("printer_color", color)
+	if ammo_label:
+		ammo_label.text = str(bullet_type.default_ammo_amount)
 	if max_ammo_label:
 		max_ammo_label.text = str(bullet_type.max_ammo_amount)
 	panel.show()
@@ -31,6 +34,20 @@ func _ready() -> void:
 
 func set_ammo(amount: int) -> void:
 	ammo_label.text = str(amount)
+
+
+func set_blackout_visible(_is_visible: bool) -> void:
+	var tween: Tween = create_tween()
+	if _is_visible:
+		tween.tween_property(blackout_panel, "offset_transform_position_ratio:x", 0.0, APPEAR_TWEEN_DURATION) \
+			.set_trans(Tween.TRANS_SINE) \
+			.set_ease(Tween.EASE_OUT) \
+			.from(1.0)
+	else:
+		tween.tween_property(blackout_panel, "offset_transform_position_ratio:x", 1.0, APPEAR_TWEEN_DURATION) \
+			.set_trans(Tween.TRANS_SINE) \
+			.set_ease(Tween.EASE_OUT) \
+			.from(0.0)
 
 
 func set_selected(is_active: bool) -> void:

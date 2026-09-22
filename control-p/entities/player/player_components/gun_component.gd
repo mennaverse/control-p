@@ -25,6 +25,7 @@ var bullet_type_input_map: Dictionary[StringName, BulletType] = {}
 
 func _ready() -> void:
 	bullet_type_changed.connect(shooting_arm.change_arm_from_changed)
+	PlayerManager.upgraded.connect(_on_player_upgraded)
 	recalculate_bullet_types.call_deferred()
 
 
@@ -73,6 +74,12 @@ func recalculate_bullet_types() -> void:
 		bullet_type_input_map.set("ammo_%s" % bt.type, bt)
 
 
+func _on_player_upgraded(_upgrade: Upgrade) -> void:
+	recalculate_bullet_types()
+	if _upgrade is BulletUpgrade:
+		_upgrade.bullet_type.remaining_ammo = _upgrade.bullet_type.default_ammo_amount
+
+
 func shoot() -> void:
 	if shooting_arm.arm_hidden:
 		return
@@ -104,7 +111,7 @@ func shoot() -> void:
 
 
 func set_bullet_type(type: BulletType, from_upgrade: bool = false) -> void:
-	if not PlayerManager.has_bullet_upgrade(type) and from_upgrade:
+	if from_upgrade:
 		recalculate_bullet_types()
 
 	PlayerManager.current_bullet_type = type

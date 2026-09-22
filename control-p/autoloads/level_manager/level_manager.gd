@@ -82,7 +82,6 @@ func _load_level() -> void:
 	print("Entering level: %s" % scene_path)
 	PlayerManager.can_move = false
 	if not is_level:
-		level_changed.emit(_from_restart)
 		return
 
 	total_secrets = 0
@@ -96,7 +95,6 @@ func _load_level() -> void:
 	
 	_link_activators_to_activatables()
 	
-	level_changed.emit(_from_restart)
 	PlayerManager.can_move = true
 
 
@@ -105,6 +103,8 @@ func _on_load_finished() -> void:
 
 	get_tree().paused = false
 	PlayerManager.can_move = false
+
+	level_changed.emit(_from_restart)
 	_enter_scene(scene_path)
 
 	await Fader.fade_out()
