@@ -23,6 +23,6 @@ func get_bullet() -> Node3D:
 	return pool.get_bullet()
 
 
-func _on_level_changed() -> void:
+func _on_level_changed(_from_restart: bool) -> void:
 	pool.reset()
 

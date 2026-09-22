@@ -27,13 +27,15 @@ func test_has_bullet_type_false_when_missing() -> void:
 	assert_false(manager.has_bullet_type(BulletType.new()))
 
 
-func test_has_bullet_type_false_when_not_available() -> void:
-	normal.available = false
+func test_has_bullet_type_false_when_no_matching_upgrade() -> void:
+	normal.available = true
 	assert_false(manager.has_bullet_type(normal))
 
 
-func test_has_bullet_type_true_when_available() -> void:
-	normal.available = true
+func test_has_bullet_type_true_when_matching_upgrade() -> void:
+	var upgrade: BulletUpgrade = BulletUpgrade.new()
+	upgrade.bullet_type = normal
+	manager.bullet_upgrades.append(upgrade)
 	assert_true(manager.has_bullet_type(normal))
 
 

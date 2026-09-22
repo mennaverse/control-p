@@ -6,7 +6,6 @@ const DEFAULT_BULLET_POOL_INSTANCES: int = 50
 @export_category("References")
 @export var bullet_scene: PackedScene
 @export var types: Array[BulletType] = []
-@export var bullet_upgrades: Array[BulletUpgrade] = []
 
 @export_category("Ammo")
 @export var infinite_ammo_general: bool = false
@@ -28,10 +27,7 @@ func _ready() -> void:
 
 
 func has_bullet_type(bullet_type: BulletType) -> bool:
-	var idx: int = bullet_upgrades.find_custom(func(upgrade: BulletUpgrade) -> bool:
-		return upgrade.bullet_type == bullet_type)
-	
-	return idx >= 0
+	return PlayerManager.has_bullet_upgrade(bullet_type)
 
 
 func get_bullet_count(bullet_type: BulletType) -> int:
@@ -64,5 +60,5 @@ func get_bullet_types_ammo() -> Dictionary:
 	return ammo_dict
 
 
-func _on_level_changed() -> void:
+func _on_level_changed(_from_restart: bool) -> void:
 	pool.reset()

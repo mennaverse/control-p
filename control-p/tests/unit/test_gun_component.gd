@@ -6,6 +6,7 @@ var gun: GunComponent
 var normal: BulletType
 var flame: BulletType
 var dense: BulletType
+var _seeded_upgrades: Array[Upgrade] = []
 
 
 func _make_type(type_name: StringName) -> BulletType:
@@ -15,6 +16,14 @@ func _make_type(type_name: StringName) -> BulletType:
 	bt.remaining_ammo = 10
 	bt.infinite_ammo = false
 	return bt
+
+
+func _seed_upgrade_for(bullet_type: BulletType) -> BulletUpgrade:
+	var upgrade: BulletUpgrade = BulletUpgrade.new()
+	upgrade.bullet_type = bullet_type
+	PlayerManager.upgrades.append(upgrade)
+	_seeded_upgrades.append(upgrade)
+	return upgrade
 
 
 func before_each() -> void:
@@ -31,6 +40,9 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	for upgrade: Upgrade in _seeded_upgrades:
+		PlayerManager.upgrades.erase(upgrade)
+	_seeded_upgrades.clear()
 	if is_instance_valid(gun):
 		gun.free()
 
@@ -71,9 +83,7 @@ func test_has_ammo_false_when_ammo_empty() -> void:
 func test_next_cycles_to_next_available() -> void:
 	gun.current_bullet_type = normal
 	gun.current_bullet_type_index = 0
-	normal.available = false
-	flame.available = true
-	dense.available = false
+	_seed_upgrade_for(flame)
 	gun._bullet_type_next()
 	assert_eq(gun.current_bullet_type, flame)
 	assert_eq(gun.current_bullet_type_index, 1)
@@ -82,9 +92,7 @@ func test_next_cycles_to_next_available() -> void:
 func test_previous_cycles_backward() -> void:
 	gun.current_bullet_type = dense
 	gun.current_bullet_type_index = 2
-	normal.available = false
-	flame.available = true
-	dense.available = false
+	_seed_upgrade_for(flame)
 	gun._bullet_type_previous()
 	assert_eq(gun.current_bullet_type, flame)
 
@@ -92,9 +100,7 @@ func test_previous_cycles_backward() -> void:
 func test_next_wraps_to_first_available() -> void:
 	gun.current_bullet_type = dense
 	gun.current_bullet_type_index = 2
-	normal.available = true
-	flame.available = false
-	dense.available = false
+	_seed_upgrade_for(normal)
 	gun._bullet_type_next()
 	assert_eq(gun.current_bullet_type, normal)
 
@@ -102,9 +108,7 @@ func test_next_wraps_to_first_available() -> void:
 func test_previous_wraps_to_last_available() -> void:
 	gun.current_bullet_type = normal
 	gun.current_bullet_type_index = 0
-	normal.available = false
-	flame.available = true
-	dense.available = false
+	_seed_upgrade_for(flame)
 	gun._bullet_type_previous()
 	assert_eq(gun.current_bullet_type, flame)
 
@@ -112,9 +116,6 @@ func test_previous_wraps_to_last_available() -> void:
 func test_next_does_not_change_when_no_other_available() -> void:
 	gun.current_bullet_type = normal
 	gun.current_bullet_type_index = 0
-	normal.available = false
-	flame.available = false
-	dense.available = false
 	gun._bullet_type_next()
 	assert_eq(gun.current_bullet_type, normal)
 
@@ -122,9 +123,6 @@ func test_next_does_not_change_when_no_other_available() -> void:
 func test_previous_does_not_change_when_no_other_available() -> void:
 	gun.current_bullet_type = dense
 	gun.current_bullet_type_index = 2
-	normal.available = false
-	flame.available = false
-	dense.available = false
 	gun._bullet_type_previous()
 	assert_eq(gun.current_bullet_type, dense)
 
@@ -132,7 +130,7 @@ func test_previous_does_not_change_when_no_other_available() -> void:
 func test_handle_input_selects_ammo_action_type() -> void:
 	gun.current_bullet_type = normal
 	gun.current_bullet_type_index = 0
-	flame.available = true
+	_seed_upgrade_for(flame)
 	Input.action_press(&"ammo_flame")
 	var event: InputEventAction = InputEventAction.new()
 	event.action = &"ammo_flame"
@@ -145,8 +143,7 @@ func test_handle_input_selects_ammo_action_type() -> void:
 func test_handle_input_ammo_next_action() -> void:
 	gun.current_bullet_type = normal
 	gun.current_bullet_type_index = 0
-	normal.available = false
-	flame.available = true
+	_seed_upgrade_for(flame)
 	gun.bullet_type_input_map = {}
 	Input.action_press(&"ammo_next")
 	var event: InputEventAction = InputEventAction.new()
@@ -160,9 +157,7 @@ func test_handle_input_ammo_next_action() -> void:
 func test_handle_input_ammo_previous_action() -> void:
 	gun.current_bullet_type = dense
 	gun.current_bullet_type_index = 2
-	normal.available = true
-	flame.available = false
-	dense.available = false
+	_seed_upgrade_for(normal)
 	gun.bullet_type_input_map = {}
 	Input.action_press(&"ammo_previous")
 	var event: InputEventAction = InputEventAction.new()

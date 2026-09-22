@@ -15,11 +15,11 @@ const NO_TIMER_VALUE: float = 0.0
 @export var restart_progress_bar: TextureProgressBar
 
 var restart_timer: float = 0.0
+var pressed_restart_early: bool = false
 
 var _already_restarted: bool = false
 var _restart_checkpoint: bool = false
 var _alive: bool = true
-var pressed_restart_early: bool = false
 var _close_played: bool = false
 
 
@@ -124,6 +124,7 @@ func _on_alive_changed(alive: bool) -> void:
 func _on_restarted(from_checkpoint: bool) -> void:
 	Input.action_release("restart_checkpoint")
 	Input.action_release("restart_map")
+	Input.flush_buffered_events()
 	if not from_checkpoint:
 		PlayerManager.checkpoint = null
 	_restart_checkpoint = false

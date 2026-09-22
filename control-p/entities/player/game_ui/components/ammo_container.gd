@@ -3,6 +3,8 @@ class_name AmmoContainer
 extends Control
 
 
+const APPEAR_TWEEN_DURATION: float = 0.5
+const APPEAR_TWEEN_POSITION_RATIO_X: float = 0.3
 const SELECTED_HEIGHT: float = 0.85
 const DESELECTED_HEIGHT: float = -0.1
 
@@ -10,10 +12,11 @@ const DESELECTED_HEIGHT: float = -0.1
 @export var color: Color = Color.GRAY
 @export var bullet_type: BulletType
 
-@onready var label: Label = %Label
-@onready var texture_rect: TextureRect = %TextureRect
-@onready var panel_fill: ColorRect = %PanelFill
-@onready var panel: ColorRect = %Panel
+@export var ammo_label: Label
+@export var max_ammo_label: Label
+@export var texture_rect: TextureRect
+@export var panel_fill: ColorRect
+@export var panel: ColorRect
 
 
 func _ready() -> void:
@@ -21,19 +24,22 @@ func _ready() -> void:
 		texture_rect.texture = texture
 	if color:
 		panel_fill.set_instance_shader_parameter("printer_color", color)
+	if max_ammo_label:
+		max_ammo_label.text = str(bullet_type.max_ammo_amount)
+	panel.show()
 
 
 func set_ammo(amount: int) -> void:
-	label.text = str(amount) + "/" + str(bullet_type.max_ammo_amount)
+	ammo_label.text = str(amount)
 
 
 func set_selected(is_active: bool) -> void:
 	var target_height: float = SELECTED_HEIGHT if is_active else DESELECTED_HEIGHT
 
 	if is_active:
-		fade_out_panel()
+		set_visual_selected()
 	else:
-		fade_in_panel()
+		set_visual_unselected()
 	
 	var tween: Tween = create_tween()
 	
@@ -56,17 +62,19 @@ func get_current_height() -> float:
 	return panel_fill.get_instance_shader_parameter(&"height_filled")
 
 
-func fade_out_panel() -> void:
+func set_visual_selected() -> void:
 	var tween: Tween = create_tween()
-	
-	tween.tween_property(panel, "modulate", Color.TRANSPARENT, 0.5)\
-		.set_trans(Tween.TRANS_SINE)\
-		.set_ease(Tween.EASE_IN_OUT)
+
+	tween.tween_property(panel, "modulate", Color.TRANSPARENT, APPEAR_TWEEN_DURATION) \
+		.set_trans(Tween.TRANS_SINE) \
+		.set_ease(Tween.EASE_OUT) \
+		.from(Color.WHITE)
 
 
-func fade_in_panel() -> void:
+func set_visual_unselected() -> void:
 	var tween: Tween = create_tween()
-	
-	tween.tween_property(panel, "modulate", Color.WHITE, 0.5)\
-		.set_trans(Tween.TRANS_SINE)\
-		.set_ease(Tween.EASE_IN_OUT)
+
+	tween.tween_property(panel, "modulate", Color.WHITE, APPEAR_TWEEN_DURATION) \
+		.set_trans(Tween.TRANS_SINE) \
+		.set_ease(Tween.EASE_OUT) \
+		.from(Color.TRANSPARENT)

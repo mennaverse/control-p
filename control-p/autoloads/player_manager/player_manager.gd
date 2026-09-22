@@ -14,28 +14,27 @@ signal checkpoint_reached(checkpoint: Checkpoint)
 
 
 @export var existing_upgrades: Array[Upgrade] = []
+@export var default_upgrades: Array[Upgrade] = []
 @export var upgrades: Array[Upgrade] = []
 @export var mouse_sensitivity: float = 0.5
 @export var analog_sensitivity: float = 150.0
 
 var checkpoint: CheckpointData
 var can_move: bool = true
-var current_arm: BulletType
+var current_bullet_type: BulletType
+var current_bullet_type_index: int = 0
 var keys_collected: Array = [] # Array[String]
 var enemy_groups_defeated: Array = [] # Array[String]
 var triggered_events: Array = [] # Array[String]
 
 
 func _ready() -> void:
-	DeathScreen.restarted.connect(_on_restarted)
+	LevelManager.level_changed.connect(_on_level_changed)
 	checkpoint_reached.connect(_on_checkpoint_reached)
-	var arms: Array[BulletType] = BulletManager.types.filter(_ready_filter_current_arm)
-	if not arms.is_empty():
-		current_arm = arms[0]
 
 
 func unlock_upgrade(upgrade: Upgrade) -> void:
-	if not upgrades.has(upgrade):
+	if not existing_upgrades.has(upgrade) or upgrades.has(upgrade):
 		return
 	
 	upgrades.append(upgrade)
@@ -59,12 +58,29 @@ func has_bullet_upgrade(bullet_type: BulletType) -> bool:
 	return false
 
 
+func get_bullet_types() -> Array[BulletType]:
+	var bullet_types: Array[BulletType] = []
+	for upgrade in upgrades:
+		if upgrade is BulletUpgrade:
+			bullet_types.append(upgrade.bullet_type)
+	return bullet_types
+
+
 func find_bullet_upgrade(bullet_type: BulletType) -> BulletUpgrade:
 	for upgrade in upgrades:
 		if upgrade is BulletUpgrade:
 			if upgrade.bullet_type == bullet_type:
 				return upgrade
 	return null
+
+
+func find_bullet_upgrade_index(bullet_type: BulletType) -> int:
+	for i in range(upgrades.size()):
+		var upgrade: Upgrade = upgrades[i]
+		if upgrade is BulletUpgrade:
+			if upgrade.bullet_type == bullet_type:
+				return i
+	return -1
 
 
 func _ready_filter_current_arm(bt: BulletType) -> bool:
@@ -81,15 +97,33 @@ func _on_checkpoint_reached(_checkpoint: Checkpoint) -> void:
 	checkpoint = CheckpointData.from_dict(checkpoint_dict)
 
 
-func _on_restarted(_from_checkpoint: bool) -> void:
+func _on_level_changed(from_restart: bool) -> void:
+	if not from_restart:
+		checkpoint = null
+
+	var bullet_types: Array[BulletType] = get_bullet_types()
+	if not bullet_types.is_empty():
+		current_bullet_type = bullet_types[0]
+
 	if checkpoint:
 		upgrades = existing_upgrades.filter(func(upgrade: Upgrade) -> bool:
 			return checkpoint.upgrades.has(upgrade.name))
+
 		keys_collected = checkpoint.keys_collected.duplicate_deep()
 		enemy_groups_defeated = checkpoint.enemy_groups_defeated.duplicate_deep()
 		triggered_events = checkpoint.triggered_events.duplicate_deep()
+
+		for bullet_type: BulletType in BulletManager.types:
+			if has_bullet_upgrade(bullet_type):
+				bullet_type.remaining_ammo = checkpoint.bullet_types_ammo[bullet_type.type]
+				current_bullet_type = bullet_type
 	else:
 		upgrades.clear()
+		upgrades.append_array(default_upgrades)
+		for bullet_type: BulletType in BulletManager.types:
+			if has_bullet_upgrade(bullet_type):
+				bullet_type.remaining_ammo = bullet_type.default_ammo_amount
+
 		keys_collected.clear()
 		enemy_groups_defeated.clear()
 		triggered_events.clear()

@@ -29,20 +29,27 @@ func _ready() -> void:
 	
 	health.died.connect(_on_died)
 	health.health_changed.connect(game_ui.set_health)
-	gun.bullet_type_changed.connect(game_ui.set_bullet_type)
-	
+
 	gun.bullet_shot.connect(game_ui.set_ammo)
-	gun.bullet_type_changed.connect(_on_bullet_type_changed)
+	gun.bullet_type_changed.connect(game_ui.set_bullet_type)
 	gun.bullet_type_upgraded.connect(_on_bullet_type_upgraded)
 	
-	gun.set_bullet_type(PlayerManager.current_arm)
-
-	game_ui.set_bullet_type.call_deferred(PlayerManager.current_arm)
 	game_ui.set_health.call_deferred(health.current_health)
-	game_ui.set_ammo.call_deferred(PlayerManager.current_arm, PlayerManager.current_arm.remaining_ammo)
-
 	if PlayerManager.checkpoint:
 		health.set_deferred("current_health", PlayerManager.checkpoint.health)
+
+	if PlayerManager.has_bullet_upgrade(PlayerManager.current_bullet_type):
+		gun.set_bullet_type.call_deferred(PlayerManager.current_bullet_type)
+		game_ui.set_ammo.call_deferred(PlayerManager.current_bullet_type, PlayerManager.current_bullet_type.remaining_ammo)
+	else:
+		if PlayerManager.upgrades.size() == 0:
+			return
+		var first_bullet_type: BulletType = PlayerManager.upgrades[0].bullet_type
+		PlayerManager.current_bullet_type = first_bullet_type
+		gun.set_bullet_type.call_deferred(PlayerManager.current_bullet_type)
+		game_ui.set_bullet_type.call_deferred(first_bullet_type)
+		game_ui.set_ammo.call_deferred(first_bullet_type, first_bullet_type.remaining_ammo)
+
 
 
 func restore_double_jump() -> void:
@@ -167,13 +174,9 @@ func _on_died() -> void:
 
 # BULLET TYPE
 
-func _on_bullet_type_changed(bullet_type: BulletType) -> void:
-	PlayerManager.current_arm = bullet_type
-
-
 func _on_bullet_type_upgraded(bullet_type: BulletType) -> void:
-	PlayerManager.current_arm = bullet_type
-	game_ui.set_bullet_type(PlayerManager.current_arm)
+	PlayerManager.current_bullet_type = bullet_type
+	game_ui.set_bullet_type(PlayerManager.current_bullet_type)
 
 
 # COLLECTABLES
@@ -182,5 +185,5 @@ func _on_animation_finished_picked_collectable(
 		_anim_name: StringName,
 		model: CollectableWrapper,
 ) -> void:
-	gun.shooting_arm.change_arm_from_changed(PlayerManager.current_arm)
+	gun.shooting_arm.change_arm_from_changed(PlayerManager.current_bullet_type)
 	model.queue_free()

@@ -3,7 +3,7 @@ extends Node
 
 signal progress_changed(progress: float)
 signal load_finished()
-signal level_changed()
+signal level_changed(from_restart: bool)
 
 
 const PLAYER_INPUT_GATE_ACTIONS: Array[String] = [
@@ -21,6 +21,8 @@ var total_secrets: int = 0
 var total_enemies: int = 0
 var is_loading_scene: bool = false
 var is_level: bool = true
+
+var _from_restart: bool = false
 
 
 func _ready() -> void:
@@ -60,6 +62,7 @@ func change_level(level: String, _is_level: bool = true) -> void:
 	DeathScreen.close()
 	await Fader.fade_in()
 	is_level = _is_level
+	_from_restart = false
 	var level_path: String = "res://levels/%s/%s.tscn" % [level, level]
 
 	if is_level:
@@ -71,15 +74,15 @@ func change_level(level: String, _is_level: bool = true) -> void:
 func reload_level(need_to_close: bool = false) -> void:
 	if need_to_close:
 		await DeathScreen.close()
+	_from_restart = true
 	_trigger_load_scene(scene_path)
 
 
 func _load_level() -> void:
 	print("Entering level: %s" % scene_path)
 	PlayerManager.can_move = false
-	Input.flush_buffered_events()
 	if not is_level:
-		level_changed.emit()
+		level_changed.emit(_from_restart)
 		return
 
 	total_secrets = 0
@@ -93,7 +96,7 @@ func _load_level() -> void:
 	
 	_link_activators_to_activatables()
 	
-	level_changed.emit()
+	level_changed.emit(_from_restart)
 	PlayerManager.can_move = true
 
 

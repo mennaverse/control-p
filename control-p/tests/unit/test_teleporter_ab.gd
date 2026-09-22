@@ -23,7 +23,7 @@ func _build_teleporter(name: String) -> TeleporterAB:
 
 
 func _link_pair(first: TeleporterAB, second: TeleporterAB) -> void:
-	await wait_frames(1)
+	await wait_physics_frames(1)
 
 
 func test_find_matching_teleporter_links_pair() -> void:

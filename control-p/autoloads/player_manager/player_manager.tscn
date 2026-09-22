@@ -13,4 +13,4 @@
 [node name="PlayerManager" type="Node" unique_id=386364802]
 script = ExtResource("1_1w5cn")
 existing_upgrades = Array[ExtResource("2_f1e5x")]([ExtResource("3_xcabx"), ExtResource("7_g3pgr"), ExtResource("6_fx4hn"), ExtResource("8_csptt"), ExtResource("3_s056d"), ExtResource("5_tuxag"), ExtResource("4_xcabx")])
-upgrades = Array[ExtResource("2_f1e5x")]([ExtResource("3_xcabx")])
+default_upgrades = Array[ExtResource("2_f1e5x")]([ExtResource("3_xcabx")])
