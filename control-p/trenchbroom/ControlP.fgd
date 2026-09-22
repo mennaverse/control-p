@@ -277,6 +277,12 @@
 @PointClass color(204 204 204) model({"path": "models/enemy_g_shooter.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(enemy_base) = enemy_g_shooter : "GShooter" []
 
 @PointClass color(204 204 204) model({"path": "models/enemy_agnomalis.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(enemy_base) = enemy_agnomalis : "Agnomalis" []
+
+@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = enemy_base
+[
+	angles(string) : "" : "0.0 0.0 0.0"
+	order(integer) : "" : 0
+]
 @PointClass color(204 204 204) model({"path": "models/enemy_boss_furnace.glb", "scale": 32.0 }) size(-57.0 -110.0 12.0, 26.0 110.0 127.0) = enemy_boss_furnace : "Furnace Boss Enemy" 
 [
 	angles(string) : "Angle" : "0.0 0.0 0.0"
