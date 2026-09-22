@@ -35,3 +35,4 @@ func apply_settings() -> void:
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), settings.master_volume)
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Music"), settings.music_volume)
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("SFX"), settings.sound_volume)
+	PlayerManager.mouse_sensitivity = settings.mouse_sensitivity

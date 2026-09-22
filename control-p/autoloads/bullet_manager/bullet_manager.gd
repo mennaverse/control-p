@@ -19,6 +19,7 @@ var pool: BulletPool
 
 
 func _ready() -> void:
+	LevelManager.level_changed.connect(_on_level_changed)
 	bullets_node = Node.new()
 	add_child(bullets_node)
 	
@@ -26,18 +27,11 @@ func _ready() -> void:
 
 
 func has_bullet_type(bullet_type: BulletType) -> bool:
-	var idx: int = types.find_custom(func(bt: BulletType) -> bool:
-		return bt == bullet_type)
-	
-	if idx < 0:
-		return false
-	
-	return types[idx].available
+	return PlayerManager.has_bullet_upgrade(bullet_type)
 
 
 func get_bullet_count(bullet_type: BulletType) -> int:
-	var idx: int = types.find_custom(func(bt: BulletType) -> bool:
-		return bt == bullet_type)
+	var idx: int = types.find(bullet_type)
 	
 	if idx < 0:
 		return 0
@@ -46,8 +40,7 @@ func get_bullet_count(bullet_type: BulletType) -> int:
 
 
 func can_pickup_ammo(bullet_type: BulletType) -> bool:
-	var idx: int = types.find_custom(func(bt: BulletType) -> bool:
-		return bt == bullet_type)
+	var idx: int = types.find(bullet_type)
 	
 	if idx < 0:
 		return false
@@ -57,3 +50,15 @@ func can_pickup_ammo(bullet_type: BulletType) -> bool:
 
 func get_bullet() -> Node3D:
 	return pool.get_bullet()
+
+
+func get_bullet_types_ammo() -> Dictionary:
+	var ammo_dict: Dictionary = {}
+	for upgrade: Upgrade in PlayerManager.upgrades:
+		if upgrade is BulletUpgrade:
+			ammo_dict[upgrade.bullet_type.type] = upgrade.bullet_type.remaining_ammo
+	return ammo_dict
+
+
+func _on_level_changed(_from_restart: bool) -> void:
+	pool.reset()

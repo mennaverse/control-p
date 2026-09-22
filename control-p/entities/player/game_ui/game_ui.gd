@@ -11,6 +11,7 @@ extends Control
 @export var health_bar_ghost: ColorRect
 @export var interaction_container: Control
 @export var pause_container: PauseContainer
+@export var checkpoint_reached_container: CheckpointReachedContainer
 
 var max_health: float
 var shader_health: float = 1.0:
@@ -27,17 +28,19 @@ var _current_boss_containers: Array[BossHealthContainer] = []
 
 
 func _ready() -> void:
+	PlayerManager.checkpoint_reached.connect(_on_checkpoint_reached)
 	PlayerManager.boss_entered.connect(_on_boss_entered)
 	PlayerManager.boss_died.connect(_on_boss_died)
+	PlayerManager.upgraded.connect(_on_upgraded)
 	interaction_container.visible = false
 	pause_container.disappear()
 	_last_health = max_health
+	update_ammo_blackouts.call_deferred()
 
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		var is_paused: bool = pause_container.visible
-		get_tree().paused = not is_paused
 		if is_paused:
 			pause_container.disappear()
 		else:
@@ -48,7 +51,7 @@ func set_health(health: float) -> void:
 	var last_percentage: float = _last_health / max_health
 	var current_percentage: float = health / max_health
 
-	var tween: Tween = get_tree().create_tween().set_parallel(true)
+	var tween: Tween = create_tween().set_parallel(true)
 
 	tween.tween_method(_update_integrity_label, last_percentage, current_percentage, 0.15)
 	
@@ -74,13 +77,26 @@ func set_ammo(bullet_type: BulletType, amount: int) -> void:
 			return
 
 
-func set_bullet_type(bullet_type: BulletType) -> void:
-	var idx: int = BulletManager.types.find(bullet_type)
+func update_ammo_blackouts() -> void:
 	for ammo_container in ammo_containers:
-		ammo_container.set_selected(false)	
+		if PlayerManager.has_bullet_upgrade(ammo_container.bullet_type) and not ammo_container.player_has_bullet_upgrade:
+			ammo_container.set_blackout_visible(false)
 
-	ammo_containers[idx].set_selected(true)
-	ammo_containers[idx].set_ammo(bullet_type.remaining_ammo)
+
+func _on_upgraded(_upgrade: Upgrade) -> void:
+	update_ammo_blackouts()
+
+
+func set_bullet_type(bullet_type: BulletType) -> void:
+	var upgrade: BulletUpgrade = PlayerManager.find_bullet_upgrade(bullet_type)
+	if not upgrade:
+		return
+
+	for ammo_container in ammo_containers:
+		if ammo_container.bullet_type == bullet_type:
+			ammo_container.set_selected(true)
+		else:
+			ammo_container.set_selected(false)	
 
 
 func show_death_screen() -> void:
@@ -96,6 +112,10 @@ func set_interaction_visible(_collider: Node3D, _visible: bool) -> void:
 
 func _update_integrity_label(percentage: float) -> void:
 	integrity_label.text = str(round(percentage * 100)) + "%"
+
+
+func _on_checkpoint_reached(_checkpoint: Checkpoint) -> void:
+	checkpoint_reached_container.appear()
 
 
 func _on_boss_entered(bosses: Array[BossBase]) -> void:

@@ -1,7 +1,7 @@
 extends Area3D
 
 
-@export var collectable_name: StringName = &"printer"
+@export var collectable_name: String = "printer"
 
 
 func _ready() -> void:

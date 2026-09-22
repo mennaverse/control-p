@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDPointClass" format=3 uid="uid://7fbi5tiertsm"]
+
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_156e7"]
+[ext_resource type="PackedScene" uid="uid://611snmfmwtcu" path="res://entities/interactable_props/checkpoint/checkpoint.tscn" id="2_gd5oy"]
+[ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="3_6t8ya"]
+
+[resource]
+script = ExtResource("3_6t8ya")
+scene_file = ExtResource("2_gd5oy")
+classname = "checkpoint"
+description = "Checkpoint, activated by an activator area."
+class_properties = Dictionary[String, Variant]({
+"angle": 0.0,
+"target_name": "checkpoint_cavern_entry"
+})
+auto_apply_to_matching_node_properties = true
+metadata/_custom_type_script = "uid://cxsqwtsqd8w33"

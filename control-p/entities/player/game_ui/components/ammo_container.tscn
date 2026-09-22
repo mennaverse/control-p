@@ -29,7 +29,9 @@ shader_parameter/second_wave_offset = 0.2
 atlas = ExtResource("2_s764o")
 region = Rect2(0, 0, 32, 32)
 
-[node name="AmmoContainer" type="Control" unique_id=304300833]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wh6rv"]
+
+[node name="AmmoContainer" type="Control" unique_id=304300833 node_paths=PackedStringArray("ammo_label", "max_ammo_label", "texture_rect", "panel_fill", "panel", "blackout_panel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,9 +41,14 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_s764o")
+ammo_label = NodePath("HBoxContainer/VBoxContainer/AmmoLabel")
+max_ammo_label = NodePath("HBoxContainer/VBoxContainer/MaxAmmoLabel")
+texture_rect = NodePath("HBoxContainer/TextureRect")
+panel_fill = NodePath("PanelFill")
+panel = NodePath("Panel")
+blackout_panel = NodePath("BlackoutPanel")
 
 [node name="PanelFill" type="ColorRect" parent="." unique_id=635232607]
-unique_name_in_owner = true
 material = SubResource("ShaderMaterial_hk34f")
 instance_shader_parameters/printer_color = Color(0.74509805, 0.74509805, 0.74509805, 1)
 layout_mode = 1
@@ -60,33 +67,52 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1162314111]
-layout_mode = 2
-theme_override_constants/separation = 0
-alignment = 1
-
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer" unique_id=1068993010]
-unique_name_in_owner = true
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=1068993010]
 layout_mode = 2
 size_flags_horizontal = 3
 texture = SubResource("AtlasTexture_wsnsb")
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=2086241252]
-unique_name_in_owner = true
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=135494504]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="AmmoLabel" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=2086241252]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 24
-text = "67/75"
+text = "67"
+horizontal_alignment = 1
+
+[node name="Separator" type="Panel" parent="HBoxContainer/VBoxContainer" unique_id=1145485167]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_wh6rv")
+
+[node name="MaxAmmoLabel" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=911522330]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "75"
 horizontal_alignment = 1
 
 [node name="Panel" type="ColorRect" parent="." unique_id=1409272363]
-unique_name_in_owner = true
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.17254902, 0.17254902, 0.17254902, 0.78039217)
+color = Color(0.17254902, 0.17254902, 0.17254902, 0.5019608)
+
+[node name="BlackoutPanel" type="ColorRect" parent="." unique_id=1115037192]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+color = Color(0.17254902, 0.17254902, 0.17254902, 1)

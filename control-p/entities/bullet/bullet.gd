@@ -47,6 +47,10 @@ func fire(direction: Vector3, type: BulletType) -> void:
 	show()
 
 
+func collide() -> void:
+	_disappear()
+
+
 func bounce() -> void:
 	velocity = -velocity
 
@@ -77,20 +81,11 @@ func _find_parent_and_get_shot(node: Node3D) -> void:
 		_disappear()
 
 
-func _find_child_and_get_shot(node: Node3D) -> void:
-	for child in node.get_children():
-		if child is Node:
-			if child.has_method("shot"):
-				child.shot(self)
-				_disappear()
-
-
 func _on_area_entered(_area: Area3D) -> void:
 	if _area.has_method("shot"):
 		_area.shot(self)
 		_disappear()
 	else:
-		_find_child_and_get_shot(_area)
 		_find_parent_and_get_shot(_area)
 
 
@@ -100,7 +95,6 @@ func _on_body_entered(body: Node3D) -> void:
 	if body.has_method("shot"):
 		body.shot(self)
 	else:
-		_find_child_and_get_shot(body)
 		_find_parent_and_get_shot(body)
 
 

@@ -17,8 +17,6 @@ extends CharacterBody3D
 @export var death: DeathComponent
 @export var use: UseComponent
 
-var keys: Array[String] = []
-
 
 func _ready() -> void:
 	PlayerManager.alive_changed.emit(true)
@@ -28,20 +26,35 @@ func _ready() -> void:
 	game_ui.set_interaction_visible(null, false)
 	use.collided.connect(game_ui.set_interaction_visible.bind(true))
 	use.uncollided.connect(game_ui.set_interaction_visible.bind(null, false))
-	
+
 	health.died.connect(_on_died)
 	health.health_changed.connect(game_ui.set_health)
-	gun.bullet_type_changed.connect(game_ui.set_bullet_type)
-	
-	gun.bullet_shot.connect(game_ui.set_ammo)
-	gun.bullet_type_changed.connect(_on_bullet_type_changed)
-	gun.bullet_type_upgraded.connect(_on_bullet_type_upgraded)
-	
-	gun.set_bullet_type(PlayerManager.current_arm)
 
-	game_ui.set_bullet_type.call_deferred(PlayerManager.current_arm)
+	gun.bullet_shot.connect(game_ui.set_ammo)
+	gun.bullet_type_changed.connect(game_ui.set_bullet_type)
+	gun.bullet_type_upgraded.connect(game_ui.set_bullet_type)
+	gun.bullet_type_upgraded.connect(_on_bullet_type_upgraded)
+
 	game_ui.set_health.call_deferred(health.current_health)
-	game_ui.set_ammo.call_deferred(PlayerManager.current_arm, PlayerManager.current_arm.remaining_ammo)
+	if PlayerManager.checkpoint:
+		health.set_deferred("current_health", PlayerManager.checkpoint.health)
+
+	var bullet_types: Array[BulletType] = PlayerManager.get_bullet_types()
+	if PlayerManager.has_bullet_upgrade(PlayerManager.current_bullet_type):
+		gun.set_bullet_type.call_deferred(PlayerManager.current_bullet_type)
+		game_ui.set_ammo.call_deferred(PlayerManager.current_bullet_type, PlayerManager.current_bullet_type.remaining_ammo)
+	else:
+		if bullet_types.is_empty():
+			return
+		var first_bullet_type: BulletType = bullet_types[0]
+		PlayerManager.current_bullet_type = first_bullet_type
+		gun.set_bullet_type.call_deferred(PlayerManager.current_bullet_type)
+		game_ui.set_bullet_type.call_deferred(first_bullet_type)
+		game_ui.set_ammo.call_deferred(first_bullet_type, first_bullet_type.remaining_ammo)
+
+	for bullet_type in bullet_types:
+		if PlayerManager.has_bullet_upgrade(bullet_type):
+			game_ui.set_ammo(bullet_type, bullet_type.remaining_ammo)
 
 
 func restore_double_jump() -> void:
@@ -49,7 +62,7 @@ func restore_double_jump() -> void:
 
 
 func get_key(key: String) -> void:
-	keys.append(key)
+	PlayerManager.keys_collected.append(key)
 
 
 func get_thrown_up(force: float) -> void:
@@ -74,7 +87,7 @@ func shake_camera(duration: float, intensity: float, needs_floor: bool = true) -
 
 
 func has_key(key: String) -> bool:
-	return key in keys
+	return key in PlayerManager.keys_collected
 
 # UPGRADES
 
@@ -166,13 +179,8 @@ func _on_died() -> void:
 
 # BULLET TYPE
 
-func _on_bullet_type_changed(bullet_type: BulletType) -> void:
-	PlayerManager.current_arm = bullet_type
-
-
 func _on_bullet_type_upgraded(bullet_type: BulletType) -> void:
-	PlayerManager.current_arm = bullet_type
-	game_ui.set_bullet_type(PlayerManager.current_arm)
+	PlayerManager.current_bullet_type = bullet_type
 
 
 # COLLECTABLES
@@ -181,5 +189,5 @@ func _on_animation_finished_picked_collectable(
 		_anim_name: StringName,
 		model: CollectableWrapper,
 ) -> void:
-	gun.shooting_arm.change_arm_from_changed(PlayerManager.current_arm)
+	gun.shooting_arm.change_arm_from_changed(PlayerManager.current_bullet_type)
 	model.queue_free()

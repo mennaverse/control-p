@@ -13,7 +13,7 @@ signal changed_phase(new_phase: int)
 @export var upgrade_spawn_offset: Vector3 = Vector3(0, 1.5, 0)
 
 @export_category("References")
-@export var boss_type: BossType
+@export var upgrade_scene: PackedScene
 @export var model: Node3D
 @export var animation_player: AnimationPlayer
 @export var nav_agent: NavigationAgent3D
@@ -147,7 +147,7 @@ func _on_death() -> void:
 
 
 func spawn_upgrade(pos: Vector3) -> void:
-	if not boss_type or not boss_type.upgrade_scene:
+	if not upgrade_scene:
 		push_warning("Boss upgrade scene is not configured.")
 		return
 
@@ -161,7 +161,7 @@ func spawn_upgrade(pos: Vector3) -> void:
 		push_warning("Cannot spawn boss upgrade without a parent node.")
 		return
 
-	var instance: Node = boss_type.upgrade_scene.instantiate()
+	var instance: Node = upgrade_scene.instantiate()
 	if instance is not Node3D:
 		push_error("Boss upgrade scene root must extend Node3D.")
 		instance.queue_free()

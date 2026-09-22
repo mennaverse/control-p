@@ -36,7 +36,7 @@ func _ready() -> void:
 				mesh.layers = GUN_LAYER
 	
 	base_pos = position
-	change_arm(PlayerManager.current_arm)
+	change_arm(PlayerManager.current_bullet_type)
 	gun.bullet_type_upgraded.connect(change_arm_from_upgraded)
 
 

@@ -66,5 +66,5 @@ func test_spawn_creates_activator_as_child() -> void:
 	assert_eq(activator.target_names, "door_1")
 	assert_true(activator.one_shot)
 	assert_true(activator.is_in_group("activators"))
-	await wait_frames(2)
+	await wait_physics_frames(2)
 	assert_eq(activator.get_parent(), source)

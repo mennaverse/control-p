@@ -7,9 +7,14 @@
 [ext_resource type="Resource" uid="uid://cwnsvggi4ug0d" path="res://resources/res/bullet_types/flame.tres" id="4_gv2lb"]
 [ext_resource type="Resource" uid="uid://c64vkvlxjkfar" path="res://resources/res/bullet_types/dense.tres" id="5_uj5w6"]
 [ext_resource type="Resource" uid="uid://dehtwllu1vg5e" path="res://resources/res/bullet_types/electric.tres" id="6_ckiho"]
+[ext_resource type="Script" uid="uid://b82in86010tht" path="res://resources/scripts/upgrades/bullet_upgrade.gd" id="8_suqbl"]
+[ext_resource type="Resource" uid="uid://c1c338kynof2n" path="res://resources/res/upgrades/bullet_flame_upgrade.tres" id="9_db673"]
+[ext_resource type="Resource" uid="uid://b78v13tn66e1q" path="res://resources/res/upgrades/bullet_normal_upgrade.tres" id="9_ucox8"]
+[ext_resource type="Resource" uid="uid://hagqctumlqvr" path="res://resources/res/upgrades/bullet_dense_upgrade.tres" id="10_ucox8"]
+[ext_resource type="Resource" uid="uid://cr36836sl0jtj" path="res://resources/res/upgrades/bullet_electric_upgrade.tres" id="11_4o4vj"]
 
 [node name="BulletManager" type="Node" unique_id=847878932]
 script = ExtResource("1_0e818")
 bullet_scene = ExtResource("2_cpqf4")
 types = Array[ExtResource("2_kwxpu")]([ExtResource("3_cpqf4"), ExtResource("4_gv2lb"), ExtResource("5_uj5w6"), ExtResource("6_ckiho")])
-infinite_ammo_general = null
+bullet_upgrades = Array[ExtResource("8_suqbl")]([ExtResource("9_ucox8"), ExtResource("9_db673"), ExtResource("10_ucox8"), ExtResource("11_4o4vj")])

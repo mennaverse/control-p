@@ -2,8 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://db3mbfvg73ofy" path="res://models/blends/bullet_dense/bullet_dense.blend" id="1_03oas"]
 [ext_resource type="Script" uid="uid://dj3qdqsftcxuc" path="res://resources/scripts/bullet_type.gd" id="1_4cmod"]
-[ext_resource type="Script" uid="uid://dvlckdv2xd4ba" path="res://resources/scripts/bosses/boss_bullet_damage_rule.gd" id="1_pdmx6"]
-[ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="2_03oas"]
 [ext_resource type="PackedScene" uid="uid://c0v5stjxrfw8k" path="res://models/blends/shooting_arm_dense/shooting_arm_dense.blend" id="4_03oas"]
 
 [resource]

@@ -1,3 +1,4 @@
+@tool
 class_name IllusoryWall
 extends StaticBody3D
 
@@ -12,15 +13,22 @@ signal broken
 var geometry: GeometryInstance3D
 
 
+func _func_godot_apply_properties(_properties: Dictionary) -> void:
+	var mesh_instances: Array[Node] = find_children("*", "MeshInstance3D")
+	for mesh_instance in mesh_instances:
+		if mesh_instance is MeshInstance3D:
+			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+			mesh_instance.gi_mode = GeometryInstance3D.GI_MODE_STATIC
+
+
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
 	for child in get_children():
 		if child is GeometryInstance3D:
 			geometry = child
 			break
-
-
-func use(_player: Player) -> void:
-	get_broken()
 
 
 func shot(_bullet: Node3D) -> void:

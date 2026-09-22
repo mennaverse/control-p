@@ -11,9 +11,9 @@ func before_each() -> void:
 	manager = PlayerManagerScript.new()
 	upgrade_one = _make_upgrade(&"test_one")
 	upgrade_two = _make_upgrade(&"test_two")
+	manager.existing_upgrades.append(upgrade_one)
+	manager.existing_upgrades.append(upgrade_two)
 	manager.upgrades.clear()
-	manager.upgrades[upgrade_one] = false
-	manager.upgrades[upgrade_two] = false
 
 
 func after_each() -> void:

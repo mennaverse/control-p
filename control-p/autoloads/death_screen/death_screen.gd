@@ -6,7 +6,6 @@ signal restarted(from_checkpoint: bool)
 
 const NO_TIMER_VALUE: float = 0.0
 
-
 @export var restart_threshold: float = 1.0
 @export var death_screen: Control
 @export var anim: AnimationPlayer
@@ -16,15 +15,16 @@ const NO_TIMER_VALUE: float = 0.0
 @export var restart_progress_bar: TextureProgressBar
 
 var restart_timer: float = 0.0
+var pressed_restart_early: bool = false
 
 var _already_restarted: bool = false
 var _restart_checkpoint: bool = false
 var _alive: bool = true
-var pressed_restart_early: bool = false
 var _close_played: bool = false
 
 
 func _ready() -> void:
+	restarted.connect(_on_restarted)
 	_update_restart_progress_bar(NO_TIMER_VALUE)
 	PlayerManager.alive_changed.connect(_on_alive_changed)
 	death_screen.visible = false
@@ -37,7 +37,7 @@ func _process(delta: float) -> void:
 	if LevelManager.is_loading_scene:
 		return
 
-	if Input.is_action_just_released("restart_checkpoint") or Input.is_action_just_released("restart_map"):
+	if not Input.is_action_pressed("restart_checkpoint") and not Input.is_action_pressed("restart_map"):
 		_already_restarted = false
 		restart_timer = NO_TIMER_VALUE
 		_update_restart_progress_bar(restart_timer)
@@ -74,11 +74,10 @@ func _trigger_restart() -> void:
 	restart_timer = NO_TIMER_VALUE
 	_update_restart_progress_bar(NO_TIMER_VALUE)
 
-	PlayerManager.should_spawn_at_checkpoint = _restart_checkpoint
 	get_tree().paused = false
 
-	LevelManager.reload_level(_alive or not _close_played)
 	restarted.emit(_restart_checkpoint)
+	LevelManager.reload_level(_alive or not _close_played)
 
 
 func open() -> void:
@@ -120,6 +119,15 @@ func _on_alive_changed(alive: bool) -> void:
 	_alive = alive
 	if alive:
 		pressed_restart_early = false
+
+
+func _on_restarted(from_checkpoint: bool) -> void:
+	Input.action_release("restart_checkpoint")
+	Input.action_release("restart_map")
+	Input.flush_buffered_events()
+	if not from_checkpoint:
+		PlayerManager.checkpoint = null
+	_restart_checkpoint = false
 
 
 func _update_restart_progress_bar(_timer: float) -> void:

@@ -12,7 +12,7 @@ scene_file = ExtResource("2_pjudg")
 classname = "collectable"
 description = "Collectable with an ID, to identify which collectable you collected."
 class_properties = Dictionary[String, Variant]({
-"collectable_name": &"printer"
+"collectable_name": "printer"
 })
 auto_apply_to_matching_node_properties = true
 meta_properties = Dictionary[String, Variant]({

@@ -10,7 +10,7 @@ uniform float speed = 2.0;
 uniform float second_wave_offset = 0.2;
 
 float get_wave(vec2 uv, float time) {
-	return (1.0 - height_filled) + sin(uv.x + time * speed) * wave_amplitude;
+	return (1.0 - height_filled) + sin(uv.y + time * speed) * wave_amplitude;
 }
 
 void fragment() {
@@ -18,13 +18,11 @@ void fragment() {
 	float wave = get_wave(uv, TIME);
 	vec4 color;
 	
-	if (uv.y > wave) {
+	if (uv.x > wave) {
 		wave = get_wave(uv, TIME + second_wave_offset);
-		if (uv.y > wave) {
-			uv = uv.yx;
+		if (uv.x > wave) {
 			color = texture(color_filled, uv) * printer_color;
 		} else {
-			uv = uv.yx;
 			color = texture(second_wave_color_filled, uv) * (printer_color * 0.5);
 		}
 	} else {

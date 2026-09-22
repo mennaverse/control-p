@@ -18,22 +18,15 @@ signal bullet_type_changed(new_bullet_type: BulletType)
 @export_category("Settings")
 @export var shoot_frequency: float = 0.2
 
-var current_bullet_type: BulletType
-var current_bullet_type_index: int = 0
 var is_shooting: bool = false
 var shoot_timer: float = 0.0
 var bullet_type_input_map: Dictionary[StringName, BulletType] = {}
-var bullet_types: Array[BulletType] = []
 
 
 func _ready() -> void:
-	bullet_types = BulletManager.types
-	
-	for bt in bullet_types:
-		bullet_type_input_map.set("ammo_%s" % bt.type, bt)
-		bt.remaining_ammo = bt.default_ammo_amount
-	
 	bullet_type_changed.connect(shooting_arm.change_arm_from_changed)
+	PlayerManager.upgraded.connect(_on_player_upgraded)
+	recalculate_bullet_types.call_deferred()
 
 
 func _input(event: InputEvent) -> void:
@@ -72,7 +65,19 @@ func _start_shooting() -> void:
 
 
 func _has_ammo() -> bool:
-	return current_bullet_type != null and current_bullet_type.remaining_ammo > 0
+	return PlayerManager.current_bullet_type and PlayerManager.current_bullet_type.remaining_ammo > 0
+
+
+func recalculate_bullet_types() -> void:
+	bullet_type_input_map.clear()
+	for bt: BulletType in PlayerManager.get_bullet_types():
+		bullet_type_input_map.set("ammo_%s" % bt.type, bt)
+
+
+func _on_player_upgraded(_upgrade: Upgrade) -> void:
+	recalculate_bullet_types()
+	if _upgrade is BulletUpgrade:
+		_upgrade.bullet_type.remaining_ammo = _upgrade.bullet_type.default_ammo_amount
 
 
 func shoot() -> void:
@@ -89,8 +94,8 @@ func shoot() -> void:
 	)
 	AudioManager.play_audio(audio)
 	
-	if not BulletManager.infinite_ammo_general and not current_bullet_type.infinite_ammo:
-		current_bullet_type.remaining_ammo = maxi(current_bullet_type.remaining_ammo - 1, 0)
+	if not BulletManager.infinite_ammo_general and not PlayerManager.current_bullet_type.infinite_ammo:
+		PlayerManager.current_bullet_type.remaining_ammo = maxi(PlayerManager.current_bullet_type.remaining_ammo - 1, 0)
 	
 	var muzzle_pos: Vector3 = muzzle.global_position
 	var target: Vector3 = get_aim_direction()
@@ -101,13 +106,16 @@ func shoot() -> void:
 	bullet.global_transform.basis = Basis.looking_at(target)
 	
 	shooting_arm.shoot()
-	bullet_shot.emit(current_bullet_type, current_bullet_type.remaining_ammo)
-	bullet.fire(target, current_bullet_type)
+	bullet_shot.emit(PlayerManager.current_bullet_type, PlayerManager.current_bullet_type.remaining_ammo)
+	bullet.fire(target, PlayerManager.current_bullet_type)
 
 
 func set_bullet_type(type: BulletType, from_upgrade: bool = false) -> void:
-	current_bullet_type = type
-	current_bullet_type_index = bullet_types.find(type)
+	if from_upgrade:
+		recalculate_bullet_types()
+
+	PlayerManager.current_bullet_type = type
+	PlayerManager.current_bullet_type_index = PlayerManager.find_bullet_upgrade_index(type)
 	if from_upgrade:
 		bullet_type_upgraded.emit(type)
 	else:
@@ -125,7 +133,7 @@ func get_aim_direction() -> Vector3:
 
 func _handle_bullet_type_input(event: InputEvent) -> void:
 	var changed: bool = false
-	var last_bullet_type: BulletType = current_bullet_type
+	var last_bullet_type: BulletType = PlayerManager.current_bullet_type
 	
 	if event.is_action_pressed("ammo_previous"):
 		_bullet_type_previous()
@@ -135,47 +143,47 @@ func _handle_bullet_type_input(event: InputEvent) -> void:
 	for action: StringName in bullet_type_input_map.keys():
 		var bt: BulletType = bullet_type_input_map[action]
 		
-		if event.is_action_pressed(action) and bt.available:
-			current_bullet_type = bt
-			current_bullet_type_index = bullet_types.find(bt)
+		if event.is_action_pressed(action) and PlayerManager.has_bullet_upgrade(bt):
+			PlayerManager.current_bullet_type = bt
+			PlayerManager.current_bullet_type_index = PlayerManager.find_bullet_upgrade_index(bt)
 			break
 	
-	changed = last_bullet_type != current_bullet_type
+	changed = last_bullet_type != PlayerManager.current_bullet_type
 	
 	if not changed:
 		return
 	
-	bullet_type_changed.emit(current_bullet_type)
+	bullet_type_changed.emit(PlayerManager.current_bullet_type)
 
 
 func _bullet_type_previous() -> void:
-	var start_index: int = current_bullet_type_index
+	var start_index: int = PlayerManager.current_bullet_type_index
 	
 	while true:
-		current_bullet_type_index -= 1
-		if current_bullet_type_index < 0:
-			current_bullet_type_index = bullet_types.size() - 1
+		PlayerManager.current_bullet_type_index -= 1
+		if PlayerManager.current_bullet_type_index < 0:
+			PlayerManager.current_bullet_type_index = PlayerManager.get_bullet_types().size() - 1
 		
-		var prev_type: BulletType = bullet_types[current_bullet_type_index]
+		var prev_type: BulletType = PlayerManager.get_bullet_types()[PlayerManager.current_bullet_type_index]
 		
-		if prev_type.available:
-			set_bullet_type(prev_type)
+		if PlayerManager.current_bullet_type_index == start_index:
 			return
-		
-		if current_bullet_type_index == start_index:
+
+		if PlayerManager.has_bullet_upgrade(prev_type):
+			set_bullet_type(prev_type)
 			return
 
 
 func _bullet_type_next() -> void:
-	var start_index: int = current_bullet_type_index
+	var start_index: int = PlayerManager.current_bullet_type_index
 	
 	while true:
-		current_bullet_type_index = (current_bullet_type_index + 1) % bullet_types.size()
-		var next_type: BulletType = bullet_types[current_bullet_type_index]
+		PlayerManager.current_bullet_type_index = (PlayerManager.current_bullet_type_index + 1) % PlayerManager.get_bullet_types().size()
+		var next_type: BulletType = PlayerManager.get_bullet_types()[PlayerManager.current_bullet_type_index]
 		
-		if next_type.available:
-			set_bullet_type(next_type)
+		if PlayerManager.current_bullet_type_index == start_index:
 			return
 		
-		if current_bullet_type_index == start_index:
+		if PlayerManager.has_bullet_upgrade(next_type):
+			set_bullet_type(next_type)
 			return

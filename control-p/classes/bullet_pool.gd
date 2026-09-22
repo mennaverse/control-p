@@ -30,6 +30,13 @@ func release_bullet(bullet: Node3D) -> void:
 	_busy_bullets.erase(bullet)
 
 
+func reset() -> void:
+	_busy_bullets.clear()
+	for bullet: Node3D in bullets:
+		if bullet.has_method("collide"):
+			bullet.collide()
+
+
 func _find_idle_bullet() -> Node3D:
 	for bullet: Node3D in bullets:
 		if not bullet.visible and not _busy_bullets.has(bullet):

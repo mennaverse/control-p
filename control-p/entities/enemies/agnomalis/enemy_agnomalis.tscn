@@ -134,14 +134,14 @@ _data = {
 [node name="EnemyAgnomalis" type="Node3D" unique_id=1698405661 node_paths=PackedStringArray("base", "animation_player", "area", "shooting_muzzle")]
 script = ExtResource("1_klcxb")
 base = NodePath("EnemyBase")
-animation_player = NodePath("agnomalis/AnimationPlayer")
+animation_player = NodePath("Model/agnomalis/AnimationPlayer")
 area = NodePath("Area3D")
 shooting_muzzle = NodePath("ShootingMuzzle")
 
 [node name="EnemyBase" type="Node" parent="." unique_id=1615884910 node_paths=PackedStringArray("model", "collisions", "health", "state_machine", "appear_particles", "appear_timer")]
 script = ExtResource("2_wscvr")
 damage_rules = Array[ExtResource("3_8xdix")]([SubResource("Resource_5uypb")])
-model = NodePath("../agnomalis")
+model = NodePath("../Model")
 collisions = [NodePath("../Area3D/CollisionShape3D")]
 health = NodePath("../HealthComponent")
 state_machine = NodePath("../EnemyStateMachine")
@@ -152,16 +152,15 @@ metadata/_custom_type_script = "uid://dqsh5xco3dg1l"
 [node name="ShootingMuzzle" type="Marker3D" parent="." unique_id=898414872]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4995203, 0)
 
+[node name="Model" type="Node3D" parent="." unique_id=2116600256]
+
+[node name="agnomalis" parent="Model" unique_id=987920081 instance=ExtResource("2_qx58t")]
+
 [node name="Area3D" type="Area3D" parent="." unique_id=50246308]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1251403452]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("SphereShape3D_wh6rv")
-
-[node name="agnomalis" parent="." unique_id=1053933283 instance=ExtResource("2_qx58t")]
-
-[node name="AnimationPlayer" parent="agnomalis" index="1" unique_id=1023435459]
-playback_default_blend_time = 0.1
 
 [node name="AppearParticle" type="GPUParticles3D" parent="." unique_id=16228853]
 emitting = false
@@ -224,4 +223,4 @@ metadata/_custom_type_script = "uid://ba11bugmen40f"
 [node name="Retracting" type="Node" parent="EnemyStateMachine" unique_id=1902832687]
 script = ExtResource("11_e0om5")
 
-[editable path="agnomalis"]
+[editable path="Model/agnomalis"]

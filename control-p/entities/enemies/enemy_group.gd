@@ -19,6 +19,10 @@ func _ready() -> void:
 		target_name = group_name
 		add_to_group(&"activatables", true)
 		return
+
+	if PlayerManager.checkpoint and PlayerManager.checkpoint.enemy_groups_defeated.has(target_name):
+		queue_free()
+		return
 	
 	for enemy in get_children():
 		var enemy_base: EnemyBase = enemy.find_child("EnemyBase")
@@ -47,6 +51,8 @@ func _on_enemy_dead() -> void:
 	enemies_left = maxi(enemies_left - 1, 0)
 	
 	if enemies_left <= 0:
+		if not target_name.is_empty():
+			PlayerManager.enemy_groups_defeated.append(target_name)
 		finished.emit()
 		print("Enemy group finished")
 		queue_free()

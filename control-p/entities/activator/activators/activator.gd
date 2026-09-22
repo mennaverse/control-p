@@ -13,35 +13,48 @@ var targets: Array[Node] = []
 
 static func spawn(node: Node) -> Activator:
 	var activator: Activator = Activator.new()
-	
+
 	if "target_names" in node:
 		activator.target_names = node.target_names
 	else:
 		push_warning("no target_names in %s" % node.name)
-	
+
 	if "one_shot" in node:
 		activator.one_shot = node.one_shot
 	else:
 		push_warning("no one_shot in %s" % node.name)
-	
+
 	activator.add_to_group(&"activators")
 	node.add_child.call_deferred(activator)
-	
+
 	return activator
 
 
 func _ready() -> void:
 	add_to_group(&"activators")
-	
+
+	if PlayerManager.checkpoint and one_shot:
+		for target in targets:
+			var is_enemy_group: bool = target is EnemyGroup
+			var target_name: String = target.name
+			if is_enemy_group and PlayerManager.checkpoint.enemy_groups_defeated.has(target_name):
+				already_activated = true
+			elif not is_enemy_group and PlayerManager.checkpoint.triggered_events.has(target_name):
+				already_activated = true
+
 	parent = get_parent()
+
 
 
 func use(_player: Player = null) -> bool:
 	if already_activated and one_shot:
 		return false
-	
+
 	activate_targets()
-	
+	if one_shot:
+		for target_name in target_names.split(" "):
+			PlayerManager.triggered_events.append(target_name)
+
 	already_activated = true
 	return true
 

@@ -50,19 +50,21 @@ func _process(delta: float) -> void:
 
 
 func shot(bullet: Bullet) -> void:
-	if _vulnerable:
-		enemy.health.take_damage(bullet.current_type.damage_base)
+	if not _vulnerable:
+		return
 
-		PlayerManager.boss_damage.emit(enemy, enemy.health.current_health)
+	enemy.health.take_damage(bullet.current_type.damage_base)
 
-		enemy.shake()
+	PlayerManager.boss_damage.emit(enemy, enemy.health.current_health)
 
-		if (
-				enemy.health.current_health <= enemy.health.max_health / enemy.phases
-				and enemy.blackboard.get("phase", 1) == 1
-		):
-			enemy.blackboard.set("phase", 2)
-			enemy.change_phase(2)
+	enemy.shake()
+
+	if (
+			enemy.health.current_health <= enemy.health.max_health / enemy.phases
+			and enemy.blackboard.get("phase", 1) == 1
+	):
+		enemy.blackboard.set("phase", 2)
+		enemy.change_phase(2)
 
 
 func enemy_shot(bullet: EnemyBullet) -> void:
