@@ -39,11 +39,11 @@ func _ready() -> void:
 	if PlayerManager.checkpoint:
 		health.set_deferred("current_health", PlayerManager.checkpoint.health)
 
+	var bullet_types: Array[BulletType] = PlayerManager.get_bullet_types()
 	if PlayerManager.has_bullet_upgrade(PlayerManager.current_bullet_type):
 		gun.set_bullet_type.call_deferred(PlayerManager.current_bullet_type)
 		game_ui.set_ammo.call_deferred(PlayerManager.current_bullet_type, PlayerManager.current_bullet_type.remaining_ammo)
 	else:
-		var bullet_types: Array[BulletType] = PlayerManager.get_bullet_types()
 		if bullet_types.is_empty():
 			return
 		var first_bullet_type: BulletType = bullet_types[0]
@@ -52,6 +52,9 @@ func _ready() -> void:
 		game_ui.set_bullet_type.call_deferred(first_bullet_type)
 		game_ui.set_ammo.call_deferred(first_bullet_type, first_bullet_type.remaining_ammo)
 
+	for bullet_type in bullet_types:
+		if PlayerManager.has_bullet_upgrade(bullet_type):
+			game_ui.set_ammo(bullet_type, bullet_type.remaining_ammo)
 
 
 func restore_double_jump() -> void:

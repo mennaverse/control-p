@@ -35,8 +35,9 @@ func test_has_bullet_type_false_when_no_matching_upgrade() -> void:
 func test_has_bullet_type_true_when_matching_upgrade() -> void:
 	var upgrade: BulletUpgrade = BulletUpgrade.new()
 	upgrade.bullet_type = normal
-	manager.bullet_upgrades.append(upgrade)
+	PlayerManager.upgrades.append(upgrade)
 	assert_true(manager.has_bullet_type(normal))
+	PlayerManager.upgrades.erase(upgrade)
 
 
 func test_get_bullet_count_returns_remaining() -> void:
