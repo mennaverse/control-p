@@ -114,6 +114,7 @@ func _on_level_changed(from_restart: bool) -> void:
 				bullet_type.remaining_ammo = checkpoint.bullet_types_ammo[bullet_type.type]
 				current_bullet_type = bullet_type
 	else:
+		upgrades.clear()
 		for upgrade in default_upgrades:
 			if not upgrades.has(upgrade):
 				upgrades.append(upgrade)
