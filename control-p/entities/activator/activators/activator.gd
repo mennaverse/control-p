@@ -35,12 +35,27 @@ func _ready() -> void:
 	if PlayerManager.checkpoint and one_shot:
 		for target in targets:
 			var is_enemy_group: bool = target is EnemyGroup
-			var target_name: String = target.name
+			var target_name: String = target.target_name if "target_name" in target else ""
 			if is_enemy_group and PlayerManager.checkpoint.enemy_groups_defeated.has(target_name):
 				already_activated = true
 			elif not is_enemy_group and PlayerManager.checkpoint.triggered_events.has(target_name):
 				already_activated = true
 
+	_check_already_activated.call_deferred()
+
+
+func _check_already_activated() -> void:
+	print("Checking already activated targets...")
+	for target in targets:
+		if (
+			"target_name" in target
+			and not target.target_name.is_empty()
+			and PlayerManager.checkpoint
+			and PlayerManager.checkpoint.triggered_events.has(target.target_name)
+		):
+			print("Already activated: ", target.target_name)
+			use()
+			return
 
 
 func use(_player: Player = null) -> bool:

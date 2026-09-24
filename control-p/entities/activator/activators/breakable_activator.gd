@@ -14,17 +14,6 @@ var parsed_triggerable_by: Array[String] = []
 func _ready() -> void:
 	activator = Activator.spawn(self)
 	
-	for target in activator.targets:
-		if (
-			"target_name" in target
-			and not target.target_name.is_empty()
-			and PlayerManager.checkpoint
-			and PlayerManager.checkpoint.triggered_events.has(target.target_name)
-		):
-			activator.use()
-			object.queue_free()
-			return
-
 	if object and object.has_signal("broken"):
 		object.broken.connect(_on_broken)
 	else:

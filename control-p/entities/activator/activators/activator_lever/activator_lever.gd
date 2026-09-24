@@ -14,21 +14,6 @@ func _ready() -> void:
 		anim.play("idle")
 
 	activator = Activator.spawn(self)
-	_check_already_activated.call_deferred()
-
-
-func _check_already_activated() -> void:
-	print("Checking already activated targets...")
-	for target in activator.targets:
-		if (
-			"target_name" in target
-			and not target.target_name.is_empty()
-			and PlayerManager.checkpoint
-			and PlayerManager.checkpoint.triggered_events.has(target.target_name)
-		):
-			print("Already activated: ", target.target_name)
-			use()
-			return
 
 
 func use(player: Player = null) -> void:
