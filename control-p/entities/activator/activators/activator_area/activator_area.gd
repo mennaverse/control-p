@@ -14,6 +14,16 @@ var parsed_triggerable_by: Array[String] = []
 func _ready() -> void:
 	activator = Activator.spawn(self)
 	
+	for target in activator.targets:
+		if (
+			"target_name" in target
+			and not target.target_name.is_empty()
+			and PlayerManager.checkpoint
+			and PlayerManager.checkpoint.triggered_events.has(target.target_name)
+		):
+			activator.use()
+			return
+
 	if not triggerable_by_target_name.is_empty():
 		parsed_triggerable_by.append_array(
 			triggerable_by_target_name.split(" ")

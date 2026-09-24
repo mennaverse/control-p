@@ -7,7 +7,6 @@ extends Node
 @export var parsed_params: Array[String] = []
 @export var already_activated: bool = false
 
-var parent: CollisionObject3D
 var targets: Array[Node] = []
 
 
@@ -41,8 +40,6 @@ func _ready() -> void:
 				already_activated = true
 			elif not is_enemy_group and PlayerManager.checkpoint.triggered_events.has(target_name):
 				already_activated = true
-
-	parent = get_parent()
 
 
 

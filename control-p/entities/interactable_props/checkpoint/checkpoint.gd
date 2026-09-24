@@ -14,7 +14,7 @@ func _activate(_activator: Activator = null) -> void:
 func to_dict() -> Dictionary:
 	var player: Player = get_tree().get_first_node_in_group("player")
 	return {
-		"scene_path": LevelManager.scene_path,
+		"scene_id": LevelManager.scene_id,
 		"checkpoint_name": target_name,
 		"position": pivot.global_position,
 		"rotation": pivot.global_rotation,

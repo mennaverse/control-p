@@ -1,7 +1,8 @@
+class_name WoodenDoor
 extends StaticBody3D
 
 
-signal broken
+signal broken()
 
 
 @export var destroyer_bullet_types: Array[BulletType]
@@ -10,6 +11,7 @@ signal broken
 @export var hits_to_break: int = 2
 @export var transparency_seconds: float = 0.5
 @export var shake: ShakeComponent
+@export var activator: BreakableActivator
 
 var meshes: Array[MeshInstance3D] = []
 var materials: Array[StandardMaterial3D] = []

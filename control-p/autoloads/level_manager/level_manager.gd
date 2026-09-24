@@ -15,6 +15,7 @@ const PLAYER_INPUT_GATE_ACTIONS: Array[String] = [
 
 @export var use_sub_threads: bool = false
 
+var scene_id: String = ""
 var scene_path: String = ""
 var progress: Array[float] = [0.0]
 var total_secrets: int = 0
@@ -66,8 +67,10 @@ func change_level(level: String, _is_level: bool = true) -> void:
 	var level_path: String = "res://levels/%s/%s.tscn" % [level, level]
 
 	if is_level:
+		scene_id = level
 		_trigger_load_scene(level_path)
 	else:
+		scene_id = ""
 		_trigger_load_scene(level)
 
 
