@@ -6,12 +6,16 @@ extends Node
 @export var target_names: String
 @export var params: String
 @export var one_shot: bool = true
+@export var enabled: bool = false
 
 var activator: Activator
 var parsed_triggerable_by: Array[String] = []
 
 
 func _ready() -> void:
+	if not enabled:
+		return
+
 	activator = Activator.spawn(self)
 	
 	if object and object.has_signal("broken"):
@@ -22,4 +26,3 @@ func _ready() -> void:
 
 func _on_broken() -> void:
 	activator.use()
-

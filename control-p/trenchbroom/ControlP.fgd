@@ -202,9 +202,15 @@
 	key_name(string) : "" : ""
 ]
 
-@PointClass color(204 204 204) model({"path": "models/wooden/wooden_door.glb", "scale": 32.0 }) size(-4.0 -32.0 48.0, 7.0 32.0 98.0) = wooden_door : "Wooden door, destroyable by flame bullets" 
+@PointClass color(204 204 204) model({"path": "models/wooden/wooden_door.glb", "scale": 32.0 }) size(-4.0 -32.0 38.0, 7.0 32.0 88.0) = wooden_door : "Wooden door, destroyable by flame bullets" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
+	activator_enabled(choices) : "" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	target_names(string) : "" : ""
 ]
 
 @PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = player_spawner : "Where the player is going to spawn. Must only have one per level at the moment." 

@@ -1,8 +1,9 @@
+@tool
 class_name WoodenDoor
 extends StaticBody3D
 
 
-signal broken()
+signal broken
 
 
 @export var destroyer_bullet_types: Array[BulletType]
@@ -17,7 +18,15 @@ var meshes: Array[MeshInstance3D] = []
 var materials: Array[StandardMaterial3D] = []
 
 
+func _func_godot_apply_properties(properties: Dictionary) -> void:
+	activator.enabled = properties.get("activator_enabled", false)
+	activator.target_names = properties.get("target_names", "")
+
+
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
 	for mesh in find_children("*", "MeshInstance3D"):
 		if mesh is MeshInstance3D:
 			var source_mat: Material = mesh.get_active_material(0)
