@@ -41,11 +41,8 @@ func _ready() -> void:
 			elif not is_enemy_group and PlayerManager.checkpoint.triggered_events.has(target_name):
 				already_activated = true
 
-	_check_already_activated.call_deferred()
 
-
-func _check_already_activated() -> void:
-	print("Checking already activated targets...")
+func check_already_activated() -> void:
 	for target in targets:
 		if (
 			"target_name" in target
@@ -53,7 +50,6 @@ func _check_already_activated() -> void:
 			and PlayerManager.checkpoint
 			and PlayerManager.checkpoint.triggered_events.has(target.target_name)
 		):
-			print("Already activated: ", target.target_name)
 			use()
 			return
 
@@ -64,8 +60,12 @@ func use(_player: Player = null) -> bool:
 
 	activate_targets()
 	if one_shot:
-		for target_name in target_names.split(" "):
-			PlayerManager.triggered_events.append(target_name)
+		for target in targets:
+			if (
+					target is EnemyGroup
+					and not PlayerManager.enemy_groups_defeated.has(target.target_name)
+			):
+				PlayerManager.triggered_events.append(target.target_name)
 
 	already_activated = true
 	return true
@@ -73,4 +73,10 @@ func use(_player: Player = null) -> bool:
 
 func activate_targets() -> void:
 	for node in targets:
+		if ( 
+				node is EnemyGroup
+				and PlayerManager.checkpoint
+				and not PlayerManager.checkpoint.enemy_groups_defeated.has(node.target_name)
+		):
+			continue
 		node._activate(self)

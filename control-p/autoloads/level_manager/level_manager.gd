@@ -169,6 +169,7 @@ func _link_activators_to_activatables() -> void:
 
 			if activator.targets.is_empty() and not PlayerManager.checkpoint:
 				push_warning("Unused activator: %s" % activator.get_parent().name)
-				activator.queue_free()
+			elif PlayerManager.checkpoint:
+				activator.check_already_activated()
 		else:
 			push_error("Non-activator node in activators group: %s" % activator.name)
