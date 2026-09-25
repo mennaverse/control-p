@@ -76,10 +76,18 @@ func _move_platform(delta: float) -> void:
 
 
 func _activate(activator: Activator) -> void:
+	_start_from_activator(activator)
+
+
+func _on_activator_restored(activator: Activator) -> void:
+	_start_from_activator(activator)
+
+
+func _start_from_activator(activator: Activator) -> void:
 	if activator.parsed_params.is_empty():
-		start(reverse)
+		start()
 		return
-	
+
 	start(bool(int(activator.parsed_params[0])))
 
 

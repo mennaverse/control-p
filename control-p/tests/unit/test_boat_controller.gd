@@ -126,3 +126,38 @@ func test_ready_collects_path_nodes_from_group() -> void:
 	assert_eq(controlled.path_points.size(), 2)
 	assert_eq(controlled.path_points[0].order, 1)
 	assert_eq(controlled.path_points[1].order, 2)
+
+
+func _make_activator(params: String) -> Activator:
+	var activator: Activator = Activator.new()
+	add_child_autoqfree(activator)
+	activator.parse_params(params)
+	return activator
+
+
+func test_activate_starts_forward_without_params() -> void:
+	_add_point(Vector3(10, 0, 0), 0, 5.0)
+	_add_point(Vector3(20, 0, 0), 1, 5.0)
+	boat.reverse = true
+	boat._activate(_make_activator(""))
+	assert_true(boat.is_moving)
+	assert_false(boat.reverse)
+	assert_eq(boat.current_point_index, 0)
+
+
+func test_activate_uses_first_param_as_direction() -> void:
+	_add_point(Vector3(10, 0, 0), 0, 5.0)
+	_add_point(Vector3(20, 0, 0), 1, 5.0)
+	boat._activate(_make_activator("1"))
+	assert_true(boat.is_moving)
+	assert_true(boat.reverse)
+	assert_eq(boat.current_point_index, 1)
+
+
+func test_on_activator_restored_starts_moving() -> void:
+	_add_point(Vector3(10, 0, 0), 0, 5.0)
+	_add_point(Vector3(20, 0, 0), 1, 5.0)
+	boat._on_activator_restored(_make_activator("0"))
+	assert_true(boat.is_moving)
+	assert_false(boat.reverse)
+	assert_eq(boat.current_point_index, 0)

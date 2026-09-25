@@ -167,9 +167,9 @@ func _link_activators_to_activatables() -> void:
 
 			activator.targets.append_array(filtered_activatables)
 
-			if activator.targets.is_empty() and not PlayerManager.checkpoint:
+			if activator.targets.is_empty():
 				push_warning("Unused activator: %s" % activator.get_parent().name)
-			elif PlayerManager.checkpoint:
-				activator.check_already_activated()
+
+			activator.restore_state()
 		else:
 			push_error("Non-activator node in activators group: %s" % activator.name)

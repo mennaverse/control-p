@@ -50,9 +50,16 @@ func _ready() -> void:
 	
 	_open_pos = _closed_pos + dir * height
 	
-	if starts_open:
+	if starts_open or _was_triggered():
 		global_position = _open_pos
 		_is_open = true
+
+
+func _was_triggered() -> bool:
+	if not activatable or target_name.is_empty():
+		return false
+
+	return PlayerManager.triggered_events.has(target_name)
 
 
 func _process(delta: float) -> void:

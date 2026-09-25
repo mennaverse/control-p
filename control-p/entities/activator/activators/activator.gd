@@ -2,6 +2,10 @@ class_name Activator
 extends Node
 
 
+signal activated
+signal state_restored
+
+
 @export var one_shot: bool = true
 @export var target_names: String = ""
 @export var parsed_params: Array[String] = []
@@ -23,6 +27,9 @@ static func spawn(node: Node) -> Activator:
 	else:
 		push_warning("no one_shot in %s" % node.name)
 
+	if "params" in node:
+		activator.parse_params(node.params)
+
 	activator.add_to_group(&"activators")
 	node.add_child.call_deferred(activator)
 
@@ -32,51 +39,101 @@ static func spawn(node: Node) -> Activator:
 func _ready() -> void:
 	add_to_group(&"activators")
 
-	if PlayerManager.checkpoint and one_shot:
-		for target in targets:
-			var is_enemy_group: bool = target is EnemyGroup
-			var target_name: String = target.target_name if "target_name" in target else ""
-			if is_enemy_group and PlayerManager.checkpoint.enemy_groups_defeated.has(target_name):
-				already_activated = true
-			elif not is_enemy_group and PlayerManager.checkpoint.triggered_events.has(target_name):
-				already_activated = true
+
+func parse_params(_params: String) -> void:
+	parsed_params.clear()
+
+	for part in _params.split(" ", false):
+		parsed_params.append(part)
 
 
-func check_already_activated() -> void:
+func restore_state() -> void:
+	if one_shot and PlayerManager.checkpoint:
+		already_activated = _has_restored_event()
+
+	if already_activated:
+		_restore_targets()
+
+	state_restored.emit()
+
+
+func can_activate() -> bool:
+	if not one_shot or not already_activated:
+		return true
+
+	return has_pending_enemy_groups()
+
+
+func has_pending_enemy_groups() -> bool:
 	for target in targets:
-		if (
-			"target_name" in target
-			and not target.target_name.is_empty()
-			and PlayerManager.checkpoint
-			and PlayerManager.checkpoint.triggered_events.has(target.target_name)
-		):
-			use()
-			return
+		if _is_pending_enemy_group(target):
+			return true
+
+	return false
 
 
 func use(_player: Player = null) -> bool:
-	if already_activated and one_shot:
+	if not can_activate():
 		return false
 
 	activate_targets()
-	if one_shot:
-		for target in targets:
-			if (
-					target is EnemyGroup
-					and not PlayerManager.enemy_groups_defeated.has(target.target_name)
-			):
-				PlayerManager.triggered_events.append(target.target_name)
+	_register_event()
 
 	already_activated = true
+	activated.emit()
+
 	return true
 
 
 func activate_targets() -> void:
-	for node in targets:
-		if ( 
-				node is EnemyGroup
-				and PlayerManager.checkpoint
-				and not PlayerManager.checkpoint.enemy_groups_defeated.has(node.target_name)
-		):
+	for target in targets:
+		if not is_instance_valid(target) or _is_defeated_enemy_group(target):
 			continue
-		node._activate(self)
+
+		target._activate(self)
+
+
+func _register_event() -> void:
+	if not one_shot:
+		return
+
+	for target in targets:
+		if not is_instance_valid(target) or target is EnemyGroup:
+			continue
+
+		var target_name: String = target.target_name
+		if not target_name.is_empty() and not PlayerManager.triggered_events.has(target_name):
+			PlayerManager.triggered_events.append(target_name)
+
+
+func _has_restored_event() -> bool:
+	for target in targets:
+		if not is_instance_valid(target) or target is EnemyGroup:
+			continue
+
+		var target_name: String = target.target_name
+		if not target_name.is_empty() and PlayerManager.checkpoint.triggered_events.has(target_name):
+			return true
+
+	return false
+
+
+func _restore_targets() -> void:
+	for target in targets:
+		if not is_instance_valid(target) or not target.has_method("_on_activator_restored"):
+			continue
+
+		target._on_activator_restored(self)
+
+
+func _is_defeated_enemy_group(target: Node) -> bool:
+	return (
+		target
+		and target is EnemyGroup
+		and not target.target_name.is_empty()
+		and PlayerManager.enemy_groups_defeated.has(target.target_name)
+	)
+
+
+func _is_pending_enemy_group(target: Node) -> bool:
+	return target and target is EnemyGroup and not _is_defeated_enemy_group(target)

@@ -11,6 +11,7 @@ signal finished
 
 var enemies_left: int = 0
 var enemies: Array[EnemyBase] = []
+var activated: bool = false
 
 
 func _ready() -> void:
@@ -20,7 +21,7 @@ func _ready() -> void:
 		add_to_group(&"activatables", true)
 		return
 
-	if PlayerManager.checkpoint and PlayerManager.checkpoint.enemy_groups_defeated.has(target_name):
+	if not target_name.is_empty() and PlayerManager.enemy_groups_defeated.has(target_name):
 		queue_free()
 		return
 	
@@ -34,6 +35,10 @@ func _ready() -> void:
 
 
 func _activate(_activator: Activator = null) -> void:
+	if activated:
+		return
+
+	activated = true
 	appear()
 
 
