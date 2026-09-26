@@ -75,9 +75,7 @@ func enemy_shot(bullet: EnemyBullet) -> void:
 func shot(bullet: Bullet) -> void:
 	for rule in base.damage_rules:
 		if not rule.bullet_type or rule.bullet_type == bullet.current_type:
-			print("Last health: ", base.health.current_health)
 			base.health.take_damage(rule.calculate_damage())
-			print("Current health: ", base.health.current_health)
 
 	if flash_component:
 		flash_component.flash()

@@ -96,12 +96,12 @@ func test_check_index_clamps_beyond_end_and_reverses() -> void:
 	assert_true(boat.reverse)
 
 
-func test_process_tracks_platform_delta() -> void:
+func test_physics_process_tracks_platform_delta() -> void:
 	_add_point(Vector3(10, 0, 0), 0, 5.0)
 	boat.start()
 	boat.global_position = Vector3.ZERO
 	boat.current_speed = 5.0
-	boat._process(1.0)
+	boat._physics_process(1.0)
 	assert_eq(boat.platform_delta, Vector3(5, 0, 0))
 
 
