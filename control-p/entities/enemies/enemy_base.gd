@@ -69,16 +69,10 @@ func _ready() -> void:
 			state_map[child.name.to_snake_case()] = child
 
 	appear_timer.timeout.connect(_on_appear_timer_timeout)
-	health.died.connect(_on_death)
 
 
 func change_state(state: StringName) -> void:
 	state_machine.change_state(state.to_snake_case())
-
-
-func _on_death() -> void:
-	enabled = false
-	get_parent().queue_free()
 
 
 func _try_acquire_player() -> void:
@@ -94,3 +88,7 @@ func _try_acquire_player() -> void:
 func _on_appear_timer_timeout() -> void:
 	enabled = true
 	appear_particles.restart()
+
+
+func die() -> void:
+	enabled = false

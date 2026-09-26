@@ -56,7 +56,7 @@ func _can_reach_player() -> bool:
 	if not _enemy.base.player:
 		return false
 	var path: PackedVector3Array = _enemy.nav_agent.get_current_navigation_path()
-	return path.size() > 1
+	return not path.is_empty()
 
 
 func _jump() -> void:

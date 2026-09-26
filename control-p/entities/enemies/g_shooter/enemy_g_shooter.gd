@@ -16,6 +16,8 @@ const PARRIED_DAMAGE: float = 10.0
 @export var nav_agent: NavigationAgent3D
 @export var shooting_muzzle: Marker3D
 @export var knockback_player_area: Area3D
+@export var flash_component: FlashComponent
+
 
 
 func _func_godot_apply_properties(entity_properties: Dictionary) -> void:
@@ -31,6 +33,7 @@ func _ready() -> void:
 		return
 
 	knockback_player_area.body_entered.connect(_on_knockback_player_area_body_entered)
+	base.health.died.connect(_on_health_died)
 
 
 func _physics_process(_delta: float) -> void:
@@ -64,13 +67,20 @@ func enemy_shot(bullet: EnemyBullet) -> void:
 
 	base.health.take_damage(PARRIED_DAMAGE * bullet.reflected_damage_multiplier)
 
+	if flash_component:
+		flash_component.flash()
 	bullet.confirm_hit()
 
 
 func shot(bullet: Bullet) -> void:
 	for rule in base.damage_rules:
 		if not rule.bullet_type or rule.bullet_type == bullet.current_type:
+			print("Last health: ", base.health.current_health)
 			base.health.take_damage(rule.calculate_damage())
+			print("Current health: ", base.health.current_health)
+
+	if flash_component:
+		flash_component.flash()
 
 
 func _on_knockback_player_area_body_entered(body: Node) -> void:
@@ -84,3 +94,8 @@ func is_player_nearby() -> bool:
 		return false
 	var distance: float = global_position.distance_to(base.player.global_position)
 	return distance <= DETECTION_RADIUS
+
+
+func _on_health_died() -> void:
+	base.die()
+	queue_free()

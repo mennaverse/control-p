@@ -65,7 +65,7 @@ func can_activate() -> bool:
 
 func has_pending_enemy_groups() -> bool:
 	for target in targets:
-		if _is_pending_enemy_group(target):
+		if is_instance_valid(target) and _is_pending_enemy_group(target):
 			return true
 
 	return false

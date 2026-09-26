@@ -7,8 +7,10 @@
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="3_qx58t"]
 [ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="4_53myp"]
 [ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="5_dkmv6"]
+[ext_resource type="Script" uid="uid://dc6wpj6psoe24" path="res://shared_components/flash_component.gd" id="6_htl7t"]
 [ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="6_q0ft2"]
 [ext_resource type="Script" uid="uid://bw4sfk7eg3wde" path="res://entities/enemies/agnomalis/states/enemy_agnomalis_idle_state.gd" id="7_dkmv6"]
+[ext_resource type="Material" uid="uid://dijyc4fodstm" path="res://entities/enemies/common/flash_material.tres" id="7_x4d62"]
 [ext_resource type="Script" uid="uid://dcv35pn22yeq" path="res://entities/enemies/agnomalis/states/enemy_agnomalis_shooting_state.gd" id="8_q0ft2"]
 [ext_resource type="Resource" uid="uid://beo5d2c2hw3hm" path="res://resources/res/enemy_bullets/parryable.tres" id="9_d0y73"]
 [ext_resource type="Script" uid="uid://c6v357ag4bkm5" path="res://entities/enemies/agnomalis/states/enemy_agnomalis_expanding_state.gd" id="9_i6cnk"]
@@ -131,12 +133,13 @@ _data = {
 &"appear": SubResource("Animation_dkmv6")
 }
 
-[node name="EnemyAgnomalis" type="Node3D" unique_id=1698405661 node_paths=PackedStringArray("base", "animation_player", "area", "shooting_muzzle")]
+[node name="EnemyAgnomalis" type="Node3D" unique_id=1698405661 node_paths=PackedStringArray("base", "animation_player", "area", "shooting_muzzle", "flash_component")]
 script = ExtResource("1_klcxb")
 base = NodePath("EnemyBase")
 animation_player = NodePath("Model/agnomalis/AnimationPlayer")
 area = NodePath("Area3D")
 shooting_muzzle = NodePath("ShootingMuzzle")
+flash_component = NodePath("FlashComponent")
 
 [node name="EnemyBase" type="Node" parent="." unique_id=1615884910 node_paths=PackedStringArray("model", "collisions", "health", "state_machine", "appear_particles", "appear_timer")]
 script = ExtResource("2_wscvr")
@@ -155,6 +158,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4995203, 0)
 [node name="Model" type="Node3D" parent="." unique_id=2116600256]
 
 [node name="agnomalis" parent="Model" unique_id=987920081 instance=ExtResource("2_qx58t")]
+
+[node name="Icosphere" parent="Model/agnomalis/Empty" parent_id_path=PackedInt32Array(987920081, 675313928) index="0" unique_id=841823732]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 1.5, 0)
+"blend_shapes/Key 1" = 1.0
+
+[node name="Sphere" parent="Model/agnomalis/Empty" parent_id_path=PackedInt32Array(987920081, 675313928) index="1" unique_id=907450248]
+transform = Transform3D(1.000172, 0, 0, 0, 1.000172, 0, 0, 0, 1.000172, 0, 1.5, 0)
+
+[node name="AnimationPlayer" parent="Model/agnomalis" index="1" unique_id=1934916068]
+playback_default_blend_time = 0.1
 
 [node name="Area3D" type="Area3D" parent="." unique_id=50246308]
 
@@ -175,6 +188,12 @@ one_shot = true
 [node name="EntityAnimationPlayer" type="AnimationPlayer" parent="AppearParticle" unique_id=314456264]
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_q0ft2")
+
+[node name="FlashComponent" type="Node" parent="." unique_id=637920162 node_paths=PackedStringArray("models")]
+script = ExtResource("6_htl7t")
+flash_material = ExtResource("7_x4d62")
+models = [NodePath("")]
+metadata/_custom_type_script = "uid://dc6wpj6psoe24"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1005077508]
 script = ExtResource("3_qx58t")

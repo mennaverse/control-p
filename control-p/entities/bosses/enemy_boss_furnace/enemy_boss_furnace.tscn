@@ -94,11 +94,12 @@ billboard_mode = 2
 material = SubResource("StandardMaterial3D_m6gmi")
 size = Vector2(0.2, 0.2)
 
-[node name="EnemyBossFurnace" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("missile_muzzle", "shooting_muzzle", "wall_collide_area", "player_bouncing_areas", "model", "animation_player", "nav_agent", "health", "status_effect", "state_machine", "explosion_player", "colliders", "weak_point_areas", "vulnerable_particles") groups=["activatables", "bosses"]]
+[node name="EnemyBossFurnace" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("nav_agent", "missile_muzzle", "shooting_muzzle", "wall_collide_area", "player_bouncing_areas", "model", "animation_player", "health", "status_effect", "state_machine", "explosion_player", "colliders", "weak_point_areas", "vulnerable_particles") groups=["activatables", "bosses"]]
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_xt0sv")
 damage_rules = Array[ExtResource("2_yp4am")]([SubResource("Resource_6ckbn")])
+nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
 missile_muzzle = NodePath("MissileMuzzle/Marker3D")
 shooting_muzzle = NodePath("ShootingMuzzles/Muzzle1")
 wall_collide_area = NodePath("WallCollideArea")
@@ -109,7 +110,6 @@ initial_state = &"asleep"
 upgrade_scene = ExtResource("4_yp4am")
 model = NodePath("Model")
 animation_player = NodePath("Model/furnace/AnimationPlayer")
-nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
 health = NodePath("HealthComponent")
 status_effect = NodePath("StatusEffectComponent")
 state_machine = NodePath("BossStateMachine")
@@ -178,10 +178,10 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.23
 
 [node name="furnace" parent="Model" unique_id=2117636811 instance=ExtResource("7_gbv5s")]
 
-[node name="Mesh_0" parent="Model/furnace/Skeleton3D" parent_id_path=PackedInt32Array(2117636811, 588073955) index="0" unique_id=913209460]
+[node name="Mesh_0" parent="Model/furnace/Skeleton3D" parent_id_path=PackedInt32Array(2117636811, 247545738) index="0" unique_id=364763759]
 layers = 2
 
-[node name="AnimationPlayer" parent="Model/furnace" index="1" unique_id=2023092807]
+[node name="AnimationPlayer" parent="Model/furnace" index="1" unique_id=1320898057]
 playback_default_blend_time = 1.0
 
 [node name="NavMuzzle" type="Node3D" parent="." unique_id=1479622057]
@@ -233,7 +233,6 @@ missile_scene = ExtResource("bs_misl")
 [node name="Summoning" type="Node" parent="BossStateMachine" unique_id=783818679]
 script = ExtResource("bs_sumn")
 summon_scene = ExtResource("bs_sumi")
-summon_count = 5
 
 [node name="GoingToSummonSpot" type="Node" parent="BossStateMachine" unique_id=80909282]
 script = ExtResource("bs_gtsm")

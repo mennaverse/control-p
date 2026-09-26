@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 		return
 
 	if _holding_restart:
-		if _alive:
+		if _alive or (not _alive and not _restart_checkpoint):
 			restart_timer += delta
 			_update_restart_progress_bar(restart_timer)
 		elif _restart_checkpoint:

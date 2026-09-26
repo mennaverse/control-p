@@ -28,6 +28,9 @@ func _func_godot_apply_properties(entity_properties: Dictionary) -> void:
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
 	if activatable:
 		add_to_group("activatables")
 	

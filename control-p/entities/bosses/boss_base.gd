@@ -16,7 +16,6 @@ signal changed_phase(new_phase: int)
 @export var upgrade_scene: PackedScene
 @export var model: Node3D
 @export var animation_player: AnimationPlayer
-@export var nav_agent: NavigationAgent3D
 @export var health: HealthComponent
 @export var status_effect: StatusEffectComponent
 @export var state_machine: BossStateMachine
@@ -58,6 +57,9 @@ func _ready() -> void:
 
 	blackboard.set("phase", 1)
 	health.died.connect(_on_death)
+
+	if PlayerManager.triggered_events.has(target_name):
+		queue_free()
 
 
 func _process(delta: float) -> void:

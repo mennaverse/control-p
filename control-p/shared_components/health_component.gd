@@ -64,9 +64,9 @@ func take_damage(amount: float) -> void:
 	if infinite_life or not alive:
 		return
 	
-	current_health = maxf(current_health - amount, 0)
+	current_health = maxf(current_health - amount, 0.0)
 	
-	if current_health <= 0:
+	if current_health <= 0.0:
 		die()
 
 
