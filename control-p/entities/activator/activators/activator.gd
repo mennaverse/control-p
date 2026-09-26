@@ -30,8 +30,7 @@ static func spawn(node: Node) -> Activator:
 	if "params" in node:
 		activator.parse_params(node.params)
 
-	activator.add_to_group(&"activators")
-	node.add_child.call_deferred(activator)
+	node.add_child(activator)
 
 	return activator
 

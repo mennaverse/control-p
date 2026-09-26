@@ -12,15 +12,20 @@ signal broken
 @export var hits_to_break: int = 2
 @export var transparency_seconds: float = 0.5
 @export var shake: ShakeComponent
-@export var activator: BreakableActivator
+@export var breakable_activator: BreakableActivator
 
 var meshes: Array[MeshInstance3D] = []
 var materials: Array[StandardMaterial3D] = []
 
 
 func _func_godot_apply_properties(properties: Dictionary) -> void:
-	activator.enabled = properties.get("activator_enabled", false)
-	activator.target_names = properties.get("target_names", "")
+	var enabled: bool = properties.get("activator_enabled", false)
+	if enabled:
+		get_parent().set_editable_instance(self, true)
+
+	breakable_activator.enabled = enabled
+	breakable_activator.target_names = properties.get("target_names", "")
+
 
 
 func _ready() -> void:
@@ -67,3 +72,8 @@ func shot(bullet: Node3D) -> void:
 	await tween.finished
 	
 	queue_free()
+
+
+func _on_activator_restored(activator: Activator) -> void:
+	if activator.already_activated:
+		queue_free()

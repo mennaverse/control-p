@@ -2,7 +2,8 @@ class_name EnemyBossFurnace
 extends BossBase
 
 
-signal rotation_finished()
+signal rotation_finished
+
 
 @export_category("Properties")
 @export var gravity: float = 10.0

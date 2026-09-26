@@ -16,14 +16,13 @@ size = Vector3(6.821289, 4.986145, 0.65)
 material = ExtResource("4_s00bj")
 size = Vector2(1.5, 1.5)
 
-[node name="WoodenDoor" type="StaticBody3D" unique_id=830640395 node_paths=PackedStringArray("collision", "shake", "activator")]
+[node name="WoodenDoor" type="StaticBody3D" unique_id=830640395 node_paths=PackedStringArray("collision", "shake", "breakable_activator")]
 script = ExtResource("1_dousw")
-target_name = "wooden_door"
 destroyer_bullet_types = Array[ExtResource("2_tgwwa")]([ExtResource("2_dkn21")])
 collision = NodePath("CollisionShape3D")
 transparency_seconds = 0.6
 shake = NodePath("ShakeComponent")
-activator = NodePath("BreakableActivator")
+breakable_activator = NodePath("BreakableActivator")
 
 [node name="wooden_door" parent="." unique_id=1899471056 instance=ExtResource("4_tgwwa")]
 transform = Transform3D(3.33, 0, 0, 0, 3.33, 0, 0, 0, 3.33, 0, 0, 0)
@@ -49,5 +48,4 @@ metadata/_custom_type_script = "uid://b2ytg241eti8e"
 [node name="BreakableActivator" type="Node" parent="." unique_id=1394356562 node_paths=PackedStringArray("object")]
 script = ExtResource("8_72lb2")
 object = NodePath("..")
-triggerable_by_target_name = "player"
 metadata/_custom_type_script = "uid://bm3v8xk73av7i"

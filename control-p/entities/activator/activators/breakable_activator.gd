@@ -17,11 +17,17 @@ func _ready() -> void:
 		return
 
 	activator = Activator.spawn(self)
+	activator.state_restored.connect(_on_state_restored)
 	
 	if object and object.has_signal("broken"):
 		object.broken.connect(_on_broken)
 	else:
 		push_error("BreakableActivator: Object does not have a 'broken' signal or is not assigned.")
+
+
+func _on_state_restored() -> void:
+	if object and object.has_method("_on_activator_restored"):
+		object._on_activator_restored(activator)
 
 
 func _on_broken() -> void:
