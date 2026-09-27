@@ -192,7 +192,7 @@ libraries/ = SubResource("AnimationLibrary_q0ft2")
 [node name="FlashComponent" type="Node" parent="." unique_id=637920162 node_paths=PackedStringArray("models")]
 script = ExtResource("6_htl7t")
 flash_material = ExtResource("7_x4d62")
-models = [NodePath("")]
+models = [NodePath("../Model/agnomalis/Empty/Sphere")]
 metadata/_custom_type_script = "uid://dc6wpj6psoe24"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1005077508]

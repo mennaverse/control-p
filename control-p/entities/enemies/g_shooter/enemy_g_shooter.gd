@@ -8,7 +8,7 @@ const PARRIED_DAMAGE: float = 10.0
 
 
 @export_category("Properties")
-@export var gravity: float = 10.0
+@export var gravity: float = 1.0
 
 @export_category("References")
 @export var base: EnemyBase
@@ -17,6 +17,7 @@ const PARRIED_DAMAGE: float = 10.0
 @export var shooting_muzzle: Marker3D
 @export var knockback_player_area: Area3D
 @export var flash_component: FlashComponent
+@export var die_particle: DieParticle
 
 
 
@@ -34,14 +35,6 @@ func _ready() -> void:
 
 	knockback_player_area.body_entered.connect(_on_knockback_player_area_body_entered)
 	base.health.died.connect(_on_health_died)
-
-
-func _physics_process(_delta: float) -> void:
-	if not base or not base.enabled:
-		return
-	
-	if not is_on_floor():
-		velocity.y -= gravity
 
 
 func shoot(type: EnemyBulletType) -> void:
@@ -95,5 +88,8 @@ func is_player_nearby() -> bool:
 
 
 func _on_health_died() -> void:
+	if die_particle:
+		die_particle.reparent(get_parent())
+		die_particle.play()
 	base.die()
 	queue_free()

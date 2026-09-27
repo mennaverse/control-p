@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="3_yv1e4"]
 [ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="4_2gil3"]
 [ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="4_d43x7"]
+[ext_resource type="PackedScene" uid="uid://ceekfc3gw3f2i" path="res://entities/enemies/common/die_particle.tscn" id="5_5nqab"]
 [ext_resource type="Script" uid="uid://bml5b6c0et6f4" path="res://entities/enemies/g_shooter/states/enemy_g_shooter_jumping_state.gd" id="5_jmpst"]
 [ext_resource type="Script" uid="uid://gxrb6j1dceo1" path="res://entities/enemies/g_shooter/states/enemy_g_shooter_shooting_state.gd" id="6_shpst"]
 [ext_resource type="Script" uid="uid://dc6wpj6psoe24" path="res://shared_components/flash_component.gd" id="6_w0j43"]
@@ -132,7 +133,7 @@ _data = {
 &"appear": SubResource("Animation_md3yn")
 }
 
-[node name="EnemyGShooter" type="CharacterBody3D" unique_id=1274110418 node_paths=PackedStringArray("base", "animation_player", "nav_agent", "shooting_muzzle", "knockback_player_area", "flash_component")]
+[node name="EnemyGShooter" type="CharacterBody3D" unique_id=1274110418 node_paths=PackedStringArray("base", "animation_player", "nav_agent", "shooting_muzzle", "knockback_player_area", "flash_component", "die_particle")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0, 0)
 script = ExtResource("1_o6tg8")
 base = NodePath("EnemyBase")
@@ -141,6 +142,7 @@ nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
 shooting_muzzle = NodePath("ShootingMuzzles/Muzzle1")
 knockback_player_area = NodePath("KnockbackPlayerArea3D")
 flash_component = NodePath("FlashComponent")
+die_particle = NodePath("DieParticle")
 
 [node name="EnemyBase" type="Node" parent="." unique_id=2065456445 node_paths=PackedStringArray("model", "collisions", "health", "state_machine", "appear_particles", "appear_timer")]
 script = ExtResource("2_qppkh")
@@ -153,6 +155,9 @@ state_machine = NodePath("../EnemyStateMachine")
 appear_particles = NodePath("../AppearParticle")
 appear_timer = NodePath("../AppearParticle/AppearTimer")
 metadata/_custom_type_script = "uid://dqsh5xco3dg1l"
+
+[node name="DieParticle" parent="." unique_id=421904193 instance=ExtResource("5_5nqab")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.040698, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=587131759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.777, 0)
