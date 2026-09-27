@@ -65,6 +65,13 @@ func enemy_shot(bullet: EnemyBullet) -> void:
 	bullet.confirm_hit()
 
 
+func update_fall() -> void:
+	if is_on_floor():
+		velocity = Vector3.ZERO
+	else:
+		velocity.y -= gravity
+
+
 func shot(bullet: Bullet) -> void:
 	for rule in base.damage_rules:
 		if not rule.bullet_type or rule.bullet_type == bullet.current_type:
@@ -89,7 +96,14 @@ func is_player_nearby() -> bool:
 
 func _on_health_died() -> void:
 	if die_particle:
-		die_particle.reparent(get_parent())
+		die_particle.reparent(_get_die_particle_parent())
 		die_particle.play()
 	base.die()
 	queue_free()
+
+
+func _get_die_particle_parent() -> Node:
+	var parent: Node = get_parent()
+	if parent is EnemyGroup and parent.get_parent():
+		return parent.get_parent()
+	return parent

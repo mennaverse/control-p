@@ -24,3 +24,9 @@ func _state_process(delta: float) -> void:
 	if _shoot_timer >= shoot_interval:
 		_enemy.shoot(enemy_bullet_type)
 		state_machine.change_state(&"jumping")
+
+
+func _state_physics_process(_delta: float) -> void:
+	if _enemy:
+		_enemy.update_fall()
+		_enemy.move_and_slide()
