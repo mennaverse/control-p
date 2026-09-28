@@ -7,6 +7,10 @@ extends Area3D
 
 
 func _ready() -> void:
+	if PlayerManager.keys_collected.has(key_name):
+		queue_free()
+		return
+
 	var meshes: Array[Node] = find_children("*mesh*", "MeshInstance3D")
 	for mesh in meshes:
 		if mesh is MeshInstance3D:
@@ -18,8 +22,7 @@ func _ready() -> void:
 
 
 func _on_body_entered(body: Node3D) -> void:
-	if body.is_in_group("player"):
-		if body.has_method("get_key"):
-			body.get_key(key_name)
-			# TODO: play sound
-			queue_free()
+	if body is Player:
+		body.get_key(key_name)
+		# TODO: play sound
+		queue_free()
