@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="3_qx58t"]
 [ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="4_53myp"]
 [ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="5_dkmv6"]
+[ext_resource type="PackedScene" uid="uid://ceekfc3gw3f2i" path="res://entities/enemies/common/die_particle.tscn" id="5_x4d62"]
 [ext_resource type="Script" uid="uid://dc6wpj6psoe24" path="res://shared_components/flash_component.gd" id="6_htl7t"]
 [ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="6_q0ft2"]
 [ext_resource type="Script" uid="uid://bw4sfk7eg3wde" path="res://entities/enemies/agnomalis/states/enemy_agnomalis_idle_state.gd" id="7_dkmv6"]
@@ -133,13 +134,14 @@ _data = {
 &"appear": SubResource("Animation_dkmv6")
 }
 
-[node name="EnemyAgnomalis" type="Node3D" unique_id=1698405661 node_paths=PackedStringArray("base", "animation_player", "area", "shooting_muzzle", "flash_component")]
+[node name="EnemyAgnomalis" type="Node3D" unique_id=1698405661 node_paths=PackedStringArray("base", "animation_player", "area", "shooting_muzzle", "flash_component", "die_particle")]
 script = ExtResource("1_klcxb")
 base = NodePath("EnemyBase")
 animation_player = NodePath("Model/agnomalis/AnimationPlayer")
 area = NodePath("Area3D")
 shooting_muzzle = NodePath("ShootingMuzzle")
 flash_component = NodePath("FlashComponent")
+die_particle = NodePath("DieParticle")
 
 [node name="EnemyBase" type="Node" parent="." unique_id=1615884910 node_paths=PackedStringArray("model", "collisions", "health", "state_machine", "appear_particles", "appear_timer")]
 script = ExtResource("2_wscvr")
@@ -151,6 +153,9 @@ state_machine = NodePath("../EnemyStateMachine")
 appear_particles = NodePath("../AppearParticle")
 appear_timer = NodePath("../AppearParticle/AppearTimer")
 metadata/_custom_type_script = "uid://dqsh5xco3dg1l"
+
+[node name="DieParticle" parent="." unique_id=421904193 instance=ExtResource("5_x4d62")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
 [node name="ShootingMuzzle" type="Marker3D" parent="." unique_id=898414872]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4995203, 0)

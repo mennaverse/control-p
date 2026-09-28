@@ -9,7 +9,6 @@ extends Node
 @export var enabled: bool = false
 
 var activator: Activator
-var parsed_triggerable_by: Array[String] = []
 
 
 func _ready() -> void:

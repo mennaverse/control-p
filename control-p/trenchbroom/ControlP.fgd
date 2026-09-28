@@ -135,6 +135,8 @@
 ]
 
 @PointClass color(204 204 204) model({"path": "models/activators/activator_lever.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(activator) = activator_lever : "Activation lever, to activate doors, boats, etc." []
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(activator) = activator_enemy_group_kill : "activator_enemy_group_kill" []
 @BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = light
 [
 	angles(string) : "" : "0.0 0.0 0.0"
@@ -204,12 +206,12 @@
 
 @PointClass color(204 204 204) model({"path": "models/wooden/wooden_door.glb", "scale": 32.0 }) size(-4.0 -32.0 38.0, 7.0 32.0 88.0) = wooden_door : "Wooden door, destroyable by flame bullets" 
 [
-	angles(string) : "" : "0.0 0.0 0.0"
 	activator_enabled(choices) : "" : 0 = 
 	[
 		0 : "No"
 		1 : "Yes"
 	]
+	angles(string) : "" : "0.0 0.0 0.0"
 	target_names(string) : "" : ""
 ]
 

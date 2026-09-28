@@ -12,6 +12,7 @@ const COLLISION_KNOCKBACK: float = 8.0
 @export var area: Area3D
 @export var shooting_muzzle: Marker3D
 @export var flash_component: FlashComponent
+@export var die_particle: DieParticle
 
 var vulnerable: bool = false
 
@@ -65,5 +66,15 @@ func _on_body_entered(body: Node3D) -> void:
 
 
 func _on_health_died() -> void:
+	if die_particle:
+		die_particle.reparent(_get_die_particle_parent())
+		die_particle.play()
 	base.die()
 	queue_free()
+
+
+func _get_die_particle_parent() -> Node:
+	var parent: Node = get_parent()
+	if parent is EnemyGroup and parent.get_parent():
+		return parent.get_parent()
+	return parent
