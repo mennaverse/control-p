@@ -1,3 +1,4 @@
+@tool
 class_name ActivatorPickup
 extends Node
 
@@ -12,10 +13,12 @@ var parsed_triggerable_by: Array[String] = []
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		activator = Activator.spawn(object)
+		return
+
 	if "target_names" in object:
 		target_names = " ".join(object.target_names)
-
-	activator = Activator.spawn(self)
 
 	if object is Area3D:
 		object.body_entered.connect(_on_body_entered)

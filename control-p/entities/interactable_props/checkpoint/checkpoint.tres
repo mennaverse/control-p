@@ -14,5 +14,4 @@ base_classes = Array[Resource]([ExtResource("1_gd5oy")])
 class_properties = Dictionary[String, Variant]({
 "angle": 0.0
 })
-auto_apply_to_matching_node_properties = true
 metadata/_custom_type_script = "uid://cxsqwtsqd8w33"

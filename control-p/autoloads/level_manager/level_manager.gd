@@ -160,16 +160,10 @@ func _link_activators_to_activatables() -> void:
 
 					var a_target_names: Array[String] = a.target_names
 
-					for target: String in targets:
-						for a_target_name in a_target_names:
-							if a_target_name == target.strip_edges():
-								return true
+					var filtered: Array = a_target_names.filter(func(tn: String) -> bool:
+						return targets.find(tn))
 
-					for a_target_name in a_target_names:
-						if targets.find(a_target_name.strip_edges()) > -1:
-							return true
-
-					return false
+					return not filtered.is_empty()
 			)
 
 			activator.targets.append_array(filtered_activatables)

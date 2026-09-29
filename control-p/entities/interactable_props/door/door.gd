@@ -25,7 +25,7 @@ var _was_activated: bool = false
 func _func_godot_apply_properties(properties: Dictionary) -> void:
 	angle_to_push_player = properties.get("angles", Vector3()).y
 	target_names = []
-	target_names.append_array(properties.get("target_names", "").split(" ", false))
+	target_names.append_array(properties.get("target_names", "").split(" "))
 	activatable = properties.get("activatable", false)
 	height = properties.get("height", 10.0)
 	speed = properties.get("height", 10.0)

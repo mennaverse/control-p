@@ -1,3 +1,4 @@
+@tool
 class_name ActivatorArea
 extends Area3D
 
@@ -12,7 +13,9 @@ var parsed_triggerable_by: Array[String] = []
 
 
 func _ready() -> void:
-	activator = Activator.spawn(self)
+	if Engine.is_editor_hint():
+		activator = Activator.spawn(self)
+		return
 	
 	if not triggerable_by_target_name.is_empty():
 		parsed_triggerable_by.append_array(

@@ -1,7 +1,7 @@
 class_name BoatController
 extends StaticBody3D
 
-@export var target_names: String = "boat_01"
+@export var target_names: Array[String] = ["boat_01"]
 @export var path_id: String = "boat_01"
 @export var can_rotate: bool = true
 @export var rotate_speed: float = 5.0

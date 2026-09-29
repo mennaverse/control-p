@@ -12,7 +12,7 @@ enum TeleporterColor {
 @export var one_way: bool = true
 @export var active: bool = true
 @export var activatable: bool = false
-@export var target_names: String = "teleporter_01"
+@export var target_names: Array[String] = ["teleporter_01"]
 @export var teleporter_name: String = "teleporter_01"
 @export var selected_model: TeleporterColor = TeleporterColor.BLUE
 @export var models: Dictionary[TeleporterColor, Node3D]

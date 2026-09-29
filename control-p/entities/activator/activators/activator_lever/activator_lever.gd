@@ -1,3 +1,4 @@
+@tool
 class_name ActivatorLever
 extends Area3D
 
@@ -14,7 +15,10 @@ const IDLE_ANIMATION: StringName = &"idle"
 
 
 func _ready() -> void:
-	activator = Activator.spawn(self)
+	if Engine.is_editor_hint():
+		activator = Activator.spawn(self)
+		return
+
 	activator.activated.connect(_on_activator_activated)
 	activator.state_restored.connect(_on_activator_state_restored)
 

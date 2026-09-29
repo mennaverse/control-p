@@ -2,9 +2,11 @@
 extends Area3D
 
 
-@export var target_names: Array[String] = []
 @export var identifier: String = "gold"
 @export var base_material: StandardMaterial3D
+@export var target_names: Array[String] = []
+@export var params: String
+@export var one_shot: bool = true
 
 var door_key: DoorKey
 

@@ -1,3 +1,4 @@
+@tool
 class_name Activator
 extends Node
 
@@ -8,11 +9,10 @@ signal state_restored
 
 @export var display_name: String = "Activator"
 @export var one_shot: bool = true
-@export var target_names: String = ""
+@export var target_names: Array[String] = []
 @export var parsed_params: Array[String] = []
 @export var already_activated: bool = false
-
-var targets: Array[Node] = []
+@export var targets: Array[Node] = []
 
 
 static func spawn(node: Node) -> Activator:
@@ -31,13 +31,14 @@ static func spawn(node: Node) -> Activator:
 	if "params" in node:
 		activator.parse_params(node.params)
 
-	node.add_child(activator)
+	node.add_child.call_deferred(activator)
 
 	return activator
 
 
 func _ready() -> void:
-	add_to_group(&"activators")
+	if Engine.is_editor_hint():
+		add_to_group(&"activators", true)
 
 
 func parse_params(_params: String) -> void:
