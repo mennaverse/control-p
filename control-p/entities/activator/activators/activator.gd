@@ -6,6 +6,7 @@ signal activated
 signal state_restored
 
 
+@export var display_name: String = "Activator"
 @export var one_shot: bool = true
 @export var target_names: String = ""
 @export var parsed_params: Array[String] = []

@@ -2757,7 +2757,7 @@
 "classname" "checkpoint"
 "origin" "-1336 -1720 -1144"
 "angle" "315"
-"target_name" "checkpoint_01"
+"target_names" "checkpoint_01"
 }
 // entity 103
 {
@@ -2786,7 +2786,7 @@
 {
 "classname" "checkpoint"
 "origin" "568 -3064 -2104"
-"target_name" "checkpoint_post_boss"
+"target_names" "checkpoint_post_boss"
 "angle" "285"
 }
 // entity 105
@@ -6511,7 +6511,7 @@
 "activatable" "1"
 "keep_open" "1"
 "height" "29"
-"target_name" "enemy_door01"
+"target_names" "enemy_door01"
 "speed" "15"
 "interactable" "0"
 "_tb_layer" "12"
@@ -6530,7 +6530,7 @@
 "classname" "func_door"
 "height" "15"
 "speed" "7"
-"target_name" "enemy_door02"
+"target_names" "enemy_door02"
 "activatable" "1"
 "keep_open" "1"
 "interactable" "0"
@@ -6557,7 +6557,7 @@
 // entity 206
 {
 "classname" "func_boat_controller"
-"target_name" "boat_01"
+"target_names" "boat_01"
 "path_id" "boat_01"
 "_tb_group" "48"
 // brush 0

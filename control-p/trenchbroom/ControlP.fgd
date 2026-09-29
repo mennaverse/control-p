@@ -114,7 +114,7 @@
 ]
 @BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = activatable
 [
-	target_name(string) : "" : ""
+	target_names(string) : "" : ""
 ]
 
 @BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = activator
@@ -126,7 +126,8 @@
 		1 : "Yes"
 	]
 	params(string) : "" : ""
-	target_names(string) : "" : "enemy_group01"
+	target_names(string) : "" : ""
+	unique_name(string) : "" : ""
 ]
 
 @SolidClass color(204 204 204) base(activator) = activator_area : "Activator area, a trigger for activatables" 
@@ -166,23 +167,7 @@
 		1 : "Yes"
 	]
 	angles(string) : "" : "0.0 0.0 0.0"
-	can_open(choices) : "Whether it can open or not" : 1 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
 	height(float) : "Movement height" : "10.0"
-	interactable(choices) : "" : 1 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
-	keep_open(choices) : "" : 0 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
-	key(string) : "Needed key to open door" : ""
 	speed(float) : "Movement speed" : "10.0"
 	starts_open(choices) : "Whether it starts open or not" : 0 = 
 	[
@@ -190,6 +175,11 @@
 		1 : "Yes"
 	]
 	wait(float) : "Wait time to close" : "3.0"
+	one_shot(choices) : "" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 ]
 
 @PointClass color(204 204 204) model({"path": "models/height_booster/height_booster.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = height_booster : "Height booster, a jump pad with another name." 
@@ -198,10 +188,9 @@
 	launch_speed(float) : "Speed that the player will be thrown" : "18.0"
 ]
 
-@PointClass color(204 204 204) model({"path": "models/interactibles/key.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = key : "Key, used to open doors. Must have a unique name, as it's used to determine if the player has the key" 
+@PointClass color(204 204 204) model({"path": "models/interactibles/key.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(activator) = key : "Key, used to open doors. Must have a unique name, as it's used to determine if the player has the key" 
 [
-	key_color(color255) : "" : "217 189 9"
-	key_name(string) : "" : ""
+	identifier(string) : "" : "gold"
 ]
 
 @PointClass color(204 204 204) model({"path": "models/wooden/wooden_door.glb", "scale": 32.0 }) size(-4.0 -32.0 38.0, 7.0 32.0 88.0) = wooden_door : "Wooden door, destroyable by flame bullets" 
@@ -233,7 +222,7 @@
 
 @SolidClass color(204 204 204) base(func_illusionary) = func_lava : "Lava, liquid that damages the player" []
 
-@PointClass color(204 204 204) model({"path": "models/interactibles/teleporter_ab.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = teleporter_ab : "Teleporter, from A to B." 
+@PointClass color(204 204 204) model({"path": "models/interactibles/teleporter_ab.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(activatable) = teleporter_ab : "Teleporter, from A to B." 
 [
 	activatable(choices) : "" : 0 = 
 	[
@@ -252,11 +241,10 @@
 		1 : "Yes"
 	]
 	selected_model(integer) : "0 = BLUE; 1 = GREEN; 2 = RED." : 0
-	target_name(string) : "" : "teleporter_01"
 	teleporter_name(string) : "" : "teleporter_01"
 ]
 
-@PointClass color(204 204 204) model({"path": "models/interactibles/teleporter_hub.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = teleporter_hub : "Teleporter to other level" 
+@PointClass color(204 204 204) model({"path": "models/interactibles/teleporter_hub.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(activatable) = teleporter_hub : "Teleporter to other level" 
 [
 	activatable(choices) : "" : 0 = 
 	[
@@ -269,7 +257,6 @@
 		1 : "Yes"
 	]
 	target_level(string) : "" : "level_hub"
-	target_name(string) : "" : "teleporter_level"
 ]
 
 @PointClass color(204 204 204) model({"path": "models/collectable.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = collectable : "Collectable with an ID, to identify which collectable you collected." 
@@ -277,10 +264,9 @@
 	collectable_name(string) : "" : "printer"
 ]
 
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = checkpoint : "Checkpoint, activated by an activator area." 
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(activatable) = checkpoint : "Checkpoint, activated by an activator area." 
 [
 	angle(float) : "" : "0.0"
-	target_name(string) : "" : "checkpoint_cavern_entry"
 ]
 @PointClass color(204 204 204) model({"path": "models/enemy_g_shooter.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(enemy_base) = enemy_g_shooter : "GShooter" []
 

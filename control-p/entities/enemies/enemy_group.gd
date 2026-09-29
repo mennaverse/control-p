@@ -6,7 +6,7 @@ extends Node3D
 signal finished
 
 
-@export var target_name: String = ""
+@export var target_names: Array[String] = []
 @export var time_to_appear: float = 0.15
 
 var enemies_left: int = 0
@@ -16,12 +16,14 @@ var activated: bool = false
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
-		var group_name: String = "_".join(name.split("_").slice(2))
-		target_name = group_name
+		target_names = []
+		var group_names: PackedStringArray = "_".join(name.split("_").slice(2)).split(" ")
+		for group_name in group_names:
+			target_names.append(group_name)
 		add_to_group(&"activatables", true)
 		return
 
-	if not target_name.is_empty() and PlayerManager.enemy_groups_defeated.has(target_name):
+	if not target_names.is_empty() and PlayerManager.enemy_groups_defeated.has(target_names):
 		queue_free()
 		return
 	
@@ -56,8 +58,8 @@ func _on_enemy_dead() -> void:
 	enemies_left = maxi(enemies_left - 1, 0)
 	
 	if enemies_left <= 0:
-		if not target_name.is_empty():
-			PlayerManager.enemy_groups_defeated.append(target_name)
+		if not target_names.is_empty():
+			PlayerManager.enemy_groups_defeated.append(target_names)
 		finished.emit()
 		print("Enemy group finished")
 		queue_free()

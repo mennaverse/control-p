@@ -73,7 +73,7 @@ func _make_target(_target_name: String) -> TargetNode:
 
 func _make_enemy_group(_target_name: String) -> FakeEnemyGroup:
 	var enemy_group: FakeEnemyGroup = FakeEnemyGroup.new()
-	enemy_group.target_name = _target_name
+	enemy_group.target_names = _target_name
 	add_child_autoqfree(enemy_group)
 	return enemy_group
 

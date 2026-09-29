@@ -154,19 +154,22 @@ func _link_activators_to_activatables() -> void:
 			var targets: PackedStringArray = activator.target_names.split(" ")
 			var filtered_activatables: Array[Node] = activatables.filter(
 				func(a: Node) -> bool:
-					if not "target_name" in a:
-						push_error("Activatable node %s does not have a target_name property." % a.name)
+					if not "target_names" in a:
+						push_error("Activatable node %s does not have a target_names property." % a.name)
 						return false
 
-					var a_target_name: String = a.target_name.strip_edges()
+					var a_target_names: Array[String] = a.target_names
 
 					for target: String in targets:
-						if a_target_name == target.strip_edges():
+						for a_target_name in a_target_names:
+							if a_target_name == target.strip_edges():
+								return true
+
+					for a_target_name in a_target_names:
+						if targets.find(a_target_name.strip_edges()) > -1:
 							return true
 
-					return (
-						targets.find(a_target_name) > -1
-					)
+					return false
 			)
 
 			activator.targets.append_array(filtered_activatables)

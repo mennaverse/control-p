@@ -10,7 +10,8 @@ class_properties = Dictionary[String, Variant]({
 "angles": Vector3(0, 0, 0),
 "one_shot": true,
 "params": "",
-"target_names": "enemy_group01"
+"target_names": "",
+"unique_name": ""
 })
 auto_apply_to_matching_node_properties = true
 metadata/_custom_type_script = "uid://ck575aqs1sbrb"

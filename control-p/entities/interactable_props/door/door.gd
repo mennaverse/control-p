@@ -2,18 +2,15 @@
 extends StaticBody3D
 
 
-@export var can_open: bool = true
-@export var interactable: bool = true
+@export var activatable: bool = false
 @export var height: float = 10.0
 @export var speed: float = 10.0
-@export var key: String = ""
 @export var starts_open: bool = false
 @export var wait: float = 3.0
 @export var push_player: bool = true
 @export var angle_to_push_player: float = 0.0
-@export var keep_open: bool = false
-@export var target_name: String = ""
-@export var activatable: bool = false
+@export var one_shot: bool = false
+@export var target_names: Array[String] = []
 
 var area: Area3D
 var _closed_pos: Vector3
@@ -21,19 +18,27 @@ var _open_pos: Vector3
 var _is_open: bool = false
 var _moving: bool = false
 var _overlapping_players: Array[PhysicsBody3D] = []
+var _required_activation_count: int = 0
+var _was_activated: bool = false
 
 
-func _func_godot_apply_properties(entity_properties: Dictionary) -> void:
-	angle_to_push_player = entity_properties.get("angles", Vector3()).y
+func _func_godot_apply_properties(properties: Dictionary) -> void:
+	angle_to_push_player = properties.get("angles", Vector3()).y
+	target_names = []
+	target_names.append_array(properties.get("target_names", "").split(" ", false))
+	activatable = properties.get("activatable", false)
+	height = properties.get("height", 10.0)
+	speed = properties.get("height", 10.0)
+	starts_open = properties.get("starts_open", false)
+	wait = properties.get("wait", 3.0)
+	push_player = properties.get("push_player", true)
+	one_shot = properties.get("one_shot", false)
 
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 
-	if activatable:
-		add_to_group("activatables")
-	
 	var col: CollisionShape3D = CollisionShape3D.new()
 	for child in get_children():
 		if child is CollisionShape3D:
@@ -57,12 +62,22 @@ func _ready() -> void:
 		global_position = _open_pos
 		_is_open = true
 
+	if activatable:
+		add_to_group("activatables")
+		_required_activation_count = target_names.size()
+
 
 func _was_triggered() -> bool:
-	if not activatable or target_name.is_empty():
+	if not activatable or target_names.is_empty():
 		return false
 
-	return PlayerManager.triggered_events.has(target_name)
+	var has_all_targets: bool = true
+	for target_name in target_names:
+		if not PlayerManager.triggered_events.has(target_name):
+			has_all_targets = false
+			break
+
+	return has_all_targets
 
 
 func _process(delta: float) -> void:
@@ -74,9 +89,6 @@ func _process(delta: float) -> void:
 
 
 func use(player: Player) -> void:
-	if _moving:
-		return
-	
 	if not _can_open(player):
 		# TODO: Give visual feedback "cannot open this door yet"
 		return
@@ -84,24 +96,58 @@ func use(player: Player) -> void:
 	_activate()
 
 
+func can_use(player: Player) -> bool:
+	return _can_open(player)
+
+
+func why_cannot_use(_player: Player) -> String:
+	var missing_activators: Array[String] = []
+	for target_name in target_names:
+		if not PlayerManager.triggered_events.has(target_name):
+			missing_activators.append(target_name)
+
+	if not missing_activators.is_empty():
+		return tr("Missing Activators Colon") + ", ".join(missing_activators) + "."
+
+	return ""
+
+
 func _activate(_activator: Activator = null) -> void:
+	if activatable:
+		if _activator.targets.has(self):
+			_required_activation_count -= 1
+			if _can_open(null):
+				toggle()
+		return
+
+	toggle()
+
+
+func toggle() -> void:
+	if one_shot and _was_activated:
+		return
+
 	if _is_open:
 		close()
 	else:
 		open()
 
+	_was_activated = true
 
-func _can_open(player: Player) -> bool:
-	if key.is_empty():
-		return true
-	return player.has_key(key)
+
+func _can_open(_player: Player) -> bool:
+	if _moving:
+		return false
+
+	return _required_activation_count <= 0
+
 
 
 func open() -> void:
 	_move_to(_open_pos)
 	_is_open = true
 	
-	if wait > 0 and not keep_open:
+	if wait > 0 and not one_shot:
 		var tween: Tween = create_tween()
 		tween.tween_callback(close).set_delay(wait)
 

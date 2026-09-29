@@ -150,6 +150,15 @@
 ( -80 144 16 ) ( -79 144 16 ) ( -80 144 17 ) lab_floor 0 0 0 1 1
 ( 80 -96 32 ) ( 80 -97 32 ) ( 80 -96 33 ) lab_floor 0 0 0 1 1
 }
+// brush 16
+{
+( -192 944 96 ) ( -192 1056 32 ) ( -192 1056 96 ) lab_floor 0 0 0 1 1
+( -80 944 96 ) ( -192 944 32 ) ( -192 944 96 ) lab_floor 0 0 0 1 1
+( -80 1056 32 ) ( -192 944 32 ) ( -80 944 32 ) lab_floor 0 0 0 1 1
+( -80 1056 96 ) ( -192 944 96 ) ( -192 1056 96 ) lab_floor 0 0 0 1 1
+( -80 1056 96 ) ( -192 1056 32 ) ( -80 1056 32 ) lab_floor 0 0 0 1 1
+( -80 1056 96 ) ( -80 944 32 ) ( -80 944 96 ) lab_floor 0 0 0 1 1
+}
 }
 // entity 1
 {
@@ -161,13 +170,15 @@
 {
 "classname" "key"
 "origin" "136 1000 104"
-"key_name" "gold"
+"identifier" "gold"
+"target_names" "door_gold"
 }
 // entity 3
 {
 "classname" "func_door"
 "angles" "0 -90 0"
-"key" "gold"
+"activatable" "1"
+"target_names" "door_gold door_emerald"
 // brush 0
 {
 ( -80 1072 288 ) ( -80 1056 288 ) ( -80 1056 96 ) porta 0 0 0 1 1
@@ -183,6 +194,7 @@
 "classname" "height_booster"
 "origin" "0 1256 104"
 "angles" "-90 0 -90"
+"launch_speed" "12"
 }
 // entity 5
 {
@@ -203,7 +215,7 @@
 "classname" "checkpoint"
 "origin" "0 1376 296"
 "angle" "90"
-"target_name" "checkpoint_enemy_entry"
+"target_names" "checkpoint_enemy_entry"
 }
 // entity 7
 {
@@ -251,7 +263,7 @@
 "classname" "func_door"
 "activatable" "1"
 "keep_open" "1"
-"target_name" "door_enemy_entry"
+"target_names" "door_enemy_entry"
 // brush 0
 {
 ( -64 2208 96 ) ( -64 2209 96 ) ( -64 2208 97 ) porta 0 0 0 1 1
@@ -268,7 +280,6 @@
 "height" "12"
 "speed" "9"
 "angles" "0 -90 0"
-"starts_open" "0"
 // brush 0
 {
 ( -80 144 240 ) ( -80 128 240 ) ( -80 128 32 ) porta 0 0 0 1 1
@@ -284,4 +295,11 @@
 "classname" "player_spawner"
 "origin" "0 8 40"
 "angles" "0 90 0"
+}
+// entity 15
+{
+"classname" "key"
+"origin" "-136 1000 104"
+"target_names" "door_emerald"
+"identifier" "emerald"
 }

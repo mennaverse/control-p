@@ -25,4 +25,3 @@ func _ready() -> void:
 
 func _on_finished() -> void:
 	activator.use()
-

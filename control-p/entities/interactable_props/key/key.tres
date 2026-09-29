@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://dffodh12k75lw"]
 
 [ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_7w866"]
+[ext_resource type="Resource" uid="uid://b8e5n15h1x72f" path="res://entities/activator/classes/activator.tres" id="1_q0lky"]
 [ext_resource type="PackedScene" uid="uid://cjflj48l7bpap" path="res://entities/interactable_props/key/key.tscn" id="2_rw3d7"]
 [ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="2_x4x77"]
 
@@ -11,11 +12,10 @@ models_sub_folder = "models/interactibles"
 scene_file = ExtResource("2_rw3d7")
 classname = "key"
 description = "Key, used to open doors. Must have a unique name, as it's used to determine if the player has the key"
+base_classes = Array[Resource]([ExtResource("1_q0lky")])
 class_properties = Dictionary[String, Variant]({
-"key_color": Color(0.8509804, 0.7411765, 0.03529412, 1),
-"key_name": ""
+"identifier": "gold"
 })
-auto_apply_to_matching_node_properties = true
 meta_properties = Dictionary[String, Variant]({
 "color": Color(0.8, 0.8, 0.8, 1),
 "model": "{\"path\": \"models/interactibles/key.glb\", \"scale\": 32.0 }",

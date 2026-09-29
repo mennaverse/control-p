@@ -26,6 +26,8 @@ func _ready() -> void:
 	game_ui.set_interaction_visible(null, false)
 	use.collided.connect(game_ui.set_interaction_visible.bind(true))
 	use.uncollided.connect(game_ui.set_interaction_visible.bind(null, false))
+	use.collided_cannot_use.connect(show_cannot_use)
+	use.uncollided.connect(hide_cannot_use)
 
 	health.died.connect(_on_died)
 	health.health_changed.connect(game_ui.set_health)
@@ -61,7 +63,7 @@ func restore_double_jump() -> void:
 	movement.can_double_jump = true
 
 
-func get_key(key: String) -> void:
+func get_key(key: DoorKey) -> void:
 	PlayerManager.keys_collected.append(key)
 
 
@@ -86,7 +88,16 @@ func shake_camera(duration: float, intensity: float, needs_floor: bool = true) -
 		movement.camera.shake_camera(duration, intensity)
 
 
-func has_key(key: String) -> bool:
+func show_cannot_use(_collider: Node3D, reason: String) -> void:
+	game_ui.show_cannot_use(reason)
+
+
+func hide_cannot_use() -> void:
+	if not use.can_use:
+		game_ui.hide_cannot_use()
+
+
+func has_key(key: DoorKey) -> bool:
 	return key in PlayerManager.keys_collected
 
 # UPGRADES

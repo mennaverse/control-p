@@ -1,3 +1,4 @@
+@tool
 class_name EnemyBossFurnace
 extends BossBase
 
@@ -22,6 +23,9 @@ var _is_rotation_requested: bool = false
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
 	super._ready()
 
 	if animation_player.has_animation(&"dead"):

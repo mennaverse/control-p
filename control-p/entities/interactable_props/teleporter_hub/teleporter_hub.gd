@@ -4,7 +4,7 @@ extends Area3D
 
 @export var active: bool = true
 @export var activatable: bool = false
-@export var target_name: String = "teleporter_level"
+@export var target_names: String = "teleporter_level"
 @export var target_level: String = "level_hub"
 @export var collision: CollisionShape3D
 @export var model: Node3D
