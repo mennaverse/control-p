@@ -14,10 +14,24 @@ signal state_restored
 @export var already_activated: bool = false
 @export var targets: Array[Node] = []
 
+static var activator_scene: PackedScene = preload("uid://cjbm3vcam5uhr")
+
 
 static func spawn(node: Node) -> Activator:
-	var activator: Activator = Activator.new()
+	var activator: Activator = activator_scene.instantiate()
 
+	Activator.config(activator, node)
+
+	activator.name = "Activator"
+	var parent: Node = node.get_parent()
+	parent.set_editable_instance(node, true)
+	node.add_child(activator)
+	activator.owner = node
+
+	return activator
+
+
+static func config(activator: Activator, node: Node) -> void:
 	if "emitters" in node:
 		activator.emitters = node.emitters
 	else:
@@ -30,11 +44,6 @@ static func spawn(node: Node) -> Activator:
 
 	if "params" in node:
 		activator.parse_params(node.params)
-
-	activator.name = "Activator"
-	node.add_child(activator)
-
-	return activator
 
 
 func _ready() -> void:

@@ -12,10 +12,10 @@ extends Node
 var parsed_triggerable_by: Array[String] = []
 
 
-func _func_godot_build_complete() -> void:
-	if "emitters" in object:
-		emitters = object.emitters
-	activator = Activator.spawn(self)
+func _func_godot_build_complete(obj: Node) -> void:
+	if "emitters" in obj:
+		emitters = obj.emitters
+	activator = Activator.spawn(obj)
 
 
 func _ready() -> void:

@@ -9,9 +9,10 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_3u2ct"]
 size = Vector3(1.5, 0.667, 1.5)
 
-[node name="Key" type="Area3D" unique_id=60234915]
+[node name="Key" type="Area3D" unique_id=60234915 node_paths=PackedStringArray("activator")]
 script = ExtResource("1_b860a")
 base_material = ExtResource("2_3u2ct")
+activator = NodePath("ActivatorPickup")
 
 [node name="blockbench_export" parent="." unique_id=524456889 instance=ExtResource("2_yymwm")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.19452435, 0)
@@ -29,7 +30,8 @@ omni_range = 12.43
 script = ExtResource("4_3u2ct")
 metadata/_custom_type_script = "uid://cgkxrb4pfse0x"
 
-[node name="ActivatorPickup" type="Node" parent="." unique_id=624083381 node_paths=PackedStringArray("object")]
+[node name="ActivatorPickup" type="Node" parent="." unique_id=624083381 node_paths=PackedStringArray("object", "activator")]
 script = ExtResource("5_udrnp")
 object = NodePath("..")
+activator = NodePath("")
 metadata/_custom_type_script = "uid://b3depvpbyrqlx"

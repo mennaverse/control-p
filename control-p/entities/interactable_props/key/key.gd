@@ -7,6 +7,7 @@ extends Area3D
 @export var emitters: String = ""
 @export var params: String
 @export var one_shot: bool = true
+@export var activator: ActivatorPickup
 
 var door_key: DoorKey
 
@@ -14,6 +15,10 @@ var door_key: DoorKey
 func _func_godot_apply_properties(properties: Dictionary) -> void:
 	emitters = properties.get("emitters", "")
 	identifier = properties.get("identifier", "gold")
+
+
+func _func_godot_build_complete() -> void:
+	activator._func_godot_build_complete(self)
 
 
 func _ready() -> void:
