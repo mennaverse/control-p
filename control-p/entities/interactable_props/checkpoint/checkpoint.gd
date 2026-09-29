@@ -16,7 +16,7 @@ func _func_godot_apply_properties(properties: Dictionary) -> void:
 
 func _activate(_activator: Activator = null) -> void:
 	for receiver in receivers_array:
-		if not PlayerManager.triggered_events.has(receiver):
+		if PlayerManager.triggered_events.has(receiver):
 			return
 
 	if not PlayerManager.checkpoint or PlayerManager.checkpoint.checkpoint_name != checkpoint_name:

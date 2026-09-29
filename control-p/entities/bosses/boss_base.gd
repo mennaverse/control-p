@@ -8,7 +8,8 @@ signal changed_phase(new_phase: int)
 
 @export_category("Properties")
 @export var title_name: String = "Boss"
-@export var receivers: Array[String] = ["boss"]
+@export var receivers: String = "boss"
+@export var receivers_array: Array[String] = ["boss"]
 @export var initial_state: StringName = &"idle"
 @export var phases: int = 2
 @export var upgrade_spawn_offset: Vector3 = Vector3(0, 1.5, 0)
@@ -47,7 +48,8 @@ var _shake_time_left: float = 0.0
 
 func _func_godot_apply_properties(properties: Dictionary) -> void:
 	if properties.has("receivers"):
-		receivers = properties["receivers"].split(" ", false)
+		receivers = properties["receivers"]
+		receivers_array = receivers.split(" ", false)
 
 
 func _ready() -> void:
@@ -68,7 +70,7 @@ func _ready() -> void:
 	health.died.connect(_on_death)
 
 	var has_triggered_event: bool = false
-	for receiver in receivers:
+	for receiver in receivers_array:
 		if PlayerManager.triggered_events.has(receiver):
 			has_triggered_event = true
 			break

@@ -179,6 +179,7 @@
 "angles" "0 -90 0"
 "activatable" "1"
 "receivers" "door_gold door_emerald"
+"one_shot" "1"
 // brush 0
 {
 ( -80 1072 288 ) ( -80 1056 288 ) ( -80 1056 96 ) porta 0 0 0 1 1
@@ -265,6 +266,7 @@
 "activatable" "1"
 "keep_open" "1"
 "receivers" "door_enemy_entry"
+"one_shot" "1"
 // brush 0
 {
 ( -64 2208 96 ) ( -64 2209 96 ) ( -64 2208 97 ) porta 0 0 0 1 1

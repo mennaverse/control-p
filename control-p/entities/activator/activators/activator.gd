@@ -23,10 +23,8 @@ static func spawn(node: Node) -> Activator:
 	Activator.config(activator, node)
 
 	activator.name = "Activator"
-	var parent: Node = node.get_parent()
-	parent.set_editable_instance(node, true)
 	node.add_child(activator)
-	activator.owner = node
+	activator.owner = node.get_owner() if node.get_owner() else node
 
 	return activator
 
@@ -47,8 +45,7 @@ static func config(activator: Activator, node: Node) -> void:
 
 
 func _ready() -> void:
-	if Engine.is_editor_hint():
-		add_to_group(&"activators", true)
+	add_to_group(&"activators", true)
 
 
 func parse_params(_params: String) -> void:
@@ -112,9 +109,9 @@ func _register_event() -> void:
 		if not is_instance_valid(target) or target is EnemyGroup:
 			continue
 
-		var target_name: String = target.target_name
-		if not target_name.is_empty() and not PlayerManager.triggered_events.has(target_name):
-			PlayerManager.triggered_events.append(target_name)
+		for target_name: String in target.receivers_array:
+			if not target_name.is_empty() and not PlayerManager.triggered_events.has(target_name):
+				PlayerManager.triggered_events.append(target_name)
 
 
 func _has_restored_event() -> bool:
@@ -122,9 +119,9 @@ func _has_restored_event() -> bool:
 		if not is_instance_valid(target) or target is EnemyGroup:
 			continue
 
-		var target_name: String = target.target_name
-		if not target_name.is_empty() and PlayerManager.checkpoint.triggered_events.has(target_name):
-			return true
+		for target_name: String in target.receivers_array:
+			if not target_name.is_empty() and PlayerManager.checkpoint.triggered_events.has(target_name):
+				return true
 
 	return false
 
@@ -138,11 +135,15 @@ func _restore_targets() -> void:
 
 
 func _is_defeated_enemy_group(target: Node) -> bool:
+	for receiver: String in target.receivers:
+		if not receiver.is_empty() and PlayerManager.enemy_groups_defeated.has(receiver):
+			return true
+
 	return (
 		target
 		and target is EnemyGroup
-		and not target.target_name.is_empty()
-		and PlayerManager.enemy_groups_defeated.has(target.target_name)
+		and not target.receivers.is_empty()
+		and PlayerManager.enemy_groups_defeated.has(target.receivers)
 	)
 
 

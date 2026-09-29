@@ -22,6 +22,9 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 
+	if not activator:
+		activator = get_parent().get_node_or_null("Activator") as Activator
+
 	if object is Area3D:
 		object.body_entered.connect(_on_body_entered)
 
@@ -29,3 +32,5 @@ func _ready() -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player:
 		activator.use()
+		# TODO: Play pickup sound
+		object.queue_free()

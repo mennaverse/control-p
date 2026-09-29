@@ -22,6 +22,9 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 
+	if not activator:
+		activator = get_node_or_null("Activator") as Activator
+
 	activator.activated.connect(_on_activator_activated)
 	activator.state_restored.connect(_on_activator_state_restored)
 

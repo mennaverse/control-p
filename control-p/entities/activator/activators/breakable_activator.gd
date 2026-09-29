@@ -1,3 +1,4 @@
+@tool
 class_name BreakableActivator
 extends Node
 
@@ -12,10 +13,13 @@ var activator: Activator
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		activator = Activator.spawn(self)
+		return
+
 	if not enabled:
 		return
 
-	activator = Activator.spawn(self)
 	activator.state_restored.connect(_on_state_restored)
 	
 	if object and object.has_signal("broken"):

@@ -20,6 +20,9 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	
+	if not activator:
+		activator = get_node_or_null("Activator") as Activator
+
 	if not triggerable_by_target_name.is_empty():
 		parsed_triggerable_by.append_array(
 			triggerable_by_target_name.split(" ")

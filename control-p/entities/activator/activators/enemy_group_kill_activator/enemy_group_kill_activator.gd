@@ -27,6 +27,9 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 
+	if not activator:
+		activator = get_node_or_null("Activator") as Activator
+
 	enemy_group = get_node_or_null(enemy_group_path)
 
 	if enemy_group and enemy_group is EnemyGroup:
