@@ -7,16 +7,19 @@ const ACTIVATION_ANIMATION: StringName = &"activation"
 const IDLE_ANIMATION: StringName = &"idle"
 
 
-@export var target_names: String
+@export var emitters: String
 @export var params: String
 @export var one_shot: bool = true
 @export var activator: Activator
 @export var anim: AnimationPlayer
 
 
+func _func_godot_build_complete() -> void:
+	activator = Activator.spawn(self)
+
+
 func _ready() -> void:
 	if Engine.is_editor_hint():
-		activator = Activator.spawn(self)
 		return
 
 	activator.activated.connect(_on_activator_activated)

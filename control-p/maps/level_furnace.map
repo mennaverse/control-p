@@ -2188,7 +2188,7 @@
 "origin" "645 -3272 -2112"
 "angles" "0 105 0"
 "activator_enabled" "1"
-"target_names" "checkpoint_post_boss"
+"receivers" "checkpoint_post_boss"
 }
 // entity 28
 {
@@ -2403,7 +2403,7 @@
 // entity 60
 {
 "classname" "activator_area"
-"target_names" "enemy_group01"
+"emitters" "enemy_group01"
 // brush 0
 {
 ( -224 -1232 -144 ) ( -224 -1216 -144 ) ( -224 -1232 16 ) __TB_empty 0 0 0 1 1
@@ -2426,7 +2426,7 @@
 // entity 61
 {
 "classname" "activator_area"
-"target_names" "boss_furnace"
+"emitters" "boss_furnace"
 // brush 0
 {
 ( -480 -2224 -1696 ) ( -480 -2800 -1696 ) ( -480 -2800 -1920 ) __TB_empty 0 0 0 1 1
@@ -2616,13 +2616,13 @@
 {
 "classname" "activator_enemy_group_kill"
 "origin" "-856 -1832 -1144"
-"target_names" "enemy_door02"
+"emitters" "enemy_door02"
 "_tb_group" "52"
 }
 // entity 86
 {
 "classname" "activator_area"
-"target_names" "enemy_group100"
+"emitters" "enemy_group100"
 // brush 0
 {
 ( -1568 -2208 -1152 ) ( -1568 -2207 -1152 ) ( -1568 -2208 -1151 ) __TB_empty 0 0 0 1 1
@@ -2636,7 +2636,7 @@
 // entity 87
 {
 "classname" "activator_area"
-"target_names" "enemy_group200"
+"emitters" "enemy_group200"
 // brush 0
 {
 ( -432 -1392 -1232 ) ( -432 -1632 -1232 ) ( -432 -1632 -1552 ) __TB_empty 0 0 0 1 1
@@ -2705,7 +2705,7 @@
 // entity 96
 {
 "classname" "activator_area"
-"target_names" "enemy_group_secret_01"
+"emitters" "enemy_group_secret_01"
 // brush 0
 {
 ( -1496 -3648 -1568 ) ( -1496 -3647 -1568 ) ( -1496 -3648 -1567 ) __TB_empty 0 0 0 1 1
@@ -2757,12 +2757,12 @@
 "classname" "checkpoint"
 "origin" "-1336 -1720 -1144"
 "angle" "315"
-"target_names" "checkpoint_01"
+"receivers" "checkpoint_01"
 }
 // entity 103
 {
 "classname" "activator_area"
-"target_names" "checkpoint_01"
+"emitters" "checkpoint_01"
 // brush 0
 {
 ( -1568 -1888 -1152 ) ( -1568 -1887 -1152 ) ( -1568 -1888 -1151 ) __TB_empty 0 0 0 1 1
@@ -2786,7 +2786,7 @@
 {
 "classname" "checkpoint"
 "origin" "568 -3064 -2104"
-"target_names" "checkpoint_post_boss"
+"receivers" "checkpoint_post_boss"
 "angle" "285"
 }
 // entity 105
@@ -6475,7 +6475,7 @@
 {
 "classname" "activator_area"
 "one_shot" "1"
-"target_names" "enemy_door02"
+"emitters" "enemy_door02"
 "triggerable_by_target_name" "boat_01"
 "_tb_layer" "12"
 // brush 0
@@ -6493,7 +6493,7 @@
 "classname" "activator_area"
 "triggerable_by_target_name" "boat_01"
 "one_shot" "1"
-"target_names" "enemy_door01"
+"emitters" "enemy_door01"
 "_tb_layer" "12"
 // brush 0
 {
@@ -6511,7 +6511,7 @@
 "activatable" "1"
 "keep_open" "1"
 "height" "29"
-"target_names" "enemy_door01"
+"receivers" "enemy_door01"
 "speed" "15"
 "interactable" "0"
 "_tb_layer" "12"
@@ -6530,7 +6530,7 @@
 "classname" "func_door"
 "height" "15"
 "speed" "7"
-"target_names" "enemy_door02"
+"receivers" "enemy_door02"
 "activatable" "1"
 "keep_open" "1"
 "interactable" "0"
@@ -6557,7 +6557,7 @@
 // entity 206
 {
 "classname" "func_boat_controller"
-"target_names" "boat_01"
+"receivers" "boat_01"
 "path_id" "boat_01"
 "_tb_group" "48"
 // brush 0
@@ -6755,7 +6755,7 @@
 "origin" "216 -6888 -1480"
 "params" "0"
 "angles" "0 180 0"
-"target_names" "boat_01"
+"emitters" "boat_01"
 "_tb_layer" "12"
 }
 // entity 220

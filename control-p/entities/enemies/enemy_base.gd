@@ -12,6 +12,7 @@ extends Node
 @export var damage_rules: Array[BulletDamageRule] = []
 
 @export_category("References")
+@export var group: Node
 @export var model: Node3D
 @export var collisions: Array[CollisionShape3D] = []
 @export var health: HealthComponent
@@ -43,6 +44,7 @@ func set_parent_group(group_node: Node) -> void:
 			group_node is EnemyGroup
 			or group_node is FuncGodotMap
 			or group_node == get_tree().root
+			or group_node == get_tree().current_scene
 	):
 		return
 	

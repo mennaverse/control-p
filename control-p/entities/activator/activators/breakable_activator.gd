@@ -3,7 +3,7 @@ extends Node
 
 
 @export var object: Node3D
-@export var target_names: String
+@export var emitters: String
 @export var params: String
 @export var one_shot: bool = true
 @export var enabled: bool = false

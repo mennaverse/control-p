@@ -12,24 +12,13 @@ var set_mesh_config_button: Callable = set_configs
 @export var map: FuncGodotMap
 
 
-func _ready() -> void:
-	if Engine.is_editor_hint():
-		return
-
-	var activators: Array[Node] = get_tree().get_nodes_in_group(&"activators")
-
-	for activator in activators:
-		if activator is Activator:
-			activator.restore_state()
-
-
 func build_and_set_configs() -> void:
 	map.build()
-	set_configs()
 
 
 func set_configs() -> void:
 	_link_activators_to_activatables()
+	print("Linking activators to activatables complete.")
 
 
 func _link_activators_to_activatables() -> void:
@@ -38,17 +27,17 @@ func _link_activators_to_activatables() -> void:
 	
 	for activator in activators:
 		if activator is Activator:
-			var targets: PackedStringArray = activator.target_names.split(" ")
+			var targets: PackedStringArray = activator.emitters.split(" ")
 			var filtered_activatables: Array[Node] = activatables.filter(
 				func(a: Node) -> bool:
-					if not "target_names" in a:
-						push_error("Activatable node %s does not have a target_names property." % a.name)
+					if not "receivers_array" in a:
+						push_error("Activatable node %s does not have a receivers_array property." % a.name)
 						return false
 
-					var a_target_names: Array[String] = a.target_names
+					var receivers: Array[String] = a.receivers_array
 
-					var filtered: Array = a_target_names.filter(func(tn: String) -> bool:
-						return targets.find(tn))
+					var filtered: Array = receivers.filter(func(tn: String) -> bool:
+						return targets.find(tn) > -1)
 
 					return not filtered.is_empty()
 			)

@@ -1,7 +1,9 @@
+@tool
 class_name BoatController
 extends StaticBody3D
 
-@export var target_names: Array[String] = ["boat_01"]
+@export var receivers: String = "boat_01"
+@export var receivers_array: Array[String] = ["boat_01"]
 @export var path_id: String = "boat_01"
 @export var can_rotate: bool = true
 @export var rotate_speed: float = 5.0
@@ -16,8 +18,15 @@ var last_position: Vector3
 var platform_delta: Vector3
 
 
+func _func_godot_apply_properties(properties: Dictionary) -> void:
+	receivers_array = []
+	receivers_array.append_array(properties.get("receivers", "").split(" ", false))
+
+
 func _ready() -> void:
-	add_to_group(&"activatables")
+	if Engine.is_editor_hint():
+		add_to_group(&"activatables", true)
+		return
 	
 	last_position = global_position
 	

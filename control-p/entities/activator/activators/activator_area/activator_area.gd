@@ -4,7 +4,7 @@ extends Area3D
 
 
 @export var triggerable_by_target_name: String
-@export var target_names: String
+@export var emitters: String
 @export var params: String
 @export var one_shot: bool = true
 @export var activator: Activator
@@ -12,9 +12,12 @@ extends Area3D
 var parsed_triggerable_by: Array[String] = []
 
 
+func _func_godot_build_complete() -> void:
+	activator = Activator.spawn(self)
+
+
 func _ready() -> void:
 	if Engine.is_editor_hint():
-		activator = Activator.spawn(self)
 		return
 	
 	if not triggerable_by_target_name.is_empty():

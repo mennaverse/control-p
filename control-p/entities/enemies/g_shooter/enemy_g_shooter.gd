@@ -20,7 +20,6 @@ const PARRIED_DAMAGE: float = 10.0
 @export var die_particle: DieParticle
 
 
-
 func _func_godot_apply_properties(entity_properties: Dictionary) -> void:
 	FuncGodotUtils.apply_properties(entity_properties, base)
 

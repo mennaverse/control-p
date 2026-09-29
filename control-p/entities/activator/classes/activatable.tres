@@ -7,7 +7,7 @@ script = ExtResource("1_p6a0l")
 classname = "activatable"
 description = "Activatable"
 class_properties = Dictionary[String, Variant]({
-"target_names": ""
+"receivers": ""
 })
 auto_apply_to_matching_node_properties = true
 metadata/_custom_type_script = "uid://ck575aqs1sbrb"

@@ -171,14 +171,14 @@
 "classname" "key"
 "origin" "136 1000 104"
 "identifier" "gold"
-"target_names" "door_gold"
+"emitters" "door_gold"
 }
 // entity 3
 {
 "classname" "func_door"
 "angles" "0 -90 0"
 "activatable" "1"
-"target_names" "door_gold door_emerald"
+"receivers" "door_gold door_emerald"
 // brush 0
 {
 ( -80 1072 288 ) ( -80 1056 288 ) ( -80 1056 96 ) porta 0 0 0 1 1
@@ -199,7 +199,7 @@
 // entity 5
 {
 "classname" "activator_area"
-"target_names" "checkpoint_enemy_entry"
+"emitters" "checkpoint_enemy_entry"
 // brush 0
 {
 ( -80 1424 288 ) ( -80 1425 288 ) ( -80 1424 289 ) __TB_empty 0 0 0 1 1
@@ -215,7 +215,8 @@
 "classname" "checkpoint"
 "origin" "0 1376 296"
 "angle" "90"
-"target_names" "checkpoint_enemy_entry"
+"receivers" "checkpoint_enemy_entry"
+"checkpoint_name" "checkpoint_enemy_entry"
 }
 // entity 7
 {
@@ -236,13 +237,13 @@
 {
 "classname" "activator_enemy_group_kill"
 "origin" "0 2168 104"
-"target_names" "door_enemy_entry"
+"emitters" "door_enemy_entry"
 "_tb_group" "34"
 }
 // entity 10
 {
 "classname" "activator_area"
-"target_names" "enemy_group_entry"
+"emitters" "enemy_group_entry"
 // brush 0
 {
 ( -272 1696 400 ) ( -272 1680 400 ) ( -272 1680 96 ) __TB_empty 0 0 0 1 1
@@ -263,7 +264,7 @@
 "classname" "func_door"
 "activatable" "1"
 "keep_open" "1"
-"target_names" "door_enemy_entry"
+"receivers" "door_enemy_entry"
 // brush 0
 {
 ( -64 2208 96 ) ( -64 2209 96 ) ( -64 2208 97 ) porta 0 0 0 1 1
@@ -300,6 +301,6 @@
 {
 "classname" "key"
 "origin" "-136 1000 104"
-"target_names" "door_emerald"
+"emitters" "door_emerald"
 "identifier" "emerald"
 }

@@ -24,7 +24,7 @@ func _func_godot_apply_properties(properties: Dictionary) -> void:
 		get_parent().set_editable_instance(self, true)
 
 	breakable_activator.enabled = enabled
-	breakable_activator.target_names = properties.get("target_names", "")
+	breakable_activator.emitters = properties.get("emitters", "")
 
 
 

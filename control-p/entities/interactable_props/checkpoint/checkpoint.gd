@@ -4,19 +4,23 @@ extends Node3D
 
 
 @export var checkpoint_name: String = "checkpoint"
-@export var target_names: Array[String] = []
+@export var receivers: String = ""
+@export var receivers_array: Array[String] = []
 @export var pivot: Marker3D
 
 
 func _func_godot_apply_properties(properties: Dictionary) -> void:
-	target_names = []
-	target_names.append_array(properties.get("target_names", "").split(" ", false))
+	receivers_array = []
+	receivers_array.append_array(properties.get("receivers", "").split(" ", false))
 
 
 func _activate(_activator: Activator = null) -> void:
-	for target_name in target_names:
-		if not PlayerManager.checkpoint or PlayerManager.checkpoint.checkpoint_name != checkpoint_name:
-			PlayerManager.checkpoint_reached.emit(self)
+	for receiver in receivers_array:
+		if not PlayerManager.triggered_events.has(receiver):
+			return
+
+	if not PlayerManager.checkpoint or PlayerManager.checkpoint.checkpoint_name != checkpoint_name:
+		PlayerManager.checkpoint_reached.emit(self)
 
 
 func to_dict() -> Dictionary:

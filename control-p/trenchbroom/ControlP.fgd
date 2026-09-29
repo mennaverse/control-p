@@ -114,7 +114,7 @@
 ]
 @BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = activatable
 [
-	target_names(string) : "" : ""
+	receivers(string) : "" : ""
 ]
 
 @BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = activator
@@ -126,7 +126,7 @@
 		1 : "Yes"
 	]
 	params(string) : "" : ""
-	target_names(string) : "" : ""
+	emitters(string) : "" : ""
 	unique_name(string) : "" : ""
 ]
 
@@ -168,6 +168,11 @@
 	]
 	angles(string) : "" : "0.0 0.0 0.0"
 	height(float) : "Movement height" : "10.0"
+	one_shot(choices) : "" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 	speed(float) : "Movement speed" : "10.0"
 	starts_open(choices) : "Whether it starts open or not" : 0 = 
 	[
@@ -175,11 +180,6 @@
 		1 : "Yes"
 	]
 	wait(float) : "Wait time to close" : "3.0"
-	one_shot(choices) : "" : 0 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
 ]
 
 @PointClass color(204 204 204) model({"path": "models/height_booster/height_booster.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = height_booster : "Height booster, a jump pad with another name." 
@@ -201,7 +201,6 @@
 		1 : "Yes"
 	]
 	angles(string) : "" : "0.0 0.0 0.0"
-	target_names(string) : "" : ""
 ]
 
 @PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = player_spawner : "Where the player is going to spawn. Must only have one per level at the moment." 
@@ -267,6 +266,7 @@
 @PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(activatable) = checkpoint : "Checkpoint, activated by an activator area." 
 [
 	angle(float) : "" : "0.0"
+	checkpoint_name(string) : "" : "checkpoint"
 ]
 @PointClass color(204 204 204) model({"path": "models/enemy_g_shooter.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(enemy_base) = enemy_g_shooter : "GShooter" []
 

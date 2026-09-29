@@ -1,3 +1,4 @@
+@tool
 class_name TeleporterAB
 extends Area3D
 
@@ -12,7 +13,8 @@ enum TeleporterColor {
 @export var one_way: bool = true
 @export var active: bool = true
 @export var activatable: bool = false
-@export var target_names: Array[String] = ["teleporter_01"]
+@export var receivers: String = "teleporter_01"
+@export var receivers_array: Array[String] = ["teleporter_01"]
 @export var teleporter_name: String = "teleporter_01"
 @export var selected_model: TeleporterColor = TeleporterColor.BLUE
 @export var models: Dictionary[TeleporterColor, Node3D]
@@ -24,8 +26,10 @@ var target_teleporter: TeleporterAB
 
 
 func _ready() -> void:
-	if activatable:
-		add_to_group("activatables")
+	if Engine.is_editor_hint():
+		if activatable:
+			add_to_group("activatables", true)
+		return
 	
 	for node: Node3D in models.values():
 		node.hide()

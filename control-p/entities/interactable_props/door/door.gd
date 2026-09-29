@@ -10,7 +10,9 @@ extends StaticBody3D
 @export var push_player: bool = true
 @export var angle_to_push_player: float = 0.0
 @export var one_shot: bool = false
-@export var target_names: Array[String] = []
+@export var receivers: String = ""
+@export var receivers_array: Array[String] = []
+@export var required_activation_count: int = 0
 
 var area: Area3D
 var _closed_pos: Vector3
@@ -18,17 +20,23 @@ var _open_pos: Vector3
 var _is_open: bool = false
 var _moving: bool = false
 var _overlapping_players: Array[PhysicsBody3D] = []
-var _required_activation_count: int = 0
 var _was_activated: bool = false
 
 
 func _func_godot_apply_properties(properties: Dictionary) -> void:
 	angle_to_push_player = properties.get("angles", Vector3()).y
-	target_names = []
-	target_names.append_array(properties.get("target_names", "").split(" "))
+
+	receivers = properties.get("receivers", "")
+	receivers_array = []
+	receivers_array.append_array(receivers.split(" ", false))
+	required_activation_count = receivers_array.size()
+
 	activatable = properties.get("activatable", false)
+	if activatable:
+		add_to_group("activatables", true)
+
 	height = properties.get("height", 10.0)
-	speed = properties.get("height", 10.0)
+	speed = properties.get("speed", 10.0)
 	starts_open = properties.get("starts_open", false)
 	wait = properties.get("wait", 3.0)
 	push_player = properties.get("push_player", true)
@@ -62,17 +70,13 @@ func _ready() -> void:
 		global_position = _open_pos
 		_is_open = true
 
-	if activatable:
-		add_to_group("activatables")
-		_required_activation_count = target_names.size()
-
 
 func _was_triggered() -> bool:
-	if not activatable or target_names.is_empty():
+	if not activatable or receivers_array.is_empty():
 		return false
 
 	var has_all_targets: bool = true
-	for target_name in target_names:
+	for target_name in receivers_array:
 		if not PlayerManager.triggered_events.has(target_name):
 			has_all_targets = false
 			break
@@ -102,7 +106,7 @@ func can_use(player: Player) -> bool:
 
 func why_cannot_use(_player: Player) -> String:
 	var missing_activators: Array[String] = []
-	for target_name in target_names:
+	for target_name in receivers_array:
 		if not PlayerManager.triggered_events.has(target_name):
 			missing_activators.append(target_name)
 
@@ -114,8 +118,8 @@ func why_cannot_use(_player: Player) -> String:
 
 func _activate(_activator: Activator = null) -> void:
 	if activatable:
-		if _activator.targets.has(self):
-			_required_activation_count -= 1
+		if _activator and _activator.targets.has(self):
+			required_activation_count -= 1
 			if _can_open(null):
 				toggle()
 		return
@@ -139,7 +143,7 @@ func _can_open(_player: Player) -> bool:
 	if _moving:
 		return false
 
-	return _required_activation_count <= 0
+	return required_activation_count <= 0
 
 
 

@@ -9,7 +9,7 @@ signal state_restored
 
 @export var display_name: String = "Activator"
 @export var one_shot: bool = true
-@export var target_names: Array[String] = []
+@export var emitters: String = ""
 @export var parsed_params: Array[String] = []
 @export var already_activated: bool = false
 @export var targets: Array[Node] = []
@@ -18,10 +18,10 @@ signal state_restored
 static func spawn(node: Node) -> Activator:
 	var activator: Activator = Activator.new()
 
-	if "target_names" in node:
-		activator.target_names = node.target_names
+	if "emitters" in node:
+		activator.emitters = node.emitters
 	else:
-		push_warning("no target_names in %s" % node.name)
+		push_warning("no emitters in %s" % node.name)
 
 	if "one_shot" in node:
 		activator.one_shot = node.one_shot
@@ -31,7 +31,8 @@ static func spawn(node: Node) -> Activator:
 	if "params" in node:
 		activator.parse_params(node.params)
 
-	node.add_child.call_deferred(activator)
+	activator.name = "Activator"
+	node.add_child(activator)
 
 	return activator
 

@@ -73,7 +73,7 @@ func _make_target(_target_name: String) -> TargetNode:
 
 func _make_enemy_group(_target_name: String) -> FakeEnemyGroup:
 	var enemy_group: FakeEnemyGroup = FakeEnemyGroup.new()
-	enemy_group.target_names = _target_name
+	enemy_group.receivers_array = _target_name
 	add_child_autoqfree(enemy_group)
 	return enemy_group
 
@@ -118,7 +118,7 @@ func test_spawn_creates_activator_as_child() -> void:
 	add_child_autoqfree(source)
 	var activator: Activator = Activator.spawn(source)
 	assert_not_null(activator)
-	assert_eq(activator.target_names, "door_1")
+	assert_eq(activator.emitters, "door_1")
 	assert_true(activator.one_shot)
 	assert_true(activator.is_in_group("activators"))
 	await wait_physics_frames(2)

@@ -4,7 +4,7 @@ extends Area3D
 
 @export var identifier: String = "gold"
 @export var base_material: StandardMaterial3D
-@export var target_names: Array[String] = []
+@export var emitters: String = ""
 @export var params: String
 @export var one_shot: bool = true
 
@@ -12,8 +12,7 @@ var door_key: DoorKey
 
 
 func _func_godot_apply_properties(properties: Dictionary) -> void:
-	target_names = []
-	target_names.append_array(properties.get("target_names", "").split(" "))
+	emitters = properties.get("emitters", "")
 	identifier = properties.get("identifier", "gold")
 
 
@@ -22,8 +21,8 @@ func _ready() -> void:
 		return
 
 	var has_all_triggered: bool = true
-	for target_name in target_names:
-		if not PlayerManager.triggered_events.has(target_name):
+	for emitter in emitters.split(" ", false):
+		if not PlayerManager.triggered_events.has(emitter):
 			has_all_triggered = false
 			break
 
