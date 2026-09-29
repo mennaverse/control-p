@@ -17,14 +17,14 @@ signal state_restored
 static var activator_scene: PackedScene = preload("uid://cjbm3vcam5uhr")
 
 
-static func spawn(node: Node) -> Activator:
+static func spawn(node: Node, parent: Node = node) -> Activator:
 	var activator: Activator = activator_scene.instantiate()
 
 	Activator.config(activator, node)
 
 	activator.name = "Activator"
-	node.add_child(activator)
-	activator.owner = node.get_owner() if node.get_owner() else node
+	parent.add_child(activator)
+	activator.owner = parent.get_owner() if parent.get_owner() else parent
 
 	return activator
 

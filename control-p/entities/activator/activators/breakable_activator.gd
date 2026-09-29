@@ -8,16 +8,19 @@ extends Node
 @export var params: String
 @export var one_shot: bool = true
 @export var enabled: bool = false
+@export var activator: Activator
 
-var activator: Activator
+
+func _func_godot_apply_properties(_properties: Dictionary) -> void:
+	if enabled:
+		activator = Activator.spawn(self, get_parent())
 
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
-		activator = Activator.spawn(self)
 		return
 
-	if not enabled:
+	if not enabled or not activator:
 		return
 
 	activator.state_restored.connect(_on_state_restored)

@@ -92,6 +92,13 @@ func _process(delta: float) -> void:
 		_push_player_out(player, delta)
 
 
+func _on_activator_restored(activator: Activator) -> void:
+	if _was_triggered():
+		return
+
+	_activate(activator)
+
+
 func use(player: Player) -> void:
 	if not _can_open(player):
 		# TODO: Give visual feedback "cannot open this door yet"
@@ -141,6 +148,9 @@ func toggle() -> void:
 
 func _can_open(_player: Player) -> bool:
 	if _moving:
+		return false
+
+	if one_shot and _was_activated:
 		return false
 
 	return required_activation_count <= 0

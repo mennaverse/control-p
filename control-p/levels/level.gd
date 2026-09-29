@@ -42,9 +42,10 @@ func _link_activators_to_activatables() -> void:
 					return not filtered.is_empty()
 			)
 
+			activator.targets.clear()
 			activator.targets.append_array(filtered_activatables)
 
 			if activator.targets.is_empty():
-				push_warning("Unused activator: %s" % activator.get_parent().name)
+				push_warning("Unused activator: %s" % activator.get_path())
 		else:
 			push_error("Non-activator node in activators group: %s" % activator.name)

@@ -22,9 +22,9 @@ func _func_godot_apply_properties(properties: Dictionary) -> void:
 	var enabled: bool = properties.get("activator_enabled", false)
 	if enabled:
 		get_parent().set_editable_instance(self, true)
-
-	breakable_activator.enabled = enabled
-	breakable_activator.emitters = properties.get("emitters", "")
+		breakable_activator.enabled = enabled
+		breakable_activator.emitters = properties.get("emitters", "")
+		breakable_activator._func_godot_apply_properties(properties) 
 
 
 func _ready() -> void:
