@@ -21,6 +21,7 @@ var _is_open: bool = false
 var _moving: bool = false
 var _overlapping_players: Array[PhysicsBody3D] = []
 var _was_activated: bool = false
+var _activated_by: Array[Activator] = []
 
 
 func _func_godot_apply_properties(properties: Dictionary) -> void:
@@ -124,14 +125,21 @@ func why_cannot_use(_player: Player) -> String:
 
 
 func _activate(_activator: Activator = null) -> void:
-	if activatable:
-		if _activator and _activator.targets.has(self):
-			required_activation_count -= 1
-			if _can_open(null):
-				toggle()
+	if not activatable:
+		toggle()
 		return
 
-	toggle()
+	if not _activator or not _activator.targets.has(self):
+		return
+
+	if _activated_by.has(_activator):
+		return
+
+	_activated_by.append(_activator)
+	required_activation_count -= 1
+
+	if _can_open(null):
+		toggle()
 
 
 func toggle() -> void:

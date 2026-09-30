@@ -46,7 +46,7 @@ radius = 0.375
 height = 1.7446289
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ulm55"]
-size = Vector3(2.0023804, 1.9793701, 2.1983032)
+size = Vector3(2.0023804, 1.9793701, 2.1113586)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p16ir"]
 size = Vector3(1.1064453, 1.0996094, 0.55615234)
@@ -58,7 +58,7 @@ size = Vector3(0.72631836, 1.8532715, 1.4517822)
 size = Vector3(0.7188721, 1.8532715, 1.5267334)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_m6gmi"]
-size = Vector3(1.2783203, 1.3896484, 0.68774414)
+size = Vector3(1.625, 1.3896484, 0.68774414)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j3qlx"]
 size = Vector3(3.1572266, 1.8759766, 0.5769348)
@@ -135,7 +135,7 @@ shape = SubResource("CapsuleShape3D_ulm55")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2107928, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerBouncingArea" unique_id=513409540]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0039367676, 0.48968506, 0.07675171)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0039367676, 0.48968506, 0.120224)
 shape = SubResource("BoxShape3D_ulm55")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="PlayerBouncingArea" unique_id=492088557]

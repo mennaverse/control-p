@@ -2752,6 +2752,7 @@
 "origin" "-1336 -1720 -1144"
 "angle" "315"
 "receivers" "checkpoint_01"
+"checkpoint_name" "checkpoint_01"
 }
 // entity 102
 {
@@ -2782,6 +2783,7 @@
 "origin" "568 -3064 -2104"
 "receivers" "checkpoint_post_boss"
 "angle" "285"
+"checkpoint_name" "checkpoint_post_boss"
 }
 // entity 104
 {
@@ -6817,6 +6819,7 @@
 "_tb_name" "Unexport"
 "_tb_id" "51"
 "_tb_layer_sort_index" "2"
+"_tb_layer_omit_from_export" "1"
 }
 // entity 228
 {
@@ -6832,7 +6835,6 @@
 "_tb_name" "Debug"
 "_tb_id" "55"
 "_tb_layer_sort_index" "3"
-"_tb_layer_omit_from_export" "1"
 }
 // entity 230
 {

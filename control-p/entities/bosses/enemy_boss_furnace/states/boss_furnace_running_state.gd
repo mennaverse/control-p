@@ -6,7 +6,7 @@ extends BossStateNode
 @export var running_speed: float = 25.0
 @export var wall_knockback_force: float = 10.0
 @export var wall_collision_activation_delay: float = 0.15
-@export var min_wall_collision_speed: float = 1.0
+@export var min_wall_collision_speed: float = 0.0
 @export var camera_shake_duration: float = 0.3
 @export var camera_shake_intensity: float = 0.25
 
@@ -61,9 +61,16 @@ func _on_wall_collide_body_entered(body: Node) -> void:
 		body.take_damage(attack_damage)
 		boss.change_state(&"idle")
 		return
-	if not direction_set: return
-	if _wall_collision_delay_left > 0.0: return
-	if boss.velocity.length() < min_wall_collision_speed: return
+
+	if not direction_set:
+		return
+
+	if _wall_collision_delay_left > 0.0:
+		return
+
+	if boss.velocity.length() < min_wall_collision_speed:
+		return
+
 	boss.player.shake_camera(camera_shake_duration, camera_shake_intensity)
 	boss.velocity = Vector3.ZERO
 	_knockback_from_wall()

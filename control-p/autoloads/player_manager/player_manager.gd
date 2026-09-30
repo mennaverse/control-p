@@ -93,7 +93,8 @@ func _ready_filter_current_arm(bt: BulletType) -> bool:
 
 
 func _on_checkpoint_reached(_checkpoint: Checkpoint) -> void:
-	triggered_events.append(_checkpoint.checkpoint_name)
+	if not triggered_events.has(_checkpoint.checkpoint_name):
+		triggered_events.append(_checkpoint.checkpoint_name)
 	var checkpoint_dict: Dictionary = _checkpoint.to_dict()
 	checkpoint = CheckpointData.from_dict(checkpoint_dict)
 

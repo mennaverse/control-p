@@ -20,7 +20,14 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 
-	if not enabled or not activator:
+	if not enabled:
+		return
+
+	if not activator and get_parent():
+		activator = get_parent().get_node_or_null("Activator") as Activator
+
+	if not activator:
+		push_error("BreakableActivator: no Activator assigned, nothing will be triggered.")
 		return
 
 	activator.state_restored.connect(_on_state_restored)

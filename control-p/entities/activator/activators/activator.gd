@@ -106,24 +106,39 @@ func _register_event() -> void:
 		return
 
 	for target in targets:
-		if not is_instance_valid(target) or target is EnemyGroup:
+		if not is_instance_valid(target):
 			continue
 
-		for target_name: String in target.receivers_array:
-			if not target_name.is_empty() and not PlayerManager.triggered_events.has(target_name):
-				PlayerManager.triggered_events.append(target_name)
+		for receiver: String in _emitted_receivers(target):
+			if not PlayerManager.triggered_events.has(receiver):
+				PlayerManager.triggered_events.append(receiver)
 
 
 func _has_restored_event() -> bool:
 	for target in targets:
-		if not is_instance_valid(target) or target is EnemyGroup:
+		if not is_instance_valid(target):
 			continue
 
-		for target_name: String in target.receivers_array:
-			if not target_name.is_empty() and PlayerManager.checkpoint.triggered_events.has(target_name):
+		for receiver: String in _emitted_receivers(target):
+			if PlayerManager.checkpoint.triggered_events.has(receiver):
 				return true
 
 	return false
+
+
+func _emitted_receivers(target: Node) -> Array[String]:
+	var emitted_receivers: Array[String] = []
+
+	if target is EnemyGroup or not "receivers_array" in target:
+		return emitted_receivers
+
+	var emitted: PackedStringArray = emitters.split(" ", false)
+
+	for receiver: String in target.receivers_array:
+		if not receiver.is_empty() and emitted.has(receiver):
+			emitted_receivers.append(receiver)
+
+	return emitted_receivers
 
 
 func _restore_targets() -> void:
