@@ -46,10 +46,10 @@ radius = 0.375
 height = 1.7446289
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ulm55"]
-size = Vector3(2.0023804, 1.9793701, 2.1983032)
+size = Vector3(2.0023804, 1.9793701, 2.1113586)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p16ir"]
-size = Vector3(1.3212891, 1.3046875, 0.6230469)
+size = Vector3(1.1064453, 1.0996094, 0.55615234)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4bvou"]
 size = Vector3(0.72631836, 1.8532715, 1.4517822)
@@ -58,7 +58,7 @@ size = Vector3(0.72631836, 1.8532715, 1.4517822)
 size = Vector3(0.7188721, 1.8532715, 1.5267334)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_m6gmi"]
-size = Vector3(1.3283691, 1.3701172, 0.62158203)
+size = Vector3(1.625, 1.3896484, 0.68774414)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j3qlx"]
 size = Vector3(3.1572266, 1.8759766, 0.5769348)
@@ -105,7 +105,8 @@ shooting_muzzle = NodePath("ShootingMuzzles/Muzzle1")
 wall_collide_area = NodePath("WallCollideArea")
 player_bouncing_areas = [NodePath("PlayerBouncingArea")]
 title_name = "Furnace"
-target_name = &"boss_furnace"
+receivers = "boss_furnace"
+receivers_array = Array[String](["boss_furnace"])
 initial_state = &"asleep"
 upgrade_scene = ExtResource("4_yp4am")
 model = NodePath("Model")
@@ -134,11 +135,11 @@ shape = SubResource("CapsuleShape3D_ulm55")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2107928, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerBouncingArea" unique_id=513409540]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0039367676, 0.48968506, 0.07675171)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0039367676, 0.48968506, 0.120224)
 shape = SubResource("BoxShape3D_ulm55")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="PlayerBouncingArea" unique_id=492088557]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0039367676, 0.017118216, -1.2819195)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0039367676, 0.017118216, -1.2484722)
 shape = SubResource("BoxShape3D_p16ir")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="PlayerBouncingArea" unique_id=870440931]
@@ -155,6 +156,7 @@ script = ExtResource("3_j3qlx")
 enemy = NodePath("..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WeakPointArea" unique_id=634840902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.033081055)
 shape = SubResource("BoxShape3D_m6gmi")
 
 [node name="WallCollideArea" type="Area3D" parent="." unique_id=1076317139]

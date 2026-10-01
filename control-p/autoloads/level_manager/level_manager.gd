@@ -147,33 +147,9 @@ func _on_new_scene_ready() -> void:
 
 func _link_activators_to_activatables() -> void:
 	var activators: Array[Node] = get_tree().get_nodes_in_group(&"activators")
-	var activatables: Array[Node] = get_tree().get_nodes_in_group(&"activatables")
 	
 	for activator in activators:
 		if activator is Activator:
-			var targets: PackedStringArray = activator.target_names.split(" ")
-			var filtered_activatables: Array[Node] = activatables.filter(
-				func(a: Node) -> bool:
-					if not "target_name" in a:
-						push_error("Activatable node %s does not have a target_name property." % a.name)
-						return false
-
-					var a_target_name: String = a.target_name.strip_edges()
-
-					for target: String in targets:
-						if a_target_name == target.strip_edges():
-							return true
-
-					return (
-						targets.find(a_target_name) > -1
-					)
-			)
-
-			activator.targets.append_array(filtered_activatables)
-
-			if activator.targets.is_empty():
-				push_warning("Unused activator: %s" % activator.get_parent().name)
-
 			activator.restore_state()
 		else:
 			push_error("Non-activator node in activators group: %s" % activator.name)

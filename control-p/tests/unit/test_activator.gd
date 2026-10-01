@@ -4,7 +4,8 @@ extends GutTest
 class TargetNode extends Node:
 	var activated_calls: int = 0
 	var last_activator: Activator
-	var target_name: String = ""
+	var receivers: String = ""
+	var receivers_array: Array[String] = []
 
 	func _activate(activator: Activator) -> void:
 		activated_calls += 1
@@ -19,13 +20,14 @@ class FakeEnemyGroup extends EnemyGroup:
 
 
 class SpawnSource extends StaticBody3D:
-	var target_names: String = "door_1"
+	var emitters: String = "door_1"
 	var one_shot: bool = true
 	var params: String = ""
 
 
 class RestorableTarget extends Node:
-	var target_name: String = "boat_01"
+	var receivers: String = ""
+	var receivers_array: Array[String] = []
 	var restored_calls: int = 0
 	var last_activator: Activator
 
@@ -55,35 +57,48 @@ func after_each() -> void:
 	PlayerManager.triggered_events = _previous_triggered_events
 
 
-func _make_activator(_one_shot: bool) -> Activator:
+func _make_activator(_one_shot: bool, _emitters: String = "") -> Activator:
 	var holder: StaticBody3D = StaticBody3D.new()
 	add_child_autoqfree(holder)
 	var activator: Activator = Activator.new()
 	activator.one_shot = _one_shot
+	activator.emitters = _emitters
 	holder.add_child(activator)
 	return activator
 
 
 func _make_target(_target_name: String) -> TargetNode:
 	var target: TargetNode = TargetNode.new()
-	target.target_name = _target_name
+	target.receivers = _target_name
+	target.receivers_array.assign([_target_name])
 	add_child_autoqfree(target)
 	return target
 
 
 func _make_enemy_group(_target_name: String) -> FakeEnemyGroup:
 	var enemy_group: FakeEnemyGroup = FakeEnemyGroup.new()
-	enemy_group.target_name = _target_name
+	enemy_group.receivers = _target_name
+	enemy_group.receivers_array.assign([_target_name])
 	add_child_autoqfree(enemy_group)
 	return enemy_group
 
 
-func _make_checkpoint() -> CheckpointData:
-	return CheckpointData.new(100.0, Vector3.ZERO, Vector3.ZERO)
+func _make_restorable_target(_target_name: String) -> RestorableTarget:
+	var target: RestorableTarget = RestorableTarget.new()
+	target.receivers = _target_name
+	target.receivers_array.assign([_target_name])
+	add_child_autoqfree(target)
+	return target
+
+
+func _make_checkpoint(_triggered_events: Array = []) -> CheckpointData:
+	var checkpoint: CheckpointData = CheckpointData.new(100.0, Vector3.ZERO, Vector3.ZERO)
+	checkpoint.triggered_events = _triggered_events
+	return checkpoint
 
 
 func test_use_activates_targets() -> void:
-	var activator: Activator = _make_activator(true)
+	var activator: Activator = _make_activator(true, "door_1")
 	var target: TargetNode = _make_target("door_1")
 	activator.targets = [target]
 	var result: bool = activator.use()
@@ -93,7 +108,7 @@ func test_use_activates_targets() -> void:
 
 
 func test_use_is_one_shot_by_default() -> void:
-	var activator: Activator = _make_activator(true)
+	var activator: Activator = _make_activator(true, "door_1")
 	var target: TargetNode = _make_target("door_1")
 	activator.targets = [target]
 	activator.use()
@@ -104,7 +119,7 @@ func test_use_is_one_shot_by_default() -> void:
 
 
 func test_use_multiple_times_when_not_one_shot() -> void:
-	var activator: Activator = _make_activator(false)
+	var activator: Activator = _make_activator(false, "door_1")
 	var target: TargetNode = _make_target("door_1")
 	activator.targets = [target]
 	activator.use()
@@ -118,15 +133,24 @@ func test_spawn_creates_activator_as_child() -> void:
 	add_child_autoqfree(source)
 	var activator: Activator = Activator.spawn(source)
 	assert_not_null(activator)
-	assert_eq(activator.target_names, "door_1")
+	assert_eq(activator.emitters, "door_1")
 	assert_true(activator.one_shot)
 	assert_true(activator.is_in_group("activators"))
 	await wait_physics_frames(2)
 	assert_eq(activator.get_parent(), source)
 
 
+func test_spawn_can_place_activator_on_another_parent() -> void:
+	var source: SpawnSource = SpawnSource.new()
+	add_child_autoqfree(source)
+	var holder: Node = Node.new()
+	add_child_autoqfree(holder)
+	var activator: Activator = Activator.spawn(source, holder)
+	assert_eq(activator.get_parent(), holder)
+
+
 func test_use_emits_activated() -> void:
-	var activator: Activator = _make_activator(true)
+	var activator: Activator = _make_activator(true, "door_1")
 	activator.targets = [_make_target("door_1")]
 	watch_signals(activator)
 	activator.use()
@@ -134,7 +158,7 @@ func test_use_emits_activated() -> void:
 
 
 func test_one_shot_activator_activates_again_while_enemy_group_is_pending() -> void:
-	var activator: Activator = _make_activator(true)
+	var activator: Activator = _make_activator(true, "group_a")
 	var enemy_group: FakeEnemyGroup = _make_enemy_group("group_a")
 	activator.targets = [enemy_group]
 
@@ -146,7 +170,7 @@ func test_one_shot_activator_activates_again_while_enemy_group_is_pending() -> v
 
 
 func test_one_shot_activator_stops_once_enemy_group_is_defeated() -> void:
-	var activator: Activator = _make_activator(true)
+	var activator: Activator = _make_activator(true, "group_a")
 	var enemy_group: FakeEnemyGroup = _make_enemy_group("group_a")
 	activator.targets = [enemy_group]
 
@@ -159,7 +183,7 @@ func test_one_shot_activator_stops_once_enemy_group_is_defeated() -> void:
 
 
 func test_defeated_enemy_group_is_not_activated_again() -> void:
-	var activator: Activator = _make_activator(true)
+	var activator: Activator = _make_activator(true, "group_a group_b")
 	var pending_group: FakeEnemyGroup = _make_enemy_group("group_a")
 	var defeated_group: FakeEnemyGroup = _make_enemy_group("group_b")
 	PlayerManager.enemy_groups_defeated.append("group_b")
@@ -171,14 +195,14 @@ func test_defeated_enemy_group_is_not_activated_again() -> void:
 
 
 func test_enemy_group_name_is_not_registered_as_triggered_event() -> void:
-	var activator: Activator = _make_activator(true)
+	var activator: Activator = _make_activator(true, "group_a")
 	activator.targets = [_make_enemy_group("group_a")]
 	activator.use()
 	assert_false(PlayerManager.triggered_events.has("group_a"))
 
 
 func test_target_name_is_registered_as_triggered_event_once() -> void:
-	var activator: Activator = _make_activator(true)
+	var activator: Activator = _make_activator(true, "door_1")
 	activator.targets = [_make_target("door_1"), _make_target("")]
 	activator.use()
 
@@ -186,14 +210,27 @@ func test_target_name_is_registered_as_triggered_event_once() -> void:
 
 
 func test_not_one_shot_activator_does_not_register_triggered_event() -> void:
-	var activator: Activator = _make_activator(false)
+	var activator: Activator = _make_activator(false, "door_1")
 	activator.targets = [_make_target("door_1")]
 	activator.use()
 	assert_true(PlayerManager.triggered_events.is_empty())
 
 
+func test_activator_only_registers_the_receivers_it_emits() -> void:
+	var shared_target: TargetNode = _make_target("door_gold door_emerald")
+	shared_target.receivers_array.assign(["door_gold", "door_emerald"])
+	var gold: Activator = _make_activator(true, "door_gold")
+	var emerald: Activator = _make_activator(true, "door_emerald")
+	gold.targets = [shared_target]
+	emerald.targets = [shared_target]
+
+	gold.use()
+
+	assert_eq(PlayerManager.triggered_events, ["door_gold"])
+
+
 func test_activate_targets_skips_freed_targets() -> void:
-	var activator: Activator = _make_activator(false)
+	var activator: Activator = _make_activator(false, "door_1 door_2")
 	var freed_target: TargetNode = _make_target("door_1")
 	var live_target: TargetNode = _make_target("door_2")
 	activator.targets = [freed_target, live_target]
@@ -205,12 +242,11 @@ func test_activate_targets_skips_freed_targets() -> void:
 
 
 func test_restore_state_marks_activator_as_already_activated() -> void:
-	var activator: Activator = _make_activator(true)
+	var activator: Activator = _make_activator(true, "door_1")
 	var target: TargetNode = _make_target("door_1")
 	activator.targets = [target]
 
-	PlayerManager.checkpoint = _make_checkpoint()
-	PlayerManager.checkpoint.triggered_events = ["door_1"]
+	PlayerManager.checkpoint = _make_checkpoint(["door_1"])
 
 	activator.restore_state()
 
@@ -219,8 +255,25 @@ func test_restore_state_marks_activator_as_already_activated() -> void:
 	assert_eq(target.activated_calls, 0)
 
 
+func test_restore_state_ignores_receivers_of_another_activator() -> void:
+	var shared_target: TargetNode = _make_target("door_gold door_emerald")
+	shared_target.receivers_array.assign(["door_gold", "door_emerald"])
+	var gold: Activator = _make_activator(true, "door_gold")
+	var emerald: Activator = _make_activator(true, "door_emerald")
+	gold.targets = [shared_target]
+	emerald.targets = [shared_target]
+
+	PlayerManager.checkpoint = _make_checkpoint(["door_gold"])
+
+	gold.restore_state()
+	emerald.restore_state()
+
+	assert_true(gold.already_activated)
+	assert_false(emerald.already_activated)
+
+
 func test_restore_state_emits_state_restored() -> void:
-	var activator: Activator = _make_activator(true)
+	var activator: Activator = _make_activator(true, "door_1")
 	activator.targets = [_make_target("door_1")]
 	PlayerManager.checkpoint = _make_checkpoint()
 
@@ -232,11 +285,10 @@ func test_restore_state_emits_state_restored() -> void:
 
 
 func test_restore_state_ignores_checkpoint_for_repeating_activator() -> void:
-	var activator: Activator = _make_activator(false)
+	var activator: Activator = _make_activator(false, "door_1")
 	activator.targets = [_make_target("door_1")]
 
-	PlayerManager.checkpoint = _make_checkpoint()
-	PlayerManager.checkpoint.triggered_events = ["door_1"]
+	PlayerManager.checkpoint = _make_checkpoint(["door_1"])
 
 	activator.restore_state()
 
@@ -245,7 +297,7 @@ func test_restore_state_ignores_checkpoint_for_repeating_activator() -> void:
 
 
 func test_restore_state_without_checkpoint_keeps_activator_inactive() -> void:
-	var activator: Activator = _make_activator(true)
+	var activator: Activator = _make_activator(true, "door_1")
 	activator.targets = [_make_target("door_1")]
 	PlayerManager.triggered_events.append("door_1")
 
@@ -270,13 +322,11 @@ func test_spawn_without_params_leaves_parsed_params_empty() -> void:
 
 
 func test_restore_state_redrives_restorable_targets() -> void:
-	var activator: Activator = _make_activator(true)
-	var target: RestorableTarget = RestorableTarget.new()
-	add_child_autoqfree(target)
+	var activator: Activator = _make_activator(true, "boat_01")
+	var target: RestorableTarget = _make_restorable_target("boat_01")
 	activator.targets = [target]
 
-	PlayerManager.checkpoint = _make_checkpoint()
-	PlayerManager.checkpoint.triggered_events = ["boat_01"]
+	PlayerManager.checkpoint = _make_checkpoint(["boat_01"])
 
 	activator.restore_state()
 
@@ -286,9 +336,8 @@ func test_restore_state_redrives_restorable_targets() -> void:
 
 
 func test_restore_state_skips_restorable_targets_when_not_activated() -> void:
-	var activator: Activator = _make_activator(true)
-	var target: RestorableTarget = RestorableTarget.new()
-	add_child_autoqfree(target)
+	var activator: Activator = _make_activator(true, "boat_01")
+	var target: RestorableTarget = _make_restorable_target("boat_01")
 	activator.targets = [target]
 
 	PlayerManager.checkpoint = _make_checkpoint()
@@ -299,12 +348,11 @@ func test_restore_state_skips_restorable_targets_when_not_activated() -> void:
 
 
 func test_restore_state_does_not_activate_plain_targets() -> void:
-	var activator: Activator = _make_activator(true)
+	var activator: Activator = _make_activator(true, "door_1")
 	var target: TargetNode = _make_target("door_1")
 	activator.targets = [target]
 
-	PlayerManager.checkpoint = _make_checkpoint()
-	PlayerManager.checkpoint.triggered_events = ["door_1"]
+	PlayerManager.checkpoint = _make_checkpoint(["door_1"])
 
 	activator.restore_state()
 

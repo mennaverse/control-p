@@ -1,10 +1,12 @@
+@tool
 class_name TeleporterHub
 extends Area3D
 
 
 @export var active: bool = true
 @export var activatable: bool = false
-@export var target_name: String = "teleporter_level"
+@export var receivers: String = "teleporter_level"
+@export var receivers_array: Array[String] = ["teleporter_level"]
 @export var target_level: String = "level_hub"
 @export var collision: CollisionShape3D
 @export var model: Node3D
@@ -13,8 +15,10 @@ var anim: AnimationPlayer
 
 
 func _ready() -> void:
-	if activatable:
-		add_to_group("activatables")
+	if Engine.is_editor_hint():
+		if activatable:
+			add_to_group("activatables", true)
+		return
 	
 	for child in model.find_children("*", "MeshInstance3D"):
 		if child is MeshInstance3D:

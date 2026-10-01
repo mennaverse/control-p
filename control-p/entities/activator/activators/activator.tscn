@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cjbm3vcam5uhr"]
+
+[ext_resource type="Script" uid="uid://byu5y8g7m680d" path="res://entities/activator/activators/activator.gd" id="1_x02po"]
+
+[node name="Activator" type="Node" unique_id=467665989]
+script = ExtResource("1_x02po")

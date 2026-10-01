@@ -1,0 +1,143 @@
+# LANGUAGE translation for control-p for the following files:
+# res://entities/interactable_props/door/door.gd
+# res://entities/player/game_ui/game_ui.tscn
+# res://main_scenes/main_menu/main_menu.tscn
+#
+# <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: control-p\n"
+"PO-Revision-Date: 2026-09-30 19:58-0300\n"
+"Last-Translator: <EMAIL@ADDRESS>\n"
+"Language-Team: Language en-US\n"
+"Language: en-US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: entities/interactable_props/door/door.gd:124
+msgid "Missing Activators Colon"
+msgstr "Missing activators:"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Interact"
+msgstr "Interact"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Integrity Colon"
+msgstr "Integrity"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Checkpoint Reached"
+msgstr "Checkpoint Reached"
+
+#: main_scenes/main_menu/main_menu.tscn
+msgid "Play Tutorial"
+msgstr "Play Tutorial"
+
+#: main_scenes/main_menu/main_menu.tscn
+msgid "Play Demo"
+msgstr "Play Demo"
+
+#: main_scenes/main_menu/main_menu.tscn
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Settings"
+msgstr "Settings"
+
+#: main_scenes/main_menu/main_menu.tscn
+msgid "Exit"
+msgstr "Exit"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Back"
+msgstr "Back"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Internationalization"
+msgstr "Internationalization"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Language Colon"
+msgstr "Language:"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Graphics"
+msgstr "Graphics"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "3D Resolution"
+msgstr "3D Resolution"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Audio"
+msgstr "Audio"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Master volume"
+msgstr "Master volume"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Music volume"
+msgstr "Music volume"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Sound volume"
+msgstr "Sound volume"
+
+#: autoloads/settings_panel/settings_panel.tscn
+#, fuzzy
+msgid "Controls"
+msgstr "Controls"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Mouse Sensitivity"
+msgstr "Mouse Sensitivity"
+
+msgid "control-p"
+msgstr "Control-P"
+
+msgid "checkpoint_post_boss"
+msgstr ""
+
+msgid "enemy_group01"
+msgstr ""
+
+msgid "boss_furnace"
+msgstr ""
+
+msgid "enemy_door02"
+msgstr ""
+
+msgid "enemy_group100"
+msgstr ""
+
+msgid "enemy_group200"
+msgstr ""
+
+msgid "enemy_group_secret_01"
+msgstr ""
+
+msgid "checkpoint_01"
+msgstr ""
+
+msgid "door_gold"
+msgstr "[color=gold]gold key[/color]"
+
+msgid "enemy_door01"
+msgstr ""
+
+msgid "boat_01"
+msgstr ""
+
+msgid "checkpoint_enemy_entry"
+msgstr ""
+
+msgid "door_enemy_entry"
+msgstr ""
+
+msgid "enemy_group_entry"
+msgstr ""
+
+msgid "door_emerald"
+msgstr "[color=green]emerald key[/color]"

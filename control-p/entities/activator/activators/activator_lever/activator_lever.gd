@@ -1,3 +1,4 @@
+@tool
 class_name ActivatorLever
 extends Area3D
 
@@ -6,15 +7,24 @@ const ACTIVATION_ANIMATION: StringName = &"activation"
 const IDLE_ANIMATION: StringName = &"idle"
 
 
-@export var target_names: String
+@export var emitters: String
 @export var params: String
 @export var one_shot: bool = true
 @export var activator: Activator
 @export var anim: AnimationPlayer
 
 
-func _ready() -> void:
+func _func_godot_build_complete() -> void:
 	activator = Activator.spawn(self)
+
+
+func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
+	if not activator:
+		activator = get_node_or_null("Activator") as Activator
+
 	activator.activated.connect(_on_activator_activated)
 	activator.state_restored.connect(_on_activator_state_restored)
 

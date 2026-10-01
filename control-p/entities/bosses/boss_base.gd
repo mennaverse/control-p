@@ -7,7 +7,8 @@ signal changed_phase(new_phase: int)
 
 @export_category("Properties")
 @export var title_name: String = "Boss"
-@export var target_name: StringName = "boss"
+@export var receivers: String = "boss"
+@export var receivers_array: Array[String] = ["boss"]
 @export var initial_state: StringName = &"idle"
 @export var phases: int = 2
 @export var upgrade_spawn_offset: Vector3 = Vector3(0, 1.5, 0)
@@ -45,6 +46,9 @@ var _shake_time_left: float = 0.0
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
 	for child in state_machine.get_children():
 		if child is BossStateNode:
 			child._setup(state_machine)
@@ -58,8 +62,15 @@ func _ready() -> void:
 	blackboard.set("phase", 1)
 	health.died.connect(_on_death)
 
-	if PlayerManager.triggered_events.has(target_name):
+	var has_triggered_event: bool = false
+	for receiver in receivers_array:
+		if PlayerManager.triggered_events.has(receiver):
+			has_triggered_event = true
+			break
+
+	if has_triggered_event:
 		queue_free()
+		return
 
 
 func _process(delta: float) -> void:

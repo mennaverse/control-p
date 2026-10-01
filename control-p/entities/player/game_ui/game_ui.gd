@@ -10,6 +10,7 @@ extends Control
 @export var health_bar_fill: ColorRect
 @export var health_bar_ghost: ColorRect
 @export var interaction_container: Control
+@export var cannot_use_reason_container: Control
 @export var pause_container: PauseContainer
 @export var checkpoint_reached_container: CheckpointReachedContainer
 
@@ -25,6 +26,7 @@ var shader_damage: float = 1.0:
 
 var _last_health: float = 0.0
 var _current_boss_containers: Array[BossHealthContainer] = []
+var _cannot_use_reason_label: RichTextLabel
 
 
 func _ready() -> void:
@@ -36,6 +38,9 @@ func _ready() -> void:
 	pause_container.disappear()
 	_last_health = max_health
 	update_ammo_blackouts.call_deferred()
+
+	_cannot_use_reason_label = cannot_use_reason_container.find_child("RichTextLabel") as RichTextLabel
+	hide_cannot_use()
 
 
 func _input(event: InputEvent) -> void:
@@ -104,6 +109,16 @@ func show_death_screen() -> void:
 		return
 	DeathScreen.close(true)
 	get_tree().paused = true
+
+
+func show_cannot_use(reason: String) -> void:
+	cannot_use_reason_container.visible = true
+	_cannot_use_reason_label.text = reason
+
+
+func hide_cannot_use() -> void:
+	cannot_use_reason_container.visible = false
+	_cannot_use_reason_label.text = ""
 
 
 func set_interaction_visible(_collider: Node3D, _visible: bool) -> void:

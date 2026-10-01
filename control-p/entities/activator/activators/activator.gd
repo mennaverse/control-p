@@ -1,3 +1,4 @@
+@tool
 class_name Activator
 extends Node
 
@@ -6,21 +7,33 @@ signal activated
 signal state_restored
 
 
+@export var display_name: String = "Activator"
 @export var one_shot: bool = true
-@export var target_names: String = ""
+@export var emitters: String = ""
 @export var parsed_params: Array[String] = []
 @export var already_activated: bool = false
+@export var targets: Array[Node] = []
 
-var targets: Array[Node] = []
+static var activator_scene: PackedScene = preload("uid://cjbm3vcam5uhr")
 
 
-static func spawn(node: Node) -> Activator:
-	var activator: Activator = Activator.new()
+static func spawn(node: Node, parent: Node = node) -> Activator:
+	var activator: Activator = activator_scene.instantiate()
 
-	if "target_names" in node:
-		activator.target_names = node.target_names
+	Activator.config(activator, node)
+
+	activator.name = "Activator"
+	parent.add_child(activator)
+	activator.owner = parent.get_owner() if parent.get_owner() else parent
+
+	return activator
+
+
+static func config(activator: Activator, node: Node) -> void:
+	if "emitters" in node:
+		activator.emitters = node.emitters
 	else:
-		push_warning("no target_names in %s" % node.name)
+		push_warning("no emitters in %s" % node.name)
 
 	if "one_shot" in node:
 		activator.one_shot = node.one_shot
@@ -30,13 +43,9 @@ static func spawn(node: Node) -> Activator:
 	if "params" in node:
 		activator.parse_params(node.params)
 
-	node.add_child(activator)
-
-	return activator
-
 
 func _ready() -> void:
-	add_to_group(&"activators")
+	add_to_group(&"activators", true)
 
 
 func parse_params(_params: String) -> void:
@@ -97,24 +106,39 @@ func _register_event() -> void:
 		return
 
 	for target in targets:
-		if not is_instance_valid(target) or target is EnemyGroup:
+		if not is_instance_valid(target):
 			continue
 
-		var target_name: String = target.target_name
-		if not target_name.is_empty() and not PlayerManager.triggered_events.has(target_name):
-			PlayerManager.triggered_events.append(target_name)
+		for receiver: String in _emitted_receivers(target):
+			if not PlayerManager.triggered_events.has(receiver):
+				PlayerManager.triggered_events.append(receiver)
 
 
 func _has_restored_event() -> bool:
 	for target in targets:
-		if not is_instance_valid(target) or target is EnemyGroup:
+		if not is_instance_valid(target):
 			continue
 
-		var target_name: String = target.target_name
-		if not target_name.is_empty() and PlayerManager.checkpoint.triggered_events.has(target_name):
-			return true
+		for receiver: String in _emitted_receivers(target):
+			if PlayerManager.checkpoint.triggered_events.has(receiver):
+				return true
 
 	return false
+
+
+func _emitted_receivers(target: Node) -> Array[String]:
+	var emitted_receivers: Array[String] = []
+
+	if target is EnemyGroup or not "receivers_array" in target:
+		return emitted_receivers
+
+	var emitted: PackedStringArray = emitters.split(" ", false)
+
+	for receiver: String in target.receivers_array:
+		if not receiver.is_empty() and emitted.has(receiver):
+			emitted_receivers.append(receiver)
+
+	return emitted_receivers
 
 
 func _restore_targets() -> void:
@@ -126,11 +150,15 @@ func _restore_targets() -> void:
 
 
 func _is_defeated_enemy_group(target: Node) -> bool:
+	for receiver: String in target.receivers:
+		if not receiver.is_empty() and PlayerManager.enemy_groups_defeated.has(receiver):
+			return true
+
 	return (
 		target
 		and target is EnemyGroup
-		and not target.target_name.is_empty()
-		and PlayerManager.enemy_groups_defeated.has(target.target_name)
+		and not target.receivers.is_empty()
+		and PlayerManager.enemy_groups_defeated.has(target.receivers)
 	)
 
 

@@ -1,21 +1,35 @@
+@tool
 class_name BreakableActivator
 extends Node
 
 
 @export var object: Node3D
-@export var target_names: String
+@export var emitters: String
 @export var params: String
 @export var one_shot: bool = true
 @export var enabled: bool = false
+@export var activator: Activator
 
-var activator: Activator
+
+func _func_godot_apply_properties(_properties: Dictionary) -> void:
+	if enabled:
+		activator = Activator.spawn(self, get_parent())
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
 	if not enabled:
 		return
 
-	activator = Activator.spawn(self)
+	if not activator and get_parent():
+		activator = get_parent().get_node_or_null("Activator") as Activator
+
+	if not activator:
+		push_error("BreakableActivator: no Activator assigned, nothing will be triggered.")
+		return
+
 	activator.state_restored.connect(_on_state_restored)
 	
 	if object and object.has_signal("broken"):

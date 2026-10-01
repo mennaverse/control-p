@@ -150,6 +150,15 @@
 ( -80 144 16 ) ( -79 144 16 ) ( -80 144 17 ) lab_floor 0 0 0 1 1
 ( 80 -96 32 ) ( 80 -97 32 ) ( 80 -96 33 ) lab_floor 0 0 0 1 1
 }
+// brush 16
+{
+( -192 944 96 ) ( -192 1056 32 ) ( -192 1056 96 ) lab_floor 0 0 0 1 1
+( -80 944 96 ) ( -192 944 32 ) ( -192 944 96 ) lab_floor 0 0 0 1 1
+( -80 1056 32 ) ( -192 944 32 ) ( -80 944 32 ) lab_floor 0 0 0 1 1
+( -80 1056 96 ) ( -192 944 96 ) ( -192 1056 96 ) lab_floor 0 0 0 1 1
+( -80 1056 96 ) ( -192 1056 32 ) ( -80 1056 32 ) lab_floor 0 0 0 1 1
+( -80 1056 96 ) ( -80 944 32 ) ( -80 944 96 ) lab_floor 0 0 0 1 1
+}
 }
 // entity 1
 {
@@ -161,13 +170,17 @@
 {
 "classname" "key"
 "origin" "136 1000 104"
-"key_name" "gold"
+"identifier" "gold"
+"emitters" "door_gold"
 }
 // entity 3
 {
 "classname" "func_door"
 "angles" "0 -90 0"
-"key" "gold"
+"activatable" "1"
+"receivers" "door_gold door_emerald"
+"one_shot" "1"
+"show_cannot_use" "1"
 // brush 0
 {
 ( -80 1072 288 ) ( -80 1056 288 ) ( -80 1056 96 ) porta 0 0 0 1 1
@@ -183,11 +196,12 @@
 "classname" "height_booster"
 "origin" "0 1256 104"
 "angles" "-90 0 -90"
+"launch_speed" "12"
 }
 // entity 5
 {
 "classname" "activator_area"
-"target_names" "checkpoint_enemy_entry"
+"emitters" "checkpoint_enemy_entry"
 // brush 0
 {
 ( -80 1424 288 ) ( -80 1425 288 ) ( -80 1424 289 ) __TB_empty 0 0 0 1 1
@@ -203,7 +217,8 @@
 "classname" "checkpoint"
 "origin" "0 1376 296"
 "angle" "90"
-"target_name" "checkpoint_enemy_entry"
+"receivers" "checkpoint_enemy_entry"
+"checkpoint_name" "checkpoint_enemy_entry"
 }
 // entity 7
 {
@@ -224,13 +239,13 @@
 {
 "classname" "activator_enemy_group_kill"
 "origin" "0 2168 104"
-"target_names" "door_enemy_entry"
+"emitters" "door_enemy_entry"
 "_tb_group" "34"
 }
 // entity 10
 {
 "classname" "activator_area"
-"target_names" "enemy_group_entry"
+"emitters" "enemy_group_entry"
 // brush 0
 {
 ( -272 1696 400 ) ( -272 1680 400 ) ( -272 1680 96 ) __TB_empty 0 0 0 1 1
@@ -251,7 +266,8 @@
 "classname" "func_door"
 "activatable" "1"
 "keep_open" "1"
-"target_name" "door_enemy_entry"
+"receivers" "door_enemy_entry"
+"one_shot" "1"
 // brush 0
 {
 ( -64 2208 96 ) ( -64 2209 96 ) ( -64 2208 97 ) porta 0 0 0 1 1
@@ -268,7 +284,6 @@
 "height" "12"
 "speed" "9"
 "angles" "0 -90 0"
-"starts_open" "0"
 // brush 0
 {
 ( -80 144 240 ) ( -80 128 240 ) ( -80 128 32 ) porta 0 0 0 1 1
@@ -284,4 +299,11 @@
 "classname" "player_spawner"
 "origin" "0 8 40"
 "angles" "0 90 0"
+}
+// entity 15
+{
+"classname" "key"
+"origin" "-136 1000 104"
+"emitters" "door_emerald"
+"identifier" "emerald"
 }

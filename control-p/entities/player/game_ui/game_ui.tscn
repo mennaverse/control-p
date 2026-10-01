@@ -50,7 +50,7 @@ shader_parameter/cut_angle = 4.7499999933364734e-08
 shader = ExtResource("6_uthpo")
 shader_parameter/cut_angle = 4.7499999933364734e-08
 
-[node name="GameUI" type="Control" unique_id=1180999203 node_paths=PackedStringArray("ammo_containers", "bosses_health_container", "integrity_label", "health_bar_fill", "health_bar_ghost", "interaction_container", "pause_container", "checkpoint_reached_container")]
+[node name="GameUI" type="Control" unique_id=1180999203 node_paths=PackedStringArray("ammo_containers", "bosses_health_container", "integrity_label", "health_bar_fill", "health_bar_ghost", "interaction_container", "cannot_use_reason_container", "pause_container", "checkpoint_reached_container")]
 process_mode = 3
 z_index = 10
 layout_mode = 3
@@ -68,11 +68,12 @@ bosses_health_container = NodePath("BossesHealthContainer")
 integrity_label = NodePath("HealthPanel/VBoxContainer/HBoxContainer/IntegrityLabel")
 health_bar_fill = NodePath("HealthPanel/VBoxContainer/PanelContainer/Control/HealthBarFill")
 health_bar_ghost = NodePath("HealthPanel/VBoxContainer/PanelContainer/Control/HealthBarGhost")
-interaction_container = NodePath("InteractionContainer")
+interaction_container = NodePath("SubCrosshairContainer/InteractionContainer")
+cannot_use_reason_container = NodePath("SubCrosshairContainer/CannotUseReasonContainer")
 pause_container = NodePath("PauseOuterContainer/PauseContainer")
 checkpoint_reached_container = NodePath("CheckpointReachedContainer")
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2027646812]
+[node name="CrosshairContainer" type="CenterContainer" parent="." unique_id=2027646812]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -82,37 +83,78 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="CenterContainer" unique_id=615287078]
+[node name="TextureRect" type="TextureRect" parent="CrosshairContainer" unique_id=615287078]
 layout_mode = 2
 texture = ExtResource("2_t7pis")
 
-[node name="InteractionContainer" type="VBoxContainer" parent="." unique_id=1674246549]
-custom_minimum_size = Vector2(0, 76)
+[node name="SubCrosshairContainer" type="VBoxContainer" parent="." unique_id=52335683]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -36.0
-offset_top = -12.0
-offset_right = 36.0
-offset_bottom = 151.0
+offset_left = -52.0
+offset_top = -46.5
+offset_right = 52.0
+offset_bottom = 46.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 8
 alignment = 2
 
-[node name="InteractionTexture" type="TextureRect" parent="InteractionContainer" unique_id=721270454]
+[node name="InteractionContainer" type="VBoxContainer" parent="SubCrosshairContainer" unique_id=1674246549]
+visible = false
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0, 1)
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="InteractionTexture" type="TextureRect" parent="SubCrosshairContainer/InteractionContainer" unique_id=721270454]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 texture = SubResource("AtlasTexture_wh6rv")
 stretch_mode = 5
 
-[node name="InteractionLabel" type="Label" parent="InteractionContainer" unique_id=1769055274]
+[node name="PanelContainer" type="PanelContainer" parent="SubCrosshairContainer/InteractionContainer" unique_id=625274469]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="SubCrosshairContainer/InteractionContainer/PanelContainer" unique_id=158137713]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="InteractionLabel" type="Label" parent="SubCrosshairContainer/InteractionContainer/PanelContainer/MarginContainer" unique_id=1769055274]
 layout_mode = 2
 theme_override_font_sizes/font_size = 23
-text = "INTERACT"
+text = "Interact"
+uppercase = true
+
+[node name="CannotUseReasonContainer" type="PanelContainer" parent="SubCrosshairContainer" unique_id=287202903]
+visible = false
+custom_minimum_size = Vector2(360, 96)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="SubCrosshairContainer/CannotUseReasonContainer" unique_id=1641074463]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="RichTextLabel" type="RichTextLabel" parent="SubCrosshairContainer/CannotUseReasonContainer/MarginContainer" unique_id=389943558]
+auto_translate_mode = 2
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="AmmoPanelContainer" type="PanelContainer" parent="." unique_id=25092793]
 layout_mode = 1
@@ -178,9 +220,11 @@ alignment = 1
 [node name="Label" type="Label" parent="HealthPanel/VBoxContainer/HBoxContainer" unique_id=1470153218]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "INTEGRITY:"
+text = "Integrity Colon"
+uppercase = true
 
 [node name="IntegrityLabel" type="Label" parent="HealthPanel/VBoxContainer/HBoxContainer" unique_id=621569417]
+auto_translate_mode = 2
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = "100%"

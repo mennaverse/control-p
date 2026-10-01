@@ -14,8 +14,7 @@ classname = "wooden_door"
 description = "Wooden door, destroyable by flame bullets"
 class_properties = Dictionary[String, Variant]({
 "activator_enabled": false,
-"angles": Vector3(0, 0, 0),
-"target_names": ""
+"angles": Vector3(0, 0, 0)
 })
 meta_properties = Dictionary[String, Variant]({
 "color": Color(0.8, 0.8, 0.8, 1),

@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+tasks:
+  gettext-init:
+    desc: gettext init
+    cmds:
+      - mkdir -p i18n
+      - msginit --input=i18n.pot --locale=en_US --output=i18n/en_US.po
+      - msginit --input=i18n.pot --locale=pt_BR --output=i18n/pt_BR.po
+    silent: true
+
+  gettext-merge:
+    desc: gettext merge
+    cmds:
+      - msgmerge --update --backup=none i18n/en_US.po i18n.pot
+      - msgmerge --update --backup=none i18n/pt_BR.po i18n.pot
+    silent: true
