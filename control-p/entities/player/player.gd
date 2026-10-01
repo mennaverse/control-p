@@ -41,6 +41,9 @@ func _ready() -> void:
 	if PlayerManager.checkpoint:
 		health.set_deferred("current_health", PlayerManager.checkpoint.health)
 
+	for upgrade: Upgrade in PlayerManager.upgrades:
+		upgrade._apply(self)
+
 	var bullet_types: Array[BulletType] = PlayerManager.get_bullet_types()
 	if PlayerManager.has_bullet_upgrade(PlayerManager.current_bullet_type):
 		gun.set_bullet_type.call_deferred(PlayerManager.current_bullet_type)

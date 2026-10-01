@@ -47,6 +47,19 @@ func lock_upgrade(upgrade: Upgrade) -> void:
 		upgrades.erase(upgrade)
 
 
+func reset_run() -> void:
+	upgrades.clear()
+	checkpoint = null
+	current_bullet_type = null
+	current_bullet_type_index = 0
+	enemy_groups_defeated.clear()
+	triggered_events.clear()
+
+	for upgrade in default_upgrades:
+		if not upgrades.has(upgrade):
+			upgrades.append(upgrade)
+
+
 func has_upgrade(upgrade: Upgrade) -> bool:
 	return upgrades.has(upgrade)
 
@@ -115,12 +128,7 @@ func _on_level_changed(from_restart: bool) -> void:
 				bullet_type.remaining_ammo = checkpoint.bullet_types_ammo[bullet_type.type]
 				current_bullet_type = bullet_type
 	else:
-		upgrades.clear()
 		for upgrade in default_upgrades:
-			if not upgrades.has(upgrade):
-				upgrades.append(upgrade)
-
-		for upgrade in existing_upgrades:
 			if not upgrades.has(upgrade):
 				upgrades.append(upgrade)
 

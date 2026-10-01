@@ -30,10 +30,12 @@ func _ready() -> void:
 
 
 func _on_play_tutorial_button_pressed() -> void:
+	PlayerManager.reset_run()
 	LevelManager.change_level(tutorial_scene)
 
 
 func _on_play_demo_button_pressed() -> void:
+	PlayerManager.reset_run()
 	LevelManager.change_level(game_scene)
 
 
