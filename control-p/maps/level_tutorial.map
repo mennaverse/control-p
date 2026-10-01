@@ -180,6 +180,7 @@
 "activatable" "1"
 "receivers" "door_gold door_emerald"
 "one_shot" "1"
+"show_cannot_use" "1"
 // brush 0
 {
 ( -80 1072 288 ) ( -80 1056 288 ) ( -80 1056 96 ) porta 0 0 0 1 1

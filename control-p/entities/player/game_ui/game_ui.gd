@@ -40,6 +40,7 @@ func _ready() -> void:
 	update_ammo_blackouts.call_deferred()
 
 	_cannot_use_reason_label = cannot_use_reason_container.find_child("RichTextLabel") as RichTextLabel
+	hide_cannot_use()
 
 
 func _input(event: InputEvent) -> void:

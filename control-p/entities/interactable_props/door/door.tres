@@ -17,6 +17,7 @@ class_properties = Dictionary[String, Variant]({
 "angles": Vector3(0, 0, 0),
 "height": 10.0,
 "one_shot": false,
+"show_cannot_use": false,
 "speed": 10.0,
 "starts_open": false,
 "wait": 3.0

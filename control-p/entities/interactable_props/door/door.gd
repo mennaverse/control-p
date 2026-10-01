@@ -13,6 +13,7 @@ extends StaticBody3D
 @export var receivers: String = ""
 @export var receivers_array: Array[String] = []
 @export var required_activation_count: int = 0
+@export var show_cannot_use: bool = false
 
 var area: Area3D
 var _closed_pos: Vector3
@@ -35,6 +36,8 @@ func _func_godot_apply_properties(properties: Dictionary) -> void:
 	activatable = properties.get("activatable", false)
 	if activatable:
 		add_to_group("activatables", true)
+
+	show_cannot_use = properties.get("show_cannot_use", false)
 
 	height = properties.get("height", 10.0)
 	speed = properties.get("speed", 10.0)
@@ -113,15 +116,16 @@ func can_use(player: Player) -> bool:
 
 
 func why_cannot_use(_player: Player) -> String:
+	if not show_cannot_use:
+		return ""
+
 	var missing_activators: Array[String] = []
-	var display_names: Array[String] = []
 	for receiver in receivers_array:
 		if not PlayerManager.triggered_events.has(receiver):
-			missing_activators.append(receiver)
-			display_names.append(tr(receiver)) 
+			missing_activators.append(tr(receiver)) 
 
 	if not missing_activators.is_empty():
-		return tr("Missing Activators Colon") + " " + ", ".join(display_names) + "."
+		return tr("Missing Activators Colon") + " " + ", ".join(missing_activators) + "."
 
 	return ""
 
