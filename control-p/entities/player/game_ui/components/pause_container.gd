@@ -88,6 +88,7 @@ func _on_quit_desktop_button_pressed() -> void:
 		confirmation_exit_desktop = true
 		quit_desktop_button.text = CONFIRMATION_TEXT
 	else:
+		SaveManager.save_game(Consts.AUTOSAVE_SLOT, LevelManager.scene_id)
 		confirmation_exit_desktop = false
 		quit_desktop_button.text = QUIT_DESKTOP_TEXT
 		get_tree().quit()

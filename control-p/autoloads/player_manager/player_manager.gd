@@ -120,6 +120,10 @@ func _on_level_changed(from_restart: bool) -> void:
 			if not upgrades.has(upgrade):
 				upgrades.append(upgrade)
 
+		for upgrade in existing_upgrades:
+			if not upgrades.has(upgrade):
+				upgrades.append(upgrade)
+
 		for bullet_type: BulletType in BulletManager.types:
 			if has_bullet_upgrade(bullet_type) and bullet_type.remaining_ammo < bullet_type.default_ammo_amount:
 				bullet_type.remaining_ammo = bullet_type.default_ammo_amount

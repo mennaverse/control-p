@@ -56,4 +56,6 @@ func disable() -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player:
 		PlayerManager.can_move = false
+		PlayerManager.checkpoint = null
+		SaveManager.save_game(Consts.AUTOSAVE_SLOT, target_level)
 		LevelManager.change_level(target_level)

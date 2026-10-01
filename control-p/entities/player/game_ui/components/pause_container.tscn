@@ -55,6 +55,7 @@ layout_mode = 2
 text = "Resume"
 
 [node name="CollectablesButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1520516381]
+visible = false
 layout_mode = 2
 text = "Collectables"
 
