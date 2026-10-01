@@ -4,6 +4,7 @@ extends Node
 signal progress_changed(progress: float)
 signal load_finished
 signal level_changed(from_restart: bool)
+signal level_loaded(from_restart: bool)
 
 
 @export var use_sub_threads: bool = false
@@ -143,6 +144,7 @@ func _on_new_scene_ready() -> void:
 	DeathScreen.hide()
 
 	PlayerManager.can_move = true
+	level_loaded.emit(_from_restart)
 
 
 func _link_activators_to_activatables() -> void:

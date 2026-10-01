@@ -965,7 +965,7 @@
 // entity 19
 {
 "classname" "func_level_trigger"
-"level_name_to_load" "level_furnace_3"
+"level_name_to_load" "level_furnace_01"
 "_tb_layer" "24"
 // brush 0
 {

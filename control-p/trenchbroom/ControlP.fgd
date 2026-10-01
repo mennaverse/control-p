@@ -173,6 +173,11 @@
 		0 : "No"
 		1 : "Yes"
 	]
+	show_cannot_use(choices) : "" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 	speed(float) : "Movement speed" : "10.0"
 	starts_open(choices) : "Whether it starts open or not" : 0 = 
 	[
@@ -180,11 +185,6 @@
 		1 : "Yes"
 	]
 	wait(float) : "Wait time to close" : "3.0"
-	show_cannot_use(choices) : "" : 0 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
 ]
 
 @PointClass color(204 204 204) model({"path": "models/height_booster/height_booster.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = height_booster : "Height booster, a jump pad with another name." 
@@ -215,11 +215,17 @@
 
 @SolidClass color(204 204 204) = func_illusory_wall : "Illusionary wall, it disappears when the user shoots or uses it." 
 [
+	activatable(choices) : "" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 	can_break(choices) : "Whether the player can break the illusory wall" : 1 = 
 	[
 		0 : "No"
 		1 : "Yes"
 	]
+	emitters(string) : "" : ""
 	hits_to_break(integer) : "Hits to break the wall" : 1
 	transparency_seconds(float) : "Time until the object is fully transparent" : "1.0"
 ]

@@ -9,6 +9,24 @@ extends Node3D
 @export var pivot: Marker3D
 
 
+static func to_dict(node: Node, _checkpoint_name: String, _pos: Vector3, _rot: Vector3) -> Dictionary:
+	var player: Player = node.get_tree().get_first_node_in_group("player")
+
+	return {
+		"scene_id": LevelManager.scene_id,
+		"checkpoint_name": _checkpoint_name,
+		"position": _pos,
+		"rotation": _rot,
+		"health": player.health.current_health,
+		"bullet_types_ammo": BulletManager.get_bullet_types_ammo().duplicate_deep(),
+		"upgrades": PlayerManager.upgrades.map(func(upgrade: Upgrade) -> StringName:
+			return upgrade.name),
+		"enemy_groups_defeated": PlayerManager.enemy_groups_defeated.duplicate_deep(),
+		"triggered_events": PlayerManager.triggered_events.duplicate_deep()
+	}
+
+
+
 func _func_godot_apply_properties(properties: Dictionary) -> void:
 	receivers_array = []
 	receivers_array.append_array(properties.get("receivers", "").split(" ", false))
@@ -23,18 +41,5 @@ func _activate(_activator: Activator = null) -> void:
 		PlayerManager.checkpoint_reached.emit(self)
 
 
-func to_dict() -> Dictionary:
-	var player: Player = get_tree().get_first_node_in_group("player")
-
-	return {
-		"scene_id": LevelManager.scene_id,
-		"checkpoint_name": checkpoint_name,
-		"position": pivot.global_position,
-		"rotation": pivot.global_rotation,
-		"health": player.health.current_health,
-		"bullet_types_ammo": BulletManager.get_bullet_types_ammo().duplicate_deep(),
-		"upgrades": PlayerManager.upgrades.map(func(upgrade: Upgrade) -> StringName:
-			return upgrade.name),
-		"enemy_groups_defeated": PlayerManager.enemy_groups_defeated.duplicate_deep(),
-		"triggered_events": PlayerManager.triggered_events.duplicate_deep()
-	}
+func instance_to_dict() -> Dictionary:
+	return Checkpoint.to_dict(self, checkpoint_name, pivot.global_position, pivot.global_rotation)

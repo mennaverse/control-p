@@ -11,6 +11,19 @@ extends Node
 @export var activator: Activator
 
 
+static func spawn(node: Node) -> BreakableActivator:
+	var instance: BreakableActivator = BreakableActivator.new()
+	instance.name = "BreakableActivator"
+	node.add_child(instance)
+	instance.owner = node.owner
+	instance.enabled = true
+
+	if "emitters" in node:
+		instance.emitters = node.emitters
+
+	return instance
+
+
 func _func_godot_apply_properties(_properties: Dictionary) -> void:
 	if enabled:
 		activator = Activator.spawn(self, get_parent())

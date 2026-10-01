@@ -46,6 +46,8 @@ func _func_godot_apply_properties(properties: Dictionary) -> void:
 	push_player = properties.get("push_player", true)
 	one_shot = properties.get("one_shot", false)
 
+	collision_layer = 1 << 3
+
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
