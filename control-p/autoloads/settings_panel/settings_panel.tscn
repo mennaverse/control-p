@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://txpk4q7qegmc" path="res://autoloads/settings_panel/settings_panel.gd" id="1_w3qjg"]
 [ext_resource type="Texture2D" uid="uid://b1lis1lkeoapw" path="res://sprites/menu_patches.png" id="2_vs636"]
 [ext_resource type="FontFile" uid="uid://wtvnyydjuk1f" path="res://assets/fonts/BoldPixels.ttf" id="2_yabfb"]
+[ext_resource type="Texture2D" uid="uid://cmkv3odsi8igt" path="res://assets/images/flags/us.png" id="4_reqxk"]
+[ext_resource type="Texture2D" uid="uid://dojk0eabfhorh" path="res://assets/images/flags/br.png" id="4_v1xi8"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wh6rv"]
 bg_color = Color(0.18039216, 0.18039216, 0.18039216, 0.39215687)
@@ -14,7 +16,7 @@ content_margin_right = 0.0
 content_margin_bottom = 12.0
 bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.5176471)
 
-[node name="Node" type="Node" unique_id=86654080 node_paths=PackedStringArray("main_panel", "inner_panel", "back_button", "render_scaling_slider", "render_scaling_label", "master_volume_slider", "master_volume_label", "music_volume_slider", "music_volume_label", "sound_volume_slider", "sound_volume_label", "mouse_sensitivity_slider", "mouse_sensitivity_label")]
+[node name="Node" type="Node" unique_id=86654080 node_paths=PackedStringArray("main_panel", "inner_panel", "back_button", "render_scaling_slider", "render_scaling_label", "master_volume_slider", "master_volume_label", "music_volume_slider", "music_volume_label", "sound_volume_slider", "sound_volume_label", "mouse_sensitivity_slider", "mouse_sensitivity_label", "lang_label", "lang_en_button", "lang_br_button")]
 process_mode = 3
 script = ExtResource("1_w3qjg")
 main_panel = NodePath("CanvasLayer/Control")
@@ -30,6 +32,9 @@ sound_volume_slider = NodePath("CanvasLayer/Control/SettingsPanel/MarginContaine
 sound_volume_label = NodePath("CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2/VBoxContainer/SoundVolumeContainer/HBoxContainer/SoundVolumeLabel")
 mouse_sensitivity_slider = NodePath("CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer3/VBoxContainer/SoundVolumeContainer2/HBoxContainer/VBoxContainer/MouseSensitivitySlider")
 mouse_sensitivity_label = NodePath("CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer3/VBoxContainer/SoundVolumeContainer2/HBoxContainer/MouseSensitivityLabel")
+lang_label = NodePath("CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/VBoxContainer/ResolutionContainer/HBoxContainer/LangLabel")
+lang_en_button = NodePath("CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/VBoxContainer/ResolutionContainer/GridContainer/EnButton")
+lang_br_button = NodePath("CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/VBoxContainer/ResolutionContainer/GridContainer/BrButton")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=102640929]
 layer = 900
@@ -117,6 +122,56 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 16
 
+[node name="PanelContainer4" type="PanelContainer" parent="CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1019041555]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_t5r01")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4" unique_id=43221904]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/VBoxContainer" unique_id=1312808415]
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+text = "Internationalization"
+
+[node name="ResolutionContainer" type="VBoxContainer" parent="CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/VBoxContainer" unique_id=1936489500]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/VBoxContainer/ResolutionContainer" unique_id=63544235]
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/VBoxContainer/ResolutionContainer/HBoxContainer" unique_id=808641437]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Language Colon"
+
+[node name="LangLabel" type="Label" parent="CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/VBoxContainer/ResolutionContainer/HBoxContainer" unique_id=960307455]
+auto_translate_mode = 2
+layout_mode = 2
+text = "EN-US"
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/VBoxContainer/ResolutionContainer" unique_id=1188422632]
+layout_mode = 2
+size_flags_horizontal = 4
+columns = 6
+
+[node name="EnButton" type="Button" parent="CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/VBoxContainer/ResolutionContainer/GridContainer" unique_id=667605007]
+custom_minimum_size = Vector2(64, 46)
+layout_mode = 2
+icon = ExtResource("4_reqxk")
+icon_alignment = 1
+expand_icon = true
+
+[node name="BrButton" type="Button" parent="CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/VBoxContainer/ResolutionContainer/GridContainer" unique_id=1054664235]
+custom_minimum_size = Vector2(64, 46)
+layout_mode = 2
+icon = ExtResource("4_v1xi8")
+icon_alignment = 1
+expand_icon = true
+
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1431277905]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_t5r01")
@@ -158,6 +213,7 @@ step = 0.05
 value = 1.0
 
 [node name="RenderScalingLabel" type="Label" parent="CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/ResolutionContainer/HBoxContainer" unique_id=1067839388]
+auto_translate_mode = 2
 custom_minimum_size = Vector2(76, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
@@ -204,6 +260,7 @@ step = 0.05
 value = 1.0
 
 [node name="MasterVolumeLabel" type="Label" parent="CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2/VBoxContainer/MasterVolumeContainer/HBoxContainer" unique_id=652316639]
+auto_translate_mode = 2
 custom_minimum_size = Vector2(76, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
@@ -238,6 +295,7 @@ step = 0.05
 value = 1.0
 
 [node name="MusicVolumeLabel" type="Label" parent="CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2/VBoxContainer/MusicVolumeContainer/HBoxContainer" unique_id=1003151415]
+auto_translate_mode = 2
 custom_minimum_size = Vector2(76, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
@@ -272,6 +330,7 @@ step = 0.05
 value = 1.0
 
 [node name="SoundVolumeLabel" type="Label" parent="CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2/VBoxContainer/SoundVolumeContainer/HBoxContainer" unique_id=1543307819]
+auto_translate_mode = 2
 custom_minimum_size = Vector2(76, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
@@ -319,6 +378,7 @@ step = 0.05
 value = 1.0
 
 [node name="MouseSensitivityLabel" type="Label" parent="CanvasLayer/Control/SettingsPanel/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer3/VBoxContainer/SoundVolumeContainer2/HBoxContainer" unique_id=671345216]
+auto_translate_mode = 2
 custom_minimum_size = Vector2(76, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24

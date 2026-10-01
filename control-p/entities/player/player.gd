@@ -93,8 +93,7 @@ func show_cannot_use(_collider: Node3D, reason: String) -> void:
 
 
 func hide_cannot_use() -> void:
-	if not use.can_use:
-		game_ui.hide_cannot_use()
+	game_ui.hide_cannot_use()
 
 
 func has_key(key: DoorKey) -> bool:

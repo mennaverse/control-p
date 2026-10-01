@@ -31,6 +31,7 @@ func load_settings() -> void:
 
 
 func apply_settings() -> void:
+	TranslationServer.set_locale(settings.language)
 	get_viewport().scaling_3d_scale = settings.render_scaling
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), settings.master_volume)
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Music"), settings.music_volume)

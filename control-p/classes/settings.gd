@@ -1,6 +1,9 @@
 class_name Settings
 
 
+# Internationalization
+var language: String = "en-US"
+
 # Graphics
 var render_scaling: float = 1.0
 
@@ -14,6 +17,8 @@ var mouse_sensitivity: float = 1.0
 
 
 func to_config(config: ConfigFile) -> void:
+	config.set_value("internationalization", "language", language)
+
 	config.set_value("graphics", "render_scaling", render_scaling)
 
 	config.set_value("audio", "master_volume", master_volume)
@@ -25,6 +30,8 @@ func to_config(config: ConfigFile) -> void:
 
 static func from_config(config: ConfigFile) -> Settings:
 	var settings: Settings = Settings.new()
+
+	settings.language = config.get_value("internationalization", "language", "en-US")
 
 	settings.render_scaling = config.get_value("graphics", "render_scaling", 1.0)
 

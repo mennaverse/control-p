@@ -114,12 +114,14 @@ func can_use(player: Player) -> bool:
 
 func why_cannot_use(_player: Player) -> String:
 	var missing_activators: Array[String] = []
-	for target_name in receivers_array:
-		if not PlayerManager.triggered_events.has(target_name):
-			missing_activators.append(target_name)
+	var display_names: Array[String] = []
+	for receiver in receivers_array:
+		if not PlayerManager.triggered_events.has(receiver):
+			missing_activators.append(receiver)
+			display_names.append(tr(receiver)) 
 
 	if not missing_activators.is_empty():
-		return tr("Missing Activators Colon") + ", ".join(missing_activators) + "."
+		return tr("Missing Activators Colon") + " " + ", ".join(display_names) + "."
 
 	return ""
 

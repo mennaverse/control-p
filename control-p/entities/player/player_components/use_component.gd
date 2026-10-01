@@ -23,9 +23,10 @@ func _process(_delta: float) -> void:
 			if not collider.can_use(player):
 				if collider.has_method("why_cannot_use"):
 					var reason: String = collider.why_cannot_use(player)
-					if not reason.is_empty():
+					if not reason.is_empty() and not last_collided:
 						can_use = false
 						collided_cannot_use.emit(collider, reason)
+						last_collided = true
 				return
 			if not last_collided:
 				collided.emit(collider)
