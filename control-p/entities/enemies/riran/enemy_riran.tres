@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://dqq7fhh001uao"]
+
+[ext_resource type="Resource" uid="uid://tuyeaio1s7fu" path="res://entities/enemies/common/enemy_base.tres" id="1_tpyd8"]
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="2_e6otj"]
+[ext_resource type="PackedScene" uid="uid://cn15nb0vv4obw" path="res://entities/enemies/riran/enemy_riran.tscn" id="3_gx4jv"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="4_7tdlt"]
+
+[resource]
+script = ExtResource("4_7tdlt")
+target_map_editor = 1
+models_sub_folder = "models/"
+rotation_offset = Vector3(0, 180, 0)
+scene_file = ExtResource("3_gx4jv")
+classname = "enemy_riran"
+description = "Riran"
+base_classes = Array[Resource]([ExtResource("1_tpyd8")])
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{\"path\": \"models/enemy_g_shooter.glb\", \"scale\": 32.0 }",
+"size": AABB(-8, -8, -8, 8, 8, 8)
+})
+metadata/_custom_type_script = "uid://ldfqjtq0br35"
