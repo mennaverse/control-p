@@ -14,6 +14,7 @@ func _post_setup() -> void:
 
 
 func _enter_state() -> void:
+	_elapsed_time = 0.0
 	if _enemy.animation_player.has_animation(IDLE_ANIMATION):
 		_enemy.animation_player.play(IDLE_ANIMATION)
 
@@ -23,9 +24,7 @@ func _state_process(_delta: float) -> void:
 
 	if _elapsed_time >= RESET_TIME_THRESHOLD:
 		_elapsed_time = 0.0
-		# if _enemy.nav_agent.is_target_reachable():
 		state_machine.change_state(&"running")
-
 
 
 func _state_physics_process(_delta: float) -> void:

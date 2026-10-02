@@ -2,6 +2,9 @@ class_name EnemyStateNode
 extends Node
 
 
+@export var has_process: bool = true
+@export var has_physics_process: bool = true
+
 var enemy: Node3D
 var state_machine: EnemyStateMachine
 var active: bool = false
@@ -21,8 +24,8 @@ func _post_setup() -> void:
 
 func _enter() -> void:
 	active = true
-	set_process(true)
-	set_physics_process(true)
+	set_process(has_process)
+	set_physics_process(has_physics_process)
 	_enter_state.call_deferred()
 
 

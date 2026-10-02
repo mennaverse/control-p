@@ -46,7 +46,7 @@ func enemy_shot(bullet: EnemyBullet) -> void:
 
 func update_fall() -> void:
 	if is_on_floor():
-		velocity = Vector3.ZERO
+		velocity.y = 0.0
 	else:
 		velocity.y -= gravity
 

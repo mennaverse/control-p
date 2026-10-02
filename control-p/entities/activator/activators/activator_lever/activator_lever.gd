@@ -31,6 +31,13 @@ func _ready() -> void:
 	_show_current_state()
 
 
+func can_use(_player: Player = null) -> bool:
+	if not activator:
+		return false
+
+	return activator.can_use()
+
+
 func use(player: Player = null) -> void:
 	activator.use(player)
 

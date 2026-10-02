@@ -19,6 +19,7 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		receivers_array = []
 		var group_name: String = "_".join(name.split("_").slice(2))
+		receivers = group_name
 		receivers_array.append(group_name)
 		add_to_group(&"activatables", true)
 		return

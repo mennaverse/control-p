@@ -72,6 +72,10 @@ func can_activate() -> bool:
 	return has_pending_enemy_groups()
 
 
+func can_use() -> bool:
+	return not one_shot or not already_activated
+
+
 func has_pending_enemy_groups() -> bool:
 	for target in targets:
 		if is_instance_valid(target) and _is_pending_enemy_group(target):
@@ -151,6 +155,11 @@ func _restore_targets() -> void:
 
 func _is_defeated_enemy_group(target: Node) -> bool:
 	for receiver: String in target.receivers:
+		if not receiver.is_empty() and PlayerManager.enemy_groups_defeated.has(receiver):
+			return true
+
+	var receivers: Array[String] = target.receivers_array
+	for receiver: String in receivers:
 		if not receiver.is_empty() and PlayerManager.enemy_groups_defeated.has(receiver):
 			return true
 
