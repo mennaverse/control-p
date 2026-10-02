@@ -61,8 +61,7 @@ func _state_physics_process(delta: float) -> void:
 func _can_reach_player() -> bool:
 	if not _enemy.base.player:
 		return false
-	var path: PackedVector3Array = _enemy.nav_agent.get_current_navigation_path()
-	return not path.is_empty()
+	return _enemy.nav_agent.is_target_reachable()
 
 
 func _jump() -> void:

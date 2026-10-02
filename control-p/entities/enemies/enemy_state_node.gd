@@ -10,6 +10,13 @@ var active: bool = false
 func _setup(_state_machine: EnemyStateMachine) -> void:
 	state_machine = _state_machine
 	enemy = state_machine.enemy
+	set_process(false)
+	set_physics_process(false)
+	_post_setup()
+
+
+func _post_setup() -> void:
+	pass
 
 
 func _enter() -> void:

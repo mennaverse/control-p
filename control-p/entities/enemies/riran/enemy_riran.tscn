@@ -133,14 +133,20 @@ _data = {
 &"appear": SubResource("Animation_md3yn")
 }
 
-[node name="EnemyRiran" type="CharacterBody3D" unique_id=1274110418]
+[node name="EnemyRiran" type="CharacterBody3D" unique_id=1274110418 node_paths=PackedStringArray("base", "animation_player", "nav_agent", "knockback_player_area", "flash_component", "die_particle")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0, 0)
 script = ExtResource("1_cqrc2")
+base = NodePath("EnemyBase")
+animation_player = NodePath("Model/riran/AnimationPlayer")
+nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
+knockback_player_area = NodePath("KnockbackPlayerArea3D")
+flash_component = NodePath("FlashComponent")
+die_particle = NodePath("DieParticle")
 
 [node name="EnemyBase" type="Node" parent="." unique_id=2065456445 node_paths=PackedStringArray("model", "collisions", "health", "state_machine", "appear_particles", "appear_timer")]
 script = ExtResource("2_73egn")
 damage_rules = Array[ExtResource("3_vx4lf")]([SubResource("Resource_wh6rv")])
-model = NodePath("")
+model = NodePath("../Model/riran")
 collisions = [NodePath("../CollisionShape3D"), NodePath("../KnockbackPlayerArea3D/CollisionShape3D")]
 health = NodePath("../HealthComponent")
 state_machine = NodePath("../EnemyStateMachine")
@@ -161,26 +167,20 @@ shape = SubResource("CapsuleShape3D_tcc2e")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70935977, 0)
 shape = SubResource("CapsuleShape3D_wh6rv")
 
-[node name="ShootingMuzzles" type="Node3D" parent="." unique_id=627890592]
-
-[node name="Muzzle1" type="Marker3D" parent="ShootingMuzzles" unique_id=677481178]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.473064e-07, 0.8845174, 0.8925799)
-
 [node name="Model" type="Node3D" parent="." unique_id=2085083028]
 
 [node name="riran" parent="Model" unique_id=303195409 instance=ExtResource("6_niror")]
-transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
+transform = Transform3D(-0.7, 0, -6.119594e-08, 0, 0.7, 0, 6.119594e-08, 0, -0.7, 0, 0, 0)
 
-[node name="Armature" parent="Model/riran" index="0" unique_id=927647523]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Armature" parent="Model/riran" index="0" unique_id=1287259625]
+transform = Transform3D(1, 0, 0, 0, 0.98480767, -0.17364818, 0, 0.17364818, 0.98480767, 0, 0, 0)
 
-[node name="AnimationPlayer" parent="Model/riran" index="1" unique_id=1473467457]
+[node name="AnimationPlayer" parent="Model/riran" index="1" unique_id=37448210]
 playback_default_blend_time = 0.1
 
 [node name="NavMuzzle" type="Node3D" parent="." unique_id=1169921425]
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="NavMuzzle" unique_id=1084722419]
-path_desired_distance = 0.5
 avoidance_enabled = true
 radius = 0.8
 
@@ -202,7 +202,7 @@ libraries/ = SubResource("AnimationLibrary_1owch")
 [node name="FlashComponent" type="Node" parent="." unique_id=1981101195 node_paths=PackedStringArray("models")]
 script = ExtResource("7_dkygt")
 flash_material = ExtResource("8_rf208")
-models = [NodePath("")]
+models = [NodePath("../Model/riran/Armature/Skeleton3D/Cone")]
 metadata/_custom_type_script = "uid://dc6wpj6psoe24"
 
 [node name="StatusEffectComponent" type="Node" parent="." unique_id=1021595185]

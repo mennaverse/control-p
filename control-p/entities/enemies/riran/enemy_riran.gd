@@ -12,7 +12,6 @@ const PARRIED_DAMAGE: float = 10.0
 @export var base: EnemyBase
 @export var animation_player: AnimationPlayer
 @export var nav_agent: NavigationAgent3D
-@export var shooting_muzzle: Marker3D
 @export var knockback_player_area: Area3D
 @export var flash_component: FlashComponent
 @export var die_particle: DieParticle
@@ -63,8 +62,8 @@ func shot(bullet: Bullet) -> void:
 
 func _on_knockback_player_area_body_entered(body: Node) -> void:
 	if body is Player:
-		body.knockback_from(position, 5.0)
-		body.take_damage(7.0)
+		body.knockback_from(position, 8.0)
+		body.take_damage(5.0)
 
 
 func _on_health_died() -> void:
