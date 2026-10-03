@@ -238,6 +238,7 @@ locale/locale_filter_mode=0
 3d_physics/layer_2="enemies"
 3d_physics/layer_3="player"
 3d_physics/layer_4="navigation_ignore"
+3d_physics/layer_5="light_block"
 
 [physics]
 

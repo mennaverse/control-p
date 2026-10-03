@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDFile" format=3 uid="uid://jbria11tpf4q"]
+
+[ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="1_appey"]
+[ext_resource type="Resource" uid="uid://clijmy811dm3k" path="res://entities/barriers/death/death_barrier.tres" id="1_ta30s"]
+
+[resource]
+script = ExtResource("1_appey")
+fgd_name = "Barriers"
+entity_definitions = Array[Resource]([ExtResource("1_ta30s")])
+metadata/_custom_type_script = "uid://drlmgulwbjwqu"
