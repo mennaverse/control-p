@@ -34,6 +34,22 @@ func reset() -> void:
 	states.clear()
 
 
+func to_dict() -> Dictionary:
+	return {
+		"health": health,
+		"position": position,
+		"rotation": rotation,
+		"scene_id": scene_id,
+		"checkpoint_name": checkpoint_name,
+		"bullet_types_ammo": bullet_types_ammo.duplicate_deep(),
+		"keys_collected": keys_collected.duplicate(),
+		"upgrades": upgrades.duplicate(),
+		"enemy_groups_defeated": enemy_groups_defeated.duplicate_deep(),
+		"triggered_events": triggered_events.duplicate_deep(),
+		"states": states.duplicate_deep(),
+	}
+
+
 static func from_dict(data: Dictionary) -> CheckpointData:
 	var checkpoint: CheckpointData = CheckpointData.new(
 		data.get("health", 100.0),

@@ -17,17 +17,48 @@ func _init(_slot: String = "", _timestamp: int = 0) -> void:
     upgrades = []
 
 
+func to_dict() -> Dictionary:
+    var dict: Dictionary = {
+        "slot": slot,
+        "timestamp": timestamp,
+        "scene_id": scene_id,
+        "upgrades": upgrades.duplicate(),
+    }
+
+    if checkpoint:
+        dict["checkpoint"] = checkpoint.to_dict()
+
+    return dict
+
+
+static func from_dict(data: Dictionary) -> SaveData:
+    var save_data: SaveData = SaveData.new(
+        str(data.get("slot", "")),
+        int(data.get("timestamp", 0))
+    )
+
+    save_data.scene_id = str(data.get("scene_id", ""))
+    save_data.upgrades.assign(data.get("upgrades", []))
+
+    var checkpoint_dict: Variant = data.get("checkpoint")
+    if checkpoint_dict is Dictionary:
+        save_data.checkpoint = CheckpointData.from_dict(checkpoint_dict)
+
+    return save_data
+
+
 func save() -> void:
     var file: FileAccess = FileAccess.open("user://save_%s.save" % slot, FileAccess.WRITE)
     if file:
-        file.store_var(self)
+        file.store_var(to_dict())
         file.close()
 
 
 static func load(_slot: String) -> SaveData:
     var file: FileAccess = FileAccess.open("user://save_%s.save" % _slot, FileAccess.READ)
     if file:
-        var save_data: SaveData = file.get_var()
+        var data: Variant = file.get_var()
         file.close()
-        return save_data
+        if data is Dictionary:
+            return from_dict(data)
     return null

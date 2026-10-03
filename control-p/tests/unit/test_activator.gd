@@ -12,6 +12,7 @@ class TargetNode extends Node:
 		last_activator = activator
 
 
+@warning_ignore("missing_tool")
 class FakeEnemyGroup extends EnemyGroup:
 	var activated_calls: int = 0
 
@@ -39,22 +40,26 @@ class RestorableTarget extends Node:
 var _previous_checkpoint: CheckpointData
 var _previous_enemy_groups_defeated: Array
 var _previous_triggered_events: Array
+var _previous_states: Dictionary
 
 
 func before_each() -> void:
 	_previous_checkpoint = PlayerManager.checkpoint
 	_previous_enemy_groups_defeated = PlayerManager.enemy_groups_defeated.duplicate()
 	_previous_triggered_events = PlayerManager.triggered_events.duplicate()
+	_previous_states = PlayerManager.states.duplicate()
 
 	PlayerManager.checkpoint = null
 	PlayerManager.enemy_groups_defeated.clear()
 	PlayerManager.triggered_events.clear()
+	PlayerManager.states.clear()
 
 
 func after_each() -> void:
 	PlayerManager.checkpoint = _previous_checkpoint
 	PlayerManager.enemy_groups_defeated = _previous_enemy_groups_defeated
 	PlayerManager.triggered_events = _previous_triggered_events
+	PlayerManager.states = _previous_states
 
 
 func _make_activator(_one_shot: bool, _emitters: String = "") -> Activator:

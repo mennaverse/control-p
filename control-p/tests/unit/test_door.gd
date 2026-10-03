@@ -6,19 +6,23 @@ const TWO_KEY_DOOR: String = "door_gold door_emerald"
 
 var _previous_checkpoint: CheckpointData
 var _previous_triggered_events: Array
+var _previous_states: Dictionary
 
 
 func before_each() -> void:
 	_previous_checkpoint = PlayerManager.checkpoint
 	_previous_triggered_events = PlayerManager.triggered_events.duplicate()
+	_previous_states = PlayerManager.states.duplicate()
 
 	PlayerManager.checkpoint = null
 	PlayerManager.triggered_events.clear()
+	PlayerManager.states.clear()
 
 
 func after_each() -> void:
 	PlayerManager.checkpoint = _previous_checkpoint
 	PlayerManager.triggered_events = _previous_triggered_events
+	PlayerManager.states = _previous_states
 
 
 func _make_door(_receivers: String) -> StaticBody3D:

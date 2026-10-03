@@ -9,8 +9,10 @@ static func apply_properties(entity_properties: Dictionary, base: Node) -> void:
 		base.set_rotation_from_angles(angles)
 	if entity_properties.has("receivers"):
 		var receivers: String = entity_properties["receivers"]
+		var receivers_list: Array[String] = []
+		receivers_list.assign(receivers.split(" ", false))
 		base.receivers = receivers
-		base.receivers_array = receivers.split(" ", false)
+		base.receivers_array = receivers_list
 	if entity_properties.has("order"):
 		var order: int = entity_properties["order"]
 		base.order = order
