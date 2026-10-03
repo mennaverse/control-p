@@ -8,14 +8,17 @@ ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 sky_material = SubResource("ProceduralSkyMaterial_tp60d")
 
 [resource]
-background_color = Color(0.63375676, 0.6337568, 0.63375676, 1)
+background_color = Color(0.45452422, 0.45452428, 0.45452422, 1)
 background_energy_multiplier = 1.5
 sky = SubResource("Sky_5yd65")
 ambient_light_source = 2
-ambient_light_color = Color(0.6624523, 0.66245234, 0.66245216, 1)
+ambient_light_color = Color(0.22310278, 0.22310293, 0.22310284, 1)
+ambient_light_energy = 0.3
 tonemap_white = 3.0
 glow_enabled = true
 glow_strength = 0.35
+fog_light_color = Color(0.52156866, 0.52156866, 0.52156866, 1)
+fog_density = 0.02
 adjustment_enabled = true
 adjustment_contrast = 1.25
 adjustment_saturation = 1.3

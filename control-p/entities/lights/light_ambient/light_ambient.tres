@@ -12,7 +12,7 @@ classname = "light_ambient"
 description = "Ambient light, to lighten up the ambient."
 base_classes = Array[Resource]([ExtResource("1_noht6")])
 class_properties = Dictionary[String, Variant]({
-"omni_range": 128.0
+"omni_range": 80.0
 })
 auto_apply_to_matching_node_properties = true
 metadata/_custom_type_script = "uid://cxsqwtsqd8w33"

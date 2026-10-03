@@ -2207,7 +2207,6 @@
 "_tb_name" "Lights"
 "_tb_id" "47"
 "_tb_layer_sort_index" "2"
-"_tb_layer_omit_from_export" "1"
 }
 // entity 115
 {
@@ -2248,13 +2247,12 @@
 {
 "classname" "light_ambient"
 "origin" "0 296 152"
-"light_color" "255 255 255"
 "_tb_layer" "47"
 }
 // entity 121
 {
 "classname" "light_ambient"
-"origin" "-1152 3008 176"
+"origin" "-1728 3008 176"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }
@@ -2262,6 +2260,20 @@
 {
 "classname" "light_ambient"
 "origin" "1600 4136 216"
+"light_color" "255 255 255"
+"_tb_layer" "47"
+}
+// entity 123
+{
+"classname" "light_ambient"
+"origin" "-576 3008 176"
+"light_color" "255 255 255"
+"_tb_layer" "47"
+}
+// entity 124
+{
+"classname" "light_ambient"
+"origin" "336 3008 176"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }

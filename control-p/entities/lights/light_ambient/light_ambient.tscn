@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://cerqn28ik4642"]
 
 [node name="LightAmbient" type="OmniLight3D" unique_id=1152933881]
-light_color = Color(1, 0.5058824, 0.32156864, 1)
-light_bake_mode = 1
-omni_range = 128.0
-omni_attenuation = 0.0
+light_color = Color(1, 0.83149916, 0.7715255, 1)
+light_energy = 2.0
+light_bake_mode = 0
+omni_range = 80.0
+omni_attenuation = 0.5

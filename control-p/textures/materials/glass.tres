@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cp0m6lwnhwajq" path="res://textures/glass.png" id="1_o8g52"]
 
 [resource]
+shading_mode = 2
 albedo_texture = ExtResource("1_o8g52")
 metallic_specular = 0.0
 roughness = 0.0

@@ -1,4 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://dijyc4fodstm"]
 
 [resource]
-resource_local_to_scene = true
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2

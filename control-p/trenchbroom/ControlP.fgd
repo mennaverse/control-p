@@ -141,8 +141,8 @@
 @BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = light
 [
 	angles(string) : "" : "0.0 0.0 0.0"
-	light_color(color255) : "" : "255 176 102"
-	light_energy(float) : "Light's energy" : "1.0"
+	light_color(color255) : "" : "255 226 201"
+	light_energy(float) : "Light's energy" : "2.0"
 ]
 
 @PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(light) = light_spot : "Light, from a spot" 
@@ -157,7 +157,7 @@
 
 @PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(light) = light_ambient : "Ambient light, to lighten up the ambient." 
 [
-	omni_range(float) : "" : "128.0"
+	omni_range(float) : "" : "80.0"
 ]
 @SolidClass color(204 204 204) base(activatable) = func_door : "Level door, opens to enter level." 
 [
