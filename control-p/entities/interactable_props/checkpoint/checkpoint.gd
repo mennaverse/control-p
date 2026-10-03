@@ -22,7 +22,8 @@ static func to_dict(node: Node, _checkpoint_name: String, _pos: Vector3, _rot: V
 		"upgrades": PlayerManager.upgrades.map(func(upgrade: Upgrade) -> StringName:
 			return upgrade.name),
 		"enemy_groups_defeated": PlayerManager.enemy_groups_defeated.duplicate_deep(),
-		"triggered_events": PlayerManager.triggered_events.duplicate_deep()
+		"triggered_events": PlayerManager.triggered_events.duplicate_deep(),
+		"states": PlayerManager.states.duplicate_deep()
 	}
 
 

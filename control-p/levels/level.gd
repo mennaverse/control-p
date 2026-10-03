@@ -15,6 +15,14 @@ var set_mesh_config_button: Callable = set_configs
 func build_and_set_configs() -> void:
 	map.build()
 
+	var undo: EditorUndoRedoManager = EditorInterface.get_editor_undo_redo()
+	if undo:
+		var edited_scene: Node = get_tree().edited_scene_root
+		undo.create_action("Build Map", UndoRedo.MERGE_DISABLE, edited_scene)
+		undo.add_do_property(edited_scene, "editor_description", edited_scene.editor_description)
+		undo.commit_action()
+
+
 
 func set_configs() -> void:
 	_link_activators_to_activatables()

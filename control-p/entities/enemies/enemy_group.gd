@@ -18,13 +18,16 @@ var activated: bool = false
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		receivers_array = []
-		var group_name: String = "_".join(name.split("_").slice(2))
+		var group_name: String = _group_name_from_node()
 		receivers = group_name
 		receivers_array.append(group_name)
 		add_to_group(&"activatables", true)
 		return
 
-	if not receivers.is_empty() and PlayerManager.enemy_groups_defeated.has(receivers):
+	if receivers_array.is_empty():
+		receivers_array.append(_group_name_from_node())
+
+	if is_defeated():
 		queue_free()
 		return
 	
@@ -35,6 +38,18 @@ func _ready() -> void:
 			enemy_base.health.died.connect(_on_enemy_dead)
 			enemy_base.enabled = false
 			enemies.append(enemy_base)
+
+
+func _group_name_from_node() -> String:
+	return "_".join(name.split("_").slice(2))
+
+
+func is_defeated() -> bool:
+	for receiver: String in receivers_array:
+		if not receiver.is_empty() and PlayerManager.enemy_groups_defeated.has(receiver):
+			return true
+
+	return false
 
 
 func _activate(_activator: Activator = null) -> void:
@@ -59,8 +74,9 @@ func _on_enemy_dead() -> void:
 	enemies_left = maxi(enemies_left - 1, 0)
 	
 	if enemies_left <= 0:
-		if not receivers.is_empty():
-			PlayerManager.enemy_groups_defeated.append(receivers)
+		for receiver: String in receivers_array:
+			if not receiver.is_empty() and not PlayerManager.enemy_groups_defeated.has(receiver):
+				PlayerManager.enemy_groups_defeated.append(receiver)
 		finished.emit()
 		print("Enemy group finished")
 		queue_free()

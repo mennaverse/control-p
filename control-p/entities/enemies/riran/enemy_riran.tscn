@@ -211,8 +211,8 @@ metadata/_custom_type_script = "uid://cbwt64fsu8ewr"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=88798190]
 script = ExtResource("10_yt6qi")
-max_health = 5.0
-initial_health = 5.0
+max_health = 14.0
+initial_health = 14.0
 metadata/_custom_type_script = "uid://cnm06yi74ecaa"
 
 [node name="EnemyStateMachine" type="Node" parent="." unique_id=2130720416 node_paths=PackedStringArray("enemy")]

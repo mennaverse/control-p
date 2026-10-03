@@ -2,6 +2,8 @@
 extends StaticBody3D
 
 
+const OPEN_STATE_KEY: String = "open"
+
 @export var activatable: bool = false
 @export var height: float = 10.0
 @export var speed: float = 10.0
@@ -71,7 +73,18 @@ func _ready() -> void:
 	var dir: Vector3 = Vector3.UP
 	
 	_open_pos = _closed_pos + dir * height
-	
+
+	var entity_name: String = name
+	if PlayerManager.has_entity_state(entity_name):
+		var state_dict: Dictionary = PlayerManager.get_entity_state(entity_name)
+		if state_dict.get(OPEN_STATE_KEY, false):
+			global_position = _open_pos
+			_is_open = true
+		else:
+			global_position = _closed_pos
+			_is_open = false
+		return
+
 	if starts_open or _was_triggered():
 		global_position = _open_pos
 		_is_open = true
@@ -114,6 +127,9 @@ func use(player: Player) -> void:
 
 
 func can_use(player: Player) -> bool:
+	if activatable:
+		return false
+
 	return _can_open(player)
 
 
@@ -176,6 +192,9 @@ func _can_open(_player: Player) -> bool:
 func open() -> void:
 	_move_to(_open_pos)
 	_is_open = true
+	PlayerManager.set_entity_state(name, {
+		OPEN_STATE_KEY: true
+	})
 	
 	if wait > 0 and not one_shot:
 		var tween: Tween = create_tween()
@@ -185,6 +204,9 @@ func open() -> void:
 func close() -> void:
 	_move_to(_closed_pos)
 	_is_open = false
+	PlayerManager.set_entity_state(name, {
+		OPEN_STATE_KEY: false
+	})
 
 
 func _move_to(target: Vector3) -> void:

@@ -6,6 +6,8 @@ extends StaticBody3D
 signal broken
 
 
+const BROKEN_STATE_KEY: String = "broken"
+
 @export var activatable: bool = false
 @export var emitters: String = ""
 @export var can_break: bool = true
@@ -42,6 +44,14 @@ func _ready() -> void:
 			geometry = child
 			break
 
+	if PlayerManager.has_entity_state(name) and PlayerManager.get_entity_state(name).get(BROKEN_STATE_KEY, false):
+		if geometry:
+			geometry.transparency = 1.0
+		for child in get_children():
+			if child is CollisionShape3D:
+				child.disabled = true
+		queue_free()
+
 
 func shot(_bullet: Node3D) -> void:
 	get_broken()
@@ -67,6 +77,10 @@ func get_broken() -> void:
 	
 	broken.emit()
 	
+	PlayerManager.set_entity_state(name, {
+		BROKEN_STATE_KEY: true
+	})
+
 	await tween.finished
 	
 	queue_free()

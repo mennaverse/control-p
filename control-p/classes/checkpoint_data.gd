@@ -11,6 +11,7 @@ var keys_collected: Array = [] # Array[String]
 var upgrades: Array = [] # Array[String]
 var enemy_groups_defeated: Array = [] # Array[String]
 var triggered_events: Array = [] # Array[String]
+var states: Dictionary = {} # Dictionary[String, Dictionary]
 
 
 func _init(_health: float, pos: Vector3, rot: Vector3, scene: String = "", name: String = "") -> void:
@@ -30,6 +31,7 @@ func reset() -> void:
 	upgrades.clear()
 	enemy_groups_defeated.clear()
 	triggered_events.clear()
+	states.clear()
 
 
 static func from_dict(data: Dictionary) -> CheckpointData:
@@ -46,5 +48,6 @@ static func from_dict(data: Dictionary) -> CheckpointData:
 	checkpoint.upgrades = data.get("upgrades", [])
 	checkpoint.enemy_groups_defeated = data.get("enemy_groups_defeated", [])
 	checkpoint.triggered_events = data.get("triggered_events", [])
+	checkpoint.states = data.get("states", {})
 
 	return checkpoint

@@ -27,6 +27,7 @@ var current_bullet_type: BulletType
 var current_bullet_type_index: int = 0
 var enemy_groups_defeated: Array = [] # Array[String]
 var triggered_events: Array = [] # Array[String]
+var states: Dictionary = {} # Dictionary[String, Dictionary]
 
 
 func _ready() -> void:
@@ -55,10 +56,23 @@ func reset_run() -> void:
 	current_bullet_type_index = 0
 	enemy_groups_defeated.clear()
 	triggered_events.clear()
+	states.clear()
 
 	for upgrade in default_upgrades:
 		if not upgrades.has(upgrade):
 			upgrades.append(upgrade)
+
+
+func get_entity_state(entity_name: StringName) -> Dictionary:
+	return states.get(String(entity_name), {})
+
+
+func set_entity_state(entity_name: StringName, value: Dictionary) -> void:
+	states[String(entity_name)] = value.duplicate(true) if value is Dictionary else {}
+
+
+func has_entity_state(entity_name: StringName) -> bool:
+	return states.has(String(entity_name))
 
 
 func has_upgrade(upgrade: Upgrade) -> bool:
@@ -138,6 +152,7 @@ func _on_level_changed(from_restart: bool) -> void:
 
 		enemy_groups_defeated = checkpoint.enemy_groups_defeated.duplicate_deep()
 		triggered_events = checkpoint.triggered_events.duplicate_deep()
+		states = checkpoint.states.duplicate_deep()
 
 		for bullet_type: BulletType in BulletManager.types:
 			if has_bullet_upgrade(bullet_type):
@@ -159,6 +174,7 @@ func _on_level_changed(from_restart: bool) -> void:
 
 		enemy_groups_defeated.clear()
 		triggered_events.clear()
+		states.clear()
 
 	var bullet_types: Array[BulletType] = get_bullet_types()
 	if current_bullet_type == null and not bullet_types.is_empty():

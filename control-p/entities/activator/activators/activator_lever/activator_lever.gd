@@ -3,6 +3,7 @@ class_name ActivatorLever
 extends Area3D
 
 
+const ACTIVATED_STATE_KEY: String = "activated"
 const ACTIVATION_ANIMATION: StringName = &"activation"
 const IDLE_ANIMATION: StringName = &"idle"
 
@@ -25,8 +26,11 @@ func _ready() -> void:
 	if not activator:
 		activator = get_node_or_null("Activator") as Activator
 
-	activator.activated.connect(_on_activator_activated)
-	activator.state_restored.connect(_on_activator_state_restored)
+	if activator:
+		if PlayerManager.has_entity_state(name):
+			activator.already_activated = PlayerManager.get_entity_state(name).get(ACTIVATED_STATE_KEY, activator.already_activated).get(ACTIVATED_STATE_KEY, activator.already_activated)
+		activator.activated.connect(_on_activator_activated)
+		activator.state_restored.connect(_on_activator_state_restored)
 
 	_show_current_state()
 
@@ -64,9 +68,17 @@ func _show_activated_pose() -> void:
 
 
 func _on_activator_activated() -> void:
+	PlayerManager.set_entity_state(name, {
+		ACTIVATED_STATE_KEY: true
+	})
+
 	if anim and anim.has_animation(ACTIVATION_ANIMATION):
 		anim.play(ACTIVATION_ANIMATION)
 
 
 func _on_activator_state_restored() -> void:
+	if activator:
+		if PlayerManager.has_entity_state(name):
+			activator.already_activated = PlayerManager.get_entity_state(name) \
+				.get(ACTIVATED_STATE_KEY, activator.already_activated)
 	_show_current_state()
