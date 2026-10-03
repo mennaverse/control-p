@@ -5,9 +5,10 @@
 
 [resource]
 script = ExtResource("1_3y80i")
-global_illumination_mode = 2
+global_illumination_mode = 0
 use_in_baked_light = false
 shadow_casting_setting = 0
+render_layers = 2
 collision_shape_type = 2
 script_class = ExtResource("2_3dtjh")
 classname = "func_illusory_wall"

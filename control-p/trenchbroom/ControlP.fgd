@@ -295,3 +295,5 @@
 	angles(string) : "Angle" : "0.0 0.0 0.0"
 ]
 @SolidClass color(204 204 204) = barrier_death : "Death barrier, kills the entity if touched" []
+
+@SolidClass color(204 204 204) = barrier_light_passer : "Barrier for walls/ceilings that need light to pass" []
