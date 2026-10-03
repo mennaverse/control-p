@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1_481lr")
 spawn_type = 0
-global_illumination_mode = 0
 shadow_casting_setting = 0
 render_layers = 2
 collision_layer = 9
