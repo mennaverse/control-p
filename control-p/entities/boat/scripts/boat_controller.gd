@@ -8,6 +8,8 @@ extends StaticBody3D
 @export var can_rotate: bool = true
 @export var rotate_speed: float = 5.0
 @export var one_shot: bool = true
+@export var old_parent: Node
+@export var nav_region: NavigationRegion3D
 
 var carry_area: BoatCarryArea
 var current_point_index: int = 0
@@ -23,7 +25,20 @@ func _func_godot_apply_properties(properties: Dictionary) -> void:
 	receivers = properties.get("receivers", "")
 	receivers_array = []
 	receivers_array.append_array(receivers.split(" ", false))
-	one_shot = properties.get("one_shot", true)
+
+	collision_layer = Consts.NAVIGATION_IGNORE_LAYER
+	collision_mask = Consts.NAVIGATION_IGNORE_LAYER
+
+	old_parent = get_parent()
+	nav_region = NavigationRegion3D.new()
+	nav_region.name = name + "_NavigationRegion3D"
+	old_parent.add_child(nav_region)
+	reparent(nav_region)
+	nav_region.owner = owner
+	nav_region.navigation_mesh = NavigationMesh.new()
+	nav_region.navigation_mesh.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
+	nav_region.navigation_mesh.set_collision_mask_value(Consts.NAVIGATION_IGNORE_LAYER, true)
+	nav_region.bake_navigation_mesh()
 
 
 func _ready() -> void:
@@ -47,6 +62,9 @@ func _ready() -> void:
 		func(a: BoatPath, b: BoatPath) -> bool:
 			return a.order < b.order
 	)
+
+	reparent.call_deferred(old_parent)
+	nav_region.reparent.call_deferred(self)
 
 
 func _physics_process(delta: float) -> void:
@@ -88,6 +106,11 @@ func _move_platform(delta: float) -> void:
 			target_rot.basis,
 			delta * rotate_speed
 		)
+
+		# nav_region.global_rotation = global_rotation
+
+	# nav_region.global_position = global_position
+
 
 
 func _activate(activator: Activator) -> void:

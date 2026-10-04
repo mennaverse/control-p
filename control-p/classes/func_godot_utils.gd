@@ -1,20 +1,20 @@
 class_name FuncGodotUtils
 
 
-static func apply_properties(entity_properties: Dictionary, base: Node) -> void:
+static func apply_properties(properties: Dictionary, base: Node) -> void:
 	var group_node: Node = base.get_parent().get_parent()
 	group_node.set_editable_instance(base.get_parent(), true)
-	if entity_properties.has("angles"):
-		var angles: Vector3 = entity_properties["angles"]
+	if properties.has("angles"):
+		var angles: Vector3 = properties["angles"]
 		base.set_rotation_from_angles(angles)
-	if entity_properties.has("receivers"):
-		var receivers: String = entity_properties["receivers"]
+	if properties.has("receivers"):
+		var receivers: String = properties["receivers"]
 		var receivers_list: Array[String] = []
 		receivers_list.assign(receivers.split(" ", false))
 		base.receivers = receivers
 		base.receivers_array = receivers_list
-	if entity_properties.has("order"):
-		var order: int = entity_properties["order"]
+	if properties.has("order"):
+		var order: int = properties["order"]
 		base.order = order
 
 

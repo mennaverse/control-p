@@ -10,6 +10,7 @@ extends Node
 @export var order: int
 @export var parried_damage: float = 10.0
 @export var damage_rules: Array[BulletDamageRule] = []
+@export var blackboard: Dictionary = {}
 
 @export_category("References")
 @export var group: Node
@@ -21,7 +22,6 @@ extends Node
 @export var appear_timer: Timer
 
 var state_map: Dictionary[StringName, EnemyStateNode] = {}
-var blackboard: Dictionary = {}
 var player: Player
 var enabled: bool = false:
 	set(value):

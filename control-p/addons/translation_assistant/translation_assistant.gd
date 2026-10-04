@@ -41,8 +41,9 @@ func _on_export_msgids_from_maps_pressed() -> void:
 			var line: String = map_file.get_line()
 			var emitter_value: String = _process_emitters_line(line)
 			if line.contains("emitters") and not emitter_value.is_empty():
-				print("Found emitter value: ", emitter_value)
-				values.append(emitter_value)
+				var emitter_values: PackedStringArray = emitter_value.split(" ")
+				print("Found emitter value: ", emitter_values)
+				values.append_array(emitter_values)
 
 		map_file.close()
 
@@ -63,9 +64,9 @@ func _process_emitters_line(line: String) -> String:
 	var regex: RegEx = RegEx.new()
 	regex.compile('"emitters"\\s+"([^"]+)"')
 	
-	var resultado: RegExMatch = regex.search(line)
+	var result: RegExMatch = regex.search(line)
 	
-	if resultado:
-		return resultado.get_string(1)
+	if result:
+		return result.get_string(1)
 	
 	return ""

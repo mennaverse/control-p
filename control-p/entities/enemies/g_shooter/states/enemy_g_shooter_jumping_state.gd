@@ -6,6 +6,7 @@ extends EnemyStateNode
 @export var time_to_shoot: float = 0.8
 @export var speed: float = 4.0
 @export var jump_force: float = 6.0
+@export var should_move: bool = true
 
 var _enemy: EnemyGShooter
 var _jumped: bool = false
@@ -13,12 +14,17 @@ var _elapsed_time: float = 0.0
 var _requested_rotation: float = 0.0
 
 
-func _enter_state() -> void:
+func _post_setup() -> void:
 	_enemy = state_machine.enemy
+	should_move = _enemy.base.blackboard.get("should_move", true)
+
+
+func _enter_state() -> void:
 	_enemy.nav_agent.target_position = _enemy.base.player.global_position
-	_rotate_towards_path()
-	if _enemy.animation_player.has_animation(&"jumping"):
-		_enemy.animation_player.play(&"jumping")
+	if should_move:
+		_rotate_towards_path()
+		if _enemy.animation_player.has_animation(&"jumping"):
+			_enemy.animation_player.play(&"jumping")
 
 
 func _exit_state() -> void:
@@ -47,7 +53,7 @@ func _state_physics_process(delta: float) -> void:
 	if not _jumped and _elapsed_time >= time_to_jump:
 		_elapsed_time = 0.0
 		_jumped = true
-		if _can_reach_player():
+		if _can_reach_player() and should_move:
 			_jump()
 		else:
 			_stop_horizontal_movement()

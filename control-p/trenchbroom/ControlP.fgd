@@ -102,6 +102,11 @@
 		0 : "No"
 		1 : "Yes"
 	]
+	one_shot(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 	path_id(string) : "" : "boat_01"
 	rotate_speed(float) : "" : "5.0"
 ]
@@ -279,7 +284,14 @@
 	angle(float) : "" : "0.0"
 	checkpoint_name(string) : "" : "checkpoint"
 ]
-@PointClass color(204 204 204) model({"path": "models/enemy_g_shooter.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(enemy_base) = enemy_g_shooter : "GShooter" []
+@PointClass color(204 204 204) model({"path": "models/enemy_g_shooter.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(enemy_base) = enemy_g_shooter : "GShooter" 
+[
+	should_move(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
 
 @PointClass color(204 204 204) model({"path": "models/enemy_agnomalis.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(enemy_base) = enemy_agnomalis : "Agnomalis" []
 

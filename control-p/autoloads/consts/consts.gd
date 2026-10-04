@@ -2,8 +2,9 @@ extends Node
 
 
 # Physics layers
-const ENEMY_LAYER: int = 2
-const PLAYER_LAYER: int = 3
+const ENEMY_LAYER: int = 1
+const PLAYER_LAYER: int = 1 << 1
+const NAVIGATION_IGNORE_LAYER: int = 1 << 3
 
 # Render layers
 const LIGHT_LAYER: int = 1 << 1

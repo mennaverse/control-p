@@ -44,9 +44,9 @@ func disappear() -> void:
 		return
 
 	confirmation_exit_menu = false
-	quit_menu_button.text = QUIT_MENU_TEXT
+	quit_menu_button.text = tr(QUIT_MENU_TEXT)
 	confirmation_exit_desktop = false
-	quit_desktop_button.text = QUIT_DESKTOP_TEXT
+	quit_desktop_button.text = tr(QUIT_DESKTOP_TEXT)
 	_settings_menu_on = false
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -75,11 +75,14 @@ func _on_settings_button_pressed() -> void:
 func _on_quit_menu_button_pressed() -> void:
 	if not confirmation_exit_menu:
 		confirmation_exit_menu = true
-		quit_menu_button.text = CONFIRMATION_TEXT
+		quit_menu_button.text = tr(CONFIRMATION_TEXT)
+
+		confirmation_exit_desktop = false
+		quit_desktop_button.text = tr(QUIT_DESKTOP_TEXT)
 	else:
 		PlayerManager.reset_run()
 		confirmation_exit_menu = false
-		quit_menu_button.text = QUIT_MENU_TEXT
+		quit_menu_button.text = tr(QUIT_MENU_TEXT)
 		get_tree().paused = false
 		LevelManager.change_level(main_menu_scene_path, false)
 
@@ -87,11 +90,14 @@ func _on_quit_menu_button_pressed() -> void:
 func _on_quit_desktop_button_pressed() -> void:
 	if not confirmation_exit_desktop:
 		confirmation_exit_desktop = true
-		quit_desktop_button.text = CONFIRMATION_TEXT
+		quit_desktop_button.text = tr(CONFIRMATION_TEXT)
+
+		confirmation_exit_menu = false
+		quit_menu_button.text = tr(QUIT_MENU_TEXT)
 	else:
 		PlayerManager.reset_run()
 		# TODO: Save the game before quitting to desktop
 		# SaveManager.save_game(Consts.AUTOSAVE_SLOT, LevelManager.scene_id)
 		confirmation_exit_desktop = false
-		quit_desktop_button.text = QUIT_DESKTOP_TEXT
+		quit_desktop_button.text = tr(QUIT_DESKTOP_TEXT)
 		get_tree().quit()

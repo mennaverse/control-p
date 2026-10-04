@@ -14,6 +14,9 @@ scene_file = ExtResource("2_opfb1")
 classname = "enemy_g_shooter"
 description = "GShooter"
 base_classes = Array[Resource]([ExtResource("1_g3dw3")])
+class_properties = Dictionary[String, Variant]({
+"should_move": true
+})
 meta_properties = Dictionary[String, Variant]({
 "color": Color(0.8, 0.8, 0.8, 1),
 "model": "{\"path\": \"models/enemy_g_shooter.glb\", \"scale\": 32.0 }",
