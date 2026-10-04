@@ -697,16 +697,12 @@
 // entity 14
 {
 "classname" "light_ambient"
-"origin" "0 -624 256"
-"light_color" "255 255 255"
-"light_energy" "0.5"
+"origin" "0 -240 256"
 }
 // entity 15
 {
 "classname" "light_ambient"
-"origin" "0 -656 256"
-"light_color" "255 255 255"
-"light_energy" "0.5"
+"origin" "0 -1056 256"
 }
 // entity 16
 {

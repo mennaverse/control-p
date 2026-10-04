@@ -2,7 +2,7 @@
 
 [ext_resource type="Environment" uid="uid://wqe3h7nimvw6" path="res://levels/shared_env.tres" id="1_7qyhn"]
 [ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="1_l2hgt"]
-[ext_resource type="LightmapGIData" uid="uid://vtt2usap1ngm" path="res://levels/level_hub/level_hub.lmbake" id="2_puml1"]
+[ext_resource type="Script" uid="uid://ck6sdfwr7plas" path="res://levels/level.gd" id="1_se5p2"]
 [ext_resource type="Resource" uid="uid://hdn0b2d4bglk" path="res://maps/map_settings.tres" id="2_uic35"]
 [ext_resource type="Material" uid="uid://cx2xds03sgvr2" path="res://textures/materials/porta.tres" id="3_7qyhn"]
 [ext_resource type="Material" uid="uid://cji7dwbdpacwt" path="res://textures/materials/wall_cave.tres" id="6_ao5h8"]
@@ -19,7 +19,7 @@
 vertices = PackedVector3Array(-36, 8, -27, -36, 8, -20.5, -32, 8, -20.5, -32, 8, -27, -22, 8, -27, -22, 8, -20.5, -18, 8, -20.5, -18, 8, -27, -8, 8, -27, -8, 8, -20.5, -4, 8, -20.5, -4, 8, -27, -35.25, 1, -26.25, -35.25, 1, -21, -32.5, 1, -21, -32.5, 1, -26.25, -21.25, 1, -26.25, -21.25, 1, -21, -18.5, 1, -21, -18.5, 1, -26.25, -7.25, 1, -26.25, -7.25, 1, -21, -4.5, 1, -21, -4.5, 1, -26.25, -51.5, 1, -19.5, -51.5, 1, -15.75, -47.75, 1, -19.25, -51.5, 16.5, -19.5, -51.5, 16.5, 19.5, 15.5, 16.5, 19.5, 15.5, 16.5, -19.5, -32.25, 1, -18.75, -32.5, 1, -19.25, -35.5, 1, -19.25, -35.75, 1, -18.75, -50.75, 1, -14, -46, 1, -18.75, -21.5, 7.25, -0.75, -20.5, 7.25, -1.5, -22, 1, -18.75, -21.692308, 1.25, -7.6730766, -21.615385, 4, -4.9038467, -21, 1.75, -7.25, -21.125, 1, -8.6875, -21.5, 7.25, 0, -50.75, 1, 0, -28.8125, 1, 0, -27.35, 1.5, 0, -25.007841, 4, -2.0083103, -26.503288, 1, -5.0148335, -23.513481, 2, -6.4906254, -23.493698, 1, -7.988394, -26.523071, 2, -3.517065, -26.492853, 2.5, -2.0192986, -18, 1, -18.75, -18.5, 1, -19.25, -21.5, 1, -19.25, -19.5, 7.25, -1.5, -19.125, 3, -5.8125, -18.875, 1, -8.6875, -4.25, 1, -18.75, -4.5, 1, -19.25, -7.5, 1, -19.25, -7.75, 1, -18.75, -7.5, 1, 18, -7.25, 1, 19.5, -4.5, 1, 19.5, -4.25, 1, 18, 15, 1, -13.75, 10, 1, -18.75, -18.5, 7.25, 0.75, 15, 1, 13.5, -14.200001, 1, -7.049999, -14.916668, 1.5, -5.75, -17.066666, 5.5, -1.8500004, -14.700001, 1.5, 5.3499985, -13.75, 1, 6.5, -14.498131, 3.25, -2.0220013, -11.492855, 1, -0.51929855, -14.477383, 3, 2.5091991, -13.013359, 1.5, -3.4807549, -11.493816, 1, -6.4982643, -13.013603, 1, -5.000498, -12.977867, 1.75, -0.48028374, -15.99789, 4.75, -0.5022583, -12.992611, 1.75, 1.0004444, -12.992371, 1.75, 2.5201874, -11.49189, 1, 5.5096703, -12.99213, 1, 3.9899273, -18, 1, 19, -10.5, 1, 19, -10.25, 1, 18.25, -9.25, 1, 18, -19, 7.25, 1.25, -18.666668, 1.75, 7.166668, -18.583332, 1, 8.645832, -15.19643, 1, 6.910713, -1.75, 1, 18.25, -1.25, 1, 19, 9.5, 1, 19, -18.5, 7.25, -0.75, -18.384617, 4, -4.9038467, -18.307693, 1.25, -7.6730766, -14.57143, 1, 6.910713, -15.357143, 1.75, 5.6785736, -15.989746, 1.5, -6.4942703, -35.5, 1, 19, -35.25, 1, 19.5, -32.5, 1, 19.5, -32.25, 1, 19, -50.75, 1, 13.75, -45.5, 1, 19, -21.75, 1, 19, -21.25, 7.25, 1, -21.442308, 1, 7.9230766, -21.365385, 3.75, 5.1538467, -24.984589, 3.5, 2.4985619, -26.509169, 1, 5.4831085, -26.519602, 2.5, 2.4875736, -27.98483, 1, 0.9788189, -23.508926, 1.5, 7.0028534, -23.47871, 1, 8.500618, -25.014807, 4, 1.0007935, -26.489386, 1.5, 3.985342, -21.25, 1, 19.5, -18.5, 1, 19.5, -20.75, 7.25, 1.5, -21.083334, 1.5, 7.333332, -21.166666, 1, 8.791668, -51.5, 1, 15.5, -51.5, 1, 19.5, -47.5, 1, 19.5, -36, 8, 20.75, -36, 8, 27, -32, 8, 27, -32, 8, 20.75, -22, 8, 20.75, -22, 8, 27, -18, 8, 27, -18, 8, 20.75, -8, 8, 20.75, -8, 8, 27, -4, 8, 27, -4, 8, 20.75, -35.25, 1, 21.25, -35.25, 1, 26.5, -32.5, 1, 26.5, -32.5, 1, 21.25, -21.25, 1, 21.25, -21.25, 1, 26.5, -18.5, 1, 26.5, -18.5, 1, 21.25, -7.25, 1, 21.25, -7.25, 1, 26.5, -4.5, 1, 26.5, -4.5, 1, 21.25)
 polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(7, 6, 4), PackedInt32Array(4, 6, 5), PackedInt32Array(11, 10, 8), PackedInt32Array(8, 10, 9), PackedInt32Array(15, 14, 12), PackedInt32Array(12, 14, 13), PackedInt32Array(19, 18, 16), PackedInt32Array(16, 18, 17), PackedInt32Array(23, 22, 20), PackedInt32Array(20, 22, 21), PackedInt32Array(26, 25, 24), PackedInt32Array(30, 29, 27), PackedInt32Array(27, 29, 28), PackedInt32Array(32, 31, 33), PackedInt32Array(33, 31, 34), PackedInt32Array(35, 34, 31), PackedInt32Array(35, 36, 34), PackedInt32Array(37, 41, 38), PackedInt32Array(38, 41, 42), PackedInt32Array(42, 41, 40), PackedInt32Array(42, 40, 43), PackedInt32Array(43, 40, 39), PackedInt32Array(35, 46, 45), PackedInt32Array(46, 53, 47), PackedInt32Array(47, 48, 44), PackedInt32Array(44, 48, 37), PackedInt32Array(37, 48, 41), PackedInt32Array(41, 50, 40), PackedInt32Array(40, 51, 39), PackedInt32Array(39, 51, 31), PackedInt32Array(31, 46, 35), PackedInt32Array(53, 48, 47), PackedInt32Array(46, 52, 53), PackedInt32Array(48, 50, 41), PackedInt32Array(50, 51, 40), PackedInt32Array(51, 49, 31), PackedInt32Array(31, 49, 46), PackedInt32Array(53, 52, 48), PackedInt32Array(46, 49, 52), PackedInt32Array(48, 49, 50), PackedInt32Array(50, 49, 51), PackedInt32Array(52, 49, 48), PackedInt32Array(55, 54, 56), PackedInt32Array(56, 54, 39), PackedInt32Array(39, 54, 59), PackedInt32Array(39, 59, 43), PackedInt32Array(43, 59, 42), PackedInt32Array(42, 59, 58), PackedInt32Array(42, 58, 57), PackedInt32Array(42, 57, 38), PackedInt32Array(61, 60, 62), PackedInt32Array(62, 60, 63), PackedInt32Array(65, 64, 66), PackedInt32Array(66, 64, 67), PackedInt32Array(60, 69, 68), PackedInt32Array(67, 87, 71), PackedInt32Array(71, 78, 68), PackedInt32Array(68, 81, 60), PackedInt32Array(60, 81, 63), PackedInt32Array(63, 81, 72), PackedInt32Array(72, 82, 73), PackedInt32Array(73, 77, 74), PackedInt32Array(74, 84, 70), PackedInt32Array(70, 79, 75), PackedInt32Array(75, 88, 76), PackedInt32Array(76, 87, 67), PackedInt32Array(87, 78, 71), PackedInt32Array(78, 81, 68), PackedInt32Array(81, 82, 72), PackedInt32Array(82, 80, 73), PackedInt32Array(77, 84, 74), PackedInt32Array(73, 80, 77), PackedInt32Array(84, 79, 70), PackedInt32Array(79, 88, 75), PackedInt32Array(88, 87, 76), PackedInt32Array(87, 86, 78), PackedInt32Array(78, 80, 81), PackedInt32Array(81, 80, 82), PackedInt32Array(77, 83, 84), PackedInt32Array(80, 83, 77), PackedInt32Array(84, 85, 79), PackedInt32Array(79, 86, 88), PackedInt32Array(88, 86, 87), PackedInt32Array(86, 85, 78), PackedInt32Array(78, 83, 80), PackedInt32Array(83, 85, 84), PackedInt32Array(85, 86, 79), PackedInt32Array(85, 83, 78), PackedInt32Array(91, 90, 89), PackedInt32Array(93, 70, 94), PackedInt32Array(94, 70, 95), PackedInt32Array(95, 70, 96), PackedInt32Array(95, 96, 89), PackedInt32Array(89, 96, 91), PackedInt32Array(91, 96, 92), PackedInt32Array(99, 98, 97), PackedInt32Array(97, 67, 99), PackedInt32Array(99, 67, 71), PackedInt32Array(100, 57, 101), PackedInt32Array(101, 57, 58), PackedInt32Array(101, 58, 102), PackedInt32Array(102, 58, 59), PackedInt32Array(102, 59, 54), PackedInt32Array(70, 104, 96), PackedInt32Array(96, 104, 103), PackedInt32Array(96, 103, 92), PackedInt32Array(92, 103, 64), PackedInt32Array(72, 54, 63), PackedInt32Array(54, 72, 102), PackedInt32Array(102, 105, 101), PackedInt32Array(101, 74, 100), PackedInt32Array(100, 74, 70), PackedInt32Array(74, 101, 73), PackedInt32Array(73, 105, 72), PackedInt32Array(72, 105, 102), PackedInt32Array(105, 73, 101), PackedInt32Array(70, 75, 104), PackedInt32Array(104, 75, 103), PackedInt32Array(103, 75, 76), PackedInt32Array(103, 76, 64), PackedInt32Array(64, 76, 67), PackedInt32Array(106, 108, 107), PackedInt32Array(108, 106, 109), PackedInt32Array(109, 106, 110), PackedInt32Array(106, 111, 110), PackedInt32Array(110, 117, 109), PackedInt32Array(109, 121, 112), PackedInt32Array(112, 121, 114), PackedInt32Array(114, 120, 115), PackedInt32Array(115, 116, 113), PackedInt32Array(113, 122, 44), PackedInt32Array(44, 122, 47), PackedInt32Array(47, 119, 46), PackedInt32Array(46, 110, 45), PackedInt32Array(117, 121, 109), PackedInt32Array(110, 46, 117), PackedInt32Array(121, 120, 114), PackedInt32Array(120, 116, 115), PackedInt32Array(116, 122, 113), PackedInt32Array(122, 118, 47), PackedInt32Array(119, 117, 46), PackedInt32Array(47, 118, 119), PackedInt32Array(117, 120, 121), PackedInt32Array(120, 123, 116), PackedInt32Array(116, 118, 122), PackedInt32Array(119, 123, 117), PackedInt32Array(118, 123, 119), PackedInt32Array(117, 123, 120), PackedInt32Array(123, 118, 116), PackedInt32Array(124, 112, 125), PackedInt32Array(125, 112, 89), PackedInt32Array(89, 112, 128), PackedInt32Array(89, 128, 95), PackedInt32Array(95, 128, 127), PackedInt32Array(95, 127, 94), PackedInt32Array(94, 127, 126), PackedInt32Array(94, 126, 93), PackedInt32Array(113, 126, 115), PackedInt32Array(115, 126, 127), PackedInt32Array(115, 127, 114), PackedInt32Array(114, 127, 128), PackedInt32Array(114, 128, 112), PackedInt32Array(131, 130, 129), PackedInt32Array(135, 134, 132), PackedInt32Array(132, 134, 133), PackedInt32Array(139, 138, 136), PackedInt32Array(136, 138, 137), PackedInt32Array(143, 142, 140), PackedInt32Array(140, 142, 141), PackedInt32Array(147, 146, 144), PackedInt32Array(144, 146, 145), PackedInt32Array(151, 150, 148), PackedInt32Array(148, 150, 149), PackedInt32Array(155, 154, 152), PackedInt32Array(152, 154, 153)]
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_se5p2"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_ap8xr"]
 lightmap_size_hint = Vector2i(750, 742)
 _surfaces = [{
 "aabb": AABB(-36.5, -1, -27.5, 37, 8.5, 55),
@@ -89,256 +89,256 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAwAAA4EAAAJhBAACAwAAA4EAAAJRBAACAwAAAAD8AAJRBAAAAwAAAAD8AAJhBAACAwAAAAD8AAJxBAACAwAAAAD8AAJRBAACAwAAA4EAAAJRBAACAwAAA4EAAAJxBAACAwAAAAD8AAJxBAAAAwAAAAD8AAJxBAAAAwAAAAD8AAJhBAACAwAAAAD8AAJRBAAAAwAAA4EAAAJxBAAAAwAAA4EAAAJhBAAAAwAAAAD8AAJhBAAAAwAAAAD8AAJxBAAAAwAAAAD8AAJxBAACAwAAAAD8AAJxBAACAwAAA4EAAAJxBAAAAwAAA4EAAAJxBAACAwAAAAEEAAJRBAAAAwAAA4EAAAJhBAAAgwAAAAEEAAJhBAACAwAAAAEEAAJRBAAAgwAAACEEAAJxBAACAwAAAAEEAAJRBAAAgwAAAAEEAAJhBAACAwAAACEEAAJxBAACAwAAAAEEAAJRBAAAgwAAACEEAAJxBAAAgwAAACEEAAJxBAAAgwAAAAEEAAJhBAAAAwAAA4EAAAJhBAAAgwAAACEEAAJxBAAAAwAAA4EAAAJhBAAAAwAAA4EAAAJxBAACAwAAACEEAAJxBAAAgwAAACEEAAJxBAAAAwQAA4EAAAJRBAACAwAAA4EAAAJRBAACAwAAAAEEAAJRBAAAAwQAAAEEAAJRBAAAAwQAACEEAAJxBAAAAwQAAAEEAAJRBAAAAwQAA4EAAAJxBAACAwAAA4EAAAJxBAACAwAAA4EAAAJRBAAAAwQAA4EAAAJRBAAAAwQAA4EAAAJxBAAAAwQAACEEAAJxBAAAAwQAA4EAAAJRBAAAAwQAAAEEAAJRBAAAgwQAA4EAAAJhBAAAgwQAA4EAAAJhBAAAAwQAAAEEAAJRBAAAYwQAAAEEAAJhBAAAYwQAACEEAAJxBAAAYwQAAAEEAAJhBAAAAwQAAAEEAAJRBAAAYwQAACEEAAJxBAAAYwQAACEEAAJxBAAAgwQAA4EAAAJhBAAAYwQAAAEEAAJhBAAAgwQAA4EAAAJxBAAAgwQAA4EAAAJhBAAAYwQAACEEAAJxBAAAgwQAA4EAAAJxBAAAYwQAACEEAAJxBAAAgwQAAAD8AAJhBAAAAwQAAAD8AAJRBAAAgwQAAAD8AAJxBAAAgwQAAAD8AAJhBAAAgwQAA4EAAAJhBAAAgwQAA4EAAAJxBAAAgwQAAAD8AAJxBAAAAwQAAAD8AAJxBAAAAwQAAAD8AAJRBAAAgwQAAAD8AAJhBAAAAwQAA4EAAAJxBAAAAwQAA4EAAAJRBAAAAwQAAAD8AAJRBAAAAwQAAAD8AAJxBAAAAwQAAAD8AAJxBAAAgwQAAAD8AAJxB//9l5v///z///2Xm////P///Zeb///8///9l5v///z8AAACA/3//vwAAAID/f/+/AAAAgP9//78AAACA/3//vwCAAAD/f/8/AIAAAP9//z8AgAAA/3//PwCAAAD/f/8///8AgP9//z///wCA/3//P///AID/f/8///8AgP9//z//f/9/////v/9//3////+//3//f////7//f/9/////v///Zeb///8/xvGN4////z/G8Y3j////P8bxjeP///8/I8m17f9//78jybXt/3//vyPJte3/f/+/qar///9//7+pqv///3//v6mq////f/+//9//v/9//z//3/+//3//P//f/7//f/8//9//n/9//z//3/+f/3//P//f/5//f/8//3//f////7//f/9/////v/////////8//////////z//////////P/////////8/qar///9//7+pqv///3//vwCAAAD/f/8/AIAAAP9//z8AgAAA/3//PwCAAAD/f/8//3//f////7//f/9/////vwAAZeb///8/AABl5v///z8AAGXm////PzcOjeP///8/Nw6N4////z83Do3j////P9s2te3/f/+/2za17f9//7/bNrXt/3//v6mq////f/+//x//v/9//7//H/+//3//v/8f/7//f/+//x//n/9//7//H/+f/3//v/8f/5//f/+//3//f////7//f/9/////vwAAZeb///8/AABl5v///z8AAACA/3//vwAAAID/f/+/AAAAgP9//78AAACA/3//vwCAAAD/f/8/AIAAAP9//z8AgAAA/3//PwCAAAD/f/8///8AgP9//z///wCA/3//P///AID/f/8///8AgP9//z//f/9/////v/9//3////+/")
 }]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ap8xr"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_c2ypr"]
 points = PackedVector3Array(0.5, 0, 0.5, 0.5, -1, 0.5, -0.5, 0, 0.5, -0.5, -1, 0.5, 0.5, 0, -0.5, 0.5, -1, -0.5, -0.5, 0, -0.5, -0.5, -1, -0.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_c2ypr"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4wkui"]
 points = PackedVector3Array(16, 0.5, 20, 16, 0, 20, -52, 0.5, 20, -52, 0, 20, 16, 0.5, 8, 16, 0, 8, -52, 0.5, 8, -52, 0, 8)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4wkui"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_yd2n8"]
 points = PackedVector3Array(-52, 0.5, -8, 16.000002, 0.5, -8, -52, 0, -8, 16.000002, 0, -8, -52, 0.5, -20, 15.5, 0.5, -20, -52, 0, -20, 15.5, 0, -20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_yd2n8"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_a6a4n"]
 points = PackedVector3Array(-39.31371, 0.5, 8, -39.31371, 0, 8, -52, 0.5, 8, -52, 0, 8, -23.31371, 0.5, -8, -23.31371, 0, -8, -52, 0.5, -8, -52, 0, -8)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_a6a4n"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hj6ye"]
 points = PackedVector3Array(16, 0.5, 8, 16, 0, 8, -16.686293, 0.5, 8, -16.686293, 0, 8, 16, 0.5, -8, 16, 0, -8, -0.68629164, 0.5, -8, -0.68629164, 0, -8)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hj6ye"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qvt0v"]
 points = PackedVector3Array(-23.31371, 0.5, 8, -39.31371, 0.5, 8, -23.31371, 0, 8, -39.31371, 0, 8, -31.31371, 0.5, 0, -31.31371, 0, 0)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qvt0v"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_sqw5m"]
 points = PackedVector3Array(-8.686292, 0.5, 0, -8.686292, 0, 0, -0.68629164, 0.5, -8, -0.68629164, 0, -8, -16.68629, 0.5, -8, -16.68629, 0, -8)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_sqw5m"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_oibs8"]
 points = PackedVector3Array(-12, 0.5, 3.3137088, -8.686292, 0.5, 0, -12, 0, 3.3137088, -8.686292, 0, 0, -12, 0.5, -3.3137088, -12, 0, -3.3137088)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_oibs8"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tbapj"]
 points = PackedVector3Array(-28.000002, 0.5, 3.3137078, -28.000002, 0, 3.3137078, -31.31371, 0.5, 0, -31.31371, 0, 0, -28.000002, 0.5, -3.3137078, -28.000002, 0, -3.3137078)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tbapj"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_bdsrw"]
 points = PackedVector3Array(-11.5, -0.5, 3.5, -11.5, -10, 3.5, -12, -0.5, 3.5, -12, -10, 3.5, -11.5, -0.5, -3.5, -11.5, -10, -3.5, -12, -0.5, -3.5, -12, -10, -3.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_bdsrw"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ac7hc"]
 points = PackedVector3Array(-11, 0, 4.0000005, -11, -3.5000002, 4.0000005, -11.5, 0, 3.4999998, -11.5, -3.5000002, 3.4999998, -11, 0, -4.0000005, -11, -3.5000002, -4.0000005, -11.5, 0, -3.4999998, -11.5, -3.5000002, -3.4999998)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ac7hc"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rlm8u"]
 points = PackedVector3Array(-12.000001, -0.5, -3.5000002, -12.000001, -10, -3.5000002, -11.5, -0.5, -3.5000002, -11.5, -10, -3.5000002, -16.5, -0.5, -8, -16.5, -10, -8, -16.5, -0.5, -8.5, -16.5, -10, -8.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rlm8u"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ionx1"]
 points = PackedVector3Array(-16.5, -0.5, 8.5, -11.5, -0.5, 3.5000002, -16.5, -10, 8.5, -11.5, -10, 3.5000002, -16.5, -0.5, 8.045456, -11.954544, -0.5, 3.5000002, -16.5, -10, 8.045456, -11.954544, -10, 3.5000002)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ionx1"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_58lx7"]
 points = PackedVector3Array(-28, -0.5, 3.5, -28, -10, 3.5, -28.5, -0.5, 3.5, -28.5, -10, 3.5, -28, -0.5, -3.5, -28, -10, -3.5, -28.5, -0.5, -3.5, -28.5, -10, -3.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_58lx7"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gn0m2"]
 points = PackedVector3Array(-16.5, -0.5, -8, -16.5, -10, -8, -23.5, -0.5, -8, -23.5, -10, -8, -16.5, -0.5, -8.5, -16.5, -10, -8.5, -23.5, -0.5, -8.5, -23.5, -10, -8.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gn0m2"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rmiyc"]
 points = PackedVector3Array(-27.999998, -0.5, -3.5000002, -27.999998, -10, -3.5000002, -28.499996, -0.5, -3.5000002, -28.499996, -10, -3.5000002, -23.499998, -0.5, -8.000001, -23.499998, -10, -8.000001, -23.499998, -0.5, -8.499998, -23.499998, -10, -8.499998)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rmiyc"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_70j8x"]
 points = PackedVector3Array(-16.5, -0.5, 8.5, -16.5, -10, 8.5, -23.5, -0.5, 8.5, -23.5, -10, 8.5, -16.5, -0.5, 8, -16.5, -10, 8, -23.5, -0.5, 8, -23.5, -10, 8)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_70j8x"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xnmfg"]
 points = PackedVector3Array(-23.499998, -0.5, 8.500001, -23.499998, -10, 8.500001, -28.499998, -0.5, 3.5000002, -28.499998, -10, 3.5000002, -23.499998, -0.5, 8.000001, -23.499998, -10, 8.000001, -27.999998, -0.5, 3.5000002, -27.999998, -10, 3.5000002)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xnmfg"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_eormy"]
 points = PackedVector3Array(-16.5, 0, 9, -11, 0, 4.0000005, -16.5, -3.5, 9, -11, -3.5, 4.0000005, -16.5, 0, 8.5, -11.500001, 0, 3.5000002, -16.5, -3.5000002, 8.5, -11.500001, -3.5, 3.5000002)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_eormy"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ddy21"]
 points = PackedVector3Array(-16.5, 0, 9, -16.5, -3.5, 9, -24, 0, 9, -24, -3.5000002, 9, -16.5, 0, 8.5, -16.5, -3.5, 8.5, -23.499998, 0, 8.5, -23.499998, -3.5000002, 8.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ddy21"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dx0vh"]
 points = PackedVector3Array(-24, 0, 9.000001, -24, -3.5, 9.000001, -23.499998, 0, 8.5, -23.499998, -3.5, 8.5, -29, 0, 3.5, -29, -3.5, 3.5, -28.499996, 0, 3.5000002, -28.499996, -3.5000002, 3.5000002)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dx0vh"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_71idx"]
 points = PackedVector3Array(-28.5, 0, 3.5, -28.5, -3.5, 3.5, -29, 0, 3.5, -29, -3.5, 3.5, -28.499998, 0, -3.5000012, -28.499998, -3.5000002, -3.5000012, -29, 0, -4.000002, -29, -3.5000002, -4.000002)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_71idx"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_p00cx"]
 points = PackedVector3Array(-28.500002, 0, -3.4999993, -28.500002, -3.5, -3.4999993, -29.000002, 0, -3.9999998, -29.000002, -3.5, -3.9999998, -23.499998, 0, -8.500001, -23.499998, -3.5000002, -8.500001, -23.5, 0, -8.999999, -23.5, -3.5, -8.999999)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_p00cx"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_5a7lv"]
 points = PackedVector3Array(-16.5, 0, -8.5, -16.5, -3.5000002, -8.5, -23.5, 0, -8.5, -23.5, -3.5, -8.5, -16.000002, 0, -9, -16.000002, -3.5000002, -9, -23.5, 0, -9, -23.5, -3.5, -9)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_5a7lv"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vn1yx"]
 points = PackedVector3Array(-11.500001, 0, -3.5000002, -11.500001, -3.5, -3.5000002, -11.000001, 0, -4.0000005, -11.000001, -3.5, -4.0000005, -16.500002, 0, -8.500001, -16.500002, -3.5, -8.500001, -16.000002, 0, -9.000001, -16.000002, -3.5, -9.000001)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vn1yx"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_th3yx"]
 points = PackedVector3Array(-19.999998, 7.9999967, 0, -20.000002, 8.000001, -1.6866733e-06, -16.68629, 0.5, 7.999999, -20.000002, 8, 0, -19.999998, 8.000001, 0, -20, 7.9999995, 0, -19.999998, 8, 0, -20, 7.9999995, 6.9864274e-07, -23.313711, 0.5, 7.999999, -19.999998, 8.000003, -3.3733465e-06, -19.999998, 7.9999995, 4.94015e-07, -19.999998, 8, 0, -19.999998, 8, 0, -20.000002, 8.000001, 0, -19.999998, 8, 3.4932148e-07, -20, 8, 0, -20, 8, 0, -20.000002, 8.000001, 1.4469367e-07, -20.000002, 8, 0, -20.000004, 8, 0, -19.999998, 7.9999995, 0, -20.000002, 8, 0, -20.000002, 8, 0, -20, 8, -1.3972856e-06, -20, 7.9999995, -2.7945712e-06, -20, 7.9999995, 0, -20, 7.9999995, 0, -20, 8, 0, -12, 0.5, 3.3137076, -20, 8.000001, -4.940151e-07, -19.999998, 7.999998, 0, -20, 7.9999995, -4.940151e-07, -20, 8, -3.4932148e-07, -20, 7.9999995, 0, -20, 7.9999995, 1.9760605e-06, -20.000002, 8.000001, 0, -20, 7.9999995, 0, -20, 8, 0, -19.999998, 8, 0, -20, 8.000001, -3.952121e-06, -20, 7.9999995, 4.940151e-07, -19.999998, 7.9999995, 0, -20, 8.000001, -5.787747e-07, -28.000004, 0.5, 3.3137069, -20, 7.9999995, -1.9760605e-06, -20, 8, 0, -20.000002, 8, -6.9864296e-07, -20, 7.9999995, 0, -20, 8, 0, -19.999998, 8, 0, -12, 0.5, -3.3137076, -20, 8.000001, 4.940151e-07, -20, 8.000001, 3.952121e-06, -20.000002, 8.000001, 0, -20, 8, 6.986428e-07, -19.999998, 8, 8.433365e-07, -20.000004, 8.000001, -1.3972857e-06, -28.000004, 0.5, -3.3137069, -16.686289, 0.5, -7.999999, -23.31371, 0.5, -7.999999, -19.999998, 7.9999986, 2.794571e-06, -20.000006, 8.000001, 0, -19.999996, 8.000001, 1.686673e-06, -20.000002, 8, 0)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_th3yx"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_or4ju"]
 points = PackedVector3Array(-19.999998, 8, 3.373344e-06, -20, 8.000001, 1.3972855e-06, -23.31371, 15.499999, 8, -19.999998, 7.999999, 0, -19.999998, 7.9999995, 0, -19.999998, 7.9999995, 9.8803e-07, -19.999998, 8, 4.940151e-07, -19.999998, 7.999999, 0, -16.686289, 15.499999, 8, -20, 8.000001, 1.3972855e-06, -20, 7.9999995, 7.410226e-07, -20, 7.9999995, 0, -20.000002, 8, 4.940151e-07, -20.000002, 8.000001, 1.0479642e-06, -20.000002, 8.000001, 7.2346836e-07, -20.000002, 7.9999986, 0, -20.000004, 8, 3.4932148e-07, -20, 7.9999986, 0, -20, 8, 5.787747e-07, -20, 8, 3.4932148e-07, -19.999998, 7.9999995, 5.787747e-07, -19.999998, 8, 4.940151e-07, -20.000002, 8, 4.940151e-07, -20, 7.9999995, 2.7945712e-06, -20, 8.000001, 1.3972856e-06, -20, 8, 0, -20, 8, 0, -20, 8, 0, -20, 8.000001, 9.880303e-07, -20, 7.9999995, 0, -20, 7.9999995, -1.9760605e-06, -20.000002, 8.000001, 0, -27.999998, 15.499999, 3.313709, -20, 7.9999976, 0, -20, 7.9999995, 9.880303e-07, -20, 8, 3.4932148e-07, -20, 8, 0, -20, 8, 0, -19.999998, 8, 0, -12.000002, 15.499999, 3.3137083, -20, 8.000001, 3.4581058e-06, -20, 7.9999995, 2.0995642e-06, -20, 8, 0, -20.000002, 8, 6.9864296e-07, -20, 7.9999995, -9.880303e-07, -19.999998, 8, 0, -20, 8.000001, 0, -20, 8, 0, -20, 8, 0, -19.999998, 8, 0, -12.000002, 15.499999, -3.3137069, -20, 8.000001, -4.940151e-07, -20, 8.000001, -3.952121e-06, -20.000002, 8.000001, 0, -19.999998, 7.9999986, -2.794571e-06, -20.000004, 8.000001, 0, -19.999996, 8.000001, -1.686673e-06, -27.999998, 15.499999, -3.3137083, -23.31371, 15.499999, -7.999999, -16.686289, 15.499999, -7.999999, -20, 8.000001, -1.3972856e-06, -19.999996, 8, -8.433365e-07, -20.000004, 8.000001, 0, -20.000002, 8, 0)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_or4ju"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jf83l"]
 points = PackedVector3Array(16, 16, 20, 16, 15.5, 20, -52, 16, 20, -52, 15.5, 20, 16, 16, -20, 16, 15.5, -20, -52, 16, -20, -52, 15.5, -20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jf83l"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_se5n5"]
 points = PackedVector3Array(-8, 7, 27.5, -8, 0.5, 27.5, -8.5, 7, 27.5, -8.5, 0.5, 27.5, -8, 7, 20, -8, 0.5, 20, -8.5, 7, 20, -8.5, 0.5, 20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_se5n5"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gfcg3"]
 points = PackedVector3Array(-3.5, 7, 27.5, -3.5, 0.5, 27.5, -4, 7, 27.5, -4, 0.5, 27.5, -3.5, 7, 20, -3.5, 0.5, 20, -4, 7, 20, -4, 0.5, 20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gfcg3"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_821rk"]
 points = PackedVector3Array(-3.5, 0.5, 27.5, -3.5, 0, 27.5, -8.5, 0.5, 27.5, -8.5, 0, 27.5, -3.5, 0.5, 20, -3.5, 0, 20, -8.5, 0.5, 20, -8.5, 0, 20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_821rk"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8dmlk"]
 points = PackedVector3Array(-3.5, 7.5, 27.5, -3.5, 7, 27.5, -8.5, 7.5, 27.5, -8.5, 7, 27.5, -3.5, 7.5, 20, -3.5, 7, 20, -8.5, 7.5, 20, -8.5, 7, 20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8dmlk"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_nyov6"]
 points = PackedVector3Array(-4, 7, 27.5, -4, 0.5, 27.5, -8, 7, 27.5, -8, 0.5, 27.5, -4, 7, 27, -4, 0.5, 27, -8, 7, 27, -8, 0.5, 27)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_nyov6"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cc44e"]
 points = PackedVector3Array(-22, 7, 27.5, -22, 0.5, 27.5, -22.5, 7, 27.5, -22.5, 0.5, 27.5, -22, 7, 20, -22, 0.5, 20, -22.5, 7, 20, -22.5, 0.5, 20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cc44e"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mtiaa"]
 points = PackedVector3Array(-18, 7, 27.5, -18, 0.5, 27.5, -22, 7, 27.5, -22, 0.5, 27.5, -18, 7, 27, -18, 0.5, 27, -22, 7, 27, -22, 0.5, 27)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mtiaa"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ntvge"]
 points = PackedVector3Array(-17.5, 7, 27.5, -17.5, 0.5, 27.5, -18, 7, 27.5, -18, 0.5, 27.5, -17.5, 7, 20, -17.5, 0.5, 20, -18, 7, 20, -18, 0.5, 20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ntvge"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rxi84"]
 points = PackedVector3Array(-17.5, 0.5, 27.5, -17.5, 0, 27.5, -22.5, 0.5, 27.5, -22.5, 0, 27.5, -17.5, 0.5, 20, -17.5, 0, 20, -22.5, 0.5, 20, -22.5, 0, 20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rxi84"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_70wo2"]
 points = PackedVector3Array(-17.5, 7.5, 27.5, -17.5, 7, 27.5, -22.5, 7.5, 27.5, -22.5, 7, 27.5, -17.5, 7.5, 20, -17.5, 7, 20, -22.5, 7.5, 20, -22.5, 7, 20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_70wo2"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qmdob"]
 points = PackedVector3Array(-36, 7, 27.5, -36, 0.5, 27.5, -36.5, 7, 27.5, -36.5, 0.5, 27.5, -36, 7, 20, -36, 0.5, 20, -36.5, 7, 20, -36.5, 0.5, 20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qmdob"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8bg3j"]
 points = PackedVector3Array(-32, 7, 27.5, -32, 0.5, 27.5, -36, 7, 27.5, -36, 0.5, 27.5, -32, 7, 27, -32, 0.5, 27, -36, 7, 27, -36, 0.5, 27)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8bg3j"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_oahsu"]
 points = PackedVector3Array(-31.5, 7, 27.5, -31.5, 0.5, 27.5, -32, 7, 27.5, -32, 0.5, 27.5, -31.5, 7, 20, -31.5, 0.5, 20, -32, 7, 20, -32, 0.5, 20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_oahsu"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vr6s6"]
 points = PackedVector3Array(-31.5, 0.5, 27.5, -31.5, 0, 27.5, -36.5, 0.5, 27.5, -36.5, 0, 27.5, -31.5, 0.5, 20, -31.5, 0, 20, -36.5, 0.5, 20, -36.5, 0, 20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vr6s6"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_w4kdk"]
 points = PackedVector3Array(-31.5, 7.5, 27.5, -31.5, 7, 27.5, -36.5, 7.5, 27.5, -36.5, 7, 27.5, -31.5, 7.5, 20, -31.5, 7, 20, -36.5, 7.5, 20, -36.5, 7, 20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_w4kdk"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_j1dg0"]
 points = PackedVector3Array(-36, 7, -20, -36, 0.5, -20, -36.5, 7, -20, -36.5, 0.5, -20, -36, 7, -27.5, -36, 0.5, -27.5, -36.5, 7, -27.5, -36.5, 0.5, -27.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_j1dg0"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wjykf"]
 points = PackedVector3Array(-32, 7, -27, -32, 0.5, -27, -36, 7, -27, -36, 0.5, -27, -32, 7, -27.5, -32, 0.5, -27.5, -36, 7, -27.5, -36, 0.5, -27.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wjykf"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_420lw"]
 points = PackedVector3Array(-31.5, 7, -20, -31.5, 0.5, -20, -32, 7, -20, -32, 0.5, -20, -31.5, 7, -27.5, -31.5, 0.5, -27.5, -32, 7, -27.5, -32, 0.5, -27.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_420lw"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_b2ysx"]
 points = PackedVector3Array(-31.5, 0.5, -20, -31.5, 0, -20, -36.5, 0.5, -20, -36.5, 0, -20, -31.5, 0.5, -27.5, -31.5, 0, -27.5, -36.5, 0.5, -27.5, -36.5, 0, -27.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_b2ysx"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_djgj6"]
 points = PackedVector3Array(-31.5, 7.5, -20, -31.5, 7, -20, -36.5, 7.5, -20, -36.5, 7, -20, -31.5, 7.5, -27.5, -31.5, 7, -27.5, -36.5, 7.5, -27.5, -36.5, 7, -27.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_djgj6"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4ark4"]
 points = PackedVector3Array(-22, 7, -20, -22, 0.5, -20, -22.5, 7, -20, -22.5, 0.5, -20, -22, 7, -27.5, -22, 0.5, -27.5, -22.5, 7, -27.5, -22.5, 0.5, -27.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4ark4"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7d8vy"]
 points = PackedVector3Array(-18, 7, -27, -18, 0.5, -27, -22, 7, -27, -22, 0.5, -27, -18, 7, -27.5, -18, 0.5, -27.5, -22, 7, -27.5, -22, 0.5, -27.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7d8vy"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dhtdt"]
 points = PackedVector3Array(-17.5, 7, -20, -17.5, 0.5, -20, -18, 7, -20, -18, 0.5, -20, -17.5, 7, -27.5, -17.5, 0.5, -27.5, -18, 7, -27.5, -18, 0.5, -27.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dhtdt"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ku5yg"]
 points = PackedVector3Array(-17.5, 0.5, -20, -17.5, 0, -20, -22.5, 0.5, -20, -22.5, 0, -20, -17.5, 0.5, -27.5, -17.5, 0, -27.5, -22.5, 0.5, -27.5, -22.5, 0, -27.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ku5yg"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vrn5t"]
 points = PackedVector3Array(-17.5, 7.5, -20, -17.5, 7, -20, -22.5, 7.5, -20, -22.5, 7, -20, -17.5, 7.5, -27.5, -17.5, 7, -27.5, -22.5, 7.5, -27.5, -22.5, 7, -27.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vrn5t"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_klpg3"]
 points = PackedVector3Array(-8, 7, -20, -8, 0.5, -20, -8.5, 7, -20, -8.5, 0.5, -20, -8, 7, -27.5, -8, 0.5, -27.5, -8.5, 7, -27.5, -8.5, 0.5, -27.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_klpg3"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dpali"]
 points = PackedVector3Array(-4, 7, -27, -4, 0.5, -27, -8, 7, -27, -8, 0.5, -27, -4, 7, -27.5, -4, 0.5, -27.5, -8, 7, -27.5, -8, 0.5, -27.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dpali"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1abuh"]
 points = PackedVector3Array(-3.5, 7, -20, -3.5, 0.5, -20, -4, 7, -20, -4, 0.5, -20, -3.5, 7, -27.5, -3.5, 0.5, -27.5, -4, 7, -27.5, -4, 0.5, -27.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1abuh"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_nsyxy"]
 points = PackedVector3Array(-3.5, 0.5, -20, -3.5, 0, -20, -8.5, 0.5, -20, -8.5, 0, -20, -3.5, 0.5, -27.5, -3.5, 0, -27.5, -8.5, 0.5, -27.5, -8.5, 0, -27.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_nsyxy"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_nodk8"]
 points = PackedVector3Array(-3.5, 7.5, -20, -3.5, 7, -20, -8.5, 7.5, -20, -8.5, 7, -20, -3.5, 7.5, -27.5, -3.5, 7, -27.5, -8.5, 7.5, -27.5, -8.5, 7, -27.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_nodk8"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_w30kj"]
 points = PackedVector3Array(16, 15.5, 14.5, 16, 0.5, 14.5, 15.5, 15.5, 14.5, 15.5, 0.5, 14.5, 16, 15.5, -14.5, 16, 0.5, -14.5, 15.5, 15.5, -14.5, 15.5, 0.5, -14.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_w30kj"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qye65"]
 points = PackedVector3Array(15.499999, 15.499999, -14.000001, 15.499999, 0.5, -14.000001, 10, 15.499999, -19.5, 10, 0.5, -19.5, 15.499999, 15.499999, -14.500001, 15.499999, 0.5, -14.500001, 10, 15.499999, -20, 10, 0.5, -20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qye65"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2swg7"]
 points = PackedVector3Array(15.499999, 15.499999, 14.500001, 15.499999, 0.5, 14.500001, 10, 15.499999, 20, 10, 0.5, 20, 15.499999, 15.499999, 14.000001, 15.499999, 0.5, 14.000001, 10, 15.499999, 19.5, 10, 0.5, 19.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2swg7"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_q5mao"]
 points = PackedVector3Array(10, 15.5, 20, 10, 0.5, 20, -4, 15.5, 20, -4, 0.5, 20, 10, 15.5, 19.5, 10, 0.5, 19.5, -4, 15.5, 19.5, -4, 0.5, 19.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_q5mao"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_p5c6u"]
 points = PackedVector3Array(10, 15.5, -19.5, 10, 0.5, -19.5, -4, 15.5, -19.5, -4, 0.5, -19.5, 10, 15.5, -20, 10, 0.5, -20, -4, 15.5, -20, -4, 0.5, -20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_p5c6u"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3s7lk"]
 points = PackedVector3Array(-4, 15.5, -19.5, -4, 7, -19.5, -8, 15.5, -19.5, -8, 7, -19.5, -4, 15.5, -20, -4, 7, -20, -8, 15.5, -20, -8, 7, -20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3s7lk"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_eyh3n"]
 points = PackedVector3Array(-8, 15.5, -19.5, -8, 0.5, -19.5, -18, 15.5, -19.5, -18, 0.5, -19.5, -8, 15.5, -20, -8, 0.5, -20, -18, 15.5, -20, -18, 0.5, -20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_eyh3n"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_nkelx"]
 points = PackedVector3Array(-4, 15.5, 20, -4, 7, 20, -8, 15.5, 20, -8, 7, 20, -4, 15.5, 19.5, -4, 7, 19.5, -8, 15.5, 19.5, -8, 7, 19.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_nkelx"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1g1bm"]
 points = PackedVector3Array(-8, 15.5, 20, -8, 0.5, 20, -18, 15.5, 20, -18, 0.5, 20, -8, 15.5, 19.5, -8, 0.5, 19.5, -18, 15.5, 19.5, -18, 0.5, 19.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1g1bm"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rmgbo"]
 points = PackedVector3Array(-18, 15.5, 20, -18, 7, 20, -22, 15.5, 20, -22, 7, 20, -18, 15.5, 19.5, -18, 7, 19.5, -22, 15.5, 19.5, -22, 7, 19.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rmgbo"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0ugxj"]
 points = PackedVector3Array(-22, 15.5, 20, -22, 0.5, 20, -32, 15.5, 20, -32, 0.5, 20, -22, 15.5, 19.5, -22, 0.5, 19.5, -32, 15.5, 19.5, -32, 0.5, 19.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0ugxj"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_egbbd"]
 points = PackedVector3Array(-32, 15.5, 20, -32, 7, 20, -36, 15.5, 20, -36, 7, 20, -32, 15.5, 19.5, -32, 7, 19.5, -36, 15.5, 19.5, -36, 7, 19.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_egbbd"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cab86"]
 points = PackedVector3Array(-36, 15.5, 20, -36, 0.5, 20, -46, 15.5, 20, -46, 0.5, 20, -36, 15.5, 19.5, -36, 0.5, 19.5, -46, 15.5, 19.5, -46, 0.5, 19.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cab86"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8oms3"]
 points = PackedVector3Array(-46, 15.499999, 20, -46, 0.5, 20, -51.500004, 15.499999, 14.5, -51.500004, 0.5, 14.5, -46, 15.499999, 19.5, -46, 0.5, 19.5, -51.500004, 15.499999, 13.999999, -51.500004, 0.5, 13.999999)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8oms3"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_b3c7h"]
 points = PackedVector3Array(-51.5, 15.5, 14.5, -51.5, 0.5, 14.5, -52, 15.5, 14.5, -52, 0.5, 14.5, -51.5, 15.5, -14.5, -51.5, 0.5, -14.5, -52, 15.5, -14.5, -52, 0.5, -14.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_b3c7h"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0p140"]
 points = PackedVector3Array(-46, 15.499999, -19.5, -46, 0.5, -19.5, -51.500004, 15.499999, -13.999999, -51.500004, 0.5, -13.999999, -46, 15.499999, -20, -46, 0.5, -20, -51.500004, 15.499999, -14.5, -51.500004, 0.5, -14.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0p140"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3w8bt"]
 points = PackedVector3Array(-36, 15.5, -19.5, -36, 0.5, -19.5, -46, 15.5, -19.5, -46, 0.5, -19.5, -36, 15.5, -20, -36, 0.5, -20, -46, 15.5, -20, -46, 0.5, -20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3w8bt"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_x4lu8"]
 points = PackedVector3Array(-32, 15.5, -19.5, -32, 7, -19.5, -36, 15.5, -19.5, -36, 7, -19.5, -32, 15.5, -20, -32, 7, -20, -36, 15.5, -20, -36, 7, -20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_x4lu8"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1oyh3"]
 points = PackedVector3Array(-22, 15.5, -19.5, -22, 0.5, -19.5, -32, 15.5, -19.5, -32, 0.5, -19.5, -22, 15.5, -20, -22, 0.5, -20, -32, 15.5, -20, -32, 0.5, -20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1oyh3"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qsc3p"]
 points = PackedVector3Array(-18, 15.5, -19.5, -18, 7, -19.5, -22, 15.5, -19.5, -22, 7, -19.5, -18, 15.5, -20, -18, 7, -20, -22, 15.5, -20, -22, 7, -20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qsc3p"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_g0e08"]
 points = PackedVector3Array(-2, 7, 19.5, -2, 0.5, 19.5, -4, 7, 19.5, -4, 0.5, 19.5, -2, 7, 19, -2, 0.5, 19, -4, 7, 18.5, -4, 0.5, 18.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_g0e08"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_q2q0m"]
 points = PackedVector3Array(-2, 7, 19.5, -2.4999988, 8.499998, 19.5, -2.4999995, 8.499999, 19.5, -2.5000005, 8.499999, 19.5, -4, 7, 19.5, -4, 8.5, 19.5, -2.4999998, 8.5, 19.5, -2.5, 8.499999, 19.5, -2.4999995, 8.5, 19.5, -2, 7, 19, -2, 7, 19, -1.9999998, 7, 19.000002, -2.4999998, 8.499999, 19.499998, -2.5000002, 8.500003, 19.5, -1.9999998, 7, 19, -2.000001, 7.0000005, 19.000002, -2.4999995, 8.499999, 19.499998, -1.9999963, 7.000003, 19, -4, 7, 18.5, -2.0000005, 7, 18.999998, -1.9999988, 7, 19.000002, -1.9999918, 7, 18.999996, -4, 7.999999, 18.5, -4, 8, 18.500002, -4, 7.9999995, 18.5, -4, 8, 18.5, -4, 8.000001, 18.5, -4, 8.000007, 18.5, -2.499999, 8.499999, 19.499996, -2.5000005, 8, 19, -2.0000107, 7.00001, 18.999998, -3.9999945, 8.000001, 18.500004, -3.9999998, 8.000001, 18.500002, -4.000005, 8, 18.5, -3.999996, 7.999994, 18.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_q2q0m"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_86nc7"]
 points = PackedVector3Array(-4, 7, 19.5, -4, 8.5, 19.5, -8, 7, 19.5, -8, 8.5, 19.5, -4, 7, 18.5, -4, 8, 18.5, -8, 7, 18.5, -8, 8, 18.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_86nc7"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3kcjn"]
 points = PackedVector3Array(-8, 7, 19.5, -8, 8.5, 19.5, -10, 7, 19.5, -9.499998, 8.500004, 19.5, -9.500001, 8.499999, 19.5, -9.499999, 8.499999, 19.5, -9.5, 8.5, 19.5, -9.5, 8.499999, 19.5, -9.500001, 8.5, 19.5, -8, 7, 18.5, -8, 7.999999, 18.5, -8, 8, 18.500002, -8, 8, 18.5, -8, 7.999999, 18.5, -8, 8.000001, 18.5, -8, 8.000007, 18.5, -10, 7, 18.999998, -10, 7, 19, -10, 7, 19.000002, -10, 7, 18.999998, -10.000001, 7, 19, -9.5, 8.499999, 19.499998, -9.500001, 8.499999, 19.499998, -10.000003, 6.999995, 19, -9.999999, 7.000006, 19, -9.499999, 8.499999, 19.499998, -9.999997, 7.000003, 19, -9.499998, 8.499998, 19.499996, -9.500001, 8, 19.000002, -9.999986, 7.0000224, 18.999998, -8.000004, 7.999999, 18.500002, -8.000004, 8.000001, 18.500002, -7.9999986, 8.000001, 18.500004, -8.000013, 7.999995, 18.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3kcjn"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_eyhbo"]
 points = PackedVector3Array(-8, 7, 19.5, -8, 0.5, 19.5, -10, 7, 19.5, -10, 0.5, 19.5, -8, 7, 18.5, -8, 0.5, 18.5, -10, 7, 19, -10, 0.5, 19)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_eyhbo"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_jo8ro"]
 lightmap_size_hint = Vector2i(46, 46)
 _surfaces = [{
 "aabb": AABB(-2, -3.25, -0.25, 4, 6.5, 0.5),
@@ -353,10 +353,10 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAQAAAUEAAAIC+AAAAwAAAUEAAAIC+AAAAwAAAUMAAAIC+AAAAQAAAUMAAAIC+AAAAwAAAUMAAAIA+AAAAwAAAUMAAAIC+AAAAwAAAUEAAAIC+AAAAwAAAUEAAAIA+AAAAwAAAUMAAAIA+AAAAQAAAUMAAAIA+AAAAQAAAUMAAAIC+AAAAwAAAUMAAAIC+AAAAwAAAUEAAAIA+AAAAwAAAUEAAAIC+AAAAQAAAUEAAAIC+AAAAQAAAUEAAAIA+AAAAQAAAUEAAAIA+AAAAQAAAUEAAAIC+AAAAQAAAUMAAAIC+AAAAQAAAUMAAAIA+AAAAQAAAUMAAAIA+AAAAwAAAUMAAAIA+AAAAwAAAUEAAAIA+AAAAQAAAUEAAAIA+/////////z//////////P/////////8//////////z8AAACA/3//vwAAAID/f/+/AAAAgP9//78AAACA/3//vwCAAAD/f/8/AIAAAP9//z8AgAAA/3//PwCAAAD/f/8/AID///9//78AgP///3//vwCA////f/+/AID///9//7///wCA/3//P///AID/f/8///8AgP9//z///wCA/3//P/9//3////+//3//f////7//f/9/////v/9//3////+/")
 }]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jo8ro"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cw25c"]
 points = PackedVector3Array(2, 3.25, 0.25, 2, -3.25, 0.25, -2, 3.25, 0.25, -2, -3.25, 0.25, 2, 3.25, -0.25, 2, -3.25, -0.25, -2, 3.25, -0.25, -2, -3.25, -0.25)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_cw25c"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_c5vmb"]
 lightmap_size_hint = Vector2i(46, 46)
 _surfaces = [{
 "aabb": AABB(-2, -3.25, -0.25, 4, 6.5, 0.5),
@@ -371,10 +371,10 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAQAAAUEAAAIC+AAAAwAAAUEAAAIC+AAAAwAAAUMAAAIC+AAAAQAAAUMAAAIC+AAAAwAAAUMAAAIA+AAAAwAAAUMAAAIC+AAAAwAAAUEAAAIC+AAAAwAAAUEAAAIA+AAAAwAAAUMAAAIA+AAAAQAAAUMAAAIA+AAAAQAAAUMAAAIC+AAAAwAAAUMAAAIC+AAAAwAAAUEAAAIA+AAAAwAAAUEAAAIC+AAAAQAAAUEAAAIC+AAAAQAAAUEAAAIA+AAAAQAAAUEAAAIA+AAAAQAAAUEAAAIC+AAAAQAAAUMAAAIC+AAAAQAAAUMAAAIA+AAAAQAAAUMAAAIA+AAAAwAAAUMAAAIA+AAAAwAAAUEAAAIA+AAAAQAAAUEAAAIA+/////////z//////////P/////////8//////////z8AAACA/3//vwAAAID/f/+/AAAAgP9//78AAACA/3//vwCAAAD/f/8/AIAAAP9//z8AgAAA/3//PwCAAAD/f/8/AID///9//78AgP///3//vwCA////f/+/AID///9//7///wCA/3//P///AID/f/8///8AgP9//z///wCA/3//P/9//3////+//3//f////7//f/9/////v/9//3////+/")
 }]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_c5vmb"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dxfv1"]
 points = PackedVector3Array(2, 3.25, 0.25, 2, -3.25, 0.25, -2, 3.25, 0.25, -2, -3.25, 0.25, 2, 3.25, -0.25, 2, -3.25, -0.25, -2, 3.25, -0.25, -2, -3.25, -0.25)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_dxfv1"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_trum2"]
 lightmap_size_hint = Vector2i(46, 46)
 _surfaces = [{
 "aabb": AABB(-2, -3.25, -0.25, 4, 6.5, 0.5),
@@ -389,10 +389,10 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAQAAAUEAAAIC+AAAAwAAAUEAAAIC+AAAAwAAAUMAAAIC+AAAAQAAAUMAAAIC+AAAAwAAAUMAAAIA+AAAAwAAAUMAAAIC+AAAAwAAAUEAAAIC+AAAAwAAAUEAAAIA+AAAAwAAAUMAAAIA+AAAAQAAAUMAAAIA+AAAAQAAAUMAAAIC+AAAAwAAAUMAAAIC+AAAAwAAAUEAAAIA+AAAAwAAAUEAAAIC+AAAAQAAAUEAAAIC+AAAAQAAAUEAAAIA+AAAAQAAAUEAAAIA+AAAAQAAAUEAAAIC+AAAAQAAAUMAAAIC+AAAAQAAAUMAAAIA+AAAAQAAAUMAAAIA+AAAAwAAAUMAAAIA+AAAAwAAAUEAAAIA+AAAAQAAAUEAAAIA+/////////z//////////P/////////8//////////z8AAACA/3//vwAAAID/f/+/AAAAgP9//78AAACA/3//vwCAAAD/f/8/AIAAAP9//z8AgAAA/3//PwCAAAD/f/8/AID///9//78AgP///3//vwCA////f/+/AID///9//7///wCA/3//P///AID/f/8///8AgP9//z///wCA/3//P/9//3////+//3//f////7//f/9/////v/9//3////+/")
 }]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_trum2"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xaglw"]
 points = PackedVector3Array(2, 3.25, 0.25, 2, -3.25, 0.25, -2, 3.25, 0.25, -2, -3.25, 0.25, 2, 3.25, -0.25, 2, -3.25, -0.25, -2, 3.25, -0.25, -2, -3.25, -0.25)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_xaglw"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_nvd57"]
 lightmap_size_hint = Vector2i(46, 46)
 _surfaces = [{
 "aabb": AABB(-2, -3.25, -0.25, 4, 6.5, 0.5),
@@ -407,10 +407,10 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAQAAAUEAAAIC+AAAAwAAAUEAAAIC+AAAAwAAAUMAAAIC+AAAAQAAAUMAAAIC+AAAAwAAAUMAAAIA+AAAAwAAAUMAAAIC+AAAAwAAAUEAAAIC+AAAAwAAAUEAAAIA+AAAAwAAAUMAAAIA+AAAAQAAAUMAAAIA+AAAAQAAAUMAAAIC+AAAAwAAAUMAAAIC+AAAAwAAAUEAAAIA+AAAAwAAAUEAAAIC+AAAAQAAAUEAAAIC+AAAAQAAAUEAAAIA+AAAAQAAAUEAAAIA+AAAAQAAAUEAAAIC+AAAAQAAAUMAAAIC+AAAAQAAAUMAAAIA+AAAAQAAAUMAAAIA+AAAAwAAAUMAAAIA+AAAAwAAAUEAAAIA+AAAAQAAAUEAAAIA+/////////z//////////P/////////8//////////z8AAACA/3//vwAAAID/f/+/AAAAgP9//78AAACA/3//vwCAAAD/f/8/AIAAAP9//z8AgAAA/3//PwCAAAD/f/8/AID///9//78AgP///3//vwCA////f/+/AID///9//7///wCA/3//P///AID/f/8///8AgP9//z///wCA/3//P/9//3////+//3//f////7//f/9/////v/9//3////+/")
 }]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_nvd57"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_d3l7w"]
 points = PackedVector3Array(2, 3.25, 0.25, 2, -3.25, 0.25, -2, 3.25, 0.25, -2, -3.25, 0.25, 2, 3.25, -0.25, 2, -3.25, -0.25, -2, 3.25, -0.25, -2, -3.25, -0.25)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_d3l7w"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_hftck"]
 lightmap_size_hint = Vector2i(46, 46)
 _surfaces = [{
 "aabb": AABB(-2, -3.25, -0.25, 4, 6.5, 0.5),
@@ -425,10 +425,10 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAQAAAUEAAAIC+AAAAwAAAUEAAAIC+AAAAwAAAUMAAAIC+AAAAQAAAUMAAAIC+AAAAwAAAUMAAAIA+AAAAwAAAUMAAAIC+AAAAwAAAUEAAAIC+AAAAwAAAUEAAAIA+AAAAwAAAUMAAAIA+AAAAQAAAUMAAAIA+AAAAQAAAUMAAAIC+AAAAwAAAUMAAAIC+AAAAwAAAUEAAAIA+AAAAwAAAUEAAAIC+AAAAQAAAUEAAAIC+AAAAQAAAUEAAAIA+AAAAQAAAUEAAAIA+AAAAQAAAUEAAAIC+AAAAQAAAUMAAAIC+AAAAQAAAUMAAAIA+AAAAQAAAUMAAAIA+AAAAwAAAUMAAAIA+AAAAwAAAUEAAAIA+AAAAQAAAUEAAAIA+/////////z//////////P/////////8//////////z8AAACA/3//vwAAAID/f/+/AAAAgP9//78AAACA/3//vwCAAAD/f/8/AIAAAP9//z8AgAAA/3//PwCAAAD/f/8/AID///9//78AgP///3//vwCA////f/+/AID///9//7///wCA/3//P///AID/f/8///8AgP9//z///wCA/3//P/9//3////+//3//f////7//f/9/////v/9//3////+/")
 }]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hftck"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mmm3v"]
 points = PackedVector3Array(2, 3.25, 0.25, 2, -3.25, 0.25, -2, 3.25, 0.25, -2, -3.25, 0.25, 2, 3.25, -0.25, 2, -3.25, -0.25, -2, 3.25, -0.25, -2, -3.25, -0.25)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_mmm3v"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_t241m"]
 lightmap_size_hint = Vector2i(46, 46)
 _surfaces = [{
 "aabb": AABB(-2, -3.25, -0.25, 4, 6.5, 0.5),
@@ -443,23 +443,18 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAQAAAUEAAAIC+AAAAwAAAUEAAAIC+AAAAwAAAUMAAAIC+AAAAQAAAUMAAAIC+AAAAwAAAUMAAAIA+AAAAwAAAUMAAAIC+AAAAwAAAUEAAAIC+AAAAwAAAUEAAAIA+AAAAwAAAUMAAAIA+AAAAQAAAUMAAAIA+AAAAQAAAUMAAAIC+AAAAwAAAUMAAAIC+AAAAwAAAUEAAAIA+AAAAwAAAUEAAAIC+AAAAQAAAUEAAAIC+AAAAQAAAUEAAAIA+AAAAQAAAUEAAAIA+AAAAQAAAUEAAAIC+AAAAQAAAUMAAAIC+AAAAQAAAUMAAAIA+AAAAQAAAUMAAAIA+AAAAwAAAUMAAAIA+AAAAwAAAUEAAAIA+AAAAQAAAUEAAAIA+/////////z//////////P/////////8//////////z8AAACA/3//vwAAAID/f/+/AAAAgP9//78AAACA/3//vwCAAAD/f/8/AIAAAP9//z8AgAAA/3//PwCAAAD/f/8/AID///9//78AgP///3//vwCA////f/+/AID///9//7///wCA/3//P///AID/f/8///8AgP9//z///wCA/3//P/9//3////+//3//f////7//f/9/////v/9//3////+/")
 }]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_t241m"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_d8sw4"]
 points = PackedVector3Array(2, 3.25, 0.25, 2, -3.25, 0.25, -2, 3.25, 0.25, -2, -3.25, 0.25, 2, 3.25, -0.25, 2, -3.25, -0.25, -2, 3.25, -0.25, -2, -3.25, -0.25)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_d8sw4"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_afg4k"]
 points = PackedVector3Array(1.5, 1.25, 1.75, 1.5, -1.25, 1.75, -1.5, 1.25, 1.75, -1.5, -1.25, 1.75, 1.5, 1.25, -1.75, 1.5, -1.25, -1.75, -1.5, 1.25, -1.75, -1.5, -1.25, -1.75)
 
-[node name="LevelHub" type="Node3D" unique_id=1467706685]
+[node name="LevelHub" type="Node3D" unique_id=1467706685 node_paths=PackedStringArray("map")]
+script = ExtResource("1_se5p2")
+map = NodePath("NavigationRegion3D/FuncGodotMap")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1281248202]
 environment = ExtResource("1_7qyhn")
-
-[node name="LightmapGI" type="LightmapGI" parent="." unique_id=1676288321]
-quality = 2
-bounces = 1
-interior = true
-bias = 0.1
-light_data = ExtResource("2_puml1")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1208567835]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.186409, -1.3261471, -2.9232845)
@@ -472,383 +467,388 @@ map_settings = ExtResource("2_uic35")
 build_flags = 5
 metadata/_custom_type_script = "uid://cwu5cf7a0awcd"
 
-[node name="entity_0_worldspawn" type="StaticBody3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=2129133968]
+[node name="entity_0_worldspawn" type="StaticBody3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=519975696]
 collision_mask = 0
 
-[node name="entity_0_mesh_instance" type="MeshInstance3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1622929278]
-mesh = SubResource("ArrayMesh_se5p2")
+[node name="entity_0_mesh_instance" type="MeshInstance3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1211746005]
+mesh = SubResource("ArrayMesh_ap8xr")
 
-[node name="entity_0_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1002702522]
-shape = SubResource("ConvexPolygonShape3D_ap8xr")
-
-[node name="entity_0_brush_1_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1926552020]
+[node name="entity_0_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=872080874]
 shape = SubResource("ConvexPolygonShape3D_c2ypr")
 
-[node name="entity_0_brush_2_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1046852065]
+[node name="entity_0_brush_1_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1101580983]
 shape = SubResource("ConvexPolygonShape3D_4wkui")
 
-[node name="entity_0_brush_3_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=242078487]
+[node name="entity_0_brush_2_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=259719674]
 shape = SubResource("ConvexPolygonShape3D_yd2n8")
 
-[node name="entity_0_brush_4_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=463173313]
+[node name="entity_0_brush_3_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1620103774]
 shape = SubResource("ConvexPolygonShape3D_a6a4n")
 
-[node name="entity_0_brush_5_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=782545758]
+[node name="entity_0_brush_4_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1650557834]
 shape = SubResource("ConvexPolygonShape3D_hj6ye")
 
-[node name="entity_0_brush_6_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=657486123]
+[node name="entity_0_brush_5_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1607763814]
 shape = SubResource("ConvexPolygonShape3D_qvt0v")
 
-[node name="entity_0_brush_7_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1919265058]
+[node name="entity_0_brush_6_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=528807710]
 shape = SubResource("ConvexPolygonShape3D_sqw5m")
 
-[node name="entity_0_brush_8_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1618654560]
+[node name="entity_0_brush_7_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1995373876]
 shape = SubResource("ConvexPolygonShape3D_oibs8")
 
-[node name="entity_0_brush_9_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1887448226]
+[node name="entity_0_brush_8_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1627979640]
 shape = SubResource("ConvexPolygonShape3D_tbapj")
 
-[node name="entity_0_brush_10_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1200030698]
+[node name="entity_0_brush_9_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=573602140]
 shape = SubResource("ConvexPolygonShape3D_bdsrw")
 
-[node name="entity_0_brush_11_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=377007171]
+[node name="entity_0_brush_10_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1629250275]
 shape = SubResource("ConvexPolygonShape3D_ac7hc")
 
-[node name="entity_0_brush_12_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=437161415]
+[node name="entity_0_brush_11_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=459701982]
 shape = SubResource("ConvexPolygonShape3D_rlm8u")
 
-[node name="entity_0_brush_13_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1901599140]
+[node name="entity_0_brush_12_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=778953588]
 shape = SubResource("ConvexPolygonShape3D_ionx1")
 
-[node name="entity_0_brush_14_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=594760619]
+[node name="entity_0_brush_13_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=210697880]
 shape = SubResource("ConvexPolygonShape3D_58lx7")
 
-[node name="entity_0_brush_15_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1649023107]
+[node name="entity_0_brush_14_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1081250852]
 shape = SubResource("ConvexPolygonShape3D_gn0m2")
 
-[node name="entity_0_brush_16_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1211685882]
+[node name="entity_0_brush_15_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=64157635]
 shape = SubResource("ConvexPolygonShape3D_rmiyc")
 
-[node name="entity_0_brush_17_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=984210864]
+[node name="entity_0_brush_16_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=93044690]
 shape = SubResource("ConvexPolygonShape3D_70j8x")
 
-[node name="entity_0_brush_18_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1632701137]
+[node name="entity_0_brush_17_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=423635478]
 shape = SubResource("ConvexPolygonShape3D_xnmfg")
 
-[node name="entity_0_brush_19_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1298468657]
+[node name="entity_0_brush_18_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1321717390]
 shape = SubResource("ConvexPolygonShape3D_eormy")
 
-[node name="entity_0_brush_20_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=169982697]
+[node name="entity_0_brush_19_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=2016669822]
 shape = SubResource("ConvexPolygonShape3D_ddy21")
 
-[node name="entity_0_brush_21_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=772481663]
+[node name="entity_0_brush_20_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=240167005]
 shape = SubResource("ConvexPolygonShape3D_dx0vh")
 
-[node name="entity_0_brush_22_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1485613475]
+[node name="entity_0_brush_21_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1398134120]
 shape = SubResource("ConvexPolygonShape3D_71idx")
 
-[node name="entity_0_brush_23_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1134770927]
+[node name="entity_0_brush_22_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1032833783]
 shape = SubResource("ConvexPolygonShape3D_p00cx")
 
-[node name="entity_0_brush_24_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=2045117496]
+[node name="entity_0_brush_23_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1854413803]
 shape = SubResource("ConvexPolygonShape3D_5a7lv")
 
-[node name="entity_0_brush_25_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1709608837]
+[node name="entity_0_brush_24_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=619317750]
 shape = SubResource("ConvexPolygonShape3D_vn1yx")
 
-[node name="entity_0_brush_26_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=236364387]
+[node name="entity_0_brush_25_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1856549117]
 shape = SubResource("ConvexPolygonShape3D_th3yx")
 
-[node name="entity_0_brush_27_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1113773472]
+[node name="entity_0_brush_26_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1830697106]
 shape = SubResource("ConvexPolygonShape3D_or4ju")
 
-[node name="entity_0_brush_28_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=90647505]
+[node name="entity_0_brush_27_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=487128636]
 shape = SubResource("ConvexPolygonShape3D_jf83l")
 
-[node name="entity_0_brush_29_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1525751228]
+[node name="entity_0_brush_28_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1486459816]
 shape = SubResource("ConvexPolygonShape3D_se5n5")
 
-[node name="entity_0_brush_30_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1678927131]
+[node name="entity_0_brush_29_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1037803376]
 shape = SubResource("ConvexPolygonShape3D_gfcg3")
 
-[node name="entity_0_brush_31_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1536276695]
+[node name="entity_0_brush_30_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=539131678]
 shape = SubResource("ConvexPolygonShape3D_821rk")
 
-[node name="entity_0_brush_32_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1533896134]
+[node name="entity_0_brush_31_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1836576143]
 shape = SubResource("ConvexPolygonShape3D_8dmlk")
 
-[node name="entity_0_brush_33_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1388658531]
+[node name="entity_0_brush_32_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1991838772]
 shape = SubResource("ConvexPolygonShape3D_nyov6")
 
-[node name="entity_0_brush_34_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1763415493]
+[node name="entity_0_brush_33_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1534262687]
 shape = SubResource("ConvexPolygonShape3D_cc44e")
 
-[node name="entity_0_brush_35_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=937391743]
+[node name="entity_0_brush_34_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=229963543]
 shape = SubResource("ConvexPolygonShape3D_mtiaa")
 
-[node name="entity_0_brush_36_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=2112774730]
+[node name="entity_0_brush_35_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=434722770]
 shape = SubResource("ConvexPolygonShape3D_ntvge")
 
-[node name="entity_0_brush_37_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=99423946]
+[node name="entity_0_brush_36_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=2023766083]
 shape = SubResource("ConvexPolygonShape3D_rxi84")
 
-[node name="entity_0_brush_38_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=87918464]
+[node name="entity_0_brush_37_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=899020899]
 shape = SubResource("ConvexPolygonShape3D_70wo2")
 
-[node name="entity_0_brush_39_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=847484356]
+[node name="entity_0_brush_38_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=602772668]
 shape = SubResource("ConvexPolygonShape3D_qmdob")
 
-[node name="entity_0_brush_40_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1734693987]
+[node name="entity_0_brush_39_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1606953930]
 shape = SubResource("ConvexPolygonShape3D_8bg3j")
 
-[node name="entity_0_brush_41_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=571977408]
+[node name="entity_0_brush_40_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=358758061]
 shape = SubResource("ConvexPolygonShape3D_oahsu")
 
-[node name="entity_0_brush_42_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=582210020]
+[node name="entity_0_brush_41_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1288547855]
 shape = SubResource("ConvexPolygonShape3D_vr6s6")
 
-[node name="entity_0_brush_43_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1920739201]
+[node name="entity_0_brush_42_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1968966496]
 shape = SubResource("ConvexPolygonShape3D_w4kdk")
 
-[node name="entity_0_brush_44_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=924893560]
+[node name="entity_0_brush_43_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=221784994]
 shape = SubResource("ConvexPolygonShape3D_j1dg0")
 
-[node name="entity_0_brush_45_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=390054678]
+[node name="entity_0_brush_44_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1137203959]
 shape = SubResource("ConvexPolygonShape3D_wjykf")
 
-[node name="entity_0_brush_46_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=479953912]
+[node name="entity_0_brush_45_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1474213466]
 shape = SubResource("ConvexPolygonShape3D_420lw")
 
-[node name="entity_0_brush_47_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=453408957]
+[node name="entity_0_brush_46_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=3143657]
 shape = SubResource("ConvexPolygonShape3D_b2ysx")
 
-[node name="entity_0_brush_48_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=169827188]
+[node name="entity_0_brush_47_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=361066100]
 shape = SubResource("ConvexPolygonShape3D_djgj6")
 
-[node name="entity_0_brush_49_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=54473840]
+[node name="entity_0_brush_48_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1637362144]
 shape = SubResource("ConvexPolygonShape3D_4ark4")
 
-[node name="entity_0_brush_50_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1403049439]
+[node name="entity_0_brush_49_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=606754199]
 shape = SubResource("ConvexPolygonShape3D_7d8vy")
 
-[node name="entity_0_brush_51_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1540045903]
+[node name="entity_0_brush_50_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=240010990]
 shape = SubResource("ConvexPolygonShape3D_dhtdt")
 
-[node name="entity_0_brush_52_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1668058862]
+[node name="entity_0_brush_51_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=484294577]
 shape = SubResource("ConvexPolygonShape3D_ku5yg")
 
-[node name="entity_0_brush_53_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=2146303855]
+[node name="entity_0_brush_52_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=336342251]
 shape = SubResource("ConvexPolygonShape3D_vrn5t")
 
-[node name="entity_0_brush_54_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1604410744]
+[node name="entity_0_brush_53_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1741073922]
 shape = SubResource("ConvexPolygonShape3D_klpg3")
 
-[node name="entity_0_brush_55_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=660016163]
+[node name="entity_0_brush_54_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1865868862]
 shape = SubResource("ConvexPolygonShape3D_dpali")
 
-[node name="entity_0_brush_56_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=394118636]
+[node name="entity_0_brush_55_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=961686929]
 shape = SubResource("ConvexPolygonShape3D_1abuh")
 
-[node name="entity_0_brush_57_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1324466523]
+[node name="entity_0_brush_56_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=979593164]
 shape = SubResource("ConvexPolygonShape3D_nsyxy")
 
-[node name="entity_0_brush_58_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1386025690]
+[node name="entity_0_brush_57_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=2052052272]
 shape = SubResource("ConvexPolygonShape3D_nodk8")
 
-[node name="entity_0_brush_59_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1852544641]
+[node name="entity_0_brush_58_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1043040682]
 shape = SubResource("ConvexPolygonShape3D_w30kj")
 
-[node name="entity_0_brush_60_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=52087383]
+[node name="entity_0_brush_59_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=539728610]
 shape = SubResource("ConvexPolygonShape3D_qye65")
 
-[node name="entity_0_brush_61_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=141285012]
+[node name="entity_0_brush_60_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1342853410]
 shape = SubResource("ConvexPolygonShape3D_2swg7")
 
-[node name="entity_0_brush_62_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1829567958]
+[node name="entity_0_brush_61_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=602158665]
 shape = SubResource("ConvexPolygonShape3D_q5mao")
 
-[node name="entity_0_brush_63_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=342919545]
+[node name="entity_0_brush_62_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=738620714]
 shape = SubResource("ConvexPolygonShape3D_p5c6u")
 
-[node name="entity_0_brush_64_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1907680761]
+[node name="entity_0_brush_63_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=450513903]
 shape = SubResource("ConvexPolygonShape3D_3s7lk")
 
-[node name="entity_0_brush_65_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1157241721]
+[node name="entity_0_brush_64_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=801061112]
 shape = SubResource("ConvexPolygonShape3D_eyh3n")
 
-[node name="entity_0_brush_66_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=884186302]
+[node name="entity_0_brush_65_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1758510149]
 shape = SubResource("ConvexPolygonShape3D_nkelx")
 
-[node name="entity_0_brush_67_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1573312735]
+[node name="entity_0_brush_66_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1084599704]
 shape = SubResource("ConvexPolygonShape3D_1g1bm")
 
-[node name="entity_0_brush_68_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=276995026]
+[node name="entity_0_brush_67_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=988934846]
 shape = SubResource("ConvexPolygonShape3D_rmgbo")
 
-[node name="entity_0_brush_69_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=22526026]
+[node name="entity_0_brush_68_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=741926885]
 shape = SubResource("ConvexPolygonShape3D_0ugxj")
 
-[node name="entity_0_brush_70_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=536242914]
+[node name="entity_0_brush_69_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1870959292]
 shape = SubResource("ConvexPolygonShape3D_egbbd")
 
-[node name="entity_0_brush_71_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=958399621]
+[node name="entity_0_brush_70_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=417357683]
 shape = SubResource("ConvexPolygonShape3D_cab86")
 
-[node name="entity_0_brush_72_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=292925053]
+[node name="entity_0_brush_71_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=695858017]
 shape = SubResource("ConvexPolygonShape3D_8oms3")
 
-[node name="entity_0_brush_73_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1691281089]
+[node name="entity_0_brush_72_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=329065252]
 shape = SubResource("ConvexPolygonShape3D_b3c7h")
 
-[node name="entity_0_brush_74_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=174572567]
+[node name="entity_0_brush_73_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1262253757]
 shape = SubResource("ConvexPolygonShape3D_0p140")
 
-[node name="entity_0_brush_75_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1952792452]
+[node name="entity_0_brush_74_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1479448436]
 shape = SubResource("ConvexPolygonShape3D_3w8bt")
 
-[node name="entity_0_brush_76_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=530086554]
+[node name="entity_0_brush_75_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=224405872]
 shape = SubResource("ConvexPolygonShape3D_x4lu8")
 
-[node name="entity_0_brush_77_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=2015790243]
+[node name="entity_0_brush_76_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=280762406]
 shape = SubResource("ConvexPolygonShape3D_1oyh3")
 
-[node name="entity_0_brush_78_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=535047490]
+[node name="entity_0_brush_77_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=601227037]
 shape = SubResource("ConvexPolygonShape3D_qsc3p")
 
-[node name="entity_0_brush_79_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=385235400]
+[node name="entity_0_brush_78_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=923567318]
 shape = SubResource("ConvexPolygonShape3D_g0e08")
 
-[node name="entity_0_brush_80_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=94914556]
+[node name="entity_0_brush_79_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1957979977]
 shape = SubResource("ConvexPolygonShape3D_q2q0m")
 
-[node name="entity_0_brush_81_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=116758951]
+[node name="entity_0_brush_80_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1129969891]
 shape = SubResource("ConvexPolygonShape3D_86nc7")
 
-[node name="entity_0_brush_82_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1242567429]
+[node name="entity_0_brush_81_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=336699282]
 shape = SubResource("ConvexPolygonShape3D_3kcjn")
 
-[node name="group_33_door" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=508322803]
+[node name="entity_0_brush_82_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1756999163]
+shape = SubResource("ConvexPolygonShape3D_eyhbo")
 
-[node name="entity_2_func_door" type="StaticBody3D" parent="NavigationRegion3D/FuncGodotMap/group_33_door" unique_id=312188770]
+[node name="group_33_door" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=252250089]
+
+[node name="entity_2_func_door" type="StaticBody3D" parent="NavigationRegion3D/FuncGodotMap/group_33_door" unique_id=1274902008]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.75, 20.25)
+collision_layer = 8
 collision_mask = 0
 script = ExtResource("8_fqyt5")
 height = 12.0
 speed = 9.0
 
-[node name="entity_2_mesh_instance" type="MeshInstance3D" parent="NavigationRegion3D/FuncGodotMap/group_33_door/entity_2_func_door" unique_id=626456153]
-gi_mode = 2
-mesh = SubResource("ArrayMesh_eyhbo")
+[node name="entity_2_mesh_instance" type="MeshInstance3D" parent="NavigationRegion3D/FuncGodotMap/group_33_door/entity_2_func_door" unique_id=170659662]
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_jo8ro")
 
-[node name="entity_2_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/group_33_door/entity_2_func_door" unique_id=1067354282]
-shape = SubResource("ConvexPolygonShape3D_jo8ro")
+[node name="entity_2_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/group_33_door/entity_2_func_door" unique_id=1555704864]
+shape = SubResource("ConvexPolygonShape3D_cw25c")
 
-[node name="group_34_door" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=352582165]
+[node name="group_34_door" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=1262515566]
 
-[node name="entity_3_func_door" type="StaticBody3D" parent="NavigationRegion3D/FuncGodotMap/group_34_door" unique_id=1418333288]
+[node name="entity_3_func_door" type="StaticBody3D" parent="NavigationRegion3D/FuncGodotMap/group_34_door" unique_id=935415099]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 3.75, 20.25)
+collision_layer = 8
 collision_mask = 0
 script = ExtResource("8_fqyt5")
 height = 12.0
 speed = 9.0
 
-[node name="entity_3_mesh_instance" type="MeshInstance3D" parent="NavigationRegion3D/FuncGodotMap/group_34_door/entity_3_func_door" unique_id=1799845102]
-gi_mode = 2
-mesh = SubResource("ArrayMesh_cw25c")
+[node name="entity_3_mesh_instance" type="MeshInstance3D" parent="NavigationRegion3D/FuncGodotMap/group_34_door/entity_3_func_door" unique_id=1739824444]
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_c5vmb")
 
-[node name="entity_3_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/group_34_door/entity_3_func_door" unique_id=338316158]
-shape = SubResource("ConvexPolygonShape3D_c5vmb")
+[node name="entity_3_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/group_34_door/entity_3_func_door" unique_id=756416858]
+shape = SubResource("ConvexPolygonShape3D_dxfv1")
 
-[node name="group_35_door" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=1322695198]
+[node name="group_35_door" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=457388862]
 
-[node name="entity_4_func_door" type="StaticBody3D" parent="NavigationRegion3D/FuncGodotMap/group_35_door" unique_id=412102214]
+[node name="entity_4_func_door" type="StaticBody3D" parent="NavigationRegion3D/FuncGodotMap/group_35_door" unique_id=1570096882]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 3.75, 20.25)
+collision_layer = 8
 collision_mask = 0
 script = ExtResource("8_fqyt5")
 height = 12.0
 speed = 9.0
 
-[node name="entity_4_mesh_instance" type="MeshInstance3D" parent="NavigationRegion3D/FuncGodotMap/group_35_door/entity_4_func_door" unique_id=1800544401]
-gi_mode = 2
-mesh = SubResource("ArrayMesh_dxfv1")
+[node name="entity_4_mesh_instance" type="MeshInstance3D" parent="NavigationRegion3D/FuncGodotMap/group_35_door/entity_4_func_door" unique_id=1016167148]
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_trum2")
 
-[node name="entity_4_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/group_35_door/entity_4_func_door" unique_id=472567702]
-shape = SubResource("ConvexPolygonShape3D_trum2")
+[node name="entity_4_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/group_35_door/entity_4_func_door" unique_id=1215602228]
+shape = SubResource("ConvexPolygonShape3D_xaglw")
 
-[node name="group_36_door" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=77414871]
+[node name="group_36_door" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=1637416880]
 
-[node name="entity_5_func_door" type="StaticBody3D" parent="NavigationRegion3D/FuncGodotMap/group_36_door" unique_id=1173495315]
+[node name="entity_5_func_door" type="StaticBody3D" parent="NavigationRegion3D/FuncGodotMap/group_36_door" unique_id=2027475533]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 3.75, -20.25)
+collision_layer = 8
 collision_mask = 0
 script = ExtResource("8_fqyt5")
 height = 12.0
 speed = 9.0
 
-[node name="entity_5_mesh_instance" type="MeshInstance3D" parent="NavigationRegion3D/FuncGodotMap/group_36_door/entity_5_func_door" unique_id=1289533704]
-gi_mode = 2
-mesh = SubResource("ArrayMesh_xaglw")
+[node name="entity_5_mesh_instance" type="MeshInstance3D" parent="NavigationRegion3D/FuncGodotMap/group_36_door/entity_5_func_door" unique_id=1355041218]
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_nvd57")
 
-[node name="entity_5_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/group_36_door/entity_5_func_door" unique_id=1196394998]
-shape = SubResource("ConvexPolygonShape3D_nvd57")
+[node name="entity_5_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/group_36_door/entity_5_func_door" unique_id=491821517]
+shape = SubResource("ConvexPolygonShape3D_d3l7w")
 
-[node name="group_37_door" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=330903287]
+[node name="group_37_door" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=835501677]
 
-[node name="entity_6_func_door" type="StaticBody3D" parent="NavigationRegion3D/FuncGodotMap/group_37_door" unique_id=1638904888]
+[node name="entity_6_func_door" type="StaticBody3D" parent="NavigationRegion3D/FuncGodotMap/group_37_door" unique_id=1059914134]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 3.75, -20.25)
+collision_layer = 8
 collision_mask = 0
 script = ExtResource("8_fqyt5")
 height = 12.0
 speed = 9.0
 
-[node name="entity_6_mesh_instance" type="MeshInstance3D" parent="NavigationRegion3D/FuncGodotMap/group_37_door/entity_6_func_door" unique_id=1374923145]
-gi_mode = 2
-mesh = SubResource("ArrayMesh_d3l7w")
+[node name="entity_6_mesh_instance" type="MeshInstance3D" parent="NavigationRegion3D/FuncGodotMap/group_37_door/entity_6_func_door" unique_id=413871579]
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_hftck")
 
-[node name="entity_6_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/group_37_door/entity_6_func_door" unique_id=1491955672]
-shape = SubResource("ConvexPolygonShape3D_hftck")
+[node name="entity_6_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/group_37_door/entity_6_func_door" unique_id=2022814022]
+shape = SubResource("ConvexPolygonShape3D_mmm3v")
 
-[node name="group_38_door" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=143120985]
+[node name="group_38_door" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=9845186]
 
-[node name="entity_7_func_door" type="StaticBody3D" parent="NavigationRegion3D/FuncGodotMap/group_38_door" unique_id=265418287]
+[node name="entity_7_func_door" type="StaticBody3D" parent="NavigationRegion3D/FuncGodotMap/group_38_door" unique_id=204217334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.75, -20.25)
+collision_layer = 8
 collision_mask = 0
 script = ExtResource("8_fqyt5")
 height = 12.0
 speed = 9.0
 
-[node name="entity_7_mesh_instance" type="MeshInstance3D" parent="NavigationRegion3D/FuncGodotMap/group_38_door/entity_7_func_door" unique_id=928516158]
-gi_mode = 2
-mesh = SubResource("ArrayMesh_mmm3v")
+[node name="entity_7_mesh_instance" type="MeshInstance3D" parent="NavigationRegion3D/FuncGodotMap/group_38_door/entity_7_func_door" unique_id=962990060]
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_t241m")
 
-[node name="entity_7_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/group_38_door/entity_7_func_door" unique_id=591547628]
-shape = SubResource("ConvexPolygonShape3D_t241m")
+[node name="entity_7_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/group_38_door/entity_7_func_door" unique_id=1283106333]
+shape = SubResource("ConvexPolygonShape3D_d8sw4")
 
-[node name="layer_23_Walls" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=1133826444]
+[node name="layer_23_Walls" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=831772910]
 
-[node name="layer_24_Entities" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=722310844]
+[node name="layer_24_Entities" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=1963762045]
 
 [node name="entity_10_player_spawner" parent="NavigationRegion3D/FuncGodotMap/layer_24_Entities" unique_id=671572523 instance=ExtResource("7_ao5h8")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.125063, 0.75, 0)
 
-[node name="entity_11_func_level_trigger" type="Area3D" parent="NavigationRegion3D/FuncGodotMap/layer_24_Entities" unique_id=68804179]
+[node name="entity_11_func_level_trigger" type="Area3D" parent="NavigationRegion3D/FuncGodotMap/layer_24_Entities" unique_id=2108402171]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.25, 24.75)
 script = ExtResource("6_xxvjo")
 level_name_to_load = "level_furnace_01"
 
-[node name="entity_11_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/layer_24_Entities/entity_11_func_level_trigger" unique_id=350369376]
-shape = SubResource("ConvexPolygonShape3D_d8sw4")
+[node name="entity_11_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/layer_24_Entities/entity_11_func_level_trigger" unique_id=1553570875]
+shape = SubResource("ConvexPolygonShape3D_afg4k")
 
 [node name="entity_1_light_ambient" parent="NavigationRegion3D/FuncGodotMap" unique_id=1152933881 instance=ExtResource("11_0iyjg")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6, 4.25, 24)
 light_color = Color(1, 1, 1, 1)
+light_energy = 1.0
 omni_range = 16.0
 
-[node name="entity_8_light_ambient" parent="NavigationRegion3D/FuncGodotMap" unique_id=1565690563 instance=ExtResource("11_0iyjg")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -19.5, 8, 0)
-light_color = Color(1, 1, 1, 1)
-light_energy = 0.5
+[node name="entity_8_light_ambient" parent="NavigationRegion3D/FuncGodotMap" unique_id=1707873299 instance=ExtResource("11_0iyjg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.5, 8, 0)
+light_color = Color(0.99999994, 0.885085, 0.7877668, 1)
 
-[node name="entity_9_light_ambient" parent="NavigationRegion3D/FuncGodotMap" unique_id=2124344406 instance=ExtResource("11_0iyjg")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20.5, 8, 0)
-light_color = Color(1, 1, 1, 1)
-light_energy = 0.5
+[node name="entity_9_light_ambient" parent="NavigationRegion3D/FuncGodotMap" unique_id=421294821 instance=ExtResource("11_0iyjg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -33, 8, 0)
+light_color = Color(0.99999994, 0.885085, 0.7877668, 1)

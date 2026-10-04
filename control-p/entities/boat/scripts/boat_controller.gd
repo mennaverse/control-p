@@ -7,6 +7,7 @@ extends StaticBody3D
 @export var path_id: String = "boat_01"
 @export var can_rotate: bool = true
 @export var rotate_speed: float = 5.0
+@export var one_shot: bool = true
 
 var carry_area: BoatCarryArea
 var current_point_index: int = 0
@@ -19,8 +20,10 @@ var platform_delta: Vector3
 
 
 func _func_godot_apply_properties(properties: Dictionary) -> void:
+	receivers = properties.get("receivers", "")
 	receivers_array = []
-	receivers_array.append_array(properties.get("receivers", "").split(" ", false))
+	receivers_array.append_array(receivers.split(" ", false))
+	one_shot = properties.get("one_shot", true)
 
 
 func _ready() -> void:
@@ -48,6 +51,9 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var prev_pos: Vector3 = global_position
+
+	if one_shot and not is_moving:
+		return
 	
 	_move_platform(delta)
 	
@@ -113,9 +119,13 @@ func _check_index_is_limit() -> void:
 	if current_point_index < 0:
 		current_point_index = maxi(current_point_index, 0)
 		reverse = false
+		if one_shot:
+			is_moving = false
 	if current_point_index > path_points.size() - 1:
 		current_point_index = path_points.size() - 1
 		reverse = true
+		if one_shot:
+			is_moving = false
 
 
 class BoatPath:
