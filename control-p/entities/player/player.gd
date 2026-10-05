@@ -5,7 +5,8 @@ extends CharacterBody3D
 @export_category("Settings")
 @export var can_teleport: bool = true
 @export var can_parry: bool = false
-@export var target_name: String = "player"
+@export var receivers: String = "player"
+@export var receivers_array: Array[String] = ["player"]
 @export_category("References")
 @export var collectable_wrapper: PackedScene
 @export var game_ui: GameUI

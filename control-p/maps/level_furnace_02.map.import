@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="Resource"
+uid="uid://pv0qplabta07"
+path="res://.godot/imported/level_furnace_02.map-dd23139dccbe020f3314b52cc7b167cf.tres"
+
+[deps]
+
+source_file="res://maps/level_furnace_02.map"
+dest_files=["res://.godot/imported/level_furnace_02.map-dd23139dccbe020f3314b52cc7b167cf.tres"]
+
+[params]
+

@@ -28,6 +28,13 @@ func set_configs() -> void:
 	_link_activators_to_activatables()
 	print("Linking activators to activatables complete.")
 
+	var undo: EditorUndoRedoManager = EditorInterface.get_editor_undo_redo()
+	if undo:
+		var edited_scene: Node = get_tree().edited_scene_root
+		undo.create_action("Link Activators to Activatables", UndoRedo.MERGE_DISABLE, edited_scene)
+		undo.add_do_property(edited_scene, "editor_description", edited_scene.editor_description)
+		undo.commit_action()
+
 
 func _link_activators_to_activatables() -> void:
 	var activators: Array[Node] = get_tree().get_nodes_in_group(&"activators")

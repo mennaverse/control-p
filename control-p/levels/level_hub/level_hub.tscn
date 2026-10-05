@@ -834,7 +834,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.1
 [node name="entity_11_func_level_trigger" type="Area3D" parent="NavigationRegion3D/FuncGodotMap/layer_24_Entities" unique_id=788563363]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.25, 24.75)
 script = ExtResource("6_xxvjo")
-level_name_to_load = "level_furnace_01"
+level_name_to_load = "level_furnace_02"
 
 [node name="entity_11_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/layer_24_Entities/entity_11_func_level_trigger" unique_id=232397277]
 shape = SubResource("ConvexPolygonShape3D_d8sw4")

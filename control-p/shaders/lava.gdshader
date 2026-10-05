@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode shadows_disabled;
+render_mode unshaded;
 
 instance uniform float angle : hint_range(0.0, 360.0);
 uniform vec4 dark_lava_color : source_color;

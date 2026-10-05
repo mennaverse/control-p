@@ -7,6 +7,7 @@ extends Node
 @export var player: Player
 @export var camera: Camera3D
 @export var pcam: PhantomCamera3D
+@export var impact_pcam: PhantomCamera3D
 
 @export_category("Settings")
 @export var min_pitch: float = -89.0
@@ -39,6 +40,7 @@ extends Node
 @export var landing_pitch: float = 4.0
 @export var landing_fov_boost: float = 3.0
 @export var landing_return_speed: float = 18.0
+@export var landing_impact_max_strength: float = 1.5
 
 var pitch: float = 0.0
 var current_roll: float = 0.0
@@ -77,8 +79,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func add_landing_impact(fall_speed: float) -> void:
-	var strength: float = clampf(fall_speed / 15.0, 0.0, 1.0)
-	landing_pitch_offset -= landing_pitch * strength
+	var strength: float = clampf(fall_speed / movement.landing_impact_threshold, 0.0, 1.0)
+	landing_pitch_offset -= landing_pitch * minf(strength, landing_impact_max_strength)
 
 
 func shake_camera(duration: float = 0.2, intensity: float = 0.12) -> void:
@@ -198,6 +200,8 @@ func _handle_landing_impact(delta: float) -> void:
 	pcam.rotation.x = deg_to_rad(
 		pitch + landing_pitch_offset
 	)
+
+	pass
 
 
 func _handle_camera_shake(delta: float) -> void:
