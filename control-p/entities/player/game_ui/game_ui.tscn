@@ -70,7 +70,7 @@ health_bar_fill = NodePath("HealthPanel/VBoxContainer/PanelContainer/Control/Hea
 health_bar_ghost = NodePath("HealthPanel/VBoxContainer/PanelContainer/Control/HealthBarGhost")
 interaction_container = NodePath("SubCrosshairContainer/InteractionContainer")
 cannot_use_reason_container = NodePath("SubCrosshairContainer/CannotUseReasonContainer")
-pause_container = NodePath("AspectRatioContainer/PauseOuterContainer/PauseContainer")
+pause_container = NodePath("OuterPauseContainer/PauseContainer")
 checkpoint_reached_container = NodePath("CheckpointReachedContainer")
 
 [node name="CrosshairContainer" type="CenterContainer" parent="." unique_id=2027646812]
@@ -200,10 +200,13 @@ bullet_type = ExtResource("10_kry05")
 
 [node name="HealthPanel" type="PanelContainer" parent="." unique_id=388351427]
 custom_minimum_size = Vector2(450, 0)
-layout_mode = 0
-offset_top = 647.0
-offset_right = 360.0
-offset_bottom = 719.0
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -72.0
+offset_right = 450.0
+grow_vertical = 0
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_y2kxg")
 
@@ -275,20 +278,18 @@ grow_horizontal = 2
 offset_transform_enabled = true
 alignment = 2
 
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="." unique_id=441793175]
+[node name="OuterPauseContainer" type="Control" parent="." unique_id=706565244]
+custom_maximum_size = Vector2(500, 256)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-stretch_mode = 3
+mouse_filter = 2
 
-[node name="PauseOuterContainer" type="CenterContainer" parent="AspectRatioContainer" unique_id=462294143]
-layout_mode = 2
-
-[node name="PauseContainer" parent="AspectRatioContainer/PauseOuterContainer" unique_id=101655320 instance=ExtResource("12_hk34f")]
-layout_mode = 2
+[node name="PauseContainer" parent="OuterPauseContainer" unique_id=101655320 instance=ExtResource("12_hk34f")]
+layout_mode = 1
 
 [node name="CheckpointReachedContainer" type="NinePatchRect" parent="." unique_id=943773617]
 layout_mode = 0

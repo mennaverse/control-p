@@ -8272,6 +8272,11 @@ _subresources={
 "use_external/fallback_path": "res://models/blends/shooting_arm_normal/Material_0.tres",
 "use_external/path": "uid://de07ba1im1iva"
 }
+},
+"nodes": {
+"PATH:Skeleton3D/Mesh_0": {
+"mesh_instance/layers": 524288
+}
 }
 }
 blender/nodes/visible=0

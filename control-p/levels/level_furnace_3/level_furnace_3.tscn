@@ -22,7 +22,7 @@
 [ext_resource type="Script" uid="uid://bsfbtu1ygo8yx" path="res://entities/interactable_props/illusory_wall/illusory_wall.gd" id="18_6je6b"]
 [ext_resource type="Script" uid="uid://byu5y8g7m680d" path="res://entities/activator/activators/activator.gd" id="18_qfo6v"]
 [ext_resource type="Script" uid="uid://dtwhcjrv8d82u" path="res://entities/interactable_props/lava/lava.gd" id="19_vp2lh"]
-[ext_resource type="Material" uid="uid://di75gjmjrulny" path="res://textures/materials/floor_lava.tres" id="20_67osj"]
+[ext_resource type="Material" uid="uid://di75gjmjrulny" path="res://textures/materials/floor_lava_old.tres" id="20_67osj"]
 [ext_resource type="PackedScene" uid="uid://cc810ecbgy1hi" path="res://entities/lights/light_spot/light_spot.tscn" id="21_fehrh"]
 [ext_resource type="PackedScene" uid="uid://be7cwptvqoqe8" path="res://entities/interactable_props/height_booster/height_booster.tscn" id="22_1kk2f"]
 [ext_resource type="Script" uid="uid://cjj58e51g1bxc" path="res://entities/triggers/secret_trigger/secret_trigger.gd" id="23_5nxhd"]

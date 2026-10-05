@@ -2,17 +2,25 @@
 extends Area3D
 
 
-const LAVA_MATERIAL = preload("uid://by61w8718upc0")
+static var lava_material: StandardMaterial3D
 
 @export var damage: int = 7
 @export var damage_every_x_seconds: float = 0.7
 
 
-func _ready() -> void:
-	if Engine.is_editor_hint():
+func _func_godot_apply_properties(properties: Dictionary) -> void:
+	if properties.has("damage"):
+		damage = properties["damage"]
+	if properties.has("damage_every_x_seconds"):
+		damage_every_x_seconds = properties["damage_every_x_seconds"]
+	if properties.has("lava_angle"):
 		for child in get_children():
 			if child is MeshInstance3D:
-				child.gi_mode = GeometryInstance3D.GI_MODE_STATIC
+				child.set_instance_shader_parameter("angle", properties["lava_angle"])
+
+
+func _ready() -> void:
+	if Engine.is_editor_hint():
 		return
 	
 	body_entered.connect(_on_body_entered)

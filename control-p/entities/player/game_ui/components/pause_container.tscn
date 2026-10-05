@@ -3,9 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://b1lis1lkeoapw" path="res://sprites/menu_patches.png" id="1_1hi0i"]
 [ext_resource type="Script" uid="uid://h6g61he1srdx" path="res://entities/player/game_ui/components/pause_container.gd" id="2_hhcin"]
 
-[node name="PauseContainer" type="NinePatchRect" unique_id=26751913 node_paths=PackedStringArray("resume_button", "collectables_button", "settings_button", "quit_menu_button", "quit_desktop_button")]
-process_mode = 3
-custom_minimum_size = Vector2(256, 288)
+[node name="Control" type="Control" unique_id=471628071 node_paths=PackedStringArray("resume_button", "collectables_button", "settings_button", "quit_menu_button", "quit_desktop_button")]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -14,20 +13,32 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 offset_transform_enabled = true
+script = ExtResource("2_hhcin")
+main_menu_scene_path = "uid://2b164d6shjqk"
+resume_button = NodePath("PauseContainer/MarginContainer/VBoxContainer/ResumeButton")
+collectables_button = NodePath("PauseContainer/MarginContainer/VBoxContainer/CollectablesButton")
+settings_button = NodePath("PauseContainer/MarginContainer/VBoxContainer/SettingsButton")
+quit_menu_button = NodePath("PauseContainer/MarginContainer/VBoxContainer/QuitMenuButton")
+quit_desktop_button = NodePath("PauseContainer/MarginContainer/VBoxContainer/QuitDesktopButton")
+
+[node name="PauseContainer" type="NinePatchRect" parent="." unique_id=26751913]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 texture = ExtResource("1_1hi0i")
+region_rect = Rect2(0, 0, 48, 48)
 patch_margin_left = 16
 patch_margin_top = 16
 patch_margin_right = 16
 patch_margin_bottom = 16
-script = ExtResource("2_hhcin")
-main_menu_scene_path = "uid://2b164d6shjqk"
-resume_button = NodePath("MarginContainer/VBoxContainer/ResumeButton")
-collectables_button = NodePath("MarginContainer/VBoxContainer/CollectablesButton")
-settings_button = NodePath("MarginContainer/VBoxContainer/SettingsButton")
-quit_menu_button = NodePath("MarginContainer/VBoxContainer/QuitMenuButton")
-quit_desktop_button = NodePath("MarginContainer/VBoxContainer/QuitDesktopButton")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=934573347]
+[node name="MarginContainer" type="MarginContainer" parent="PauseContainer" unique_id=934573347]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,34 +50,34 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1033928268]
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseContainer/MarginContainer" unique_id=1033928268]
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=50804926]
+[node name="Label" type="Label" parent="PauseContainer/MarginContainer/VBoxContainer" unique_id=50804926]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "P. Menu"
 horizontal_alignment = 1
 
-[node name="ResumeButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1433424460]
+[node name="ResumeButton" type="Button" parent="PauseContainer/MarginContainer/VBoxContainer" unique_id=1433424460]
 layout_mode = 2
 text = "Resume"
 
-[node name="CollectablesButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1520516381]
+[node name="CollectablesButton" type="Button" parent="PauseContainer/MarginContainer/VBoxContainer" unique_id=1520516381]
 visible = false
 layout_mode = 2
 text = "Collectables"
 
-[node name="SettingsButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=835679140]
+[node name="SettingsButton" type="Button" parent="PauseContainer/MarginContainer/VBoxContainer" unique_id=835679140]
 layout_mode = 2
 text = "Settings"
 
-[node name="QuitMenuButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1137817058]
+[node name="QuitMenuButton" type="Button" parent="PauseContainer/MarginContainer/VBoxContainer" unique_id=1137817058]
 layout_mode = 2
 text = "Quit to main menu"
 
-[node name="QuitDesktopButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=354766876]
+[node name="QuitDesktopButton" type="Button" parent="PauseContainer/MarginContainer/VBoxContainer" unique_id=354766876]
 layout_mode = 2
 text = "Quit to desktop"

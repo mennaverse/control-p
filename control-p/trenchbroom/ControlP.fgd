@@ -235,7 +235,10 @@
 	transparency_seconds(float) : "Time until the object is fully transparent" : "1.0"
 ]
 
-@SolidClass color(204 204 204) base(func_illusionary) = func_lava : "Lava, liquid that damages the player" []
+@SolidClass color(204 204 204) base(func_illusionary) = func_lava : "Lava, liquid that damages the player" 
+[
+	lava_angle(float) : "" : "0.0"
+]
 
 @PointClass color(204 204 204) model({"path": "models/interactibles/teleporter_ab.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(activatable) = teleporter_ab : "Teleporter, from A to B." 
 [
