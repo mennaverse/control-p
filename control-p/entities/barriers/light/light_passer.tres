@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDSolidClass" format=3 uid="uid://duorcclb5btfe"]
+
+[ext_resource type="Script" uid="uid://5cow84q03m6a" path="res://addons/func_godot/src/fgd/func_godot_fgd_solid_class.gd" id="1_481lr"]
+
+[resource]
+script = ExtResource("1_481lr")
+spawn_type = 0
+shadow_casting_setting = 0
+render_layers = 2
+collision_layer = 9
+classname = "barrier_light_passer"
+description = "Barrier for walls/ceilings that need light to pass"
+metadata/_custom_type_script = "uid://5cow84q03m6a"

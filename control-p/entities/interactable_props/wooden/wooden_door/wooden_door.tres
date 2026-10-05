@@ -13,12 +13,12 @@ scene_file = ExtResource("2_w0x0d")
 classname = "wooden_door"
 description = "Wooden door, destroyable by flame bullets"
 class_properties = Dictionary[String, Variant]({
+"activator_enabled": false,
 "angles": Vector3(0, 0, 0)
 })
-auto_apply_to_matching_node_properties = true
 meta_properties = Dictionary[String, Variant]({
 "color": Color(0.8, 0.8, 0.8, 1),
 "model": "{\"path\": \"models/wooden/wooden_door.glb\", \"scale\": 32.0 }",
-"size": AABB(-4, -32, 48, 7, 32, 98)
+"size": AABB(-4, -32, 38, 7, 32, 88)
 })
 metadata/_custom_type_script = "uid://ldfqjtq0br35"

@@ -11,6 +11,8 @@ const COLLISION_KNOCKBACK: float = 8.0
 @export var animation_player: AnimationPlayer
 @export var area: Area3D
 @export var shooting_muzzle: Marker3D
+@export var flash_component: FlashComponent
+@export var die_particle: DieParticle
 
 var vulnerable: bool = false
 
@@ -28,6 +30,7 @@ func _ready() -> void:
 		return
 
 	area.body_entered.connect(_on_body_entered)
+	base.health.died.connect(_on_health_died)
 
 
 func shot(bullet: Bullet) -> void:
@@ -35,6 +38,9 @@ func shot(bullet: Bullet) -> void:
 		for rule in base.damage_rules:
 			if not rule.bullet_type or rule.bullet_type == bullet.current_type:
 				base.health.take_damage(rule.calculate_damage())
+
+		if flash_component:
+			flash_component.flash()
 	else:
 		bullet.bounce()
 
@@ -57,3 +63,18 @@ func _on_body_entered(body: Node3D) -> void:
 	if body is Player:
 		body.take_damage(COLLISION_DAMAGE)
 		body.knockback_from(global_position, COLLISION_KNOCKBACK)
+
+
+func _on_health_died() -> void:
+	if die_particle:
+		die_particle.reparent(_get_die_particle_parent())
+		die_particle.play()
+	base.die()
+	queue_free()
+
+
+func _get_die_particle_parent() -> Node:
+	var parent: Node = get_parent()
+	if parent is EnemyGroup and parent.get_parent():
+		return parent.get_parent()
+	return parent

@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b3msbuwh3ksmo" path="res://textures/wall_cave.png" id="1_rrygi"]
 
 [resource]
+diffuse_mode = 3
+specular_mode = 2
 albedo_texture = ExtResource("1_rrygi")
-metallic_specular = 0.0
 texture_filter = 2

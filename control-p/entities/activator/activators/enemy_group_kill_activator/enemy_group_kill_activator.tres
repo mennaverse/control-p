@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDPointClass" format=3 uid="uid://bx0ukjcjejesm"]
+
+[ext_resource type="Resource" uid="uid://b8e5n15h1x72f" path="res://entities/activator/classes/activator.tres" id="1_6xy78"]
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_jyfmb"]
+[ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="2_pyu5j"]
+[ext_resource type="Script" uid="uid://cjmq28mp5rrat" path="res://entities/activator/activators/enemy_group_kill_activator/enemy_group_kill_activator.gd" id="4_q23d7"]
+
+[resource]
+script = ExtResource("2_pyu5j")
+script_class = ExtResource("4_q23d7")
+classname = "activator_enemy_group_kill"
+base_classes = Array[Resource]([ExtResource("1_6xy78")])
+auto_apply_to_matching_node_properties = true
+metadata/_custom_type_script = "uid://cxsqwtsqd8w33"

@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="Resource"
+uid="uid://gst3xx4s31q3"
+path="res://.godot/imported/level_tutorial.map-0e1e9d7e8a36c5679e3ed90245825ebe.tres"
+
+[deps]
+
+source_file="res://maps/level_tutorial.map"
+dest_files=["res://.godot/imported/level_tutorial.map-0e1e9d7e8a36c5679e3ed90245825ebe.tres"]
+
+[params]
+

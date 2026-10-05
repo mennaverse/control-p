@@ -3,6 +3,7 @@ extends Node
 
 
 @export var enemy: Node3D
+
 var current_state: EnemyStateNode = null
 
 

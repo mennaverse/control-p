@@ -3,7 +3,8 @@ extends BossStateNode
 
 
 @export var summon_scene: PackedScene
-@export var summon_count: int = 3
+@export var summon_count: int = 5
+@export var summon_distance: float = 5.0
 @export var time_before_summon: float = 1.0
 @export var summon_duration: float = 3.0
 
@@ -36,7 +37,7 @@ func _summon() -> void:
 	enemy_group.position = Vector3.ZERO
 	for i in summon_count:
 		var angle: float = (i / float(summon_count)) * TAU
-		var spawn_distance: float = 3.0
+		var spawn_distance: float = summon_distance
 		var spawn_position: Vector3 = Vector3(
 			cos(angle) * spawn_distance, 0, sin(angle) * spawn_distance
 		)

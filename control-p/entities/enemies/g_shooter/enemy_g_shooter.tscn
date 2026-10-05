@@ -6,8 +6,11 @@
 [ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="3_yv1e4"]
 [ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="4_2gil3"]
 [ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="4_d43x7"]
+[ext_resource type="PackedScene" uid="uid://ceekfc3gw3f2i" path="res://entities/enemies/common/die_particle.tscn" id="5_5nqab"]
 [ext_resource type="Script" uid="uid://bml5b6c0et6f4" path="res://entities/enemies/g_shooter/states/enemy_g_shooter_jumping_state.gd" id="5_jmpst"]
 [ext_resource type="Script" uid="uid://gxrb6j1dceo1" path="res://entities/enemies/g_shooter/states/enemy_g_shooter_shooting_state.gd" id="6_shpst"]
+[ext_resource type="Script" uid="uid://dc6wpj6psoe24" path="res://shared_components/flash_component.gd" id="6_w0j43"]
+[ext_resource type="Material" uid="uid://dijyc4fodstm" path="res://entities/enemies/common/flash_material.tres" id="7_5nqab"]
 [ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="8_wy4t3"]
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="9_uiby6"]
 [ext_resource type="Resource" uid="uid://beo5d2c2hw3hm" path="res://resources/res/enemy_bullets/parryable.tres" id="10_parry"]
@@ -15,7 +18,6 @@
 [sub_resource type="Resource" id="Resource_wh6rv"]
 script = ExtResource("3_yv1e4")
 bullet_type = ExtResource("4_2gil3")
-damage = 8.0
 metadata/_custom_type_script = "uid://djf3hdrw7kkwk"
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tcc2e"]
@@ -131,14 +133,18 @@ _data = {
 &"appear": SubResource("Animation_md3yn")
 }
 
-[node name="EnemyGShooter" type="CharacterBody3D" unique_id=1274110418 node_paths=PackedStringArray("base", "animation_player", "nav_agent", "shooting_muzzle", "knockback_player_area")]
+[node name="EnemyGShooter" type="CharacterBody3D" unique_id=1274110418 node_paths=PackedStringArray("base", "animation_player", "nav_agent", "shooting_muzzle", "knockback_player_area", "flash_component", "die_particle")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0, 0)
+collision_layer = 11
+collision_mask = 11
 script = ExtResource("1_o6tg8")
 base = NodePath("EnemyBase")
 animation_player = NodePath("Model/gshooter/AnimationPlayer")
 nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
 shooting_muzzle = NodePath("ShootingMuzzles/Muzzle1")
 knockback_player_area = NodePath("KnockbackPlayerArea3D")
+flash_component = NodePath("FlashComponent")
+die_particle = NodePath("DieParticle")
 
 [node name="EnemyBase" type="Node" parent="." unique_id=2065456445 node_paths=PackedStringArray("model", "collisions", "health", "state_machine", "appear_particles", "appear_timer")]
 script = ExtResource("2_qppkh")
@@ -151,6 +157,9 @@ state_machine = NodePath("../EnemyStateMachine")
 appear_particles = NodePath("../AppearParticle")
 appear_timer = NodePath("../AppearParticle/AppearTimer")
 metadata/_custom_type_script = "uid://dqsh5xco3dg1l"
+
+[node name="DieParticle" parent="." unique_id=421904193 instance=ExtResource("5_5nqab")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.040698, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=587131759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.777, 0)
@@ -194,14 +203,20 @@ one_shot = true
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_1owch")
 
+[node name="FlashComponent" type="Node" parent="." unique_id=1981101195 node_paths=PackedStringArray("models")]
+script = ExtResource("6_w0j43")
+flash_material = ExtResource("7_5nqab")
+models = [NodePath("../Model/gshooter/gshooter/root/Skeleton3D/Mesh_0")]
+metadata/_custom_type_script = "uid://dc6wpj6psoe24"
+
 [node name="StatusEffectComponent" type="Node" parent="." unique_id=1021595185]
 script = ExtResource("8_wy4t3")
 metadata/_custom_type_script = "uid://cbwt64fsu8ewr"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=88798190]
 script = ExtResource("9_uiby6")
-max_health = 25.0
-initial_health = 25.0
+max_health = 30.0
+initial_health = 30.0
 metadata/_custom_type_script = "uid://cnm06yi74ecaa"
 
 [node name="EnemyStateMachine" type="Node" parent="." unique_id=2130720416 node_paths=PackedStringArray("enemy")]

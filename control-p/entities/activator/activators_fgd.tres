@@ -5,9 +5,10 @@
 [ext_resource type="Resource" uid="uid://bediq38mnvo7c" path="res://entities/activator/activators/activator_area/activator_area.tres" id="3_fg4n8"]
 [ext_resource type="Resource" uid="uid://cs6n0i8db65te" path="res://entities/activator/activators/activator_lever/activator_lever.tres" id="4_aquuq"]
 [ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="5_3l8h1"]
+[ext_resource type="Resource" uid="uid://bx0ukjcjejesm" path="res://entities/activator/activators/enemy_group_kill_activator/enemy_group_kill_activator.tres" id="5_167wk"]
 
 [resource]
 script = ExtResource("5_3l8h1")
 fgd_name = "Activators"
-entity_definitions = Array[Resource]([ExtResource("1_vapg7"), ExtResource("2_167wk"), ExtResource("3_fg4n8"), ExtResource("4_aquuq")])
+entity_definitions = Array[Resource]([ExtResource("1_vapg7"), ExtResource("2_167wk"), ExtResource("3_fg4n8"), ExtResource("4_aquuq"), ExtResource("5_167wk")])
 metadata/_custom_type_script = "uid://drlmgulwbjwqu"

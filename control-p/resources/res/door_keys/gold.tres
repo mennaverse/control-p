@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DoorKey" format=3 uid="uid://dnqcbwu45eion"]
+
+[ext_resource type="Script" uid="uid://b8i2tdqvoi3yk" path="res://resources/scripts/door_key.gd" id="1_yl25p"]
+
+[resource]
+script = ExtResource("1_yl25p")
+identifier = "gold"
+display_name = "[color=gold]Gold[/color]"
+metadata/_custom_type_script = "uid://b8i2tdqvoi3yk"

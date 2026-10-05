@@ -6,21 +6,28 @@ extends Node3D
 signal finished
 
 
-@export var target_name: String = ""
+@export var receivers: String = ""
+@export var receivers_array: Array[String] = []
 @export var time_to_appear: float = 0.15
 
 var enemies_left: int = 0
 var enemies: Array[EnemyBase] = []
+var activated: bool = false
 
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
-		var group_name: String = "_".join(name.split("_").slice(2))
-		target_name = group_name
+		receivers_array = []
+		var group_name: String = _group_name_from_node()
+		receivers = group_name
+		receivers_array.append(group_name)
 		add_to_group(&"activatables", true)
 		return
 
-	if PlayerManager.checkpoint and PlayerManager.checkpoint.enemy_groups_defeated.has(target_name):
+	if receivers_array.is_empty():
+		receivers_array.append(_group_name_from_node())
+
+	if is_defeated():
 		queue_free()
 		return
 	
@@ -33,7 +40,23 @@ func _ready() -> void:
 			enemies.append(enemy_base)
 
 
+func _group_name_from_node() -> String:
+	return "_".join(name.split("_").slice(2))
+
+
+func is_defeated() -> bool:
+	for receiver: String in receivers_array:
+		if not receiver.is_empty() and PlayerManager.enemy_groups_defeated.has(receiver):
+			return true
+
+	return false
+
+
 func _activate(_activator: Activator = null) -> void:
+	if activated:
+		return
+
+	activated = true
 	appear()
 
 
@@ -51,8 +74,9 @@ func _on_enemy_dead() -> void:
 	enemies_left = maxi(enemies_left - 1, 0)
 	
 	if enemies_left <= 0:
-		if not target_name.is_empty():
-			PlayerManager.enemy_groups_defeated.append(target_name)
+		for receiver: String in receivers_array:
+			if not receiver.is_empty() and not PlayerManager.enemy_groups_defeated.has(receiver):
+				PlayerManager.enemy_groups_defeated.append(receiver)
 		finished.emit()
 		print("Enemy group finished")
 		queue_free()

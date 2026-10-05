@@ -30,11 +30,6 @@ func _ready() -> void:
 		model_node.add_child(model)
 		models.set(bt, model)
 	
-	for model: Node3D in models.values():
-		for mesh in model.find_children("*", "MeshInstance3D"):
-			if mesh is MeshInstance3D:
-				mesh.layers = GUN_LAYER
-	
 	base_pos = position
 	change_arm(PlayerManager.current_bullet_type)
 	gun.bullet_type_upgraded.connect(change_arm_from_upgraded)

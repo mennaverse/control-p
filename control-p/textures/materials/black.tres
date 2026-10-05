@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ck40aj0jr2d1n"]
+
+[ext_resource type="Texture2D" uid="uid://dxvdei7b0bbj0" path="res://textures/black.png" id="1_bmt53"]
+
+[resource]
+shading_mode = 0
+specular_mode = 2
+disable_ambient_light = true
+disable_fog = true
+albedo_texture = ExtResource("1_bmt53")
+texture_filter = 2

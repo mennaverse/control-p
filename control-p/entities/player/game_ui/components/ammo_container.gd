@@ -27,9 +27,9 @@ func _ready() -> void:
 		texture_rect.texture = texture
 	if color:
 		panel_fill.set_instance_shader_parameter("printer_color", color)
-	if ammo_label:
+	if bullet_type and ammo_label:
 		ammo_label.text = str(bullet_type.default_ammo_amount)
-	if max_ammo_label:
+	if bullet_type and max_ammo_label:
 		max_ammo_label.text = str(bullet_type.max_ammo_amount)
 	panel.show()
 

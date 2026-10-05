@@ -10,7 +10,7 @@ func acquire(id: StringName) -> void:
 
 
 func get_collectable(id: StringName) -> PackedScene:
-	if id in acquired:
+	if id in acquired and all_collectables.has(id):
 		return all_collectables[id]
 	
 	return null

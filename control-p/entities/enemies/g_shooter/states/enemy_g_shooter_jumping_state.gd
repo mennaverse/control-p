@@ -4,8 +4,9 @@ extends EnemyStateNode
 
 @export var time_to_jump: float = 0.2
 @export var time_to_shoot: float = 0.8
-@export var speed: float = 1.0
-@export var jump_force: float = 5.0
+@export var speed: float = 4.0
+@export var jump_force: float = 6.0
+@export var should_move: bool = true
 
 var _enemy: EnemyGShooter
 var _jumped: bool = false
@@ -13,12 +14,17 @@ var _elapsed_time: float = 0.0
 var _requested_rotation: float = 0.0
 
 
-func _enter_state() -> void:
+func _post_setup() -> void:
 	_enemy = state_machine.enemy
+	should_move = _enemy.base.blackboard.get("should_move", true)
+
+
+func _enter_state() -> void:
 	_enemy.nav_agent.target_position = _enemy.base.player.global_position
-	_rotate_towards_path()
-	if _enemy.animation_player.has_animation(&"jumping"):
-		_enemy.animation_player.play(&"jumping")
+	if should_move:
+		_rotate_towards_path()
+		if _enemy.animation_player.has_animation(&"jumping"):
+			_enemy.animation_player.play(&"jumping")
 
 
 func _exit_state() -> void:
@@ -39,31 +45,41 @@ func _state_process(_delta: float) -> void:
 
 func _state_physics_process(delta: float) -> void:
 	_elapsed_time += delta
-	if _elapsed_time >= time_to_jump and not _jumped:
+
+	if _jumped and _elapsed_time >= time_to_shoot:
+		state_machine.change_state(&"shooting")
+		return
+
+	if not _jumped and _elapsed_time >= time_to_jump:
 		_elapsed_time = 0.0
 		_jumped = true
-		if _can_reach_player():
+		if _can_reach_player() and should_move:
 			_jump()
 		else:
-			_enemy.velocity = Vector3.ZERO
+			_stop_horizontal_movement()
 			_rotate_towards_player()
-	elif _elapsed_time >= time_to_shoot and _jumped:
-		state_machine.change_state(&"shooting")
+	else:
+		_enemy.update_fall()
+
 	_enemy.move_and_slide()
 
 
 func _can_reach_player() -> bool:
 	if not _enemy.base.player:
 		return false
-	var path: PackedVector3Array = _enemy.nav_agent.get_current_navigation_path()
-	return path.size() > 1
+	return _enemy.nav_agent.is_target_reachable()
 
 
 func _jump() -> void:
 	var next_path_position: Vector3 = _enemy.nav_agent.get_next_path_position()
 	var direction: Vector3 = _enemy.global_position.direction_to(next_path_position)
-	direction.y = jump_force
 	_enemy.velocity = direction * speed
+	_enemy.velocity.y = jump_force
+
+
+func _stop_horizontal_movement() -> void:
+	_enemy.velocity.x = 0.0
+	_enemy.velocity.z = 0.0
 
 
 func _rotate_towards_path() -> void:

@@ -140,7 +140,7 @@ layout_mode = 2
 [node name="Label" type="RichTextLabel" parent="CanvasLayer/Control/DeathScreenElements/VBoxContainer" unique_id=148123063]
 layout_mode = 2
 bbcode_enabled = true
-text = "[font_size=36][b]PRINT FAILURE[/b][/font_size]"
+text = "PRINT FAILURE"
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
@@ -158,7 +158,7 @@ libraries/ = SubResource("AnimationLibrary_dgpjs")
 [node name="Label2" type="RichTextLabel" parent="CanvasLayer/Control/DeathScreenElements/VBoxContainer" unique_id=396157291]
 layout_mode = 2
 bbcode_enabled = true
-text = "[font_size=24]Press [b]R[/b] to restart from checkpoint[/font_size]"
+text = "Press R to restart from checkpoint"
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
@@ -167,7 +167,7 @@ vertical_alignment = 1
 [node name="Label3" type="RichTextLabel" parent="CanvasLayer/Control/DeathScreenElements/VBoxContainer" unique_id=277328847]
 layout_mode = 2
 bbcode_enabled = true
-text = "[font_size=24]Hold [b]Y[/b] to restart the map[/font_size]"
+text = "Hold Y to restart the map"
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1

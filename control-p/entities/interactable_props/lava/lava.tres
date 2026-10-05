@@ -10,6 +10,9 @@ script_class = ExtResource("3_n52ew")
 classname = "func_lava"
 description = "Lava, liquid that damages the player"
 base_classes = Array[Resource]([ExtResource("1_denkf")])
+class_properties = Dictionary[String, Variant]({
+"lava_angle": 0.0
+})
 auto_apply_to_matching_node_properties = true
 node_class = "Area3D"
 metadata/_custom_type_script = "uid://5cow84q03m6a"

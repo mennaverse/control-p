@@ -2,13 +2,16 @@ class_name EnemyBossFurnace
 extends BossBase
 
 
-signal rotation_finished()
+signal rotation_finished
+
 
 @export_category("Properties")
 @export var gravity: float = 10.0
+@export var avoidance_radius: float = 2.0
 @export var damage_rules: Array[BulletDamageRule] = []
 
 @export_category("References")
+@export var nav_agent: NavigationAgent3D
 @export var missile_muzzle: Marker3D
 @export var shooting_muzzle: Marker3D
 @export var wall_collide_area: Area3D
@@ -19,6 +22,9 @@ var _is_rotation_requested: bool = false
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
 	super._ready()
 
 	if animation_player.has_animation(&"dead"):
@@ -26,6 +32,15 @@ func _ready() -> void:
 
 	for area in player_bouncing_areas:
 		area.body_entered.connect(_on_player_bounce_area_entered)
+
+	var obstacle_rid: RID = NavigationServer3D.obstacle_create()
+	var default_map_rid: RID = NavigationServer3D.agent_get_map(nav_agent.get_rid())
+
+	NavigationServer3D.obstacle_set_map(obstacle_rid, default_map_rid)
+	NavigationServer3D.obstacle_set_position(obstacle_rid, global_position)
+	NavigationServer3D.obstacle_set_radius(obstacle_rid, avoidance_radius)
+
+	NavigationServer3D.obstacle_set_avoidance_enabled(obstacle_rid, true)
 
 
 func _process(_delta: float) -> void:

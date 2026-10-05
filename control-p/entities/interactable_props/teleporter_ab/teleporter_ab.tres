@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://da4r45yaisn2f"]
 
 [ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_cwipi"]
+[ext_resource type="Resource" uid="uid://lvi78ieqmv11" path="res://entities/activator/classes/activatable.tres" id="1_xgdx6"]
 [ext_resource type="PackedScene" uid="uid://ba8apv3k5tlcl" path="res://entities/interactable_props/teleporter_ab/teleporter_ab.tscn" id="2_0u6yk"]
 [ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="2_jgwjx"]
 
@@ -12,13 +13,13 @@ rotation_offset = Vector3(0, -90, 0)
 scene_file = ExtResource("2_0u6yk")
 classname = "teleporter_ab"
 description = "Teleporter, from A to B."
+base_classes = Array[Resource]([ExtResource("1_xgdx6")])
 class_properties = Dictionary[String, Variant]({
 "activatable": false,
 "active": true,
 "angles": Vector3(0, 0, 0),
 "one_way": true,
 "selected_model": 0,
-"target_name": "teleporter_01",
 "teleporter_name": "teleporter_01"
 })
 class_property_descriptions = Dictionary[String, Variant]({

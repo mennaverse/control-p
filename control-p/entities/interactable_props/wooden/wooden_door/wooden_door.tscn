@@ -7,6 +7,7 @@
 [ext_resource type="Material" uid="uid://ceqomuwk40my6" path="res://entities/interactable_props/wooden/fire_material.tres" id="4_s00bj"]
 [ext_resource type="PackedScene" uid="uid://bcypjcfg6fau0" path="res://models/blends/wooden_door/wooden_door.blend" id="4_tgwwa"]
 [ext_resource type="Script" uid="uid://b2ytg241eti8e" path="res://shared_components/shake_component.gd" id="5_basff"]
+[ext_resource type="Script" uid="uid://bm3v8xk73av7i" path="res://entities/activator/activators/breakable_activator.gd" id="8_72lb2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qi0ch"]
 size = Vector3(6.821289, 4.986145, 0.65)
@@ -15,12 +16,13 @@ size = Vector3(6.821289, 4.986145, 0.65)
 material = ExtResource("4_s00bj")
 size = Vector2(1.5, 1.5)
 
-[node name="WoodenDoor" type="StaticBody3D" unique_id=830640395 node_paths=PackedStringArray("collision", "shake")]
+[node name="WoodenDoor" type="StaticBody3D" unique_id=830640395 node_paths=PackedStringArray("collision", "shake", "breakable_activator")]
 script = ExtResource("1_dousw")
 destroyer_bullet_types = Array[ExtResource("2_tgwwa")]([ExtResource("2_dkn21")])
 collision = NodePath("CollisionShape3D")
 transparency_seconds = 0.6
 shake = NodePath("ShakeComponent")
+breakable_activator = NodePath("BreakableActivator")
 
 [node name="wooden_door" parent="." unique_id=1899471056 instance=ExtResource("4_tgwwa")]
 transform = Transform3D(3.33, 0, 0, 0, 3.33, 0, 0, 0, 3.33, 0, 0, 0)
@@ -42,3 +44,8 @@ script = ExtResource("5_basff")
 shake_enabled = true
 what_to_shake = NodePath("../wooden_door")
 metadata/_custom_type_script = "uid://b2ytg241eti8e"
+
+[node name="BreakableActivator" type="Node" parent="." unique_id=1394356562 node_paths=PackedStringArray("object")]
+script = ExtResource("8_72lb2")
+object = NodePath("..")
+metadata/_custom_type_script = "uid://bm3v8xk73av7i"

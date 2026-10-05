@@ -21,6 +21,7 @@ var _already_restarted: bool = false
 var _restart_checkpoint: bool = false
 var _alive: bool = true
 var _close_played: bool = false
+var _holding_restart: bool = false
 
 
 func _ready() -> void:
@@ -34,36 +35,34 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if LevelManager.is_loading_scene:
+	if LevelManager.is_loading_scene or _already_restarted:
 		return
 
-	if not Input.is_action_pressed("restart_checkpoint") and not Input.is_action_pressed("restart_map"):
+	if _holding_restart:
+		if _alive or (not _alive and not _restart_checkpoint):
+			restart_timer += delta
+			_update_restart_progress_bar(restart_timer)
+		elif _restart_checkpoint:
+			pressed_restart_early = true
+			_trigger_restart()
+		_update_restart_progress_bar(restart_timer)
+
+		if restart_timer >= restart_threshold:
+			_trigger_restart()
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_released("restart_checkpoint") or event.is_action_released("restart_map"):
+		_holding_restart = false
 		_already_restarted = false
 		restart_timer = NO_TIMER_VALUE
 		_update_restart_progress_bar(restart_timer)
-		return
-
-	if _already_restarted:
-		return
-
-	if Input.is_action_pressed("restart_checkpoint"):
+	elif event.is_action_pressed("restart_checkpoint"):
+		_holding_restart = true
 		_restart_checkpoint = true
-		if _alive:
-			restart_timer += delta
-			_update_restart_progress_bar(restart_timer)
-		else:
-			pressed_restart_early = true
-			_trigger_restart()
-	elif Input.is_action_pressed("restart_map"):
+	elif event.is_action_pressed("restart_map"):
+		_holding_restart = true
 		_restart_checkpoint = false
-		restart_timer += delta
-		_update_restart_progress_bar(restart_timer)
-	else:
-		restart_timer = NO_TIMER_VALUE
-		_update_restart_progress_bar(restart_timer)
-
-	if restart_timer >= restart_threshold:
-		_trigger_restart()
 
 
 func _trigger_restart() -> void:
@@ -124,7 +123,6 @@ func _on_alive_changed(alive: bool) -> void:
 func _on_restarted(from_checkpoint: bool) -> void:
 	Input.action_release("restart_checkpoint")
 	Input.action_release("restart_map")
-	Input.flush_buffered_events()
 	if not from_checkpoint:
 		PlayerManager.checkpoint = null
 	_restart_checkpoint = false

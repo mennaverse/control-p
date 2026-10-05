@@ -2,9 +2,8 @@
 
 [node name="LightSpot" type="SpotLight3D" unique_id=92764817]
 layers = 524289
-light_color = Color(1, 0.41568628, 0, 1)
+light_color = Color(1, 0.84476453, 0.7774743, 1)
 light_energy = 11.0
-light_bake_mode = 1
-shadow_enabled = true
+light_bake_mode = 0
 shadow_blur = 0.0
 spot_range = 256.0

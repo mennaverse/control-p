@@ -15,6 +15,7 @@ extends Node3D
 var model_nodes: Dictionary[BulletType, Node3D] = {}
 var current_type: BulletType
 var velocity: Vector3
+var consumed: bool = false
 
 
 func _ready() -> void:
@@ -35,6 +36,7 @@ func _ready() -> void:
 func fire(direction: Vector3, type: BulletType) -> void:
 	area.set_deferred("monitoring", true)
 	collision.disabled = false
+	consumed = false
 	current_type = type
 	
 	for t: BulletType in BulletManager.types:
@@ -60,6 +62,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _disappear() -> void:
+	consumed = true
 	area.set_deferred("monitoring", false)
 	hide()
 	_release_from_pool()
@@ -82,6 +85,9 @@ func _find_parent_and_get_shot(node: Node3D) -> void:
 
 
 func _on_area_entered(_area: Area3D) -> void:
+	if consumed:
+		return
+	
 	if _area.has_method("shot"):
 		_area.shot(self)
 		_disappear()
@@ -90,6 +96,9 @@ func _on_area_entered(_area: Area3D) -> void:
 
 
 func _on_body_entered(body: Node3D) -> void:
+	if consumed:
+		return
+	
 	_disappear()
 	
 	if body.has_method("shot"):

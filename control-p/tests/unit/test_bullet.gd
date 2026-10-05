@@ -27,6 +27,18 @@ class ShotArea extends Area3D:
 		shot_calls += 1
 
 
+class BodyWithChildArea extends CharacterBody3D:
+	var shot_calls: int = 0
+	var child_area: Area3D
+
+	func shot(_bullet: Bullet) -> void:
+		shot_calls += 1
+
+	func _init() -> void:
+		child_area = Area3D.new()
+		add_child(child_area)
+
+
 func _spawn_bullet() -> Bullet:
 	var bullet: Bullet = BulletScene.instantiate()
 	add_child_autoqfree(bullet)
@@ -114,6 +126,46 @@ func test_body_entered_without_shot_method_just_disappears() -> void:
 	add_child_autoqfree(plain)
 	bullet._on_body_entered(plain)
 	assert_false(bullet.visible)
+
+
+func test_body_and_its_child_area_only_damage_once() -> void:
+	var bullet: Bullet = _spawn_bullet()
+	bullet.fire(Vector3(1, 0, 0), _first_type())
+	var target: BodyWithChildArea = BodyWithChildArea.new()
+	add_child_autoqfree(target)
+	bullet._on_body_entered(target)
+	bullet._on_area_entered(target.child_area)
+	assert_eq(target.shot_calls, 1)
+
+
+func test_released_bullet_ignores_further_overlaps() -> void:
+	var bullet: Bullet = _spawn_bullet()
+	bullet.fire(Vector3(1, 0, 0), _first_type())
+	var first_body: ShotNode = ShotNode.new()
+	add_child_autoqfree(first_body)
+	var second_body: ShotNode = ShotNode.new()
+	add_child_autoqfree(second_body)
+	var second_area: ShotArea = ShotArea.new()
+	add_child_autoqfree(second_area)
+	bullet._on_body_entered(first_body)
+	bullet._on_body_entered(second_body)
+	bullet._on_area_entered(second_area)
+	assert_eq(first_body.shot_calls, 1)
+	assert_eq(second_body.shot_calls, 0)
+	assert_eq(second_area.shot_calls, 0)
+
+
+func test_fire_rearms_a_consumed_bullet() -> void:
+	var bullet: Bullet = _spawn_bullet()
+	bullet.fire(Vector3(1, 0, 0), _first_type())
+	bullet._disappear()
+	assert_true(bullet.consumed)
+	bullet.fire(Vector3(1, 0, 0), _first_type())
+	assert_false(bullet.consumed)
+	var target: ShotNode = ShotNode.new()
+	add_child_autoqfree(target)
+	bullet._on_body_entered(target)
+	assert_eq(target.shot_calls, 1)
 
 
 func test_visibility_changed_toggles_physics_processing() -> void:

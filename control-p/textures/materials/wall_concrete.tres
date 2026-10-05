@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cmv7fcjwg4ari"]
+
+[ext_resource type="Texture2D" uid="uid://bt1ply780o450" path="res://textures/wall_concrete.png" id="1_kbg3c"]
+
+[resource]
+shading_mode = 2
+albedo_texture = ExtResource("1_kbg3c")
+metallic_specular = 0.0
+texture_filter = 2

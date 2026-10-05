@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://ceekfc3gw3f2i"]
+
+[ext_resource type="Script" uid="uid://cfnu67afoyamy" path="res://entities/enemies/common/die_particle.gd" id="1_5gkxl"]
+[ext_resource type="Texture2D" uid="uid://bmicf52ivuabm" path="res://sprites/smoke.png" id="2_lsnnw"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ybbji"]
+resource_local_to_scene = true
+direction = Vector3(0, 1, 0)
+initial_velocity_max = 4.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_els5k"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+albedo_texture = ExtResource("2_lsnnw")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_wh6rv"]
+material = SubResource("StandardMaterial3D_els5k")
+size = Vector2(0.3, 0.3)
+
+[node name="DieParticle" type="Node3D" unique_id=421904193 node_paths=PackedStringArray("particles")]
+script = ExtResource("1_5gkxl")
+particles = NodePath("GPUParticles3D")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=229714004]
+emitting = false
+amount = 12
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_ybbji")
+draw_pass_1 = SubResource("QuadMesh_wh6rv")

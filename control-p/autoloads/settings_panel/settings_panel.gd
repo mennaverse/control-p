@@ -24,6 +24,10 @@ const POSITION_OFFSET: Vector2 = Vector2(0.0, 1.0)
 @export var mouse_sensitivity_slider: HSlider
 @export var mouse_sensitivity_label: Label
 
+@export var lang_label: Label
+@export var lang_en_button: Button
+@export var lang_br_button: Button
+
 
 func _ready() -> void:
 	main_panel.hide.call_deferred()
@@ -49,6 +53,10 @@ func _ready() -> void:
 	mouse_sensitivity_slider.value_changed.connect(_on_mouse_sensitivity_changed)
 	mouse_sensitivity_slider.value = SettingsManager.settings.mouse_sensitivity
 	mouse_sensitivity_label.text = str(SettingsManager.settings.mouse_sensitivity)
+
+	lang_label.text = SettingsManager.settings.language.to_upper()
+	lang_en_button.pressed.connect(_on_lang_pressed.bind("en-US"))
+	lang_br_button.pressed.connect(_on_lang_pressed.bind("pt-BR"))
 
 
 func appear() -> void:
@@ -133,3 +141,9 @@ func _on_mouse_sensitivity_changed(value: float) -> void:
 	SettingsManager.settings.mouse_sensitivity = value
 	SettingsManager.save_settings()
 	mouse_sensitivity_label.text = str(value)
+
+
+func _on_lang_pressed(lang: String) -> void:
+	SettingsManager.settings.language = lang
+	SettingsManager.save_settings()
+	lang_label.text = lang.to_upper()

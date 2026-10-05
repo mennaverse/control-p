@@ -10,8 +10,10 @@ extends Node
 @export var order: int
 @export var parried_damage: float = 10.0
 @export var damage_rules: Array[BulletDamageRule] = []
+@export var blackboard: Dictionary = {}
 
 @export_category("References")
+@export var group: Node
 @export var model: Node3D
 @export var collisions: Array[CollisionShape3D] = []
 @export var health: HealthComponent
@@ -20,7 +22,6 @@ extends Node
 @export var appear_timer: Timer
 
 var state_map: Dictionary[StringName, EnemyStateNode] = {}
-var blackboard: Dictionary = {}
 var player: Player
 var enabled: bool = false:
 	set(value):
@@ -43,6 +44,7 @@ func set_parent_group(group_node: Node) -> void:
 			group_node is EnemyGroup
 			or group_node is FuncGodotMap
 			or group_node == get_tree().root
+			or group_node == get_tree().current_scene
 	):
 		return
 	
@@ -69,16 +71,10 @@ func _ready() -> void:
 			state_map[child.name.to_snake_case()] = child
 
 	appear_timer.timeout.connect(_on_appear_timer_timeout)
-	health.died.connect(_on_death)
 
 
 func change_state(state: StringName) -> void:
 	state_machine.change_state(state.to_snake_case())
-
-
-func _on_death() -> void:
-	enabled = false
-	get_parent().queue_free()
 
 
 func _try_acquire_player() -> void:
@@ -94,3 +90,7 @@ func _try_acquire_player() -> void:
 func _on_appear_timer_timeout() -> void:
 	enabled = true
 	appear_particles.restart()
+
+
+func die() -> void:
+	enabled = false
