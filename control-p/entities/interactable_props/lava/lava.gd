@@ -2,8 +2,6 @@
 extends Area3D
 
 
-static var lava_material: StandardMaterial3D
-
 @export var damage: int = 7
 @export var damage_every_x_seconds: float = 0.7
 

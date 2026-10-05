@@ -14,6 +14,7 @@ base_classes = Array[Resource]([ExtResource("1_sdgoo")])
 class_properties = Dictionary[String, Variant]({
 "activator": false,
 "can_rotate": false,
+"grouped": false,
 "one_shot": true,
 "path_id": "boat_01",
 "rotate_speed": 5.0

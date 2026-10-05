@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cerqn28ik4642"]
 
 [node name="LightAmbient" type="OmniLight3D" unique_id=1152933881]
+layers = 524289
 light_color = Color(1, 0.83149916, 0.7715255, 1)
 light_energy = 2.0
 light_bake_mode = 0

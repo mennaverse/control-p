@@ -8,6 +8,7 @@ extends StaticBody3D
 @export var can_rotate: bool = true
 @export var rotate_speed: float = 5.0
 @export var one_shot: bool = true
+@export var grouped: bool = false
 @export var old_parent: Node
 @export var nav_region: NavigationRegion3D
 
@@ -22,6 +23,8 @@ var platform_delta: Vector3
 
 
 func _func_godot_apply_properties(properties: Dictionary) -> void:
+	add_to_group(&"activatables", true)
+
 	receivers = properties.get("receivers", "")
 	receivers_array = []
 	receivers_array.append_array(receivers.split(" ", false))
@@ -40,10 +43,11 @@ func _func_godot_apply_properties(properties: Dictionary) -> void:
 	nav_region.navigation_mesh.set_collision_mask_value(Consts.NAVIGATION_IGNORE_LAYER, true)
 	nav_region.bake_navigation_mesh()
 
+	grouped = properties.get("grouped", false)
+
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
-		add_to_group(&"activatables", true)
 		return
 	
 	last_position = global_position
@@ -65,6 +69,11 @@ func _ready() -> void:
 
 	reparent.call_deferred(old_parent)
 	nav_region.reparent.call_deferred(self)
+
+	if grouped:
+		for child in old_parent.get_children():
+			if not (child is BoatController or child is NavigationRegion3D):
+				child.reparent.call_deferred(self)
 
 
 func _physics_process(delta: float) -> void:

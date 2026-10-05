@@ -109,6 +109,11 @@
 	]
 	path_id(string) : "" : "boat_01"
 	rotate_speed(float) : "" : "5.0"
+	grouped(choices) : "" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 ]
 
 @PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = boat_path_node : "Boat path node is to determine a boat's path." 
