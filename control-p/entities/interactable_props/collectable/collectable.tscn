@@ -16,11 +16,20 @@ shape = SubResource("BoxShape3D_p2vgr")
 [node name="secret" parent="." unique_id=132012358 instance=ExtResource("3_rx1vq")]
 transform = Transform3D(1.333, 0, 0, 0, 1.333, 0, 0, 0, 1.333, 0, 0, 0)
 
+[node name="sphere" parent="secret/secret2" parent_id_path=PackedInt32Array(132012358, 652774950) index="0" unique_id=699377694]
+layers = 2
+
+[node name="sphere_001" parent="secret/secret2" parent_id_path=PackedInt32Array(132012358, 652774950) index="1" unique_id=1943309597]
+layers = 2
+
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=483232996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06693971, 0)
+layers = 524289
 light_color = Color(1, 1, 0.32156864, 1)
-light_bake_mode = 0
-omni_range = 2.0
+light_cull_mask = 4294967293
 
 [node name="RotationComponent" type="Node" parent="." unique_id=1361501153]
 script = ExtResource("3_v706q")
 metadata/_custom_type_script = "uid://cgkxrb4pfse0x"
+
+[editable path="secret"]

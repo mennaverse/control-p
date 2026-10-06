@@ -7,7 +7,6 @@ extends Node
 @export var player: Player
 @export var camera: Camera3D
 @export var pcam: PhantomCamera3D
-@export var impact_pcam: PhantomCamera3D
 
 @export_category("Settings")
 @export var min_pitch: float = -89.0

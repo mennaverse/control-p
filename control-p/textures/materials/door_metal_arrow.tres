@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dtlyc325hkerx"]
+
+[ext_resource type="Texture2D" uid="uid://ce0q7jp3pfp2r" path="res://textures/door_metal_arrow.png" id="1_ycp3v"]
+
+[resource]
+albedo_texture = ExtResource("1_ycp3v")
+metallic_specular = 0.0
+texture_filter = 2

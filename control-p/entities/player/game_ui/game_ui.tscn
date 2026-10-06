@@ -82,6 +82,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="CrosshairContainer" unique_id=615287078]
 layout_mode = 2
@@ -100,6 +101,8 @@ offset_right = 52.0
 offset_bottom = 46.5
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 2
 alignment = 2
 
 [node name="InteractionContainer" type="VBoxContainer" parent="SubCrosshairContainer" unique_id=1674246549]
@@ -138,9 +141,13 @@ custom_minimum_size = Vector2(360, 96)
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(0, 1)
+mouse_filter = 2
+mouse_behavior_recursive = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="SubCrosshairContainer/CannotUseReasonContainer" unique_id=1641074463]
 layout_mode = 2
+mouse_filter = 2
+mouse_behavior_recursive = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
@@ -149,6 +156,8 @@ theme_override_constants/margin_bottom = 4
 [node name="RichTextLabel" type="RichTextLabel" parent="SubCrosshairContainer/CannotUseReasonContainer/MarginContainer" unique_id=389943558]
 auto_translate_mode = 2
 layout_mode = 2
+mouse_filter = 2
+mouse_behavior_recursive = 2
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 fit_content = true
@@ -167,6 +176,7 @@ offset_left = -150.0
 offset_top = -250.0
 grow_horizontal = 0
 grow_vertical = 0
+mouse_filter = 2
 
 [node name="AmmoContainers" type="VBoxContainer" parent="AmmoPanelContainer" unique_id=805064197]
 custom_minimum_size = Vector2(180, 250)
@@ -208,6 +218,7 @@ offset_top = -72.0
 offset_right = 450.0
 grow_vertical = 0
 size_flags_horizontal = 3
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_y2kxg")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HealthPanel" unique_id=817153412]
@@ -276,6 +287,7 @@ offset_right = 360.0
 offset_bottom = 48.0
 grow_horizontal = 2
 offset_transform_enabled = true
+mouse_filter = 2
 alignment = 2
 
 [node name="OuterPauseContainer" type="Control" parent="." unique_id=706565244]
@@ -289,6 +301,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="PauseContainer" parent="OuterPauseContainer" unique_id=101655320 instance=ExtResource("12_hk34f")]
+visible = false
 layout_mode = 1
 
 [node name="CheckpointReachedContainer" type="NinePatchRect" parent="." unique_id=943773617]
