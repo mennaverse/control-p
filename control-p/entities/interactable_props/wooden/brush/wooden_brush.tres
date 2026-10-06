@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDSolidClass" format=3 uid="uid://b6k7rspkbuko6"]
+
+[ext_resource type="Script" uid="uid://5cow84q03m6a" path="res://addons/func_godot/src/fgd/func_godot_fgd_solid_class.gd" id="1_f1vrh"]
+[ext_resource type="Script" uid="uid://vgd2avs0js67" path="res://entities/interactable_props/wooden/brush/wooden_brush.gd" id="2_oyg6n"]
+
+[resource]
+script = ExtResource("1_f1vrh")
+shadow_casting_setting = 0
+script_class = ExtResource("2_oyg6n")
+classname = "wooden_brush"
+description = "Wooden brush, to create wooden walls that burn through fire paper"
+class_properties = Dictionary[String, Variant]({
+"activator_enabled": false,
+"emitters": ""
+})
+node_class = "StaticBody3D"
+metadata/_custom_type_script = "uid://5cow84q03m6a"

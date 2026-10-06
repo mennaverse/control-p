@@ -102,6 +102,11 @@
 		0 : "No"
 		1 : "Yes"
 	]
+	grouped(choices) : "" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 	one_shot(choices) : "" : 1 = 
 	[
 		0 : "No"
@@ -109,11 +114,6 @@
 	]
 	path_id(string) : "" : "boat_01"
 	rotate_speed(float) : "" : "5.0"
-	grouped(choices) : "" : 0 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
 ]
 
 @PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = boat_path_node : "Boat path node is to determine a boat's path." 
@@ -292,6 +292,16 @@
 	angle(float) : "" : "0.0"
 	checkpoint_name(string) : "" : "checkpoint"
 ]
+
+@SolidClass color(204 204 204) = wooden_brush : "Wooden brush, to create wooden walls that burn through fire paper" 
+[
+	emitters(string) : "" : ""
+	activator_enabled(choices) : "" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
 @PointClass color(204 204 204) model({"path": "models/enemy_g_shooter.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(enemy_base) = enemy_g_shooter : "GShooter" 
 [
 	should_move(choices) : "" : 1 = 
@@ -310,7 +320,7 @@
 ]
 
 @PointClass color(204 204 204) model({"path": "models/enemy_riran.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(enemy_base) = enemy_riran : "Riran" []
-@PointClass color(204 204 204) model({"path": "models/enemy_boss_furnace.glb", "scale": 32.0 }) size(-57.0 -110.0 12.0, 26.0 110.0 127.0) = enemy_boss_furnace : "Furnace Boss Enemy" 
+@PointClass color(204 204 204) model({"path": "models/enemy_boss_furnace.glb", "scale": 32.0 }) size(-57.0 -110.0 12.0, 26.0 110.0 127.0) base(activatable) = enemy_boss_furnace : "Furnace Boss Enemy" 
 [
 	angles(string) : "Angle" : "0.0 0.0 0.0"
 ]

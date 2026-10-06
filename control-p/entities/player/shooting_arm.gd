@@ -2,9 +2,6 @@ class_name ShootingArm
 extends Node3D
 
 
-const GUN_LAYER: int = 1 << 19
-
-
 @export_category("References")
 @export var player: CharacterBody3D
 @export var gun: GunComponent
@@ -29,6 +26,10 @@ func _ready() -> void:
 		var model: Node3D = bt.shooting_arm_model.instantiate()
 		model_node.add_child(model)
 		models.set(bt, model)
+
+		for child in model.find_children("*", "MeshInstance3D"):
+			if child is MeshInstance3D:
+				child.layers = Consts.GUN_LAYER
 	
 	base_pos = position
 	change_arm(PlayerManager.current_bullet_type)

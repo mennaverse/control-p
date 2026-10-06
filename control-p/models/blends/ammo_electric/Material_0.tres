@@ -6,6 +6,7 @@
 resource_name = "Material_0"
 transparency = 1
 depth_draw_mode = 1
+diffuse_mode = 3
 specular_mode = 2
 albedo_texture = ExtResource("1_4oldt")
 metallic = 0.8

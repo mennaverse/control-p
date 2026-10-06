@@ -10,6 +10,7 @@ var set_mesh_config_button: Callable = set_configs
 
 @export_category("References")
 @export var map: FuncGodotMap
+@export var build_refs: Dictionary[String, Variant] = {}
 
 
 func build_and_set_configs() -> void:

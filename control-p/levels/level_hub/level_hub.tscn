@@ -452,6 +452,7 @@ points = PackedVector3Array(1.5, 1.25, 1.75, 1.5, -1.25, 1.75, -1.5, 1.25, 1.75,
 [node name="LevelHub" type="Node3D" unique_id=1467706685 node_paths=PackedStringArray("map")]
 script = ExtResource("1_se5p2")
 map = NodePath("NavigationRegion3D/FuncGodotMap")
+bullet_types = null
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1281248202]
 environment = ExtResource("1_7qyhn")

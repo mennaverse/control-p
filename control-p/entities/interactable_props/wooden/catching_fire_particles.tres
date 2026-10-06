@@ -9,8 +9,11 @@ curve = SubResource("Curve_f5ndj")
 
 [resource]
 lifetime_randomness = 0.5
-emission_shape_offset = Vector3(0, -1.25, 0)
-emission_shape = 3
-emission_box_extents = Vector3(3.305, 2.385, 0.075)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
 gravity = Vector3(0, 1.5, 0)
 alpha_curve = SubResource("CurveTexture_dbb6l")

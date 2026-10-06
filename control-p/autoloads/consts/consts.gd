@@ -8,5 +8,6 @@ const NAVIGATION_IGNORE_LAYER: int = 1 << 3
 
 # Render layers
 const LIGHT_LAYER: int = 1 << 1
+const GUN_LAYER: int = 1 << 19
 
 const AUTOSAVE_SLOT: String = "autosave"
