@@ -6,8 +6,9 @@ extends Pickup
 @export var overheal: bool = false
 
 
-func _on_spawn(_node: PickupBase) -> void:
-	pass
+func _on_spawn(node: PickupBase) -> void:
+	if node.has_already_been_picked_up():
+		node.queue_free()
 
 
 func _on_disable(_node: PickupBase) -> void:

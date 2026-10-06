@@ -32,5 +32,10 @@ func _ready() -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player:
 		activator.use()
+
 		# TODO: Play pickup sound
+
+		if object.has_method("set_picked_up"):
+			object.set_picked_up()
+
 		object.queue_free()

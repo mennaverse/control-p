@@ -1828,6 +1828,7 @@
 "origin" "5976 4312 -24"
 "angles" "0 -45 0"
 "should_move" "0"
+"order" "1"
 "_tb_group" "51"
 }
 // entity 129
@@ -1835,6 +1836,7 @@
 "classname" "enemy_riran"
 "origin" "6216 4160 -24"
 "angles" "0 180 0"
+"order" "2"
 "_tb_group" "51"
 }
 // entity 130
@@ -1843,6 +1845,7 @@
 "origin" "5976 4008 -24"
 "angles" "0 45 0"
 "should_move" "0"
+"order" " 0"
 "_tb_group" "51"
 }
 // entity 131
@@ -1901,6 +1904,7 @@
 {
 "classname" "enemy_riran"
 "origin" "6264 4176 -440"
+"order" "2"
 "_tb_group" "53"
 }
 // entity 137
@@ -1909,6 +1913,7 @@
 "origin" "6408 4328 -440"
 "angles" "0 -90 0"
 "should_move" "0"
+"order" "1"
 "_tb_group" "53"
 }
 // entity 138
@@ -1961,12 +1966,14 @@
 "classname" "enemy_riran"
 "origin" "7720 4344 -1800"
 "angles" "0 180 0"
+"order" "3"
 "_tb_group" "55"
 }
 // entity 143
 {
 "classname" "enemy_agnomalis"
 "origin" "7560 4160 -1640"
+"order" "5"
 "_tb_group" "55"
 }
 // entity 144
@@ -1974,6 +1981,7 @@
 "classname" "enemy_riran"
 "origin" "7720 3976 -1800"
 "angles" "0 180 0"
+"order" "4"
 "_tb_group" "55"
 }
 // entity 145
@@ -1986,12 +1994,14 @@
 {
 "classname" "enemy_riran"
 "origin" "7048 4176 -1496"
+"order" "2"
 "_tb_group" "55"
 }
 // entity 147
 {
 "classname" "enemy_g_shooter"
 "origin" "7048 4328 -1496"
+"order" "1"
 "_tb_group" "55"
 }
 // entity 148
@@ -2015,6 +2025,7 @@
 "origin" "6856 4024 -904"
 "angles" "0 135 0"
 "should_move" "0"
+"order" "1"
 "_tb_group" "54"
 }
 // entity 151
@@ -2023,6 +2034,7 @@
 "origin" "6856 4328 -904"
 "angles" "0 -135 0"
 "should_move" "0"
+"order" "0"
 "_tb_group" "54"
 }
 // entity 152
@@ -2031,6 +2043,7 @@
 "origin" "6616 4328 -904"
 "angles" "0 -45 0"
 "should_move" "0"
+"order" "3"
 "_tb_group" "54"
 }
 // entity 153
@@ -2039,6 +2052,7 @@
 "origin" "6616 4024 -904"
 "angles" "0 45 0"
 "should_move" "0"
+"order" "2"
 "_tb_group" "54"
 }
 // entity 154
