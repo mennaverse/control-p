@@ -1,3 +1,4 @@
+@tool
 class_name BossBase
 extends CharacterBody3D
 
@@ -43,6 +44,12 @@ var _shake_origin: Vector3 = Vector3.ZERO
 var _shake_duration: float = 0.0
 var _shake_intensity: float = 0.0
 var _shake_time_left: float = 0.0
+
+
+func _func_godot_apply_properties(properties: Dictionary) -> void:
+	if properties.has("receivers"):
+		receivers = properties["receivers"]
+		receivers_array = receivers.split(" ", false)
 
 
 func _ready() -> void:

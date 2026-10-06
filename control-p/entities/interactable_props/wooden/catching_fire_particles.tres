@@ -9,8 +9,9 @@ curve = SubResource("Curve_f5ndj")
 
 [resource]
 lifetime_randomness = 0.5
+emission_shape_scale = Vector3(1.5, 1.5, 1)
 emission_shape = 6
-emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_axis = Vector3(0, 0.02, 1)
 emission_ring_height = 1.0
 emission_ring_radius = 1.0
 emission_ring_inner_radius = 0.0

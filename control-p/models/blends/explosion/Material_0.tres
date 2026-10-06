@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cdpkis5lkdors"]
+
+[ext_resource type="Texture2D" uid="uid://k0baggkpjprf" path="res://models/blends/explosion/textures/Image_0.png" id="1_nxh6r"]
+
+[resource]
+resource_name = "Material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+albedo_texture = ExtResource("1_nxh6r")
+texture_filter = 2
+texture_repeat = false

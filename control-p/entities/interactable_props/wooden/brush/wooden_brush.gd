@@ -29,6 +29,7 @@ func _func_godot_apply_properties(properties: Dictionary) -> void:
 		var particle: GPUParticles3D = particle_scene.instantiate()
 		add_child(particle)
 		particle.owner = owner
+		particle.rotation_degrees = properties.get("angles", Vector3.ZERO)
 
 	shake = ShakeComponent.new()
 	shake.name = "ShakeComponent"
@@ -54,6 +55,12 @@ func _func_godot_apply_properties(properties: Dictionary) -> void:
 		breakable_activator._func_godot_apply_properties(properties) 
 
 
+func _ready() -> void:
+	for child in get_children():
+		if child is MeshInstance3D:
+			meshes.append(child)
+
+
 func shot(bullet: Node3D) -> void:
 	if bullet.current_type not in destroyer_bullet_types:
 		return
@@ -72,8 +79,7 @@ func shot(bullet: Node3D) -> void:
 	
 	broken.emit()
 	
-	var tween: Tween = get_tree() \
-		.create_tween() \
+	var tween: Tween = create_tween() \
 		.set_parallel()
 	
 	for mesh in meshes:
