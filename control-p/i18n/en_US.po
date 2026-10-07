@@ -75,6 +75,10 @@ msgid "3D Resolution"
 msgstr "3D Resolution"
 
 #: autoloads/settings_panel/settings_panel.tscn
+msgid "Fullscreen"
+msgstr "Fullscreen"
+
+#: autoloads/settings_panel/settings_panel.tscn
 msgid "Audio"
 msgstr "Audio"
 
@@ -144,6 +148,14 @@ msgstr "Entry"
 #: entities/player/game_ui/components/pause_container.gd:93
 msgid "Are you sure?"
 msgstr "Are you sure?"
+
+#: autoloads/settings_panel/settings_panel.gd:132
+msgid "On"
+msgstr "On"
+
+#: autoloads/settings_panel/settings_panel.gd:134
+msgid "Off"
+msgstr "Off"
 
 msgid "control-p"
 msgstr "Control-P"
@@ -247,6 +259,70 @@ msgstr ""
 msgid "enemy_group_third_encounter_01"
 msgstr ""
 
+msgid "door_third_encounter_01"
+msgstr ""
+
+msgid "enemy_group_third_encounter_02"
+msgstr ""
+
+msgid "door_third_encounter_02"
+msgstr ""
+
+msgid "enemy_group_third_encounter_03"
+msgstr ""
+
+msgid "enemy_group_third_encounter_04"
+msgstr ""
+
+msgid "door_third_encounter_04"
+msgstr ""
+
+msgid "door_third_encounter_03"
+msgstr ""
+
+msgid "door_upstairs"
+msgstr ""
+
+msgid "enemy_group_upstairs_01"
+msgstr ""
+
+msgid "door_emerald"
+msgstr "[color=green]emerald key[/color]"
+
+msgid "door_secret_shortcut"
+msgstr ""
+
+#, fuzzy
+msgid "door_upstairs_to_emerald_key"
+msgstr "[color=green]emerald key[/color]"
+
+msgid "enemy_group_upstairs_02"
+msgstr ""
+
+msgid "checkpoint_upstairs"
+msgstr ""
+
+msgid "door_downstairs_entry"
+msgstr ""
+
+msgid "door_downstairs_pre_key"
+msgstr ""
+
+msgid "enemy_group_downstairs_01"
+msgstr ""
+
+msgid "enemy_group_downstairs_02"
+msgstr ""
+
+msgid "checkpoint_downstairs"
+msgstr ""
+
+msgid "checkpoint_main_hall"
+msgstr ""
+
+msgid "checkpoint_castle_entry"
+msgstr ""
+
 msgid "checkpoint_enemy_entry"
 msgstr ""
 
@@ -255,6 +331,3 @@ msgstr ""
 
 msgid "enemy_group_entry"
 msgstr ""
-
-msgid "door_emerald"
-msgstr "[color=green]emerald key[/color]"

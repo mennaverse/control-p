@@ -12,6 +12,9 @@ const POSITION_OFFSET: Vector2 = Vector2(0.0, 1.0)
 @export var render_scaling_slider: HSlider
 @export var render_scaling_label: Label
 
+@export var fullscreen_toggle: Button
+@export var fullscreen_label: Label
+
 @export var master_volume_slider: HSlider
 @export var master_volume_label: Label
 
@@ -30,6 +33,8 @@ const POSITION_OFFSET: Vector2 = Vector2(0.0, 1.0)
 
 
 func _ready() -> void:
+	SettingsManager.apply_settings()
+
 	main_panel.hide.call_deferred()
 	inner_panel.offset_transform_enabled = true
 	back_button.pressed.connect(disappear)
@@ -37,6 +42,13 @@ func _ready() -> void:
 	render_scaling_slider.value_changed.connect(_on_render_scaling_changed)
 	render_scaling_slider.value = SettingsManager.settings.render_scaling
 	render_scaling_label.text = str(SettingsManager.settings.render_scaling)
+
+	fullscreen_toggle.pressed.connect(_on_fullscreen_toggled)
+	fullscreen_toggle.button_pressed = SettingsManager.settings.fullscreen
+	if fullscreen_toggle.button_pressed:
+		fullscreen_label.text = tr("On")
+	else:
+		fullscreen_label.text = tr("Off")
 
 	master_volume_slider.value_changed.connect(_on_master_volume_changed)
 	master_volume_slider.value = SettingsManager.settings.master_volume
@@ -117,6 +129,15 @@ func _on_render_scaling_changed(value: float) -> void:
 	SettingsManager.settings.render_scaling = value
 	SettingsManager.save_settings()
 	render_scaling_label.text = str(value)
+
+
+func _on_fullscreen_toggled() -> void:
+	SettingsManager.settings.fullscreen = fullscreen_toggle.button_pressed
+	SettingsManager.save_settings()
+	if fullscreen_toggle.button_pressed:
+		fullscreen_label.text = tr("On")
+	else:
+		fullscreen_label.text = tr("Off")
 
 
 func _on_master_volume_changed(value: float) -> void:
