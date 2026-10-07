@@ -34,6 +34,7 @@ var enabled: bool = false:
 			model.show()
 		else:
 			model.hide()
+var appear_audio: AudioReference
 
 
 func set_parent_group(group_node: Node) -> void:
@@ -72,6 +73,11 @@ func _ready() -> void:
 
 	appear_timer.timeout.connect(_on_appear_timer_timeout)
 
+	appear_audio = AudioReferences.get_audio(
+		AudioPath.ENEMY,
+		AudioPath.APPEAR
+	)
+
 
 func change_state(state: StringName) -> void:
 	state_machine.change_state(state.to_snake_case())
@@ -90,6 +96,17 @@ func _try_acquire_player() -> void:
 func _on_appear_timer_timeout() -> void:
 	enabled = true
 	appear_particles.restart()
+
+	var enemy_parent: Node3D = get_parent() as Node3D
+	if not enemy_parent:
+		return
+
+	var enemy_position: Vector3 = enemy_parent.global_position
+
+	AudioManager.play_audio(
+			appear_audio,
+			enemy_position,
+	)
 
 
 func die() -> void:

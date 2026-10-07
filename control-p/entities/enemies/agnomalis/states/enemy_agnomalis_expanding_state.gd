@@ -22,4 +22,4 @@ func _state_process(delta: float) -> void:
 	_elapsed_time += delta
 	if _elapsed_time >= time_to_expand:
 		_elapsed_time = 0.0
-		state_machine.change_state("charging")
+		state_machine.change_state(&"charging")

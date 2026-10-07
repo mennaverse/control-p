@@ -49,7 +49,8 @@ var _shake_time_left: float = 0.0
 func _func_godot_apply_properties(properties: Dictionary) -> void:
 	if properties.has("receivers"):
 		receivers = properties["receivers"]
-		receivers_array = receivers.split(" ", false)
+		receivers_array.clear()
+		receivers_array.append_array(receivers.split(" ", false))
 
 
 func _ready() -> void:

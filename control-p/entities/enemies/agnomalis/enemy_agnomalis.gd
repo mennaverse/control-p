@@ -15,6 +15,7 @@ const COLLISION_KNOCKBACK: float = 8.0
 @export var die_particle: DieParticle
 
 var vulnerable: bool = false
+var stream: AudioStreamPlayer3D
 
 
 func _func_godot_apply_properties(entity_properties: Dictionary) -> void:
@@ -70,6 +71,10 @@ func _on_health_died() -> void:
 		die_particle.reparent(_get_die_particle_parent())
 		die_particle.play()
 	base.die()
+
+	if stream:
+		AudioManager.stop_audio_3d(stream)
+
 	queue_free()
 
 
