@@ -1178,6 +1178,7 @@
 "origin" "2616 3656 136"
 "angles" "0 90 0"
 "emitters" "enemy_group_second_encounter_02"
+"order" "7"
 "_tb_group" "41"
 }
 // entity 50
@@ -1186,6 +1187,7 @@
 "origin" "3816 3656 136"
 "angles" "0 90 0"
 "emitters" "enemy_group_second_encounter_02"
+"order" "8"
 "_tb_group" "41"
 }
 // entity 51
@@ -1194,6 +1196,7 @@
 "origin" "3816 4648 136"
 "angles" "0 -90 0"
 "emitters" "enemy_group_second_encounter_02"
+"order" "7"
 "_tb_group" "41"
 }
 // entity 52
@@ -1202,6 +1205,7 @@
 "origin" "2616 4648 136"
 "angles" "0 -90 0"
 "emitters" "enemy_group_second_encounter_02"
+"order" "8"
 "_tb_group" "41"
 }
 // entity 53
@@ -1211,6 +1215,7 @@
 "angles" "0 -90 0"
 "emitters" "enemy_group_second_encounter_02"
 "should_move" "0"
+"order" "1"
 "_tb_group" "41"
 }
 // entity 54
@@ -1229,6 +1234,7 @@
 "angles" "0 -60 0"
 "emitters" "enemy_group_second_encounter_02"
 "should_move" "0"
+"order" "5"
 "_tb_group" "41"
 }
 // entity 56
@@ -1238,6 +1244,7 @@
 "angles" "0 120 0"
 "emitters" "enemy_group_second_encounter_02"
 "should_move" "0"
+"order" "6"
 "_tb_group" "41"
 }
 // entity 57
@@ -1247,6 +1254,7 @@
 "angles" "0 90 0"
 "emitters" "enemy_group_second_encounter_02"
 "should_move" "0"
+"order" "3"
 "_tb_group" "41"
 }
 // entity 58
@@ -1256,6 +1264,7 @@
 "angles" "0 90 0"
 "emitters" "enemy_group_second_encounter_02"
 "should_move" "0"
+"order" "4"
 "_tb_group" "41"
 }
 // entity 59
