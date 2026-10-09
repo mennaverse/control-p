@@ -32,6 +32,26 @@ msgstr "Integrity"
 msgid "Checkpoint Reached"
 msgstr "Checkpoint Reached"
 
+#: entities/player/game_ui/game_ui.tscn
+msgid "Look and Shoot"
+msgstr "Look and Shoot"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Walk"
+msgstr "Walk"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Jump"
+msgstr "Jump"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Restart Checkpoint"
+msgstr "Restart Checkpoint"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Restart Map"
+msgstr "Restart Map"
+
 #: main_scenes/main_menu/main_menu.tscn
 msgid "CONTROL-P"
 msgstr "CONTROL-P"
@@ -149,11 +169,13 @@ msgstr "Entry"
 msgid "Are you sure?"
 msgstr "Are you sure?"
 
-#: autoloads/settings_panel/settings_panel.gd:132
+#: autoloads/settings_panel/settings_panel.gd:49
+#: autoloads/settings_panel/settings_panel.gd:138
 msgid "On"
 msgstr "On"
 
-#: autoloads/settings_panel/settings_panel.gd:134
+#: autoloads/settings_panel/settings_panel.gd:51
+#: autoloads/settings_panel/settings_panel.gd:140
 msgid "Off"
 msgstr "Off"
 
