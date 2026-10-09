@@ -1,8 +1,7 @@
-[gd_scene format=4 uid="uid://c7dn65y46bq4e"]
+[gd_scene format=4 uid="uid://bcicj7n5fd4vs"]
 
 [ext_resource type="Script" uid="uid://ck6sdfwr7plas" path="res://levels/level.gd" id="1_6txxp"]
 [ext_resource type="Environment" uid="uid://wqe3h7nimvw6" path="res://levels/shared_env.tres" id="2_2q75t"]
-[ext_resource type="LightmapGIData" uid="uid://bdk3tkujgdata" path="res://levels/level_tutorial/level_tutorial.lmbake" id="3_7il2v"]
 [ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="4_d6je8"]
 [ext_resource type="Resource" uid="uid://hdn0b2d4bglk" path="res://maps/map_settings.tres" id="5_l1flr"]
 [ext_resource type="Texture2D" uid="uid://cyg2snr1w5xw5" path="res://addons/func_godot/textures/default_texture.png" id="6_ct2gj"]
@@ -12,7 +11,6 @@
 [ext_resource type="Material" uid="uid://cx2xds03sgvr2" path="res://textures/materials/porta.tres" id="9_ww8jn"]
 [ext_resource type="Script" uid="uid://dukb7pwjgbo80" path="res://entities/interactable_props/door/door.gd" id="11_w3g7g"]
 [ext_resource type="PackedScene" uid="uid://cjbm3vcam5uhr" path="res://entities/activator/activators/activator.tscn" id="12_ggcjd"]
-[ext_resource type="Script" uid="uid://byu5y8g7m680d" path="res://entities/activator/activators/activator.gd" id="13_brjh2"]
 [ext_resource type="PackedScene" uid="uid://b5q8gm6ri1wbh" path="res://entities/enemies/g_shooter/enemy_g_shooter.tscn" id="15_yumkf"]
 [ext_resource type="Script" uid="uid://cjmq28mp5rrat" path="res://entities/activator/activators/enemy_group_kill_activator/enemy_group_kill_activator.gd" id="16_cnv37"]
 [ext_resource type="PackedScene" uid="uid://be7cwptvqoqe8" path="res://entities/interactable_props/height_booster/height_booster.tscn" id="25_nhqjm"]
@@ -189,13 +187,6 @@ map = NodePath("NavigationRegion3D/FuncGodotMap")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=604509651]
 environment = ExtResource("2_2q75t")
 
-[node name="LightmapGI" type="LightmapGI" parent="." unique_id=1188472973]
-quality = 2
-bounces = 1
-interior = true
-bias = 0.1
-light_data = ExtResource("3_7il2v")
-
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=530490834]
 navigation_mesh = SubResource("NavigationMesh_gr0sw")
 
@@ -265,6 +256,7 @@ shape = SubResource("ConvexPolygonShape3D_n6k2u")
 
 [node name="group_34_enemy_group_entry" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=38740281 groups=["activatables"]]
 script = ExtResource("9_7il2v")
+receivers = "enemy_group_entry"
 receivers_array = Array[String](["enemy_group_entry"])
 
 [node name="entity_7_enemy_g_shooter" parent="NavigationRegion3D/FuncGodotMap/group_34_enemy_group_entry" unique_id=1274110418 instance=ExtResource("15_yumkf")]
@@ -275,8 +267,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 67.7
 script = ExtResource("16_cnv37")
 emitters = "door_enemy_entry"
 
-[node name="Activator" type="Node" parent="NavigationRegion3D/FuncGodotMap/group_34_enemy_group_entry/entity_8_activator_enemy_group_kill" unique_id=467665989 node_paths=PackedStringArray("targets") groups=["activators"] instance=ExtResource("12_ggcjd")]
-script = ExtResource("13_brjh2")
+[node name="Activator" parent="NavigationRegion3D/FuncGodotMap/group_34_enemy_group_entry/entity_8_activator_enemy_group_kill" unique_id=467665989 node_paths=PackedStringArray("targets") groups=["activators"] instance=ExtResource("12_ggcjd")]
 emitters = "door_enemy_entry"
 targets = [NodePath("../../../entity_11_func_door")]
 
@@ -287,8 +278,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 47.7
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 31.25, 3.25, 4.25)
 emitters = "door_gold"
 
-[node name="Activator" type="Node" parent="NavigationRegion3D/FuncGodotMap/entity_2_key" unique_id=1944306918 node_paths=PackedStringArray("targets") groups=["activators"] instance=ExtResource("12_ggcjd")]
-script = ExtResource("13_brjh2")
+[node name="Activator" parent="NavigationRegion3D/FuncGodotMap/entity_2_key" unique_id=1944306918 node_paths=PackedStringArray("targets") groups=["activators"] instance=ExtResource("12_ggcjd")]
 emitters = "door_gold"
 targets = [NodePath("../../entity_3_func_door")]
 
@@ -325,8 +315,7 @@ activator = NodePath("Activator")
 [node name="entity_5_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_5_activator_area" unique_id=674732689]
 shape = SubResource("ConvexPolygonShape3D_6exhl")
 
-[node name="Activator" type="Node" parent="NavigationRegion3D/FuncGodotMap/entity_5_activator_area" unique_id=2118336071 node_paths=PackedStringArray("targets") groups=["activators"] instance=ExtResource("12_ggcjd")]
-script = ExtResource("13_brjh2")
+[node name="Activator" parent="NavigationRegion3D/FuncGodotMap/entity_5_activator_area" unique_id=2118336071 node_paths=PackedStringArray("targets") groups=["activators"] instance=ExtResource("12_ggcjd")]
 emitters = "checkpoint_enemy_entry"
 targets = [NodePath("../../entity_6_checkpoint")]
 
@@ -346,8 +335,7 @@ activator = NodePath("Activator")
 [node name="entity_9_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_9_activator_area" unique_id=2032246354]
 shape = SubResource("ConvexPolygonShape3D_25ctp")
 
-[node name="Activator" type="Node" parent="NavigationRegion3D/FuncGodotMap/entity_9_activator_area" unique_id=577904210 node_paths=PackedStringArray("targets") groups=["activators"] instance=ExtResource("12_ggcjd")]
-script = ExtResource("13_brjh2")
+[node name="Activator" parent="NavigationRegion3D/FuncGodotMap/entity_9_activator_area" unique_id=577904210 node_paths=PackedStringArray("targets") groups=["activators"] instance=ExtResource("12_ggcjd")]
 emitters = "enemy_group_entry"
 targets = [NodePath("../../group_34_enemy_group_entry")]
 
@@ -394,7 +382,6 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 31.2
 identifier = "emerald"
 emitters = "door_emerald"
 
-[node name="Activator" type="Node" parent="NavigationRegion3D/FuncGodotMap/entity_14_key" unique_id=1908434585 node_paths=PackedStringArray("targets") groups=["activators"] instance=ExtResource("12_ggcjd")]
-script = ExtResource("13_brjh2")
+[node name="Activator" parent="NavigationRegion3D/FuncGodotMap/entity_14_key" unique_id=1908434585 node_paths=PackedStringArray("targets") groups=["activators"] instance=ExtResource("12_ggcjd")]
 emitters = "door_emerald"
 targets = [NodePath("../../entity_3_func_door")]

@@ -32,6 +32,26 @@ msgstr "Integrity"
 msgid "Checkpoint Reached"
 msgstr "Checkpoint Reached"
 
+#: entities/player/game_ui/game_ui.tscn
+msgid "Look and Shoot"
+msgstr "Look and Shoot"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Walk"
+msgstr "Walk"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Jump"
+msgstr "Jump"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Restart Checkpoint"
+msgstr "Restart Checkpoint"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Restart Map"
+msgstr "Restart Map"
+
 #: main_scenes/main_menu/main_menu.tscn
 msgid "CONTROL-P"
 msgstr "CONTROL-P"
@@ -73,6 +93,10 @@ msgstr "Graphics"
 #: autoloads/settings_panel/settings_panel.tscn
 msgid "3D Resolution"
 msgstr "3D Resolution"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Fullscreen"
+msgstr "Fullscreen"
 
 #: autoloads/settings_panel/settings_panel.tscn
 msgid "Audio"
@@ -144,6 +168,16 @@ msgstr "Entry"
 #: entities/player/game_ui/components/pause_container.gd:93
 msgid "Are you sure?"
 msgstr "Are you sure?"
+
+#: autoloads/settings_panel/settings_panel.gd:49
+#: autoloads/settings_panel/settings_panel.gd:138
+msgid "On"
+msgstr "On"
+
+#: autoloads/settings_panel/settings_panel.gd:51
+#: autoloads/settings_panel/settings_panel.gd:140
+msgid "Off"
+msgstr "Off"
 
 msgid "control-p"
 msgstr "Control-P"
@@ -247,6 +281,70 @@ msgstr ""
 msgid "enemy_group_third_encounter_01"
 msgstr ""
 
+msgid "door_third_encounter_01"
+msgstr ""
+
+msgid "enemy_group_third_encounter_02"
+msgstr ""
+
+msgid "door_third_encounter_02"
+msgstr ""
+
+msgid "enemy_group_third_encounter_03"
+msgstr ""
+
+msgid "enemy_group_third_encounter_04"
+msgstr ""
+
+msgid "door_third_encounter_04"
+msgstr ""
+
+msgid "door_third_encounter_03"
+msgstr ""
+
+msgid "door_upstairs"
+msgstr ""
+
+msgid "enemy_group_upstairs_01"
+msgstr ""
+
+msgid "door_emerald"
+msgstr "[color=green]emerald key[/color]"
+
+msgid "door_secret_shortcut"
+msgstr ""
+
+#, fuzzy
+msgid "door_upstairs_to_emerald_key"
+msgstr "[color=green]emerald key[/color]"
+
+msgid "enemy_group_upstairs_02"
+msgstr ""
+
+msgid "checkpoint_upstairs"
+msgstr ""
+
+msgid "door_downstairs_entry"
+msgstr ""
+
+msgid "door_downstairs_pre_key"
+msgstr ""
+
+msgid "enemy_group_downstairs_01"
+msgstr ""
+
+msgid "enemy_group_downstairs_02"
+msgstr ""
+
+msgid "checkpoint_downstairs"
+msgstr ""
+
+msgid "checkpoint_main_hall"
+msgstr ""
+
+msgid "checkpoint_castle_entry"
+msgstr ""
+
 msgid "checkpoint_enemy_entry"
 msgstr ""
 
@@ -255,6 +353,3 @@ msgstr ""
 
 msgid "enemy_group_entry"
 msgstr ""
-
-msgid "door_emerald"
-msgstr "[color=green]emerald key[/color]"

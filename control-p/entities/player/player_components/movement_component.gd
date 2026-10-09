@@ -23,7 +23,7 @@ extends Node
 @export var friction: float = 6.0
 @export var jump_force: float = 5.4
 @export var max_step_height: float = 0.6
-@export var landing_impact_threshold: float = 16.0
+@export var landing_impact_threshold: float = 12.0
 
 var can_double_jump: bool = false
 var jump_triggered: bool = false

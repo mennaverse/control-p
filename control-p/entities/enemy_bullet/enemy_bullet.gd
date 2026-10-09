@@ -52,8 +52,8 @@ func fire(direction: Vector3, type: EnemyBulletType) -> void:
 	collision.disabled = false
 	is_reflected = false
 
-	area.set_collision_mask_value(Consts.ENEMY_LAYER, false)
-	area.set_collision_mask_value(Consts.PLAYER_LAYER, true)
+	area.set_collision_mask_value(Consts.ENEMY_MASK, false)
+	area.set_collision_mask_value(Consts.PLAYER_MASK, true)
 
 	for model: Node3D in model_nodes.values():
 		for child in model.find_children("*", "MeshInstance3D"):
@@ -92,8 +92,8 @@ func reflect(direction: Vector3, _shooter: Node3D) -> void:
 
 	look_at(global_position + velocity)
 
-	area.set_collision_mask_value(Consts.ENEMY_LAYER, true)
-	area.set_collision_mask_value(Consts.PLAYER_LAYER, false)
+	area.set_collision_mask_value(Consts.ENEMY_MASK, true)
+	area.set_collision_mask_value(Consts.PLAYER_MASK, false)
 
 	for model: Node3D in model_nodes.values():
 		for child in model.find_children("*", "MeshInstance3D"):

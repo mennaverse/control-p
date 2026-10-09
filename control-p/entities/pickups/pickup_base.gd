@@ -40,6 +40,7 @@ func _on_body_entered(body: Node3D) -> void:
 		pickup._on_disable(self)
 		recover_timer.start(pickup.recover_secs)
 	else:
+		set_picked_up()
 		queue_free()
 
 
@@ -50,3 +51,21 @@ func _on_recover() -> void:
 
 func _on_upgraded(upgrade: Upgrade) -> void:
 	pickup._on_upgraded(self, upgrade)
+
+
+func has_already_been_picked_up() -> bool:
+	if pickup.recoverable:
+		return false
+
+	if PlayerManager.has_entity_state(name):
+		var state: Dictionary = PlayerManager.get_entity_state(name)
+		if state.has("picked_up"):
+			return state.get("picked_up", false)
+
+	return false
+
+
+func set_picked_up(picked_up: bool = true) -> void:
+	PlayerManager.set_entity_state(name, {
+		"picked_up": picked_up
+	})

@@ -25,13 +25,12 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 
-	var has_all_triggered: bool = true
-	for emitter in emitters.split(" ", false):
-		if not PlayerManager.triggered_events.has(emitter):
-			has_all_triggered = false
-			break
+	var already_picked_up: bool = false
+	if PlayerManager.has_entity_state(name):
+		var state: Dictionary = PlayerManager.get_entity_state(name)
+		already_picked_up = state.get("picked_up", false)
 
-	if has_all_triggered:
+	if already_picked_up:
 		queue_free()
 		return
 
@@ -46,3 +45,9 @@ func _ready() -> void:
 			var mat: StandardMaterial3D = base_material.duplicate()
 			mat.albedo_color = door_key.color
 			mesh.material_override = mat
+
+
+func set_picked_up(picked_up: bool = true) -> void:
+	PlayerManager.set_entity_state(name, {
+		"picked_up": picked_up
+	})

@@ -6,11 +6,14 @@ extends Node3D
 @export var area: Area3D
 @export var collision: CollisionShape3D
 @export var lifetime_timer: Timer
+@export var collision_timer: Timer
 @export var models_node: Node3D
 
 @export_category("Settings")
 @export var speed: float = 60.0
 @export var lifetime: float = 3.0
+@export var collision_time: float = 0.2
+
 
 var model_nodes: Dictionary[BulletType, Node3D] = {}
 var current_type: BulletType
@@ -29,6 +32,7 @@ func _ready() -> void:
 	area.area_entered.connect(_on_area_entered)
 	area.body_entered.connect(_on_body_entered)
 	lifetime_timer.timeout.connect(_on_timeout)
+	collision_timer.timeout.connect(_on_collision_timeout)
 	collision.disabled = true
 	hide()
 
@@ -46,6 +50,8 @@ func fire(direction: Vector3, type: BulletType) -> void:
 	
 	velocity = direction * speed
 	lifetime_timer.start(lifetime)
+	collision_timer.start(collision_time)
+	
 	show()
 
 
@@ -63,6 +69,7 @@ func _physics_process(delta: float) -> void:
 
 func _disappear() -> void:
 	consumed = true
+	area.collision_mask = Consts.ENEMY_LAYER | Consts.NAVIGATION_IGNORE_LAYER
 	area.set_deferred("monitoring", false)
 	hide()
 	_release_from_pool()
@@ -113,3 +120,7 @@ func _on_visibility_changed() -> void:
 
 func _on_timeout() -> void:
 	_disappear()
+
+
+func _on_collision_timeout() -> void:
+	area.collision_mask = Consts.GENERAL_LAYER | Consts.PLAYER_LAYER | Consts.ENEMY_LAYER | Consts.NAVIGATION_IGNORE_LAYER

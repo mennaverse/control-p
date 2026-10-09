@@ -1,7 +1,9 @@
 shader_type spatial;
 render_mode shadows_disabled;
+render_mode unshaded;
 
 instance uniform float angle : hint_range(0.0, 360.0);
+uniform sampler2D noise_tex : repeat_enable;
 uniform vec4 dark_lava_color : source_color;
 uniform vec4 light_lava_color : source_color;
 uniform float speed : hint_range(0.0, 5.0);
@@ -21,10 +23,15 @@ vec2 random2D(vec2 p) {
 	return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453);
 }
 
+vec2 sample_noise(vec2 p) {
+	vec2 uv = fract(p / 16.0); 
+	return texture(noise_tex, uv).rg;
+}
+
 float voronoiIQ(vec2 _pos) {
 	float _time = TIME * speed;
 
-	vec2 dir = vec2(sin(_time), _time);
+	vec2 dir = vec2(0.0, _time);
 	_pos += rotate(dir, angle);
 
 	vec2 p = floor(_pos);
@@ -39,6 +46,7 @@ float voronoiIQ(vec2 _pos) {
 		for (int i = -1; i <= 1; i++) {
 			vec2 b = vec2(float(i), float(j));
 			vec2 pnt = random2D(p + b);
+			//vec2 pnt = sample_noise(p + b);
 			pnt = 0.5 + 0.5 * sin(_time + TAU * pnt);
 			vec2 r = vec2(b) - f + pnt;
 			float d = dot(r, r);

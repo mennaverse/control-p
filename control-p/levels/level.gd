@@ -10,6 +10,7 @@ var set_mesh_config_button: Callable = set_configs
 
 @export_category("References")
 @export var map: FuncGodotMap
+@export var build_refs: Dictionary[String, Variant] = {}
 
 
 func build_and_set_configs() -> void:
@@ -27,6 +28,13 @@ func build_and_set_configs() -> void:
 func set_configs() -> void:
 	_link_activators_to_activatables()
 	print("Linking activators to activatables complete.")
+
+	var undo: EditorUndoRedoManager = EditorInterface.get_editor_undo_redo()
+	if undo:
+		var edited_scene: Node = get_tree().edited_scene_root
+		undo.create_action("Link Activators to Activatables", UndoRedo.MERGE_DISABLE, edited_scene)
+		undo.add_do_property(edited_scene, "editor_description", edited_scene.editor_description)
+		undo.commit_action()
 
 
 func _link_activators_to_activatables() -> void:

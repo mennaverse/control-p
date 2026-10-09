@@ -2,14 +2,16 @@ extends Area3D
 
 
 @export var upgrade: Upgrade
-
-var anim: AnimationPlayer
+@export var anim: AnimationPlayer
 
 
 func _ready() -> void:
-	anim = find_child("AnimationPlayer")
 	if anim and not anim.has_animation(&"RESET") and anim.has_animation(&"idle"):
 		anim.play(&"idle")
+
+	for child in find_children("*", "MeshInstance3D"):
+		if child is MeshInstance3D:
+			child.layers = 1
 	
 	body_entered.connect(_on_body_entered)
 

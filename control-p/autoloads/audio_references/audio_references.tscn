@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://18xqypc3xfgx" path="res://autoloads/audio_references/audio_reference.gd" id="2_njruj"]
 [ext_resource type="AudioStream" uid="uid://bfiua7m8e3jro" path="res://assets/sounds/explosion/explosion.wav" id="3_7y0dm"]
 [ext_resource type="AudioStream" uid="uid://y44w6vrs71p4" path="res://assets/sounds/player/player_shoot.wav" id="4_7y0dm"]
+[ext_resource type="AudioStream" uid="uid://xp2vbcj5mbgt" path="res://assets/sounds/enemies/enemy_appear.wav" id="5_240yg"]
+[ext_resource type="AudioStream" uid="uid://doay5ftcjfi43" path="res://assets/sounds/enemies/agnomalis/charging.wav" id="6_y2cle"]
 
 [node name="AudioReferences" type="Node" unique_id=142928511]
 process_mode = 3
@@ -26,4 +28,21 @@ script = ExtResource("2_njruj")
 stream = ExtResource("4_7y0dm")
 bus = &"Player"
 pitch_randomize = true
+metadata/_custom_type_script = "uid://18xqypc3xfgx"
+
+[node name="Enemy" type="Node" parent="." unique_id=383057905]
+
+[node name="Appear" type="Node" parent="Enemy" unique_id=699103254]
+script = ExtResource("2_njruj")
+type = 1
+stream = ExtResource("5_240yg")
+pitch_randomize = true
+metadata/_custom_type_script = "uid://18xqypc3xfgx"
+
+[node name="Agnomalis" type="Node" parent="Enemy" unique_id=424695267]
+
+[node name="Charging" type="Node" parent="Enemy/Agnomalis" unique_id=2055198179]
+script = ExtResource("2_njruj")
+type = 1
+stream = ExtResource("6_y2cle")
 metadata/_custom_type_script = "uid://18xqypc3xfgx"

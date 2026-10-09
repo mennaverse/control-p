@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://b1lis1lkeoapw" path="res://sprites/menu_patches.png" id="13_kry05"]
 [ext_resource type="Script" uid="uid://cjit6th4pqam2" path="res://entities/player/game_ui/components/checkpoint_reached_container.gd" id="14_sglqo"]
 [ext_resource type="Texture2D" uid="uid://dwblrreoepi1p" path="res://sprites/checkpoint.png" id="15_pywfh"]
+[ext_resource type="Texture2D" uid="uid://sw0qves53rya" path="res://assets/images/pc_mouse.png" id="16_pywfh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wh6rv"]
 atlas = ExtResource("4_s8jlr")
@@ -50,6 +51,38 @@ shader_parameter/cut_angle = 4.7499999933364734e-08
 shader = ExtResource("6_uthpo")
 shader_parameter/cut_angle = 4.7499999933364734e-08
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5r01"]
+atlas = ExtResource("4_s8jlr")
+region = Rect2(254, 40, 24, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sglqo"]
+atlas = ExtResource("4_s8jlr")
+region = Rect2(11, 12, 24, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pywfh"]
+atlas = ExtResource("4_s8jlr")
+region = Rect2(146, 40, 24, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tnvon"]
+atlas = ExtResource("4_s8jlr")
+region = Rect2(92, 12, 24, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1uqcr"]
+atlas = ExtResource("4_s8jlr")
+region = Rect2(281, 72, 78, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vsuna"]
+atlas = ExtResource("4_s8jlr")
+region = Rect2(119, 12, 24, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4ryo"]
+atlas = ExtResource("4_s8jlr")
+region = Rect2(119, 40, 24, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wdbjq"]
+atlas = ExtResource("4_s8jlr")
+region = Rect2(308, 40, 24, 25)
+
 [node name="GameUI" type="Control" unique_id=1180999203 node_paths=PackedStringArray("ammo_containers", "bosses_health_container", "integrity_label", "health_bar_fill", "health_bar_ghost", "interaction_container", "cannot_use_reason_container", "pause_container", "checkpoint_reached_container")]
 process_mode = 3
 z_index = 10
@@ -82,6 +115,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="CrosshairContainer" unique_id=615287078]
 layout_mode = 2
@@ -100,6 +134,8 @@ offset_right = 52.0
 offset_bottom = 46.5
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 2
 alignment = 2
 
 [node name="InteractionContainer" type="VBoxContainer" parent="SubCrosshairContainer" unique_id=1674246549]
@@ -138,9 +174,13 @@ custom_minimum_size = Vector2(360, 96)
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(0, 1)
+mouse_filter = 2
+mouse_behavior_recursive = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="SubCrosshairContainer/CannotUseReasonContainer" unique_id=1641074463]
 layout_mode = 2
+mouse_filter = 2
+mouse_behavior_recursive = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
@@ -149,6 +189,8 @@ theme_override_constants/margin_bottom = 4
 [node name="RichTextLabel" type="RichTextLabel" parent="SubCrosshairContainer/CannotUseReasonContainer/MarginContainer" unique_id=389943558]
 auto_translate_mode = 2
 layout_mode = 2
+mouse_filter = 2
+mouse_behavior_recursive = 2
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 fit_content = true
@@ -167,6 +209,7 @@ offset_left = -150.0
 offset_top = -250.0
 grow_horizontal = 0
 grow_vertical = 0
+mouse_filter = 2
 
 [node name="AmmoContainers" type="VBoxContainer" parent="AmmoPanelContainer" unique_id=805064197]
 custom_minimum_size = Vector2(180, 250)
@@ -208,6 +251,7 @@ offset_top = -72.0
 offset_right = 450.0
 grow_vertical = 0
 size_flags_horizontal = 3
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_y2kxg")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HealthPanel" unique_id=817153412]
@@ -276,6 +320,7 @@ offset_right = 360.0
 offset_bottom = 48.0
 grow_horizontal = 2
 offset_transform_enabled = true
+mouse_filter = 2
 alignment = 2
 
 [node name="OuterPauseContainer" type="Control" parent="." unique_id=706565244]
@@ -289,6 +334,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="PauseContainer" parent="OuterPauseContainer" unique_id=101655320 instance=ExtResource("12_hk34f")]
+visible = false
 layout_mode = 1
 
 [node name="CheckpointReachedContainer" type="NinePatchRect" parent="." unique_id=943773617]
@@ -330,3 +376,126 @@ custom_minimum_size = Vector2(48, 0)
 layout_mode = 2
 texture = ExtResource("15_pywfh")
 stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1399124675]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -181.0
+offset_bottom = 193.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=63836781]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer" unique_id=1849792008]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer" unique_id=1900691140]
+layout_mode = 2
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2035959930]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer5" unique_id=384483704]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("16_pywfh")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer5" unique_id=1472949301]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Look and Shoot"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1500974947]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=910952274]
+layout_mode = 2
+texture = SubResource("AtlasTexture_t5r01")
+
+[node name="TextureRect2" type="TextureRect" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=949367603]
+layout_mode = 2
+texture = SubResource("AtlasTexture_sglqo")
+
+[node name="TextureRect3" type="TextureRect" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=792471897]
+layout_mode = 2
+texture = SubResource("AtlasTexture_pywfh")
+
+[node name="TextureRect4" type="TextureRect" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1566064731]
+layout_mode = 2
+texture = SubResource("AtlasTexture_tnvon")
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1761642932]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Walk"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1667237170]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer6" unique_id=1987803749]
+layout_mode = 2
+texture = SubResource("AtlasTexture_1uqcr")
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer6" unique_id=1393418929]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Jump"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1485448129]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=196168699]
+layout_mode = 2
+texture = SubResource("AtlasTexture_vsuna")
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=162717516]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Interact"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1182713151]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1900855995]
+layout_mode = 2
+texture = SubResource("AtlasTexture_j4ryo")
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=2118615554]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Restart Checkpoint"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1404321093]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=713881702]
+layout_mode = 2
+texture = SubResource("AtlasTexture_wdbjq")
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=3099007]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Restart Map"
+horizontal_alignment = 2
+vertical_alignment = 1

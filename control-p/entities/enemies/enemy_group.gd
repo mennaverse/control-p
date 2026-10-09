@@ -67,7 +67,6 @@ func appear() -> void:
 	for i in enemies.size():
 		var enemy: EnemyBase = enemies[i]
 		enemy.appear_timer.start(time_to_appear * enemy.order + 0.05)
-		# TODO: Play sfx and vfx for appearing
 
 
 func _on_enemy_dead() -> void:

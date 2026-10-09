@@ -7,5 +7,4 @@
 script = ExtResource("2_1oo7b")
 fgd_name = "Bosses"
 entity_definitions = Array[Resource]([ExtResource("1_bsnqf")])
-generate_model_point_class_models = false
 metadata/_custom_type_script = "uid://drlmgulwbjwqu"

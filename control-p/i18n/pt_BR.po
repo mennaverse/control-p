@@ -32,6 +32,26 @@ msgstr "Integridade"
 msgid "Checkpoint Reached"
 msgstr "Checkpoint Alcançado"
 
+#: entities/player/game_ui/game_ui.tscn
+msgid "Look and Shoot"
+msgstr "Olhar e Atirar"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Walk"
+msgstr "Andar"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Jump"
+msgstr "Pular"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Restart Checkpoint"
+msgstr "Reiniciar Checkpoint"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Restart Map"
+msgstr "Reiniciar Mapa"
+
 #: main_scenes/main_menu/main_menu.tscn
 msgid "CONTROL-P"
 msgstr "CONTROL-P"
@@ -73,6 +93,10 @@ msgstr "Gráficos"
 #: autoloads/settings_panel/settings_panel.tscn
 msgid "3D Resolution"
 msgstr "Resolução 3D"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Fullscreen"
+msgstr "Tela Cheia"
 
 #: autoloads/settings_panel/settings_panel.tscn
 msgid "Audio"
@@ -144,6 +168,16 @@ msgstr "Entrada"
 #: entities/player/game_ui/components/pause_container.gd:93
 msgid "Are you sure?"
 msgstr "Tem certeza?"
+
+#: autoloads/settings_panel/settings_panel.gd:49
+#: autoloads/settings_panel/settings_panel.gd:138
+msgid "On"
+msgstr "Lig."
+
+#: autoloads/settings_panel/settings_panel.gd:51
+#: autoloads/settings_panel/settings_panel.gd:140
+msgid "Off"
+msgstr "Desl."
 
 msgid "control-p"
 msgstr "Control-P"
@@ -247,6 +281,74 @@ msgstr ""
 msgid "enemy_group_third_encounter_01"
 msgstr ""
 
+msgid "door_third_encounter_01"
+msgstr ""
+
+msgid "enemy_group_third_encounter_02"
+msgstr ""
+
+msgid "door_third_encounter_02"
+msgstr ""
+
+msgid "enemy_group_third_encounter_03"
+msgstr ""
+
+msgid "enemy_group_third_encounter_04"
+msgstr ""
+
+msgid "door_third_encounter_04"
+msgstr ""
+
+msgid "door_third_encounter_03"
+msgstr ""
+
+msgid "door_upstairs"
+msgstr ""
+
+msgid "enemy_group_upstairs_01"
+msgstr ""
+
+msgid "door_emerald"
+msgstr "[color=green]chave de esmeralda[/color]"
+
+msgid "door_secret_shortcut"
+msgstr ""
+
+#, fuzzy
+msgid "door_upstairs_to_emerald_key"
+msgstr "[color=green]chave de esmeralda[/color]"
+
+msgid "enemy_group_upstairs_02"
+msgstr ""
+
+#, fuzzy
+msgid "checkpoint_upstairs"
+msgstr "Primeiro Ato"
+
+msgid "door_downstairs_entry"
+msgstr ""
+
+msgid "door_downstairs_pre_key"
+msgstr ""
+
+msgid "enemy_group_downstairs_01"
+msgstr ""
+
+msgid "enemy_group_downstairs_02"
+msgstr ""
+
+#, fuzzy
+msgid "checkpoint_downstairs"
+msgstr "Segundo Ato"
+
+#, fuzzy
+msgid "checkpoint_main_hall"
+msgstr "Primeiro Ato"
+
+#, fuzzy
+msgid "checkpoint_castle_entry"
+msgstr "Segundo Ato"
+
 msgid "checkpoint_enemy_entry"
 msgstr ""
 
@@ -255,6 +357,3 @@ msgstr ""
 
 msgid "enemy_group_entry"
 msgstr ""
-
-msgid "door_emerald"
-msgstr "[color=green]chave de esmeralda[/color]"

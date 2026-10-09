@@ -140,6 +140,9 @@ sub_emitter_amount_at_start = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lrwof"]
 transparency = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
 albedo_color = Color(1, 0.5411765, 0, 0.5058824)
 
 [sub_resource type="SphereMesh" id="SphereMesh_lw60w"]
@@ -173,7 +176,9 @@ sub_emitter_mode = 4
 sub_emitter_amount_at_start = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lwxdx"]
-transparency = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
 albedo_color = Color(1, 0.8666667, 0, 0.5058824)
 
 [sub_resource type="SphereMesh" id="SphereMesh_3t0xo"]

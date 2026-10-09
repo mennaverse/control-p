@@ -1,3 +1,4 @@
+@tool
 class_name EnemyBossFurnace
 extends BossBase
 
@@ -114,7 +115,7 @@ func _shoot_forward(type: EnemyBulletType) -> void:
 	bullet.fire.call_deferred(direction, type)
 
 
-func _on_player_bounce_area_entered(_body: Node) -> void:
-	if _body is Player:
-		_body.knockback_from(global_position, 10.0)
-		_body.take_damage(10.0)
+func _on_player_bounce_area_entered(body: Node) -> void:
+	if body is Player:
+		body.knockback_from(global_position, 10.0)
+		body.take_damage(10.0)
