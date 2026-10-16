@@ -84,6 +84,7 @@ vertical_alignment = 1
 uppercase = true
 
 [node name="PlayTutorialButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1482731179]
+visible = false
 layout_mode = 2
 offset_transform_enabled = true
 text = "Play Tutorial"
