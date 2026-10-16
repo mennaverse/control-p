@@ -204,8 +204,8 @@ metadata/_custom_type_script = "uid://cbwt64fsu8ewr"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=864116685]
 script = ExtResource("11_4qepc")
-max_health = 200.0
-initial_health = 200.0
+max_health = 500.0
+initial_health = 500.0
 metadata/_custom_type_script = "uid://cnm06yi74ecaa"
 
 [node name="BossStateMachine" type="Node" parent="." unique_id=1261453084 node_paths=PackedStringArray("boss")]

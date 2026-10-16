@@ -111,11 +111,13 @@ tween_resource = SubResource("Resource_wuv6x")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=729960038]
+physics_interpolation_mode = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, 0)
 top_level = true
 cull_mask = 524287
 
 [node name="GunMarker3D" type="Marker3D" parent="Head/Camera3D" unique_id=409502245]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.745622, -0.35379744, -0.98879063)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.354, -0.5)
 
 [node name="GrenadeMarker3D" type="Marker3D" parent="Head/Camera3D" unique_id=2013460303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3671139, 0.26797342, -0.93542814)
