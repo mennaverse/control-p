@@ -58,7 +58,7 @@ size = Vector3(0.72631836, 1.8532715, 1.4517822)
 size = Vector3(0.7188721, 1.8532715, 1.5267334)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_m6gmi"]
-size = Vector3(1.625, 1.3896484, 0.68774414)
+size = Vector3(1.625, 1.3896484, 0.9737549)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j3qlx"]
 size = Vector3(3.1572266, 1.8759766, 0.5769348)
@@ -161,7 +161,7 @@ script = ExtResource("3_j3qlx")
 enemy = NodePath("..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WeakPointArea" unique_id=634840902]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.033081055)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.17608643)
 shape = SubResource("BoxShape3D_m6gmi")
 
 [node name="WallCollideArea" type="Area3D" parent="." unique_id=1076317139]

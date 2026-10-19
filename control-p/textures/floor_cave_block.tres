@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://yn1g1aas2mf5"]
+
+[ext_resource type="Texture2D" uid="uid://bd8k31yn3ke2q" path="res://textures/floor_cave_block.png" id="1_n7atv"]
+
+[resource]
+albedo_texture = ExtResource("1_n7atv")
+metallic_specular = 0.0
+texture_filter = 2
