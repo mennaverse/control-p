@@ -2,17 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bx4vxykwk8rj6"
-path="res://.godot/imported/T_PixelCube_dead.png-01aca35a3dcbbcf19b7be2a06267e0dd.ctex"
+uid="uid://blyhtuma0c62p"
+path="res://.godot/imported/.ps_T_Normal_003.png-55fad516f773b52df8ab1d0a61115625.ctex"
 metadata={
 "vram_texture": false
 }
-generator_parameters={}
 
 [deps]
 
-source_file="res://models/blends/enemies/minions/drizzler/textures/T_PixelCube_dead.png"
-dest_files=["res://.godot/imported/T_PixelCube_dead.png-01aca35a3dcbbcf19b7be2a06267e0dd.ctex"]
+source_file="res://models/blends/enemies/minions/drizzler/textures/.ps_T_Normal_003.png"
+dest_files=["res://.godot/imported/.ps_T_Normal_003.png-55fad516f773b52df8ab1d0a61115625.ctex"]
 
 [params]
 
@@ -38,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

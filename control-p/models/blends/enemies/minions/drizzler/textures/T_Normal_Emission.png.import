@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpce1h1dvev6"
-path="res://.godot/imported/normal_face_Grid.png-c7ee9b60a29537958a3b54d83815cb22.ctex"
+uid="uid://bsnpjbjnb7h6r"
+path="res://.godot/imported/T_Normal_Emission.png-9d2e9dfabb95d2e8635c8c582d77ec9c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://models/blends/enemies/minions/drizzler/textures/normal_face_Grid.png"
-dest_files=["res://.godot/imported/normal_face_Grid.png-c7ee9b60a29537958a3b54d83815cb22.ctex"]
+source_file="res://models/blends/enemies/minions/drizzler/textures/T_Normal_Emission.png"
+dest_files=["res://.godot/imported/T_Normal_Emission.png-9d2e9dfabb95d2e8635c8c582d77ec9c.ctex"]
 
 [params]
 
@@ -37,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

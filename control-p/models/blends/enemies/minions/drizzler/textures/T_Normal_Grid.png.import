@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1y4pmdvpi1sa"
-path="res://.godot/imported/.ps_T_PixelCube_002.png-0f749b3280673d5e153d6a52ee2529ae.ctex"
+uid="uid://wv2owgym55vf"
+path="res://.godot/imported/T_Normal_Grid.png-cf64d703235ca96cc0c6ad8bc90531ee.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://models/blends/enemies/minions/drizzler/textures/.ps_T_PixelCube_002.png"
-dest_files=["res://.godot/imported/.ps_T_PixelCube_002.png-0f749b3280673d5e153d6a52ee2529ae.ctex"]
+source_file="res://models/blends/enemies/minions/drizzler/textures/T_Normal_Grid.png"
+dest_files=["res://.godot/imported/T_Normal_Grid.png-cf64d703235ca96cc0c6ad8bc90531ee.ctex"]
 
 [params]
 

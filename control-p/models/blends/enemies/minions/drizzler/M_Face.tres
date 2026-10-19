@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://u8ffcnt7avv"]
+
+[ext_resource type="Texture2D" uid="uid://bmfoj40jqxuy1" path="res://models/blends/enemies/minions/drizzler/textures/faces.png" id="1_k8vqp"]
+
+[resource]
+resource_name = "M_Face"
+cull_mode = 2
+albedo_texture = ExtResource("1_k8vqp")
+roughness = 0.5
+texture_filter = 0
+metadata/extras = {
+"pixel_art_studio": {
+"canvas": "faces.png",
+"version": "1.3.1"
+}
+}
+metadata/_gltf_primary_texture_coord = 0

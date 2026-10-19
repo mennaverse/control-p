@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ftwskkaetqxj"
-path="res://.godot/imported/normal_face.png-9d61f43fd7dc86a1bf419a51d86242c3.ctex"
+uid="uid://b3171sel51xm0"
+path="res://.godot/imported/faces.png-6336df3f6827d2d99ddd509e8ec7715b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://models/blends/enemies/minions/drizzler/textures/normal_face.png"
-dest_files=["res://.godot/imported/normal_face.png-9d61f43fd7dc86a1bf419a51d86242c3.ctex"]
+source_file="res://models/blends/enemies/minions/drizzler/faces.png"
+dest_files=["res://.godot/imported/faces.png-6336df3f6827d2d99ddd509e8ec7715b.ctex"]
 
 [params]
 

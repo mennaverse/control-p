@@ -1,0 +1,120 @@
+// Game: ControlP
+// Format: Standard
+// Generator: TrenchBroom 2026.2 (Build v2026.2 Release Win64)
+// entity 0
+{
+"wad" ""
+"classname" "worldspawn"
+"_tb_mod" "trenchbroom;textures"
+// brush 0
+{
+( -64 -64 -16 ) ( -64 -63 -16 ) ( -64 -64 -15 ) __TB_empty 0 0 0 1 1
+( -64 -64 -16 ) ( -64 -64 -15 ) ( -63 -64 -16 ) __TB_empty 0 0 0 1 1
+( -64 -64 -16 ) ( -63 -64 -16 ) ( -64 -63 -16 ) __TB_empty 0 0 0 1 1
+( 64 64 16 ) ( 64 65 16 ) ( 65 64 16 ) __TB_empty 0 0 0 1 1
+( 64 64 16 ) ( 65 64 16 ) ( 64 64 17 ) __TB_empty 0 0 0 1 1
+( 64 64 16 ) ( 64 64 17 ) ( 64 65 16 ) __TB_empty 0 0 0 1 1
+}
+// brush 1
+{
+( -144 96 32 ) ( -144 97 32 ) ( -144 96 33 ) black 0 0 0 1 1
+( -144 96 32 ) ( -144 96 33 ) ( -143 96 32 ) black 0 0 0 1 1
+( -144 96 32 ) ( -143 96 32 ) ( -144 97 32 ) black 0 0 0 1 1
+( 144 112 224 ) ( 144 113 224 ) ( 145 112 224 ) black 0 0 0 1 1
+( 144 112 224 ) ( 145 112 224 ) ( 144 112 225 ) black 0 0 0 1 1
+( 144 112 224 ) ( 144 112 225 ) ( 144 113 224 ) black 0 0 0 1 1
+}
+// brush 2
+{
+( -128 -96 16 ) ( -128 -95 16 ) ( -128 -96 17 ) floor_cave_block 0 0 0 1 1
+( -128 -96 16 ) ( -128 -96 17 ) ( -127 -96 16 ) floor_cave_block 0 0 0 1 1
+( -128 -96 16 ) ( -127 -96 16 ) ( -128 -95 16 ) floor_cave_block 0 0 0 1 1
+( 128 96 32 ) ( 128 97 32 ) ( 129 96 32 ) floor_cave_block 0 0 0 1 1
+( 128 96 32 ) ( 129 96 32 ) ( 128 96 33 ) floor_cave_block 0 0 0 1 1
+( 128 96 32 ) ( 128 96 33 ) ( 128 97 32 ) floor_cave_block 0 0 0 1 1
+}
+}
+// entity 1
+{
+"classname" "func_group"
+"_tb_type" "_tb_layer"
+"_tb_name" "Walls"
+"_tb_id" "1"
+"_tb_layer_sort_index" "0"
+// brush 0
+{
+( -144 -96 32 ) ( -144 -95 32 ) ( -144 -96 33 ) wall_cave_block 0 0 0 1 1
+( -144 -96 32 ) ( -144 -96 33 ) ( -143 -96 32 ) wall_cave_block 0 0 0 1 1
+( -144 -96 32 ) ( -143 -96 32 ) ( -144 -95 32 ) wall_cave_block 0 0 0 1 1
+( -128 96 224 ) ( -128 97 224 ) ( -127 96 224 ) wall_cave_block 0 0 0 1 1
+( -128 96 224 ) ( -127 96 224 ) ( -128 96 225 ) wall_cave_block 0 0 0 1 1
+( -128 96 224 ) ( -128 96 225 ) ( -128 97 224 ) wall_cave_block 0 0 0 1 1
+}
+// brush 1
+{
+( 128 -96 32 ) ( 128 -95 32 ) ( 128 -96 33 ) wall_cave_block 0 0 0 1 1
+( 128 -96 32 ) ( 128 -96 33 ) ( 129 -96 32 ) wall_cave_block 0 0 0 1 1
+( 128 -96 32 ) ( 129 -96 32 ) ( 128 -95 32 ) wall_cave_block 0 0 0 1 1
+( 144 96 224 ) ( 144 97 224 ) ( 145 96 224 ) wall_cave_block 0 0 0 1 1
+( 144 96 224 ) ( 145 96 224 ) ( 144 96 225 ) wall_cave_block 0 0 0 1 1
+( 144 96 224 ) ( 144 96 225 ) ( 144 97 224 ) wall_cave_block 0 0 0 1 1
+}
+}
+// entity 2
+{
+"classname" "func_group"
+"_tb_type" "_tb_layer"
+"_tb_name" "Ceiling"
+"_tb_id" "2"
+"_tb_layer_sort_index" "1"
+// brush 0
+{
+( -144 -96 224 ) ( -144 -95 224 ) ( -144 -96 225 ) wall_cave_block 0 0 0 1 1
+( -144 -96 224 ) ( -144 -96 225 ) ( -143 -96 224 ) wall_cave_block 0 0 0 1 1
+( -144 -96 224 ) ( -143 -96 224 ) ( -144 -95 224 ) wall_cave_block 0 0 0 1 1
+( 144 112 240 ) ( 144 113 240 ) ( 145 112 240 ) wall_cave_block 0 0 0 1 1
+( 144 112 240 ) ( 145 112 240 ) ( 144 112 241 ) wall_cave_block 0 0 0 1 1
+( 144 112 240 ) ( 144 112 241 ) ( 144 113 240 ) wall_cave_block 0 0 0 1 1
+}
+}
+// entity 3
+{
+"classname" "func_group"
+"_tb_type" "_tb_layer"
+"_tb_name" "Lights"
+"_tb_id" "3"
+"_tb_layer_sort_index" "2"
+}
+// entity 4
+{
+"classname" "func_group"
+"_tb_type" "_tb_layer"
+"_tb_name" "Non-Exportable"
+"_tb_id" "4"
+"_tb_layer_sort_index" "3"
+"_tb_layer_omit_from_export" "1"
+}
+// entity 5
+{
+"classname" "func_group"
+"_tb_type" "_tb_layer"
+"_tb_name" "Debug"
+"_tb_id" "5"
+"_tb_layer_sort_index" "4"
+"_tb_layer_omit_from_export" "1"
+}
+// entity 6
+{
+"classname" "func_group"
+"_tb_type" "_tb_layer"
+"_tb_name" "Spawner"
+"_tb_id" "6"
+"_tb_layer_sort_index" "5"
+}
+// entity 7
+{
+"classname" "player_spawner"
+"origin" "0 0 40"
+"angles" "0 -90 0"
+"_tb_layer" "6"
+}
