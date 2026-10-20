@@ -84,7 +84,7 @@ msgstr "Internacionalização"
 
 #: autoloads/settings_panel/settings_panel.tscn
 msgid "Language Colon"
-msgstr "Idioma"
+msgstr "Idioma:"
 
 #: autoloads/settings_panel/settings_panel.tscn
 msgid "Graphics"
