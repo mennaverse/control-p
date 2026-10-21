@@ -1858,6 +1858,7 @@
 "origin" "400 2072 232"
 "light_color" "235 159 0"
 "_tb_group" "56"
+"_tb_layer" "47"
 }
 // entity 36
 {
@@ -1865,6 +1866,7 @@
 "origin" "400 1992 40"
 "light_color" "235 159 0"
 "_tb_group" "56"
+"_tb_layer" "47"
 }
 // entity 37
 {
@@ -1938,6 +1940,7 @@
 "origin" "-816 2072 232"
 "light_color" "235 159 0"
 "_tb_group" "57"
+"_tb_layer" "47"
 }
 // entity 43
 {
@@ -1945,6 +1948,7 @@
 "origin" "-816 1992 40"
 "light_color" "235 159 0"
 "_tb_group" "57"
+"_tb_layer" "47"
 }
 // entity 44
 {
@@ -2019,6 +2023,7 @@
 "origin" "-624 2072 232"
 "light_color" "235 159 0"
 "_tb_group" "58"
+"_tb_layer" "47"
 }
 // entity 50
 {
@@ -2026,6 +2031,7 @@
 "origin" "-624 1992 40"
 "light_color" "235 159 0"
 "_tb_group" "58"
+"_tb_layer" "47"
 }
 // entity 51
 {
@@ -2100,6 +2106,7 @@
 "origin" "-432 2072 232"
 "light_color" "235 159 0"
 "_tb_group" "59"
+"_tb_layer" "47"
 }
 // entity 57
 {
@@ -2107,6 +2114,7 @@
 "origin" "-432 1992 40"
 "light_color" "235 159 0"
 "_tb_group" "59"
+"_tb_layer" "47"
 }
 // entity 58
 {
@@ -2181,6 +2189,7 @@
 "origin" "592 2072 232"
 "light_color" "235 159 0"
 "_tb_group" "60"
+"_tb_layer" "47"
 }
 // entity 64
 {
@@ -2188,6 +2197,7 @@
 "origin" "592 1992 40"
 "light_color" "235 159 0"
 "_tb_group" "60"
+"_tb_layer" "47"
 }
 // entity 65
 {
@@ -2262,6 +2272,7 @@
 "origin" "784 2072 232"
 "light_color" "235 159 0"
 "_tb_group" "61"
+"_tb_layer" "47"
 }
 // entity 71
 {
@@ -2269,6 +2280,7 @@
 "origin" "784 1992 40"
 "light_color" "235 159 0"
 "_tb_group" "61"
+"_tb_layer" "47"
 }
 // entity 72
 {
@@ -2675,6 +2687,7 @@
 "origin" "-2224 968 1112"
 "light_energy" "13"
 "omni_range" "25"
+"_tb_layer" "47"
 }
 // entity 120
 {
@@ -2786,6 +2799,7 @@
 "origin" "-2224 968 792"
 "light_energy" "2"
 "omni_range" "25"
+"_tb_layer" "47"
 }
 // entity 133
 {
@@ -2793,6 +2807,7 @@
 "origin" "-2224 968 424"
 "light_energy" "2"
 "omni_range" "25"
+"_tb_layer" "47"
 }
 // entity 134
 {
@@ -2800,6 +2815,7 @@
 "origin" "-2224 968 120"
 "light_energy" "13"
 "omni_range" "25"
+"_tb_layer" "47"
 }
 // entity 135
 {

@@ -4,6 +4,8 @@
 layers = 524289
 light_color = Color(1, 0.83149916, 0.7715255, 1)
 light_energy = 2.0
+light_specular = 0.0
 light_bake_mode = 0
+light_cull_mask = 4294967293
 omni_range = 80.0
 omni_attenuation = 0.5

@@ -159,7 +159,7 @@ appear_timer = NodePath("../AppearParticle/AppearTimer")
 metadata/_custom_type_script = "uid://dqsh5xco3dg1l"
 
 [node name="DieParticle" parent="." unique_id=421904193 instance=ExtResource("5_5nqab")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.040698, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7197683, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=587131759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.777, 0)

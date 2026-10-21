@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bd5iyhes8t6mk"]
+
+[ext_resource type="Texture2D" uid="uid://bkuyn5yff4a3l" path="res://models/blends/enemies/minions/riran/textures/T_Cylinder.005.png" id="1_sgaal"]
+
+[resource]
+resource_name = "M_Cylinder.005"
+cull_mode = 2
+albedo_texture = ExtResource("1_sgaal")
+metallic = 0.5
+metallic_specular = 0.0
+roughness = 0.0
+texture_filter = 0
+metadata/extras = {
+"pixel_art_studio": {
+"canvas": "T_Cylinder.005",
+"version": "1.3.1"
+}
+}
+metadata/_gltf_primary_texture_coord = 0

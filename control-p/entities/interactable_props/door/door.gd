@@ -25,6 +25,7 @@ var _moving: bool = false
 var _overlapping_players: Array[PhysicsBody3D] = []
 var _was_activated: bool = false
 var _activated_by: Array[Activator] = []
+var _sliding_audio: AudioReference
 
 
 func _func_godot_apply_properties(properties: Dictionary) -> void:
@@ -67,6 +68,11 @@ func _ready() -> void:
 	area.body_exited.connect(_area_on_body_exited)
 	add_child(area)
 	area.add_child(col)
+
+	_sliding_audio = AudioReferences.get_audio(
+		AudioPath.DOOR,
+		AudioPath.SLIDING
+	)
 	
 	_closed_pos = global_position
 	
@@ -214,11 +220,18 @@ func _move_to(target: Vector3) -> void:
 	
 	var distance: float = global_position.distance_to(target)
 	var duration: float = distance / speed
+
+	var stream: AudioStreamPlayer3D = AudioManager.play_audio(
+			_sliding_audio,
+			global_position,
+	)
 	
 	var tween: Tween = create_tween()
 	tween.tween_property(self, "global_position", target, duration)
 	await tween.finished
 	
+	if stream:
+		AudioManager.stop_audio_3d(stream)
 	_moving = false
 
 

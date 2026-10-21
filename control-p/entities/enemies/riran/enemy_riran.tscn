@@ -157,7 +157,7 @@ appear_timer = NodePath("../AppearParticle/AppearTimer")
 metadata/_custom_type_script = "uid://dqsh5xco3dg1l"
 
 [node name="DieParticle" parent="." unique_id=421904193 instance=ExtResource("5_2kwhh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.040698, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6016896, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=587131759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68417317, 0)
@@ -174,10 +174,10 @@ shape = SubResource("CapsuleShape3D_wh6rv")
 [node name="riran" parent="Model" unique_id=303195409 instance=ExtResource("6_niror")]
 transform = Transform3D(-0.7, 0, -6.119594e-08, 0, 0.7, 0, 6.119594e-08, 0, -0.7, 0, 0, 0)
 
-[node name="Armature" parent="Model/riran" index="0" unique_id=1287259625]
+[node name="Armature" parent="Model/riran" index="0" unique_id=1394926799]
 transform = Transform3D(1, 0, 0, 0, 0.98480767, -0.17364818, 0, 0.17364818, 0.98480767, 0, 0, 0)
 
-[node name="AnimationPlayer" parent="Model/riran" index="1" unique_id=37448210]
+[node name="AnimationPlayer" parent="Model/riran" index="1" unique_id=1516066798]
 playback_default_blend_time = 0.1
 
 [node name="NavMuzzle" type="Node3D" parent="." unique_id=1169921425]

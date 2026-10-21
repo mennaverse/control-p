@@ -19,3 +19,5 @@ printer inkjet print.flac by kyles -- https://freesound.org/s/637766/ -- License
 SFX_Spell_WhisperedShort-04 by Wavewire -- https://freesound.org/s/837459/ -- License: Creative Commons 0 -- assets/sounds/enemies/enemy_appear.wav -- part (treated)
 
 Laser Charge Up by magnuswaker -- https://freesound.org/s/588242/ -- License: Creative Commons 0 -- assets/sounds/enemies/agnomalis/charging.wav -- part (treated)
+
+explosion.flac by AntumDeluge -- https://freesound.org/s/582404/ -- License: Creative Commons 0 -- assets/sounds/enemies/explosion_enemy.mp3 -- part (treated)

@@ -22,4 +22,4 @@ enum Type {
 @export var pitch: float = 1.0
 
 @export_category("3D")
-@export var max_distance: float = 30.0
+@export var max_distance: float = 50.0

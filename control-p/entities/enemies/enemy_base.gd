@@ -110,4 +110,5 @@ func _on_appear_timer_timeout() -> void:
 
 
 func die() -> void:
+	player.shake_camera(0.1, 0.2, false)
 	enabled = false

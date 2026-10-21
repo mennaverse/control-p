@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://df5tgljr3r6ef"]
 
 [ext_resource type="Script" uid="uid://ck6sdfwr7plas" path="res://levels/level.gd" id="1_5a3m8"]
-[ext_resource type="Environment" uid="uid://wqe3h7nimvw6" path="res://levels/shared_env.tres" id="2_p0p73"]
+[ext_resource type="Environment" uid="uid://irjt3da8dynu" path="res://levels/default_env.tres" id="2_1nxuu"]
 [ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="3_e1pis"]
 [ext_resource type="Resource" uid="uid://hdn0b2d4bglk" path="res://maps/map_settings.tres" id="4_81n6k"]
 [ext_resource type="Texture2D" uid="uid://cyg2snr1w5xw5" path="res://addons/func_godot/textures/default_texture.png" id="5_81n6k"]
@@ -105,7 +105,7 @@ script = ExtResource("1_5a3m8")
 map = NodePath("NavigationRegion3D/FuncGodotMap")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=886414621]
-environment = ExtResource("2_p0p73")
+environment = ExtResource("2_1nxuu")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1341741732]
 navigation_mesh = SubResource("NavigationMesh_wh6rv")

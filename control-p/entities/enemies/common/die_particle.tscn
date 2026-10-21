@@ -2,11 +2,14 @@
 
 [ext_resource type="Script" uid="uid://cfnu67afoyamy" path="res://entities/enemies/common/die_particle.gd" id="1_5gkxl"]
 [ext_resource type="Texture2D" uid="uid://bmicf52ivuabm" path="res://sprites/smoke.png" id="2_lsnnw"]
+[ext_resource type="Material" uid="uid://brgmvr3ipmju4" path="res://entities/enemies/common/die_particle_explosion_material.tres" id="3_lsnnw"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ybbji"]
 resource_local_to_scene = true
 direction = Vector3(0, 1, 0)
+initial_velocity_min = 4.0
 initial_velocity_max = 4.0
+gravity = Vector3(0, -15, 0)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_els5k"]
 transparency = 2
@@ -25,14 +28,85 @@ particles_anim_loop = false
 material = SubResource("StandardMaterial3D_els5k")
 size = Vector2(0.3, 0.3)
 
-[node name="DieParticle" type="Node3D" unique_id=421904193 node_paths=PackedStringArray("particles")]
-script = ExtResource("1_5gkxl")
-particles = NodePath("GPUParticles3D")
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g3drn"]
+direction = Vector3(0, 0, 0)
+spread = 0.0
+use_rotation_velocity_3d = true
+rotation_velocity_3d_min = Vector3(0, 180, 0)
+rotation_velocity_3d_max = Vector3(0, 180, 0)
+gravity = Vector3(0, 0, 0)
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=229714004]
+[sub_resource type="SphereMesh" id="SphereMesh_t5r01"]
+material = ExtResource("3_lsnnw")
+radius = 2.0
+height = 4.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="Curve" id="Curve_lsnnw"]
+_data = [Vector2(0, 0.7008547), 0.0, 0.0, 0, 0, Vector2(0.504886, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.88888896), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_g3drn"]
+curve = SubResource("Curve_lsnnw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_k6itk"]
+direction = Vector3(0, 0, 0)
+spread = 0.0
+use_rotation_velocity_3d = true
+rotation_velocity_3d_min = Vector3(0, -180, 0)
+rotation_velocity_3d_max = Vector3(0, -180, 0)
+gravity = Vector3(0, 0, 0)
+use_scale_3d = true
+scale_3d_min = Vector3(1, 1, 1)
+scale_3d_max = Vector3(1, 1, 1)
+scale_curve = SubResource("CurveTexture_g3drn")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ggxl5"]
+transparency = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(1, 0.7411765, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_anydo"]
+material = SubResource("StandardMaterial3D_ggxl5")
+radius = 1.75
+height = 3.5
+radial_segments = 8
+rings = 4
+
+[node name="DieParticle" type="Node3D" unique_id=421904193 node_paths=PackedStringArray("smoke_particles", "outer_explosion_particles", "inner_explosion_particles")]
+script = ExtResource("1_5gkxl")
+smoke_particles = NodePath("Smoke")
+outer_explosion_particles = NodePath("OuterExplosion")
+inner_explosion_particles = NodePath("InnerExplosion")
+
+[node name="Smoke" type="GPUParticles3D" parent="." unique_id=229714004]
 emitting = false
 amount = 12
+lifetime = 0.5
 one_shot = true
 explosiveness = 1.0
+trail_enabled = true
+trail_lifetime = 0.5
 process_material = SubResource("ParticleProcessMaterial_ybbji")
 draw_pass_1 = SubResource("QuadMesh_wh6rv")
+
+[node name="OuterExplosion" type="GPUParticles3D" parent="." unique_id=375502061]
+transparency = 1.0
+emitting = false
+amount = 1
+lifetime = 0.5
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_g3drn")
+draw_pass_1 = SubResource("SphereMesh_t5r01")
+
+[node name="InnerExplosion" type="GPUParticles3D" parent="." unique_id=2092278811]
+transparency = 1.0
+emitting = false
+amount = 1
+lifetime = 0.5
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_k6itk")
+draw_pass_1 = SubResource("SphereMesh_anydo")
