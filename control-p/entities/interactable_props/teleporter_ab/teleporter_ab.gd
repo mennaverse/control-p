@@ -98,6 +98,9 @@ func _on_body_entered(body: Node3D) -> void:
 					Vector3.UP,
 					-delta
 			)
+
+		if body is Player:
+			body.animate_teleport()
 		
 		body.global_position = target_teleporter.global_position
 		body.global_rotation = target_teleporter.global_rotation

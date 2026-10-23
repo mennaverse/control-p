@@ -21,3 +21,7 @@ SFX_Spell_WhisperedShort-04 by Wavewire -- https://freesound.org/s/837459/ -- Li
 Laser Charge Up by magnuswaker -- https://freesound.org/s/588242/ -- License: Creative Commons 0 -- assets/sounds/enemies/agnomalis/charging.wav -- part (treated)
 
 explosion.flac by AntumDeluge -- https://freesound.org/s/582404/ -- License: Creative Commons 0 -- assets/sounds/enemies/explosion_enemy.mp3 -- part (treated)
+
+SlidingDoor.wav by TampaJoey -- https://freesound.org/s/588507/ -- License: Creative Commons 0 -- assets/sounds/environment/doors/sliding_door.mp3 -- part (treated)
+
+fweeng + Reverb by Fupicat -- https://freesound.org/s/607208/ -- License: Creative Commons 0 -- assets/sounds/environment/teleport_ab.mp3 -- part (treated)

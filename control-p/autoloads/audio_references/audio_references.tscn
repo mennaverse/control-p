@@ -7,7 +7,8 @@
 [ext_resource type="AudioStream" uid="uid://xp2vbcj5mbgt" path="res://assets/sounds/enemies/enemy_appear.wav" id="5_240yg"]
 [ext_resource type="AudioStream" uid="uid://dui5unp78voy3" path="res://assets/sounds/enemies/explosion_enemy.mp3" id="6_6de8y"]
 [ext_resource type="AudioStream" uid="uid://doay5ftcjfi43" path="res://assets/sounds/enemies/agnomalis/charging.wav" id="6_y2cle"]
-[ext_resource type="AudioStream" uid="uid://du2414rgh8ept" path="res://assets/sounds/doors/sliding_door.mp3" id="8_lojkp"]
+[ext_resource type="AudioStream" uid="uid://du2414rgh8ept" path="res://assets/sounds/environment/door/sliding_door.mp3" id="8_lojkp"]
+[ext_resource type="AudioStream" uid="uid://pw6hvs7j6cd2" path="res://assets/sounds/environment/teleport_ab.mp3" id="9_63cak"]
 
 [node name="AudioReferences" type="Node" unique_id=142928511]
 process_mode = 3
@@ -58,11 +59,19 @@ type = 1
 stream = ExtResource("6_y2cle")
 metadata/_custom_type_script = "uid://18xqypc3xfgx"
 
-[node name="Door" type="Node" parent="." unique_id=688117537]
+[node name="Environment" type="Node" parent="." unique_id=139734805]
 
-[node name="Sliding" type="Node" parent="Door" unique_id=2139877905]
+[node name="Door" type="Node" parent="Environment" unique_id=688117537]
+
+[node name="Sliding" type="Node" parent="Environment/Door" unique_id=2139877905]
 script = ExtResource("2_njruj")
 type = 1
 stream = ExtResource("8_lojkp")
 volume_db = 2.0
+metadata/_custom_type_script = "uid://18xqypc3xfgx"
+
+[node name="TeleportAB" type="Node" parent="Environment" unique_id=2080116510]
+script = ExtResource("2_njruj")
+stream = ExtResource("9_63cak")
+volume_db = -10.0
 metadata/_custom_type_script = "uid://18xqypc3xfgx"

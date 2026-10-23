@@ -70,6 +70,7 @@ func _ready() -> void:
 	area.add_child(col)
 
 	_sliding_audio = AudioReferences.get_audio(
+		AudioPath.ENVIRONMENT,
 		AudioPath.DOOR,
 		AudioPath.SLIDING
 	)

@@ -2173,13 +2173,13 @@
 // entity 157
 {
 "classname" "pickup_ammo_normal"
-"origin" "6008 4232 248"
+"origin" "5880 4232 248"
 "_tb_group" "56"
 }
 // entity 158
 {
 "classname" "pickup_ammo_normal"
-"origin" "6008 4088 248"
+"origin" "5880 4088 248"
 "_tb_group" "56"
 }
 // entity 159

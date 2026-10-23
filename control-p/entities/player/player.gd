@@ -10,6 +10,7 @@ extends CharacterBody3D
 @export_category("References")
 @export var collectable_wrapper: PackedScene
 @export var game_ui: GameUI
+@export var teleport_animator: TeleportAnimator
 @export var health: HealthComponent
 @export var movement: MovementComponent
 @export var gun: GunComponent
@@ -102,6 +103,12 @@ func hide_cannot_use() -> void:
 
 func has_key(key: DoorKey) -> bool:
 	return key in PlayerManager.keys_collected
+
+
+func animate_teleport() -> void:
+	if teleport_animator:
+		teleport_animator.animate()
+
 
 # UPGRADES
 
