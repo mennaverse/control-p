@@ -21,12 +21,17 @@ signal bullet_type_changed(new_bullet_type: BulletType)
 var is_shooting: bool = false
 var shoot_timer: float = 0.0
 var bullet_type_input_map: Dictionary[StringName, BulletType] = {}
+var shoot_audio: AudioReference
 
 
 func _ready() -> void:
 	bullet_type_changed.connect(shooting_arm.change_arm_from_changed)
 	PlayerManager.upgraded.connect(_on_player_upgraded)
 	recalculate_bullet_types.call_deferred()
+	shoot_audio = AudioReferences.get_audio(
+		AudioPath.PLAYER,
+		AudioPath.SHOOT,
+	)
 
 
 func _input(event: InputEvent) -> void:
@@ -88,11 +93,7 @@ func shoot() -> void:
 		# TODO: play sound no ammo for this type
 		return
 	
-	var audio: AudioReference = AudioReferences.get_audio(
-		AudioPath.PLAYER,
-		AudioPath.SHOOT,
-	)
-	AudioManager.play_audio(audio)
+	AudioManager.play_audio(shoot_audio)
 	
 	if not BulletManager.infinite_ammo_general and not PlayerManager.current_bullet_type.infinite_ammo:
 		PlayerManager.current_bullet_type.remaining_ammo = maxi(PlayerManager.current_bullet_type.remaining_ammo - 1, 0)

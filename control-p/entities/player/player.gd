@@ -129,7 +129,7 @@ func pickup_ammo(type: BulletType, amount: int) -> bool:
 			type.max_ammo_amount
 	)
 
-	print("Picked up ammo for type: " + str(type) + ", amount: " + str(amount) + ", remaining ammo: " + str(type.remaining_ammo))
+	# print("Picked up ammo for type: " + str(type) + ", amount: " + str(amount) + ", remaining ammo: " + str(type.remaining_ammo))
 	game_ui.set_ammo(type, type.remaining_ammo)
 	
 	return true

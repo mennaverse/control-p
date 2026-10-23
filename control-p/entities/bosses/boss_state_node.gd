@@ -11,6 +11,11 @@ var boss: BossBase
 func _setup(_state_machine: BossStateMachine) -> void:
 	state_machine = _state_machine
 	boss = state_machine.boss
+	_post_setup()
+
+
+func _post_setup() -> void:
+	pass
 
 
 func _enter() -> void:

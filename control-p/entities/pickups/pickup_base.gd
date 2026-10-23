@@ -34,6 +34,10 @@ func _on_body_entered(body: Node3D) -> void:
 	var consumed: bool = pickup._apply(body)
 	if not consumed:
 		return
+
+	var audio: AudioReference = pickup._get_sound()
+	if audio:
+		AudioManager.play_audio(audio)
 	
 	if pickup.recoverable and pickup.recover_secs > 0.0:
 		recovering = true

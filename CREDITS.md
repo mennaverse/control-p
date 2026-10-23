@@ -25,3 +25,11 @@ explosion.flac by AntumDeluge -- https://freesound.org/s/582404/ -- License: Cre
 SlidingDoor.wav by TampaJoey -- https://freesound.org/s/588507/ -- License: Creative Commons 0 -- assets/sounds/environment/doors/sliding_door.mp3 -- part (treated)
 
 fweeng + Reverb by Fupicat -- https://freesound.org/s/607208/ -- License: Creative Commons 0 -- assets/sounds/environment/teleport_ab.mp3 -- part (treated)
+
+Game Pickup by IENBA -- https://freesound.org/s/698768/ -- License: Creative Commons 0 -- assets/sounds/player/pickup_life.mp3 -- part (treated)
+
+Pickup / Notification Videogame UI Sound by Nomagician -- https://freesound.org/s/833635/ -- License: Creative Commons 0 -- assets/sounds/player/pickup_collectable.mp3 -- part (treated)
+
+User Interface Elegant Wooden Confirmation Sound by qubodup -- https://freesound.org/s/822568/ -- License: Creative Commons 0 -- assets/sounds/player/pickup_ammo_normal.mp3 -- part (treated)
+
+GASP_Power Up.wav by Rob_Marion -- https://freesound.org/s/541998/ -- License: Creative Commons 0 -- assets/sounds/player/upgraded.mp3 -- part (treated)

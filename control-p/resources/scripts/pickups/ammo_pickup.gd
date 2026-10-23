@@ -41,6 +41,15 @@ func _apply(_player: Player) -> bool:
 	return true
 
 
+func _get_sound() -> AudioReference:
+	return AudioReferences.get_audio(
+		AudioPath.PLAYER,
+		AudioPath.PICKUP,
+		AudioPath.AMMO,
+		AudioPath.NORMAL
+	)
+
+
 func _on_upgraded(node: PickupBase, upgrade: Upgrade) -> void:
 	if upgrade is not BulletUpgrade:
 		return

@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://beesm2oybdtqv"]
+
+[ext_resource type="Texture2D" uid="uid://b5epk0jxjd6in" path="res://models/blends/missile/textures/texture.png" id="1_d5yn2"]
+
+[resource]
+resource_name = "Material.001"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+diffuse_mode = 3
+specular_mode = 2
+albedo_texture = ExtResource("1_d5yn2")
+metallic = 0.5
+metallic_specular = 0.0

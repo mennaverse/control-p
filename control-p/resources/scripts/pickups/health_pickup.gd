@@ -23,6 +23,14 @@ func _on_recover(_node: PickupBase) -> void:
 	pass
 
 
+func _get_sound() -> AudioReference:
+	return AudioReferences.get_audio(
+		AudioPath.PLAYER,
+		AudioPath.PICKUP,
+		AudioPath.LIFE
+	)
+
+
 func _can_pickup(player: Player) -> bool:
 	return player.health.current_health < player.health.max_health or overheal
 
