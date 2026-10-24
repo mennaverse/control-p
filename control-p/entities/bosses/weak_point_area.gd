@@ -6,12 +6,6 @@ const NO_ENERGY_MULTIPLIER: float = 0.0
 const ENERGY_MULTIPLIER: float = 0.5
 const MIN_PULSE_DURATION: float = 0.001
 
-var _elapsed_time: float = 0.0
-var _pulsing: bool = false
-var _vulnerable: bool = false
-var _mesh_instances: Array[MeshInstance3D] = []
-var _materials: Array[StandardMaterial3D] = []
-
 @export_category("Properties")
 @export var min_energy_multiplier: float = 0.0
 @export var max_energy_multiplier: float = 3.0
@@ -26,6 +20,13 @@ var _materials: Array[StandardMaterial3D] = []
 
 @export var enemy: BossBase
 
+var _elapsed_time: float = 0.0
+var _pulsing: bool = false
+var _vulnerable: bool = false
+var _mesh_instances: Array[MeshInstance3D] = []
+var _materials: Array[StandardMaterial3D] = []
+var _hit_sound: AudioReference
+
 
 func _ready() -> void:
 	if not enemy:
@@ -38,6 +39,11 @@ func _ready() -> void:
 			var mat: Material = mesh.get_active_material(0)
 			if mat is StandardMaterial3D:
 				_materials.append(mat)
+
+	_hit_sound = AudioReferences.get_audio(
+		AudioPath.ENEMY,
+		AudioPath.HIT
+	)
 
 	_apply_vulnerability_visuals()
 
@@ -67,6 +73,7 @@ func shot(bullet: Bullet) -> void:
 	enemy.show_damage_label(bullet, damage_amount)
 
 	PlayerManager.boss_damage.emit(enemy, enemy.health.current_health)
+	AudioManager.play_audio_3d(_hit_sound, global_position)
 
 	enemy.shake()
 

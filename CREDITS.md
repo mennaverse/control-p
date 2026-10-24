@@ -55,3 +55,5 @@ Error.ogg by TheMrAngelGames584 -- https://freesound.org/s/670276/ -- License: C
 Wet Spell shoot by Bertsz -- https://freesound.org/s/524305/ -- License: Creative Commons 0 -- assets/sounds/bosses/furnace/furnace_summon.mp3 -- part (treated)
 
 Jumppad by zivs -- https://freesound.org/s/725734/ -- License: Creative Commons 0 -- assets/sounds/environment/jump_pad.mp3 -- part (treated)
+
+220729_Helium_tube_hits.wav by CasualSoundExplorer -- https://freesound.org/s/648403/ -- License: Creative Commons 0 -- assets/sounds/enemies/enemy_hit.mp3 -- part (treated)

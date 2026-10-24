@@ -16,6 +16,7 @@ const COLLISION_KNOCKBACK: float = 8.0
 
 var vulnerable: bool = false
 var stream: AudioStreamPlayer3D
+var _hit_sound: AudioReference
 
 
 func _func_godot_apply_properties(entity_properties: Dictionary) -> void:
@@ -32,6 +33,10 @@ func _ready() -> void:
 
 	area.body_entered.connect(_on_body_entered)
 	base.health.died.connect(_on_health_died)
+	_hit_sound = AudioReferences.get_audio(
+		AudioPath.ENEMY,
+		AudioPath.HIT
+	)
 
 
 func shot(bullet: Bullet) -> void:
@@ -46,6 +51,7 @@ func shot(bullet: Bullet) -> void:
 		if flash_component:
 			flash_component.flash()
 
+		AudioManager.play_audio_3d(_hit_sound, global_position)
 		base.show_damage_label(bullet, damage_amount)
 	else:
 		bullet.bounce()

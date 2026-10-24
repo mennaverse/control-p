@@ -16,6 +16,8 @@ const PARRIED_DAMAGE: float = 10.0
 @export var flash_component: FlashComponent
 @export var die_particle: DieParticle
 
+var _hit_sound: AudioReference
+
 
 func _func_godot_apply_properties(entity_properties: Dictionary) -> void:
 	FuncGodotUtils.apply_properties(entity_properties, base)
@@ -31,6 +33,10 @@ func _ready() -> void:
 
 	knockback_player_area.body_entered.connect(_on_knockback_player_area_body_entered)
 	base.health.died.connect(_on_health_died)
+	_hit_sound = AudioReferences.get_audio(
+		AudioPath.ENEMY,
+		AudioPath.HIT
+	)
 
 
 func enemy_shot(bullet: EnemyBullet) -> void:
@@ -62,6 +68,7 @@ func shot(bullet: Bullet) -> void:
 	if flash_component:
 		flash_component.flash()
 
+	AudioManager.play_audio_3d(_hit_sound, global_position)
 	base.show_damage_label(bullet, damage_amount)
 
 

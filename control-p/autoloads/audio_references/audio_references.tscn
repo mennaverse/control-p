@@ -23,6 +23,7 @@
 [ext_resource type="AudioStream" uid="uid://b4147lqfh3wxh" path="res://assets/sounds/bosses/furnace/furnace_summon.mp3" id="14_5j0u8"]
 [ext_resource type="AudioStream" uid="uid://t8iepns0j2vd" path="res://assets/sounds/environment/lever.mp3" id="15_sbpni"]
 [ext_resource type="AudioStream" uid="uid://cglkmsnp3i7ip" path="res://assets/sounds/environment/missile/missile_explosion.mp3" id="19_afmel"]
+[ext_resource type="AudioStream" uid="uid://7x7kpgijhhmi" path="res://assets/sounds/enemies/enemy_hit.mp3" id="20_qtys0"]
 [ext_resource type="AudioStream" uid="uid://dsn7ocr13yp1a" path="res://assets/sounds/environment/jump_pad.mp3" id="22_ha4g2"]
 
 [node name="AudioReferences" type="Node" unique_id=142928511]
@@ -142,24 +143,6 @@ metadata/_custom_type_script = "uid://18xqypc3xfgx"
 
 [node name="Enemy" type="Node" parent="." unique_id=383057905]
 
-[node name="Appear" type="Node" parent="Enemy" unique_id=699103254]
-script = ExtResource("2_njruj")
-stream = ExtResource("5_240yg")
-bus = &"Enemies"
-volume_db = -15.0
-pitch_randomize = true
-metadata/_custom_type_script = "uid://18xqypc3xfgx"
-
-[node name="Explosion" type="Node" parent="Enemy" unique_id=760976513]
-script = ExtResource("2_njruj")
-type = 1
-stream = ExtResource("6_6de8y")
-bus = &"Enemies"
-volume_db = -5.0
-pitch_randomize = true
-pitch_diff = 0.1
-metadata/_custom_type_script = "uid://18xqypc3xfgx"
-
 [node name="Agnomalis" type="Node" parent="Enemy" unique_id=424695267]
 
 [node name="Charging" type="Node" parent="Enemy/Agnomalis" unique_id=2055198179]
@@ -188,6 +171,34 @@ bus = &"Enemies"
 pitch_randomize = true
 pitch_diff = 0.1
 pitch = 0.5
+metadata/_custom_type_script = "uid://18xqypc3xfgx"
+
+[node name="Appear" type="Node" parent="Enemy" unique_id=699103254]
+script = ExtResource("2_njruj")
+stream = ExtResource("5_240yg")
+bus = &"Enemies"
+volume_db = -15.0
+pitch_randomize = true
+metadata/_custom_type_script = "uid://18xqypc3xfgx"
+
+[node name="Explosion" type="Node" parent="Enemy" unique_id=760976513]
+script = ExtResource("2_njruj")
+type = 1
+stream = ExtResource("6_6de8y")
+bus = &"Enemies"
+volume_db = -5.0
+pitch_randomize = true
+pitch_diff = 0.1
+metadata/_custom_type_script = "uid://18xqypc3xfgx"
+
+[node name="Hit" type="Node" parent="Enemy" unique_id=382004838]
+script = ExtResource("2_njruj")
+type = 1
+stream = ExtResource("20_qtys0")
+bus = &"Enemies"
+pitch_randomize = true
+pitch_diff = 0.1
+pitch = 0.6
 metadata/_custom_type_script = "uid://18xqypc3xfgx"
 
 [node name="Environment" type="Node" parent="." unique_id=139734805]
@@ -230,5 +241,6 @@ script = ExtResource("2_njruj")
 type = 1
 stream = ExtResource("15_sbpni")
 bus = &"Ambient"
+volume_db = -5.0
 pitch = 1.2
 metadata/_custom_type_script = "uid://18xqypc3xfgx"
