@@ -3,6 +3,10 @@ class_name EnemyBase
 extends Node
 
 
+const DAMAGE_LABEL_OFFSET: float = 0.2
+const DAMAGE_LABEL_DURATION: float = 0.6
+
+
 @export_category("Properties")
 @export var initial_state: StringName = &"idle"
 
@@ -20,6 +24,7 @@ extends Node
 @export var state_machine: EnemyStateMachine
 @export var appear_particles: GPUParticles3D
 @export var appear_timer: Timer
+@export var damage_label_scene: PackedScene
 
 var state_map: Dictionary[StringName, EnemyStateNode] = {}
 var player: Player
@@ -77,6 +82,28 @@ func _ready() -> void:
 		AudioPath.ENEMY,
 		AudioPath.APPEAR
 	)
+
+
+func show_damage_label(bullet: Bullet, amount: float) -> void:
+	if not damage_label_scene:
+		return
+
+	var label: Label3D = damage_label_scene.instantiate()
+	add_sibling(label)
+	label.global_position = bullet.global_position
+	label.text = str(int(amount))
+
+	var tween: Tween = create_tween()
+	tween.tween_property(label, "global_position:y", DAMAGE_LABEL_OFFSET, DAMAGE_LABEL_DURATION) \
+		.set_trans(Tween.TRANS_SINE) \
+		.set_ease(Tween.EASE_OUT) \
+		.as_relative()
+
+	tween.set_parallel(true)
+	tween.tween_property(label, "modulate:a", 0.0, DAMAGE_LABEL_DURATION).from(1.0)
+	tween.tween_property(label, "outline_modulate:a", 0.0, DAMAGE_LABEL_DURATION).from(1.0)
+	tween.tween_callback(label.queue_free) \
+		.set_delay(DAMAGE_LABEL_DURATION * 2.0)
 
 
 func change_state(state: StringName) -> void:

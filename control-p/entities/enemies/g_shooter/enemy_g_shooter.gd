@@ -81,12 +81,17 @@ func update_fall() -> void:
 
 
 func shot(bullet: Bullet) -> void:
+	var damage_amount: float = 0.0
 	for rule in base.damage_rules:
 		if not rule.bullet_type or rule.bullet_type == bullet.current_type:
-			base.health.take_damage(rule.calculate_damage())
+			damage_amount += rule.calculate_damage()
+
+	base.health.take_damage(damage_amount)
 
 	if flash_component:
 		flash_component.flash()
+
+	base.show_damage_label(bullet, damage_amount)
 
 
 func _on_knockback_player_area_body_entered(body: Node) -> void:

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="3_vx4lf"]
 [ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="4_3vyl4"]
 [ext_resource type="PackedScene" uid="uid://ceekfc3gw3f2i" path="res://entities/enemies/common/die_particle.tscn" id="5_2kwhh"]
+[ext_resource type="PackedScene" uid="uid://dcjc5oelmgkcm" path="res://entities/enemies/common/damage_label.tscn" id="5_73egn"]
 [ext_resource type="PackedScene" uid="uid://7osx8sxm57dw" path="res://models/blends/enemies/minions/riran/riran.blend" id="6_niror"]
 [ext_resource type="Script" uid="uid://dc6wpj6psoe24" path="res://shared_components/flash_component.gd" id="7_dkygt"]
 [ext_resource type="Material" uid="uid://dijyc4fodstm" path="res://entities/enemies/common/flash_material.tres" id="8_rf208"]
@@ -154,6 +155,7 @@ health = NodePath("../HealthComponent")
 state_machine = NodePath("../EnemyStateMachine")
 appear_particles = NodePath("../AppearParticle")
 appear_timer = NodePath("../AppearParticle/AppearTimer")
+damage_label_scene = ExtResource("5_73egn")
 metadata/_custom_type_script = "uid://dqsh5xco3dg1l"
 
 [node name="DieParticle" parent="." unique_id=421904193 instance=ExtResource("5_2kwhh")]
@@ -174,10 +176,10 @@ shape = SubResource("CapsuleShape3D_wh6rv")
 [node name="riran" parent="Model" unique_id=303195409 instance=ExtResource("6_niror")]
 transform = Transform3D(-0.7, 0, -6.119594e-08, 0, 0.7, 0, 6.119594e-08, 0, -0.7, 0, 0, 0)
 
-[node name="Armature" parent="Model/riran" index="0" unique_id=1394926799]
+[node name="Armature" parent="Model/riran" index="0" unique_id=1909203652]
 transform = Transform3D(1, 0, 0, 0, 0.98480767, -0.17364818, 0, 0.17364818, 0.98480767, 0, 0, 0)
 
-[node name="AnimationPlayer" parent="Model/riran" index="1" unique_id=1516066798]
+[node name="AnimationPlayer" parent="Model/riran" index="1" unique_id=1697222409]
 playback_default_blend_time = 0.1
 
 [node name="NavMuzzle" type="Node3D" parent="." unique_id=1169921425]

@@ -61,7 +61,10 @@ func shot(bullet: Bullet) -> void:
 	if not _vulnerable:
 		return
 
-	enemy.health.take_damage(bullet.current_type.damage_base)
+	var damage_amount: float = bullet.current_type.damage_base
+
+	enemy.health.take_damage(damage_amount)
+	enemy.show_damage_label(bullet, damage_amount)
 
 	PlayerManager.boss_damage.emit(enemy, enemy.health.current_health)
 
@@ -76,7 +79,7 @@ func shot(bullet: Bullet) -> void:
 
 
 func enemy_shot(bullet: EnemyBullet) -> void:
-	if not bullet.is_reflected:
+	if not bullet.is_reflected and not _vulnerable:
 		return
 
 	enemy.health.take_damage(bullet.current_type.damage * bullet.reflected_damage_multiplier)

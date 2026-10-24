@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bk5xackdjdvte" path="res://entities/bosses/weak_point_area.gd" id="3_j3qlx"]
 [ext_resource type="Script" uid="uid://ccwu56lsljiy7" path="res://entities/bosses/boss_base.gd" id="4_yp4am"]
 [ext_resource type="PackedScene" uid="uid://daupm3lsm6exe" path="res://entities/upgrades/bullets/upgrade_flame.tscn" id="5_iavo0"]
+[ext_resource type="PackedScene" uid="uid://dcjc5oelmgkcm" path="res://entities/enemies/common/damage_label.tscn" id="6_rpe07"]
 [ext_resource type="PackedScene" uid="uid://c7im4v4mmhte2" path="res://models/blends/enemies/furnace/furnace.blend" id="7_gbv5s"]
 [ext_resource type="Script" uid="uid://uuah6h1e4gmf" path="res://entities/bosses/boss_state_machine.gd" id="7_l01o2"]
 [ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="10_82h4w"]
@@ -124,6 +125,7 @@ model = NodePath("../Model")
 health = NodePath("../HealthComponent")
 status_effect = NodePath("../StatusEffectComponent")
 state_machine = NodePath("../BossStateMachine")
+damage_label_scene = ExtResource("6_rpe07")
 metadata/_custom_type_script = "uid://ccwu56lsljiy7"
 
 [node name="BodyCollisionShape3D" type="CollisionShape3D" parent="." unique_id=2056847563]

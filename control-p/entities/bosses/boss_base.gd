@@ -7,6 +7,10 @@ signal changed_phase(new_phase: int)
 signal disabled
 
 
+const DAMAGE_LABEL_OFFSET: float = 0.2
+const DAMAGE_LABEL_DURATION: float = 0.6
+
+
 @export_category("Properties")
 @export var title_name: String = "Boss"
 @export var receivers: String = "boss"
@@ -22,6 +26,7 @@ signal disabled
 @export var health: HealthComponent
 @export var status_effect: StatusEffectComponent
 @export var state_machine: BossStateMachine
+@export var damage_label_scene: PackedScene
 
 var state_map: Dictionary[StringName, BossStateNode] = {}
 var blackboard: Dictionary[String, Variant] = {}
@@ -121,6 +126,28 @@ func change_phase(new_phase: int) -> void:
 
 func change_state(state: StringName) -> void:
 	state_machine.change_state(state.to_snake_case())
+
+
+func show_damage_label(bullet: Bullet, amount: float) -> void:
+	if not damage_label_scene:
+		return
+
+	var label: Label3D = damage_label_scene.instantiate()
+	add_sibling(label)
+	label.global_position = bullet.global_position
+	label.text = str(int(amount))
+
+	var tween: Tween = create_tween()
+	tween.tween_property(label, "global_position:y", DAMAGE_LABEL_OFFSET, DAMAGE_LABEL_DURATION) \
+		.set_trans(Tween.TRANS_SINE) \
+		.set_ease(Tween.EASE_OUT) \
+		.as_relative()
+
+	tween.set_parallel(true)
+	tween.tween_property(label, "modulate:a", 0.0, DAMAGE_LABEL_DURATION).from(1.0)
+	tween.tween_property(label, "outline_modulate:a", 0.0, DAMAGE_LABEL_DURATION).from(1.0)
+	tween.tween_callback(label.queue_free) \
+		.set_delay(DAMAGE_LABEL_DURATION * 2.0)
 
 
 func shake(duration: float = 0.12, intensity: float = 0.05) -> void:

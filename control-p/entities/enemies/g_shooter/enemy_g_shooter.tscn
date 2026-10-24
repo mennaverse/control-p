@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="4_2gil3"]
 [ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="4_d43x7"]
 [ext_resource type="PackedScene" uid="uid://ceekfc3gw3f2i" path="res://entities/enemies/common/die_particle.tscn" id="5_5nqab"]
+[ext_resource type="PackedScene" uid="uid://dcjc5oelmgkcm" path="res://entities/enemies/common/damage_label.tscn" id="5_cml80"]
 [ext_resource type="Script" uid="uid://bml5b6c0et6f4" path="res://entities/enemies/g_shooter/states/enemy_g_shooter_jumping_state.gd" id="5_jmpst"]
 [ext_resource type="Script" uid="uid://gxrb6j1dceo1" path="res://entities/enemies/g_shooter/states/enemy_g_shooter_shooting_state.gd" id="6_shpst"]
 [ext_resource type="Script" uid="uid://dc6wpj6psoe24" path="res://shared_components/flash_component.gd" id="6_w0j43"]
@@ -156,6 +157,7 @@ health = NodePath("../HealthComponent")
 state_machine = NodePath("../EnemyStateMachine")
 appear_particles = NodePath("../AppearParticle")
 appear_timer = NodePath("../AppearParticle/AppearTimer")
+damage_label_scene = ExtResource("5_cml80")
 metadata/_custom_type_script = "uid://dqsh5xco3dg1l"
 
 [node name="DieParticle" parent="." unique_id=421904193 instance=ExtResource("5_5nqab")]

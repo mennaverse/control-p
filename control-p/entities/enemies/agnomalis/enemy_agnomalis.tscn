@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="3_qx58t"]
 [ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="4_53myp"]
 [ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="5_dkmv6"]
+[ext_resource type="PackedScene" uid="uid://dcjc5oelmgkcm" path="res://entities/enemies/common/damage_label.tscn" id="5_s2uvh"]
 [ext_resource type="PackedScene" uid="uid://ceekfc3gw3f2i" path="res://entities/enemies/common/die_particle.tscn" id="5_x4d62"]
 [ext_resource type="Script" uid="uid://dc6wpj6psoe24" path="res://shared_components/flash_component.gd" id="6_htl7t"]
 [ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="6_q0ft2"]
@@ -152,6 +153,7 @@ health = NodePath("../HealthComponent")
 state_machine = NodePath("../EnemyStateMachine")
 appear_particles = NodePath("../AppearParticle")
 appear_timer = NodePath("../AppearParticle/AppearTimer")
+damage_label_scene = ExtResource("5_s2uvh")
 metadata/_custom_type_script = "uid://dqsh5xco3dg1l"
 
 [node name="DieParticle" parent="." unique_id=421904193 instance=ExtResource("5_x4d62")]
@@ -164,14 +166,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4995203, 0)
 
 [node name="agnomalis" parent="Model" unique_id=987920081 instance=ExtResource("2_qx58t")]
 
-[node name="Icosphere" parent="Model/agnomalis/Empty" parent_id_path=PackedInt32Array(987920081, 675313928) index="0" unique_id=841823732]
+[node name="Icosphere" parent="Model/agnomalis/Empty" parent_id_path=PackedInt32Array(987920081, 415465351) index="0" unique_id=1883226382]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 1.5, 0)
 "blend_shapes/Key 1" = 1.0
 
-[node name="Sphere" parent="Model/agnomalis/Empty" parent_id_path=PackedInt32Array(987920081, 675313928) index="1" unique_id=907450248]
+[node name="Sphere" parent="Model/agnomalis/Empty" parent_id_path=PackedInt32Array(987920081, 415465351) index="1" unique_id=121682784]
 transform = Transform3D(1.000172, 0, 0, 0, 1.000172, 0, 0, 0, 1.000172, 0, 1.5, 0)
 
-[node name="AnimationPlayer" parent="Model/agnomalis" index="1" unique_id=1934916068]
+[node name="AnimationPlayer" parent="Model/agnomalis" index="1" unique_id=60814559]
 playback_default_blend_time = 0.1
 
 [node name="Area3D" type="Area3D" parent="." unique_id=50246308]
