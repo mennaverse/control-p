@@ -16,6 +16,9 @@ func _enter_state() -> void:
 	explosion_finished = false
 	animation_finished = false
 	upgrade_spawned = false
+
+	obj.disable_collisions()
+
 	if not obj.explosion_player.spawned_upgrade.is_connected(_on_explosion_spawned_upgrade):
 		obj.explosion_player.spawned_upgrade.connect(_on_explosion_spawned_upgrade)
 	if not obj.explosion_player.explosion_finished.is_connected(_on_explosion_finished):
@@ -41,7 +44,6 @@ func _exit_state() -> void:
 func _on_animation_finished(anim_name: StringName) -> void:
 	if anim_name == &"exploding":
 		animation_finished = true
-		boss.enabled = false
 		if explosion_finished and upgrade_spawned:
 			boss.change_state(&"dead")
 
@@ -55,3 +57,4 @@ func _on_explosion_finished() -> void:
 func _on_explosion_spawned_upgrade(spawn_position: Vector3) -> void:
 	boss.spawn_upgrade(spawn_position)
 	upgrade_spawned = true
+	boss.enabled = false

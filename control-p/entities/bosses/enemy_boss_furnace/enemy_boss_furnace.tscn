@@ -266,7 +266,7 @@ lifetime = 0.6
 process_material = SubResource("ParticleProcessMaterial_lc1sj")
 draw_pass_1 = SubResource("QuadMesh_ulm55")
 
-[node name="ExplosionPlayer" parent="." unique_id=1176960693 node_paths=PackedStringArray("object") instance=ExtResource("18_m6gmi")]
-object = NodePath("..")
+[node name="ExplosionPlayer" parent="." unique_id=1176960693 instance=ExtResource("18_m6gmi")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 
 [editable path="Model/furnace"]

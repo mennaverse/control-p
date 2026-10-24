@@ -109,10 +109,10 @@ func set_vulnerable(vulnerable: bool) -> void:
 
 
 func _on_base_disabled() -> void:
-	_disable_collisions()
+	disable_collisions()
 
 
-func _disable_collisions() -> void:
+func disable_collisions() -> void:
 	for collider in colliders:
 		collider.disabled = true
 

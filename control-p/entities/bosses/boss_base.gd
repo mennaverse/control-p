@@ -31,10 +31,10 @@ var enabled: bool = false:
 		enabled = value
 		if value:
 			_try_acquire_player()
-			object.show()
+			model.show()
 		else:
 			disabled.emit()
-			object.hide()
+			model.hide()
 
 var _shake_origin: Vector3 = Vector3.ZERO
 var _shake_duration: float = 0.0
