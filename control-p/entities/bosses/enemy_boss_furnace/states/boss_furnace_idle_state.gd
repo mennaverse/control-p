@@ -7,12 +7,17 @@ const CHANCE_OF_GOING_TO_SUMMON_SPOT: float = 0.5
 @export var idle_duration: float = 2.5
 
 var _elapsed_time: float = 0.0
+var obj: EnemyBossFurnace
+
+
+func _post_setup() -> void:
+	obj = boss.object as EnemyBossFurnace
 
 
 func _enter_state() -> void:
 	_elapsed_time = 0.0
-	if boss.animation_player.has_animation(&"idle"):
-		boss.animation_player.play(&"idle")
+	if obj.animation_player.has_animation(&"idle"):
+		obj.animation_player.play(&"idle")
 
 
 func _exit_state() -> void:

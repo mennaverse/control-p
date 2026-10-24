@@ -13,6 +13,9 @@ var _mesh_instances: Array[MeshInstance3D] = []
 var _materials: Array[StandardMaterial3D] = []
 
 @export_category("Properties")
+@export var min_energy_multiplier: float = 0.0
+@export var max_energy_multiplier: float = 3.0
+@export var wave_amplitude: float = 1.5
 @export var pulse_duration: float = 1.0
 @export var vulnerable: bool = false:
 	set(value):
@@ -29,7 +32,7 @@ func _ready() -> void:
 		push_warning("WeakPointArea '%s' has no enemy assigned." % name)
 		return
 
-	for mesh in enemy.find_children("*", "MeshInstance3D"):
+	for mesh in enemy.object.find_children("*", "MeshInstance3D"):
 		if mesh is MeshInstance3D:
 			_mesh_instances.append(mesh)
 			var mat: Material = mesh.get_active_material(0)
@@ -42,11 +45,16 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _pulsing:
 		_elapsed_time += delta
-		var duration: float = max(pulse_duration, MIN_PULSE_DURATION)
+		var duration: float = maxf(pulse_duration, MIN_PULSE_DURATION)
 		var phase: float = (_elapsed_time / duration) * TAU
+		var normalized_sin: float = (sin(phase) + 1.0) / 2.0
 		_elapsed_time = fmod(_elapsed_time, TAU)
 		for mat in _materials:
-			mat.emission_energy = ENERGY_MULTIPLIER * (0.5 + 0.5 * sin(phase))
+			mat.emission_energy = (
+					min_energy_multiplier
+					+ (max_energy_multiplier - min_energy_multiplier)
+					* (wave_amplitude * normalized_sin)
+			)
 
 
 func shot(bullet: Bullet) -> void:

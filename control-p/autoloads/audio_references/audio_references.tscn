@@ -37,6 +37,7 @@ metadata/_custom_type_script = "uid://18xqypc3xfgx"
 script = ExtResource("2_njruj")
 stream = ExtResource("5_l1xbd")
 bus = &"Player"
+volume_db = -5.0
 metadata/_custom_type_script = "uid://18xqypc3xfgx"
 
 [node name="Life" type="Node" parent="Player/Pickup" unique_id=16576706]
@@ -84,7 +85,7 @@ metadata/_custom_type_script = "uid://18xqypc3xfgx"
 script = ExtResource("2_njruj")
 stream = ExtResource("5_240yg")
 bus = &"Enemies"
-volume_db = -5.0
+volume_db = -15.0
 pitch_randomize = true
 metadata/_custom_type_script = "uid://18xqypc3xfgx"
 

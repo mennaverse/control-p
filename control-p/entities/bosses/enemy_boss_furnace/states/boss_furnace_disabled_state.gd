@@ -5,27 +5,32 @@ extends BossStateNode
 @export var time_to_recover: float = 6.0
 
 var _elapsed_time: float = 0.0
+var obj: EnemyBossFurnace
+
+
+func _post_setup() -> void:
+	obj = boss.object as EnemyBossFurnace
 
 
 func _enter_state() -> void:
 	_elapsed_time = 0.0
 	boss.changed_phase.connect(_on_enemy_changed_phase)
-	if boss.animation_player.has_animation(&"disabled"):
-		boss.animation_player.play(&"disabled")
-	boss.set_vulnerable(true)
-	boss.set_vulnerability_particles(true)
+	if obj.animation_player.has_animation(&"disabled"):
+		obj.animation_player.play(&"disabled")
+	obj.set_vulnerable(true)
+	obj.set_vulnerability_particles(true)
 
 
 func _exit_state() -> void:
 	boss.changed_phase.disconnect(_on_enemy_changed_phase)
-	boss.set_vulnerable(false)
-	boss.set_vulnerability_particles(false)
+	obj.set_vulnerable(false)
+	obj.set_vulnerability_particles(false)
 
 
 func _state_physics_process(_delta: float) -> void:
-	if boss.velocity.length() > 0.0:
-		boss.move_and_slide()
-	boss.velocity = boss.velocity.move_toward(Vector3.ZERO, 0.4)
+	if obj.velocity.length() > 0.0:
+		obj.move_and_slide()
+	obj.velocity = obj.velocity.move_toward(Vector3.ZERO, 0.4)
 
 
 func _state_process(delta: float) -> void:

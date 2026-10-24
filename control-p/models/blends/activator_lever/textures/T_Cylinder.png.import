@@ -2,12 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d4fdf1vivow0d"
+uid="uid://djhy8gwndfxu5"
 path="res://.godot/imported/T_Cylinder.png-8c96a3a72cce9b49f20240e099500c70.ctex"
 metadata={
 "vram_texture": false
 }
-generator_parameters={}
 
 [deps]
 
@@ -16,7 +15,7 @@ dest_files=["res://.godot/imported/T_Cylinder.png-8c96a3a72cce9b49f20240e099500c
 
 [params]
 
-compress/mode=3
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

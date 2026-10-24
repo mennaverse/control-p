@@ -4,7 +4,8 @@
 [ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="2_yp4am"]
 [ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="3_iavo0"]
 [ext_resource type="Script" uid="uid://bk5xackdjdvte" path="res://entities/bosses/weak_point_area.gd" id="3_j3qlx"]
-[ext_resource type="PackedScene" uid="uid://daupm3lsm6exe" path="res://entities/upgrades/bullets/upgrade_flame.tscn" id="4_yp4am"]
+[ext_resource type="Script" uid="uid://ccwu56lsljiy7" path="res://entities/bosses/boss_base.gd" id="4_yp4am"]
+[ext_resource type="PackedScene" uid="uid://daupm3lsm6exe" path="res://entities/upgrades/bullets/upgrade_flame.tscn" id="5_iavo0"]
 [ext_resource type="PackedScene" uid="uid://c7im4v4mmhte2" path="res://models/blends/enemies/furnace/furnace.blend" id="7_gbv5s"]
 [ext_resource type="Script" uid="uid://uuah6h1e4gmf" path="res://entities/bosses/boss_state_machine.gd" id="7_l01o2"]
 [ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="10_82h4w"]
@@ -94,30 +95,36 @@ billboard_mode = 2
 material = SubResource("StandardMaterial3D_m6gmi")
 size = Vector2(0.2, 0.2)
 
-[node name="EnemyBossFurnace" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("nav_agent", "missile_muzzle", "shooting_muzzle", "wall_collide_area", "player_bouncing_areas", "model", "animation_player", "health", "status_effect", "state_machine", "explosion_player", "colliders", "weak_point_areas", "vulnerable_particles") groups=["activatables", "bosses"]]
+[node name="EnemyBossFurnace" type="CharacterBody3D" unique_id=502109960 node_paths=PackedStringArray("base", "animation_player", "nav_agent", "missile_muzzle", "shooting_muzzle", "wall_collide_area", "explosion_player", "player_bouncing_areas", "colliders", "weak_point_areas", "vulnerable_particles")]
 collision_layer = 11
 collision_mask = 11
 script = ExtResource("1_xt0sv")
 damage_rules = Array[ExtResource("2_yp4am")]([SubResource("Resource_6ckbn")])
+base = NodePath("BossBase")
+animation_player = NodePath("Model/furnace/AnimationPlayer")
 nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
 missile_muzzle = NodePath("MissileMuzzle/Marker3D")
 shooting_muzzle = NodePath("ShootingMuzzles/Muzzle1")
 wall_collide_area = NodePath("WallCollideArea")
+explosion_player = NodePath("ExplosionPlayer")
 player_bouncing_areas = [NodePath("PlayerBouncingArea")]
+colliders = [NodePath("PlayerBouncingArea/CollisionShape3D"), NodePath("PlayerBouncingArea/CollisionShape3D2"), NodePath("PlayerBouncingArea/CollisionShape3D3"), NodePath("PlayerBouncingArea/CollisionShape3D4"), NodePath("WeakPointArea/CollisionShape3D"), NodePath("WallCollideArea/CollisionShape3D")]
+weak_point_areas = [NodePath("WeakPointArea")]
+vulnerable_particles = [NodePath("VulnerableParticles")]
+
+[node name="BossBase" type="Node" parent="." unique_id=932783770 node_paths=PackedStringArray("object", "model", "health", "status_effect", "state_machine") groups=["activatables", "bosses"]]
+script = ExtResource("4_yp4am")
 title_name = "Furnace"
 receivers = "boss_furnace"
 receivers_array = Array[String](["boss_furnace"])
 initial_state = &"asleep"
-upgrade_scene = ExtResource("4_yp4am")
-model = NodePath("Model")
-animation_player = NodePath("Model/furnace/AnimationPlayer")
-health = NodePath("HealthComponent")
-status_effect = NodePath("StatusEffectComponent")
-state_machine = NodePath("BossStateMachine")
-explosion_player = NodePath("ExplosionPlayer")
-colliders = [NodePath("BodyCollisionShape3D"), NodePath("LeftLegCollisionShape3D"), NodePath("RightLegCollisionShape3D"), NodePath("PlayerBouncingArea/CollisionShape3D"), NodePath("PlayerBouncingArea/CollisionShape3D2"), NodePath("PlayerBouncingArea/CollisionShape3D3"), NodePath("PlayerBouncingArea/CollisionShape3D4"), NodePath("WeakPointArea/CollisionShape3D"), NodePath("WallCollideArea/CollisionShape3D")]
-weak_point_areas = [NodePath("WeakPointArea")]
-vulnerable_particles = [NodePath("VulnerableParticles")]
+object = NodePath("..")
+upgrade_scene = ExtResource("5_iavo0")
+model = NodePath("../Model")
+health = NodePath("../HealthComponent")
+status_effect = NodePath("../StatusEffectComponent")
+state_machine = NodePath("../BossStateMachine")
+metadata/_custom_type_script = "uid://ccwu56lsljiy7"
 
 [node name="BodyCollisionShape3D" type="CollisionShape3D" parent="." unique_id=2056847563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2786255, 0.062216103)
@@ -158,7 +165,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2574071, -1.1903486)
 collision_layer = 13
 collision_mask = 13
 script = ExtResource("3_j3qlx")
-enemy = NodePath("..")
+enemy = NodePath("../BossBase")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WeakPointArea" unique_id=634840902]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.17608643)
@@ -187,7 +194,7 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.23
 
 [node name="furnace" parent="Model" unique_id=2117636811 instance=ExtResource("7_gbv5s")]
 
-[node name="AnimationPlayer" parent="Model/furnace" index="1" unique_id=331355647]
+[node name="AnimationPlayer" parent="Model/furnace" index="1" unique_id=262875435]
 playback_default_blend_time = 1.0
 
 [node name="NavMuzzle" type="Node3D" parent="." unique_id=1479622057]
@@ -207,7 +214,7 @@ metadata/_custom_type_script = "uid://cnm06yi74ecaa"
 
 [node name="BossStateMachine" type="Node" parent="." unique_id=1261453084 node_paths=PackedStringArray("boss")]
 script = ExtResource("7_l01o2")
-boss = NodePath("..")
+boss = NodePath("../BossBase")
 
 [node name="Disabled" type="Node" parent="BossStateMachine" unique_id=231922404]
 script = ExtResource("bs_disb")
@@ -259,6 +266,7 @@ lifetime = 0.6
 process_material = SubResource("ParticleProcessMaterial_lc1sj")
 draw_pass_1 = SubResource("QuadMesh_ulm55")
 
-[node name="ExplosionPlayer" parent="." unique_id=1176960693 instance=ExtResource("18_m6gmi")]
+[node name="ExplosionPlayer" parent="." unique_id=1176960693 node_paths=PackedStringArray("object") instance=ExtResource("18_m6gmi")]
+object = NodePath("..")
 
 [editable path="Model/furnace"]

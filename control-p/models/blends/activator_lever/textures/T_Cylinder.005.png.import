@@ -3,21 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://m6ddaxqaowa2"
-path.s3tc="res://.godot/imported/T_Cylinder.005.png-e4ab1326d40de2c0139e21d468600f16.s3tc.ctex"
+path="res://.godot/imported/T_Cylinder.005.png-e4ab1326d40de2c0139e21d468600f16.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={}
 
 [deps]
 
 source_file="res://models/blends/activator_lever/textures/T_Cylinder.005.png"
-dest_files=["res://.godot/imported/T_Cylinder.005.png-e4ab1326d40de2c0139e21d468600f16.s3tc.ctex"]
+dest_files=["res://.godot/imported/T_Cylinder.005.png-e4ab1326d40de2c0139e21d468600f16.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

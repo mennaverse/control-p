@@ -95,8 +95,10 @@ func _explode() -> void:
 
 
 func _on_direct_area_body_entered(body: Node3D) -> void:
-	if body is BossBase:
-		return
+	if body is Node3D:
+		var enemy_base: BossBase = body.find_child("BossBase") as BossBase
+		if enemy_base:
+			return
 
 	if body is Player:
 		body.take_damage(direct_damage)

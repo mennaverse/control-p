@@ -2,16 +2,23 @@ class_name BossFurnaceDeadState
 extends BossStateNode
 
 
+var obj: EnemyBossFurnace
+
+
+func _post_setup() -> void:
+	obj = boss.object as EnemyBossFurnace
+
+
 func _enter_state() -> void:
-	boss.animation_player.animation_finished.connect(_on_animation_finished)
-	if boss.animation_player.has_animation(&"dead"):
-		boss.animation_player.play(&"dead")
+	obj.animation_player.animation_finished.connect(_on_animation_finished)
+	if obj.animation_player.has_animation(&"dead"):
+		obj.animation_player.play(&"dead")
 	else:
 		_die()
 
 
 func _exit_state() -> void:
-	boss.animation_player.animation_finished.disconnect(_on_animation_finished)
+	obj.animation_player.animation_finished.disconnect(_on_animation_finished)
 
 
 func _on_animation_finished(anim_name: StringName) -> void:
@@ -20,4 +27,4 @@ func _on_animation_finished(anim_name: StringName) -> void:
 
 
 func _die() -> void:
-	boss.queue_free()
+	obj.queue_free()

@@ -3,9 +3,11 @@ extends BossStateNode
 
 
 var turn_on_audio: AudioReference
+var obj: EnemyBossFurnace
 
 
 func _post_setup() -> void:
+	obj = boss.object as EnemyBossFurnace
 	turn_on_audio = AudioReferences.get_audio(
 		AudioPath.BOSS,
 		AudioPath.FURNACE,
@@ -14,16 +16,16 @@ func _post_setup() -> void:
 
 
 func _enter_state() -> void:
-	boss.animation_player.animation_finished.connect(_on_animation_finished)
-	if boss.animation_player.has_animation(&"disabled"):
-		boss.animation_player.play_backwards(&"disabled")
+	obj.animation_player.animation_finished.connect(_on_animation_finished)
+	if obj.animation_player.has_animation(&"disabled"):
+		obj.animation_player.play_backwards(&"disabled")
 		AudioManager.play_audio(turn_on_audio)
 	else:
 		_on_animation_finished(&"disabled")
 
 
 func _exit_state() -> void:
-	boss.animation_player.animation_finished.disconnect(_on_animation_finished)
+	obj.animation_player.animation_finished.disconnect(_on_animation_finished)
 
 
 func _on_animation_finished(anim_name: StringName) -> void:

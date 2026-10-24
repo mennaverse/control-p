@@ -1,9 +1,10 @@
 @tool
 class_name BossBase
-extends CharacterBody3D
+extends Node
 
 
 signal changed_phase(new_phase: int)
+signal disabled
 
 
 @export_category("Properties")
@@ -15,19 +16,14 @@ signal changed_phase(new_phase: int)
 @export var upgrade_spawn_offset: Vector3 = Vector3(0, 1.5, 0)
 
 @export_category("References")
+@export var object: Node3D
 @export var upgrade_scene: PackedScene
 @export var model: Node3D
-@export var animation_player: AnimationPlayer
 @export var health: HealthComponent
 @export var status_effect: StatusEffectComponent
 @export var state_machine: BossStateMachine
-@export var explosion_player: ExplosionPlayer
-@export var colliders: Array[CollisionShape3D] = []
-@export var weak_point_areas: Array[WeakPointArea] = []
-@export var vulnerable_particles: Array[GPUParticles3D] = []
 
 var state_map: Dictionary[StringName, BossStateNode] = {}
-var spawn_position: Vector3 = Vector3.ZERO
 var blackboard: Dictionary[String, Variant] = {}
 var player: Player
 var enabled: bool = false:
@@ -35,10 +31,10 @@ var enabled: bool = false:
 		enabled = value
 		if value:
 			_try_acquire_player()
-			show()
+			object.show()
 		else:
-			_disable_collisions()
-			model.hide()
+			disabled.emit()
+			object.hide()
 
 var _shake_origin: Vector3 = Vector3.ZERO
 var _shake_duration: float = 0.0
@@ -61,8 +57,6 @@ func _ready() -> void:
 		if child is BossStateNode:
 			child._setup(state_machine)
 			state_map[child.name.to_snake_case()] = child
-
-	spawn_position = position
 
 	if model:
 		_shake_origin = model.position
@@ -106,7 +100,7 @@ func _activate(_activator: Activator) -> void:
 
 	for boss in get_tree().get_nodes_in_group(&"bosses"):
 		if boss.enabled:
-			return
+			continue
 
 		boss.enabled = true
 		bosses.append(boss)
@@ -114,23 +108,10 @@ func _activate(_activator: Activator) -> void:
 	PlayerManager.boss_entered.emit(bosses)
 
 	for boss in bosses:
-		if boss.animation_player.has_animation(&"appear"):
-			boss.animation_player.play(&"appear")
+		if boss.object.animation_player.has_animation(&"appear"):
+			boss.object.animation_player.play(&"appear")
 		else:
 			boss.change_state(initial_state)
-
-
-func set_vulnerability_particles(active: bool) -> void:
-	for particles in vulnerable_particles:
-		if active:
-			particles.emitting = true
-		else:
-			particles.emitting = false
-
-
-func set_vulnerable(vulnerable: bool) -> void:
-	for area in weak_point_areas:
-		area.vulnerable = vulnerable
 
 
 func change_phase(new_phase: int) -> void:
@@ -177,7 +158,7 @@ func spawn_upgrade(pos: Vector3) -> void:
 		push_warning("Invalid spawn position for boss upgrade.")
 		return
 
-	var parent_node: Node = get_parent()
+	var parent_node: Node = object.get_parent()
 	if not parent_node:
 		push_warning("Cannot spawn boss upgrade without a parent node.")
 		return
@@ -191,8 +172,3 @@ func spawn_upgrade(pos: Vector3) -> void:
 	var upgrade_instance: Node3D = instance as Node3D
 	upgrade_instance.position = spawn_pos
 	parent_node.add_child.call_deferred(upgrade_instance)
-
-
-func _disable_collisions() -> void:
-	for collider in colliders:
-		collider.disabled = true
