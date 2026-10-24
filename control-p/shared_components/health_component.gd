@@ -3,6 +3,7 @@ extends Node
 
 
 signal health_changed(current_life: float)
+signal took_damage(amount: float)
 signal died
 
 
@@ -65,7 +66,8 @@ func take_damage(amount: float) -> void:
 		return
 	
 	current_health = maxf(current_health - amount, 0.0)
-	
+	took_damage.emit(amount)
+
 	if current_health <= 0.0:
 		die()
 

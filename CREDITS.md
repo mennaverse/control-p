@@ -53,3 +53,5 @@ Metal slam by lind_elvis -- https://freesound.org/s/591380/ -- License: Creative
 Error.ogg by TheMrAngelGames584 -- https://freesound.org/s/670276/ -- License: Creative Commons 0 -- assets/sounds/player/player_damage.mp3 -- part (treated)
 
 Wet Spell shoot by Bertsz -- https://freesound.org/s/524305/ -- License: Creative Commons 0 -- assets/sounds/bosses/furnace/furnace_summon.mp3 -- part (treated)
+
+Jumppad by zivs -- https://freesound.org/s/725734/ -- License: Creative Commons 0 -- assets/sounds/environment/jump_pad.mp3 -- part (treated)

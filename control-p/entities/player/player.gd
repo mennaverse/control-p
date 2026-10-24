@@ -39,6 +39,7 @@ func _ready() -> void:
 
 	health.died.connect(_on_died)
 	health.health_changed.connect(game_ui.set_health)
+	health.took_damage.connect(_on_took_damage)
 
 	gun.bullet_shot.connect(game_ui.set_ammo)
 	gun.bullet_type_changed.connect(game_ui.set_bullet_type)
@@ -127,9 +128,7 @@ func pickup_upgrade(upgrade: Upgrade) -> void:
 # LIFE
 
 func take_damage(amount: float) -> void:
-	shake_camera(0.1, 0.2, false)
 	health.take_damage(amount)
-	AudioManager.play_audio(player_damage_audio)
 
 
 func start_taking_damage(amount: float, every_x_seconds: float) -> void:
@@ -138,6 +137,11 @@ func start_taking_damage(amount: float, every_x_seconds: float) -> void:
 
 func stop_taking_damage() -> void:
 	health.stop_take_damage_slowly()
+
+
+func _on_took_damage(_amount: float) -> void:
+	shake_camera(0.1, 0.2, false)
+	AudioManager.play_audio(player_damage_audio)
 
 
 func enemy_shot(bullet: EnemyBullet) -> void:

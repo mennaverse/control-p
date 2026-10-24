@@ -23,6 +23,7 @@
 [ext_resource type="AudioStream" uid="uid://b4147lqfh3wxh" path="res://assets/sounds/bosses/furnace/furnace_summon.mp3" id="14_5j0u8"]
 [ext_resource type="AudioStream" uid="uid://t8iepns0j2vd" path="res://assets/sounds/environment/lever.mp3" id="15_sbpni"]
 [ext_resource type="AudioStream" uid="uid://cglkmsnp3i7ip" path="res://assets/sounds/environment/missile/missile_explosion.mp3" id="19_afmel"]
+[ext_resource type="AudioStream" uid="uid://dsn7ocr13yp1a" path="res://assets/sounds/environment/jump_pad.mp3" id="22_ha4g2"]
 
 [node name="AudioReferences" type="Node" unique_id=142928511]
 process_mode = 3
@@ -201,6 +202,22 @@ bus = &"Ambient"
 volume_db = 10.0
 metadata/_custom_type_script = "uid://18xqypc3xfgx"
 
+[node name="Missile" type="Node" parent="Environment" unique_id=1398511590]
+
+[node name="Explosion" type="Node" parent="Environment/Missile" unique_id=53125998]
+script = ExtResource("2_njruj")
+type = 1
+stream = ExtResource("19_afmel")
+bus = &"Enemies"
+metadata/_custom_type_script = "uid://18xqypc3xfgx"
+
+[node name="JumpPad" type="Node" parent="Environment" unique_id=24453507]
+script = ExtResource("2_njruj")
+type = 1
+stream = ExtResource("22_ha4g2")
+bus = &"Ambient"
+metadata/_custom_type_script = "uid://18xqypc3xfgx"
+
 [node name="TeleportAB" type="Node" parent="Environment" unique_id=2080116510]
 script = ExtResource("2_njruj")
 stream = ExtResource("9_63cak")
@@ -214,13 +231,4 @@ type = 1
 stream = ExtResource("15_sbpni")
 bus = &"Ambient"
 pitch = 1.2
-metadata/_custom_type_script = "uid://18xqypc3xfgx"
-
-[node name="Missile" type="Node" parent="Environment" unique_id=1398511590]
-
-[node name="Explosion" type="Node" parent="Environment/Missile" unique_id=53125998]
-script = ExtResource("2_njruj")
-type = 1
-stream = ExtResource("19_afmel")
-bus = &"Enemies"
 metadata/_custom_type_script = "uid://18xqypc3xfgx"
