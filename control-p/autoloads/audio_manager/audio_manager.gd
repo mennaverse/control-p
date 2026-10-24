@@ -60,8 +60,9 @@ func _ready() -> void:
 		unpausable_sfx_pool.append(p)
 
 
-func play_audio(audio: AudioReference, position: Vector3 = Vector3.ZERO) -> AudioStreamPlayer3D:
+func play_audio(audio: AudioReference) -> AudioStreamPlayer:
 	if not audio:
+		push_warning("Audio not found: ", audio)
 		return null
 	
 	var params: Dictionary = {
@@ -74,29 +75,42 @@ func play_audio(audio: AudioReference, position: Vector3 = Vector3.ZERO) -> Audi
 	
 	match audio.type:
 		AudioReference.Type.GUI:
-			play_sfx(audio.stream, audio.bus, params)
+			return play_sfx(audio.stream, audio.bus, params)
 		AudioReference.Type.MUSIC:
 			play_music(audio.stream)
 		AudioReference.Type.SOUND:
-			play_sfx(audio.stream, audio.bus, params)
-		AudioReference.Type.SOUND_3D:
-			return play_sfx_3d(position, audio.stream, audio.bus, params)
+			return play_sfx(audio.stream, audio.bus, params)
 
+	push_warning("3D Audio type not supported for playback: ", audio.type)
 	return null
 
 
-func play_music(stream: AudioStream) -> AudioStreamPlayer:
-	var p: AudioStreamPlayer = _get_from_pool(music_pool)
-	if not p:
+func play_audio_3d(audio: AudioReference, position: Vector3) -> AudioStreamPlayer3D:
+	if not audio:
+		push_warning("Audio not found: ", audio)
 		return null
 	
-	await _fade_out(p)
+	var params: Dictionary = {
+		"volume_db": audio.volume_db,
+		"pitch_randomize": audio.pitch_randomize,
+		"pitch_diff": audio.pitch_diff,
+		"pitch": audio.pitch,
+		"max_distance": audio.max_distance,
+	}
 	
-	p.stream = stream
-	p.play()
+	if audio.type == AudioReference.Type.SOUND_3D:
+		return play_sfx_3d(position, audio.stream, audio.bus, params)
+
+	push_warning("Audio type not supported for 3D playback: ", audio.type)
+	return null
+
+
+func play_music(stream: AudioStream) -> void:
+	var p: AudioStreamPlayer = _get_from_pool(music_pool)
+	if not p:
+		return
 	
-	_fade_in(p)
-	return p
+	_fade_out(p, stream)
 
 
 func play_sfx(stream: AudioStream, bus: StringName, params: Dictionary) -> AudioStreamPlayer:
@@ -195,5 +209,14 @@ func _fade_in(player: AudioStreamPlayer) -> void:
 	await create_tween().tween_property(player, "volume_db", 0.0, 1.0).finished
 
 
-func _fade_out(player: AudioStreamPlayer) -> void:
-	await create_tween().tween_property(player, "volume_db", -80.0, 1.0).finished
+func _fade_out(player: AudioStreamPlayer, stream: AudioStream) -> void:
+	create_tween().tween_property(player, "volume_db", -80.0, 1.0).finished.connect(
+		_on_audio_fade_out_finished.bind(player, stream)
+	)
+
+
+func _on_audio_fade_out_finished(p: AudioStreamPlayer, stream: AudioStream) -> void:
+	p.stream = stream
+	p.play()
+	
+	_fade_in(p)

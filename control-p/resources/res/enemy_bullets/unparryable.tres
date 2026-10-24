@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("3_7cwok")
 name = &"unparryable"
+shooting_audio = &"Enemy/Shot/Unparryable"
 reflectable = false
 model_scene = ExtResource("3_j4wlm")
 model_scale = Vector3(1.25, 1.25, 1.25)

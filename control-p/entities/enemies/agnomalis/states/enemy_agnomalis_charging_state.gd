@@ -21,7 +21,7 @@ func _enter_state() -> void:
 	_enemy = state_machine.enemy
 	if _enemy.animation_player.has_animation(&"charging"):
 		_enemy.animation_player.play(&"charging")
-	_enemy.stream = AudioManager.play_audio(_audio, _enemy.global_position)
+	_enemy.stream = AudioManager.play_audio_3d(_audio, _enemy.global_position)
 
 
 func _exit_state() -> void:

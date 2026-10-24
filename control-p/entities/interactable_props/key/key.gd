@@ -10,6 +10,7 @@ extends Area3D
 @export var activator: ActivatorPickup
 
 var door_key: DoorKey
+var activate_audio: AudioReference
 
 
 func _func_godot_apply_properties(properties: Dictionary) -> void:
@@ -24,6 +25,12 @@ func _func_godot_build_complete() -> void:
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
+
+	activate_audio = AudioReferences.get_audio(
+			AudioPath.PLAYER,
+			AudioPath.PICKUP,
+			AudioPath.KEY
+	)
 
 	var already_picked_up: bool = false
 	if PlayerManager.has_entity_state(name):

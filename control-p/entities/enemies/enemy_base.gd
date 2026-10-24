@@ -101,12 +101,7 @@ func _on_appear_timer_timeout() -> void:
 	if not enemy_parent:
 		return
 
-	var enemy_position: Vector3 = enemy_parent.global_position
-
-	AudioManager.play_audio(
-			appear_audio,
-			enemy_position,
-	)
+	AudioManager.play_audio(appear_audio)
 
 
 func die() -> void:

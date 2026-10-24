@@ -9,8 +9,11 @@ var _shoot_timer: float = 0.0
 var _enemy: EnemyGShooter
 
 
-func _enter_state() -> void:
+func _post_setup() -> void:
 	_enemy = state_machine.enemy
+
+
+func _enter_state() -> void:
 	if _enemy.animation_player.has_animation(&"shooting"):
 		_enemy.animation_player.play(&"shooting")
 

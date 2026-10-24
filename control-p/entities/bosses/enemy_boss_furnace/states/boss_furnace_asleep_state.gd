@@ -19,7 +19,7 @@ func _enter_state() -> void:
 	obj.animation_player.animation_finished.connect(_on_animation_finished)
 	if obj.animation_player.has_animation(&"disabled"):
 		obj.animation_player.play_backwards(&"disabled")
-		AudioManager.play_audio(turn_on_audio)
+		AudioManager.play_audio_3d(turn_on_audio, obj.global_position)
 	else:
 		_on_animation_finished(&"disabled")
 

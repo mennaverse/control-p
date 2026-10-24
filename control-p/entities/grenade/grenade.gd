@@ -33,7 +33,7 @@ func explode() -> void:
 			AudioPath.EXPLOSION
 	)
 	
-	AudioManager.play_audio(audio, global_position)
+	AudioManager.play_audio_3d(audio, global_position)
 	
 	var explosion: Explosion = explosion_scene.instantiate()
 	explosion.top_level = true

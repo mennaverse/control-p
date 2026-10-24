@@ -14,6 +14,8 @@ const IDLE_ANIMATION: StringName = &"idle"
 @export var activator: Activator
 @export var anim: AnimationPlayer
 
+var lever_audio: AudioReference
+
 
 func _func_godot_build_complete() -> void:
 	activator = Activator.spawn(self)
@@ -22,6 +24,11 @@ func _func_godot_build_complete() -> void:
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
+
+	lever_audio = AudioReferences.get_audio(
+			AudioPath.ENVIRONMENT,
+			AudioPath.LEVER
+	)
 
 	if not activator:
 		activator = get_node_or_null("Activator") as Activator
@@ -43,7 +50,8 @@ func can_use(_player: Player = null) -> bool:
 
 
 func use(player: Player = null) -> void:
-	activator.use(player)
+	if activator.use(player):
+		AudioManager.play_audio_3d(lever_audio, global_position)
 
 
 func _show_current_state() -> void:

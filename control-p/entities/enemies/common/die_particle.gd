@@ -40,7 +40,7 @@ func play() -> void:
 	is_playing = true
 
 	if die_audio_reference:
-		AudioManager.play_audio(die_audio_reference, global_position)
+		AudioManager.play_audio_3d(die_audio_reference, global_position)
 
 	var tween: Tween = create_tween().set_parallel(true)
 	tween.tween_property(outer_explosion_particles, "transparency", 1.0, outer_explosion_particles.lifetime - TRANSPARENCY_TWEEN_START).set_delay(TRANSPARENCY_TWEEN_START)

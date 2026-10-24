@@ -33,3 +33,11 @@ Pickup / Notification Videogame UI Sound by Nomagician -- https://freesound.org/
 User Interface Elegant Wooden Confirmation Sound by qubodup -- https://freesound.org/s/822568/ -- License: Creative Commons 0 -- assets/sounds/player/pickup_ammo_normal.mp3 -- part (treated)
 
 GASP_Power Up.wav by Rob_Marion -- https://freesound.org/s/541998/ -- License: Creative Commons 0 -- assets/sounds/player/upgraded.mp3 -- part (treated)
+
+AC cycle w comp.flac by raygrote -- https://freesound.org/s/189982/ -- License: Creative Commons 0 -- assets/sounds/bosses/furnace/furnace_turning_on.mp3 -- part (treated)
+
+Industrial Lever by Autobot8299 -- https://freesound.org/s/835550/ -- License: Creative Commons 0 -- assets/sounds/environment/lever.mp3 -- part (treated)
+
+retro laser shot by rubberduck9999 -- https://freesound.org/s/676322/ -- License: Creative Commons 0 -- assets/sounds/enemies/enemy_shot.mp3 -- part (treated)
+
+Health Pickup by KeshaFilm -- https://freesound.org/s/471834/ -- License: Creative Commons 0 -- assets/sounds/player/pickup_life.mp3 -- full

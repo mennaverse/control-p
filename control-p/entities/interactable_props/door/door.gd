@@ -222,7 +222,7 @@ func _move_to(target: Vector3) -> void:
 	var distance: float = global_position.distance_to(target)
 	var duration: float = distance / speed
 
-	var stream: AudioStreamPlayer3D = AudioManager.play_audio(
+	var stream: AudioStreamPlayer3D = AudioManager.play_audio_3d(
 			_sliding_audio,
 			global_position,
 	)

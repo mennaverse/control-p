@@ -55,6 +55,13 @@ func shoot(bullet_type: EnemyBulletType) -> void:
 
 	var direction: Vector3 = (target_pos - muzzle_pos).normalized()
 
+	var shooting_audio: AudioReference = AudioReferences.get_audio_by_path(bullet_type.shooting_audio)
+	if shooting_audio:
+		AudioManager.play_audio_3d(
+				shooting_audio,
+				global_position
+		)
+
 	bullet.set_deferred("global_position", muzzle_pos)
 	bullet.set_deferred("global_transform.basis", Basis.looking_at(direction))
 	bullet.fire.call_deferred(direction, bullet_type)
