@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://gpvesihjhx4e"]
+
+[ext_resource type="Texture2D" uid="uid://snjyp12eqe3u" path="res://models/blends/bullet_dense/textures/Image_0.png" id="1_37vem"]
+
+[resource]
+resource_name = "Material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+diffuse_mode = 3
+specular_mode = 2
+albedo_texture = ExtResource("1_37vem")
+metallic = 0.7
+texture_filter = 2
+texture_repeat = false

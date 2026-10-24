@@ -75,6 +75,13 @@ func set_health(health: float) -> void:
 	).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
 
 
+func acquire_ammo(bullet_type: BulletType, amount: int) -> void:
+	for ac in ammo_containers:
+		if ac.bullet_type == bullet_type:
+			ac.acquire_ammo(amount)
+			return
+
+
 func set_ammo(bullet_type: BulletType, amount: int) -> void:
 	for ac in ammo_containers:
 		if ac.bullet_type == bullet_type:

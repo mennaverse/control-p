@@ -22,14 +22,23 @@ extends Node3D
 var _target_position: Vector3 = Vector3.ZERO
 var _time_elapsed: float = 0.0
 var _direct_hit_player: bool = false
+var _explode_audio: AudioReference
 
 
 func _ready() -> void:
 	rotation.x = deg_to_rad(90.0)
 	direct_area.body_entered.connect(_on_direct_area_body_entered)
 	explosion_area.body_entered.connect(_on_explosion_area_body_entered)
+	animation_player.animation_finished.connect(_on_animation_finished)
 	if animation_player.has_animation(&"explosion_decal"):
 		animation_player.play(&"explosion_decal")
+
+	explosion_area.monitoring = false
+	_explode_audio = AudioReferences.get_audio(
+		AudioPath.ENVIRONMENT,
+		AudioPath.MISSILE,
+		AudioPath.EXPLOSION
+	)
 
 
 func _process(delta: float) -> void:
@@ -76,7 +85,6 @@ func set_target_position(pos: Vector3) -> void:
 func _disappear() -> void:
 	set_process(false)
 	model.hide()
-	explosion_area.monitoring = not _direct_hit_player
 
 
 func _free() -> void:
@@ -84,13 +92,19 @@ func _free() -> void:
 
 
 func _explode() -> void:
+	AudioManager.play_audio_3d(_explode_audio, global_position)
 	if animation_player.has_animation(&"explosion"):
 		_disappear()
+		explosion_area.monitoring = not _direct_hit_player
 		animation_player.play(&"explosion")
-		await animation_player.animation_finished
-		_free()
 	else:
 		_disappear()
+		explosion_area.monitoring = not _direct_hit_player
+		_free()
+
+
+func _on_animation_finished(anim_name: String) -> void:
+	if anim_name == "explosion":
 		_free()
 
 
@@ -104,10 +118,10 @@ func _on_direct_area_body_entered(body: Node3D) -> void:
 		body.take_damage(direct_damage)
 		body.knockback_from(global_position, 15.0)
 		_direct_hit_player = true
-		await _explode()
+		_explode()
 		return
 
-	await _explode()
+	_explode()
 
 
 func _on_explosion_area_body_entered(body: Node3D) -> void:

@@ -37,6 +37,7 @@ func _apply(_player: Player) -> bool:
 	)
 
 	_player.game_ui.set_ammo(bullet_type, bullet_type.remaining_ammo)
+	_player.game_ui.acquire_ammo(bullet_type, amount)
 	
 	return true
 

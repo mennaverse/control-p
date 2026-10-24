@@ -31,7 +31,7 @@ region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wh6rv"]
 
-[node name="AmmoContainer" type="Control" unique_id=304300833 node_paths=PackedStringArray("ammo_label", "max_ammo_label", "texture_rect", "panel_fill", "panel", "blackout_panel")]
+[node name="AmmoContainer" type="Control" unique_id=304300833 node_paths=PackedStringArray("amount_acquired_label", "ammo_label", "max_ammo_label", "texture_rect", "panel_fill", "panel", "blackout_panel")]
 auto_translate_mode = 2
 layout_mode = 3
 anchors_preset = 15
@@ -42,12 +42,28 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_s764o")
+amount_acquired_label = NodePath("AmountAcquiredLabel")
 ammo_label = NodePath("HBoxContainer/VBoxContainer/AmmoLabel")
 max_ammo_label = NodePath("HBoxContainer/VBoxContainer/MaxAmmoLabel")
 texture_rect = NodePath("HBoxContainer/TextureRect")
 panel_fill = NodePath("PanelFill")
 panel = NodePath("Panel")
 blackout_panel = NodePath("BlackoutPanel")
+
+[node name="AmountAcquiredLabel" type="Label" parent="." unique_id=1861491429]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -7.0
+offset_right = 40.0
+offset_bottom = 7.0
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-1.5, 0)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 36
+text = "25+"
 
 [node name="PanelFill" type="ColorRect" parent="." unique_id=635232607]
 material = SubResource("ShaderMaterial_hk34f")

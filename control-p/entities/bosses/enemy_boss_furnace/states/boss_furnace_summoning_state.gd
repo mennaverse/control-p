@@ -11,10 +11,16 @@ extends BossStateNode
 var _summon_timer: float = 0.0
 var _summoned: bool = false
 var obj: EnemyBossFurnace
+var summon_audio: AudioReference
 
 
 func _post_setup() -> void:
 	obj = boss.object as EnemyBossFurnace
+	summon_audio = AudioReferences.get_audio(
+		AudioPath.BOSS,
+		AudioPath.FURNACE,
+		AudioPath.SUMMON
+	)
 
 
 func _enter_state() -> void:
@@ -55,3 +61,4 @@ func _summon() -> void:
 	boss.blackboard.set("summon_group", enemy_group)
 	obj.add_sibling(enemy_group)
 	enemy_group.appear()
+	AudioManager.play_audio_3d(summon_audio, obj.global_position)

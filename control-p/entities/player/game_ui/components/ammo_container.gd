@@ -3,6 +3,7 @@ class_name AmmoContainer
 extends Control
 
 
+const AMOUNT_ACQUIRED_TWEEN_DURATION: float = 0.5
 const APPEAR_TWEEN_DURATION: float = 0.5
 const APPEAR_TWEEN_POSITION_RATIO_X: float = 0.3
 const SELECTED_HEIGHT: float = 0.85
@@ -12,6 +13,7 @@ const DESELECTED_HEIGHT: float = -0.1
 @export var color: Color = Color.GRAY
 @export var bullet_type: BulletType
 
+@export var amount_acquired_label: Label
 @export var ammo_label: Label
 @export var max_ammo_label: Label
 @export var texture_rect: TextureRect
@@ -20,6 +22,8 @@ const DESELECTED_HEIGHT: float = -0.1
 @export var blackout_panel: ColorRect
 
 var player_has_bullet_upgrade: bool = false
+var animating: bool = false
+var current_acquire_ammo_tween: Tween
 
 
 func _ready() -> void:
@@ -31,11 +35,45 @@ func _ready() -> void:
 		ammo_label.text = str(bullet_type.default_ammo_amount)
 	if bullet_type and max_ammo_label:
 		max_ammo_label.text = str(bullet_type.max_ammo_amount)
+	if amount_acquired_label:
+		amount_acquired_label.text = "25+"
+		amount_acquired_label.hide()
 	panel.show()
 
 
 func set_ammo(amount: int) -> void:
 	ammo_label.text = str(amount)
+
+
+func acquire_ammo(amount: int) -> void:
+	if animating and current_acquire_ammo_tween:
+		current_acquire_ammo_tween.kill()
+		animating = false
+
+	if animating:
+		return
+
+	if amount_acquired_label:
+		amount_acquired_label.text = str(amount) + "+"
+		amount_acquired_label.show()
+		amount_acquired_label.offset_transform_position_ratio.x = 4.0
+		amount_acquired_label.modulate.a = 1.0
+		animating = true
+
+		current_acquire_ammo_tween = create_tween()
+		current_acquire_ammo_tween.tween_property(amount_acquired_label, "offset_transform_position_ratio:x", -1.5, AMOUNT_ACQUIRED_TWEEN_DURATION) \
+			.set_trans(Tween.TRANS_SINE) \
+			.set_ease(Tween.EASE_OUT) \
+			.from(4.0)
+		current_acquire_ammo_tween.tween_property(amount_acquired_label, "modulate:a", 0.0, AMOUNT_ACQUIRED_TWEEN_DURATION) \
+			.set_trans(Tween.TRANS_SINE) \
+			.set_ease(Tween.EASE_OUT) \
+			.set_delay(AMOUNT_ACQUIRED_TWEEN_DURATION) \
+			.from(1.0)
+		current_acquire_ammo_tween.tween_callback(amount_acquired_label.hide).set_delay(AMOUNT_ACQUIRED_TWEEN_DURATION * 2.0)
+		current_acquire_ammo_tween.tween_callback(func() -> void:
+			animating = false
+		).set_delay(AMOUNT_ACQUIRED_TWEEN_DURATION * 2.0)
 
 
 func set_blackout_visible(_is_visible: bool) -> void:

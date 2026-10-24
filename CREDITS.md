@@ -41,3 +41,15 @@ Industrial Lever by Autobot8299 -- https://freesound.org/s/835550/ -- License: C
 retro laser shot by rubberduck9999 -- https://freesound.org/s/676322/ -- License: Creative Commons 0 -- assets/sounds/enemies/enemy_shot.mp3 -- part (treated)
 
 Health Pickup by KeshaFilm -- https://freesound.org/s/471834/ -- License: Creative Commons 0 -- assets/sounds/player/pickup_life.mp3 -- full
+
+Dirty explosion.mp3 by Link-Boy -- https://freesound.org/s/156615/ -- License: Creative Commons 0 -- assets/sounds/bosses/upgrade_spawning_explosion.mp3 -- full
+
+Explosion fireworks processed ed larez vsnr by visionear -- https://freesound.org/s/723608/ -- License: Creative Commons 0 -- assets/sounds/environment/missile/missile_explosion.mp3 -- part (treated)
+
+Metallic Slam (Anvil) by OOF9 -- https://freesound.org/s/841804/ -- License: Creative Commons 0 -- assets/sounds/bosses/furnace/furnace_wall_slam.mp3 -- part (treated)
+
+Metal slam by lind_elvis -- https://freesound.org/s/591380/ -- License: Creative Commons 0 -- assets/sounds/bosses/furnace/furnace_player_hit.mp3 -- part (treated)
+
+Error.ogg by TheMrAngelGames584 -- https://freesound.org/s/670276/ -- License: Creative Commons 0 -- assets/sounds/player/player_damage.mp3 -- part (treated)
+
+Wet Spell shoot by Bertsz -- https://freesound.org/s/524305/ -- License: Creative Commons 0 -- assets/sounds/bosses/furnace/furnace_summon.mp3 -- part (treated)

@@ -27,7 +27,7 @@ func _enter_state() -> void:
 		obj.animation_player.animation_finished.connect(_on_animation_finished)
 	if obj.animation_player.has_animation(&"exploding"):
 		obj.animation_player.play(&"exploding")
-		obj.explosion_player.play_explosion()
+		obj.explosion_player.play_explosion(boss.player)
 	else:
 		boss.change_state(&"dead")
 

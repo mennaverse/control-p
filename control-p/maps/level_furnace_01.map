@@ -1754,7 +1754,7 @@
 // entity 112
 {
 "classname" "boat_path_node"
-"origin" "7264 4176 -1760"
+"origin" "7296 4160 -1792"
 "path_id" "boat_third_encounter"
 "order" "1"
 "speed" "1.5"
@@ -2159,6 +2159,12 @@
 "_tb_group" "56"
 }
 // entity 156
+{
+"classname" "pickup_ammo_normal"
+"origin" "7704 4160 -1800"
+"angles" "0 -90 0"
+}
+// entity 157
 {
 "classname" "func_group"
 "_tb_type" "_tb_layer"
@@ -2906,7 +2912,7 @@
 ( 7808 3872 -1456 ) ( 7808 3952 -1456 ) ( 7808 3952 -1808 ) wall_cave 0 0 0 1 1
 }
 }
-// entity 157
+// entity 158
 {
 "classname" "func_group"
 "_tb_type" "_tb_layer"
@@ -3139,7 +3145,7 @@
 ( 2448 3904 432 ) ( 2448 4400 432 ) ( 2448 4400 288 ) lab_wall 0 0 0 1 1
 }
 }
-// entity 158
+// entity 159
 {
 "classname" "func_group"
 "_tb_type" "_tb_layer"
@@ -3147,81 +3153,81 @@
 "_tb_id" "47"
 "_tb_layer_sort_index" "2"
 }
-// entity 159
+// entity 160
 {
 "classname" "light_ambient"
 "origin" "3248 4152 152"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }
-// entity 160
+// entity 161
 {
 "classname" "light_ambient"
 "origin" "2048 4104 216"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }
-// entity 161
+// entity 162
 {
 "classname" "light_ambient"
 "origin" "2016 3032 216"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }
-// entity 162
+// entity 163
 {
 "classname" "light_ambient"
 "origin" "2016 1640 216"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }
-// entity 163
+// entity 164
 {
 "classname" "light_ambient"
 "origin" "336 888 152"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }
-// entity 164
+// entity 165
 {
 "classname" "light_ambient"
 "origin" "0 296 152"
 "_tb_layer" "47"
 }
-// entity 165
+// entity 166
 {
 "classname" "light_ambient"
 "origin" "-1728 3008 176"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }
-// entity 166
+// entity 167
 {
 "classname" "light_ambient"
 "origin" "-576 3008 176"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }
-// entity 167
+// entity 168
 {
 "classname" "light_ambient"
 "origin" "336 3008 176"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }
-// entity 168
+// entity 169
 {
 "classname" "light_ambient"
 "origin" "4816 4160 288"
 "_tb_layer" "47"
 }
-// entity 169
+// entity 170
 {
 "classname" "light_ambient"
 "origin" "5632 4160 416"
 "_tb_layer" "47"
 }
-// entity 170
+// entity 171
 {
 "classname" "func_lava"
 "lava_angle" "180"
@@ -3236,7 +3242,7 @@
 ( 5744 4448 144 ) ( 7168 4448 -1808 ) ( 7168 3872 -1808 ) floor_lava 48 -48 0 1 1
 }
 }
-// entity 171
+// entity 172
 {
 "classname" "func_illusionary"
 "_tb_layer" "47"
@@ -3259,38 +3265,38 @@
 ( 7152 4000 -1776 ) ( 7152 4016 -1776 ) ( 7152 4016 -1792 ) floor_cave 0 0 0 1 1
 }
 }
-// entity 172
+// entity 173
 {
 "classname" "light_ambient"
 "origin" "6176 4160 80"
 "_tb_layer" "47"
 }
-// entity 173
+// entity 174
 {
 "classname" "light_ambient"
 "origin" "6592 4160 -384"
 "_tb_layer" "47"
 }
-// entity 174
+// entity 175
 {
 "classname" "light_ambient"
 "origin" "7072 4160 -976"
 "_tb_layer" "47"
 }
-// entity 175
+// entity 176
 {
 "classname" "light_ambient"
 "origin" "7536 4160 -1584"
 "_tb_layer" "47"
 }
-// entity 176
+// entity 177
 {
 "classname" "light_ambient"
 "origin" "0 24 152"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }
-// entity 177
+// entity 178
 {
 "classname" "func_group"
 "_tb_type" "_tb_layer"
@@ -3299,7 +3305,7 @@
 "_tb_layer_sort_index" "3"
 "_tb_layer_omit_from_export" "1"
 }
-// entity 178
+// entity 179
 {
 "classname" "func_boat_controller"
 "path_id" "boat_third_encounter"
@@ -3317,7 +3323,7 @@
 ( 6240 3984 -32 ) ( 6240 4336 -32 ) ( 6240 4336 -160 ) wooden_fence 0 0 0 1 1
 }
 }
-// entity 179
+// entity 180
 {
 "classname" "func_boat_controller"
 "path_id" "boat_third_encounter"
@@ -3335,7 +3341,7 @@
 ( 6544 4000 -448 ) ( 6544 4352 -448 ) ( 6544 4352 -576 ) wooden_fence 0 0 0 1 1
 }
 }
-// entity 180
+// entity 181
 {
 "classname" "func_boat_controller"
 "path_id" "boat_third_encounter"
@@ -3353,7 +3359,7 @@
 ( 6880 4000 -912 ) ( 6880 4352 -912 ) ( 6880 4352 -1040 ) wooden_fence 0 0 0 1 1
 }
 }
-// entity 181
+// entity 182
 {
 "classname" "func_boat_controller"
 "path_id" "boat_third_encounter"
@@ -3371,7 +3377,7 @@
 ( 7312 4000 -1504 ) ( 7312 4352 -1504 ) ( 7312 4352 -1632 ) wooden_fence 0 0 0 1 1
 }
 }
-// entity 182
+// entity 183
 {
 "classname" "func_group"
 "_tb_type" "_tb_layer"
@@ -3380,13 +3386,13 @@
 "_tb_layer_sort_index" "4"
 "_tb_layer_omit_from_export" "1"
 }
-// entity 183
+// entity 184
 {
 "classname" "player_spawner"
 "origin" "4104 4248 40"
 "_tb_layer" "50"
 }
-// entity 184
+// entity 185
 {
 "classname" "func_group"
 "_tb_type" "_tb_layer"
@@ -3394,7 +3400,7 @@
 "_tb_id" "52"
 "_tb_layer_sort_index" "5"
 }
-// entity 185
+// entity 186
 {
 "classname" "player_spawner"
 "origin" "0 24 40"

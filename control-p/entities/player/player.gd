@@ -19,8 +19,14 @@ extends CharacterBody3D
 @export var death: DeathComponent
 @export var use: UseComponent
 
+var player_damage_audio: AudioReference
+
 
 func _ready() -> void:
+	player_damage_audio = AudioReferences.get_audio(
+		AudioPath.PLAYER,
+		AudioPath.DAMAGE
+	)
 	PlayerManager.alive_changed.emit(true)
 
 	game_ui.max_health = health.max_health
@@ -118,28 +124,12 @@ func pickup_upgrade(upgrade: Upgrade) -> void:
 	upgrade._animation(self)
 
 
-# AMMO
-
-func pickup_ammo(type: BulletType, amount: int) -> bool:
-	if type.remaining_ammo >= type.max_ammo_amount:
-		return false
-	
-	type.remaining_ammo = mini(
-			type.remaining_ammo + amount,
-			type.max_ammo_amount
-	)
-
-	# print("Picked up ammo for type: " + str(type) + ", amount: " + str(amount) + ", remaining ammo: " + str(type.remaining_ammo))
-	game_ui.set_ammo(type, type.remaining_ammo)
-	
-	return true
-
-
 # LIFE
 
 func take_damage(amount: float) -> void:
 	shake_camera(0.1, 0.2, false)
 	health.take_damage(amount)
+	AudioManager.play_audio(player_damage_audio)
 
 
 func start_taking_damage(amount: float, every_x_seconds: float) -> void:

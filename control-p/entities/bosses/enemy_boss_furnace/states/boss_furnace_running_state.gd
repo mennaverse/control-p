@@ -14,10 +14,22 @@ var direction: Vector3 = Vector3.ZERO
 var direction_set: bool = false
 var _wall_collision_delay_left: float = 0.0
 var obj: EnemyBossFurnace
+var knockback_audio: AudioReference
+var player_hit_audio: AudioReference
 
 
 func _post_setup() -> void:
 	obj = boss.object as EnemyBossFurnace
+	knockback_audio = AudioReferences.get_audio(
+		AudioPath.BOSS,
+		AudioPath.FURNACE,
+		AudioPath.WALL_SLAM
+	)
+	player_hit_audio = AudioReferences.get_audio(
+		AudioPath.BOSS,
+		AudioPath.FURNACE,
+		AudioPath.PLAYER_HIT
+	)
 
 
 func _enter_state() -> void:
@@ -61,6 +73,7 @@ func _register_wall_collisions() -> void:
 func _on_wall_collide_body_entered(body: Node) -> void:
 	if body is Player:
 		obj.velocity = Vector3.ZERO
+		AudioManager.play_audio_3d(player_hit_audio, obj.global_position)
 		body.knockback_from(obj.global_position, 10.0)
 		body.take_damage(attack_damage)
 		boss.change_state(&"idle")
@@ -77,6 +90,7 @@ func _on_wall_collide_body_entered(body: Node) -> void:
 
 	boss.player.shake_camera(camera_shake_duration, camera_shake_intensity)
 	obj.velocity = Vector3.ZERO
+	AudioManager.play_audio_3d(knockback_audio, obj.global_position)
 	_knockback_from_wall()
 
 

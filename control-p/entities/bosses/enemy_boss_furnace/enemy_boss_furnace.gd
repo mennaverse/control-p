@@ -128,6 +128,14 @@ func _shoot_at_player(type: EnemyBulletType) -> void:
 
 	var direction: Vector3 = muzzle_pos.direction_to(target_pos)
 
+	var shooting_audio: AudioReference = AudioReferences.get_audio_by_path(type.shooting_audio)
+
+	if shooting_audio:
+		AudioManager.play_audio_3d(
+				shooting_audio,
+				global_position
+		)
+
 	bullet.set_deferred("global_position", muzzle_pos)
 	bullet.set_deferred("global_transform.basis", Basis.looking_at(direction))
 	bullet.fire.call_deferred(direction, type)
@@ -144,6 +152,14 @@ func _shoot_forward(type: EnemyBulletType) -> void:
 		direction.y = player_dir.y
 
 	var muzzle_pos: Vector3 = shooting_muzzle.global_position
+
+	var shooting_audio: AudioReference = AudioReferences.get_audio_by_path(type.shooting_audio)
+
+	if shooting_audio:
+		AudioManager.play_audio_3d(
+				shooting_audio,
+				global_position
+		)
 
 	bullet.set_deferred("global_position", muzzle_pos)
 	bullet.set_deferred("global_transform.basis", Basis.looking_at(direction))

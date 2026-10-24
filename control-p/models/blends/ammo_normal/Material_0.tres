@@ -9,5 +9,7 @@ depth_draw_mode = 1
 diffuse_mode = 3
 specular_mode = 2
 albedo_texture = ExtResource("1_7dsqv")
+metallic = 0.7
+metallic_specular = 0.0
 texture_filter = 2
 texture_repeat = false
