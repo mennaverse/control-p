@@ -240,6 +240,7 @@ locale/locale_filter_mode=0
 3d_physics/layer_4="navigation_ignore"
 3d_physics/layer_5="player_bullets"
 3d_physics/layer_6="enemy_bullets"
+3d_physics/layer_7="activators"
 
 [physics]
 

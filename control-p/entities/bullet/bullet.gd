@@ -68,7 +68,13 @@ func collide() -> void:
 
 
 func bounce() -> void:
-	velocity = -velocity
+	for front_raycast in front_raycasts:
+		if front_raycast.is_colliding():
+			var collision_normal: Vector3 = front_raycast.get_collision_normal()
+			velocity = velocity.bounce(collision_normal)
+			velocity *= 0.8
+			look_at(global_position + velocity, Vector3.UP)
+			break
 
 
 func _physics_process(delta: float) -> void:
@@ -90,7 +96,10 @@ func _disappear() -> void:
 			add_sibling(particles)
 			particles.global_position = collision_point
 			if collision_normal != Vector3.ZERO:
-				particles.look_at(collision_point + collision_normal)
+				particles.rotation = Quaternion(
+						Vector3.FORWARD,
+						collision_normal.normalized()
+				).get_euler()
 
 			particles.restart()
 
@@ -117,8 +126,9 @@ func _find_parent_and_get_shot(node: Node3D) -> bool:
 	if not parent:
 		return false
 	if parent.has_method(&"shot"):
-		parent.shot(self)
-		_disappear()
+		var received: bool = parent.shot(self)
+		if received:
+			_disappear()
 		return true
 	return false
 

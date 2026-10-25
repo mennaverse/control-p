@@ -87,9 +87,8 @@ func shot(bullet: Bullet) -> bool:
 			mesh, "transparency", 1.0, transparency_seconds
 		)
 	
-	await tween.finished
-	
-	queue_free()
+	tween.tween_callback(queue_free).set_delay(transparency_seconds)
+
 	return true
 
 

@@ -39,6 +39,18 @@ class BodyWithChildArea extends CharacterBody3D:
 		add_child(child_area)
 
 
+class BouncingShotParent extends Node3D:
+	var area: Area3D
+
+	func _init() -> void:
+		area = Area3D.new()
+		add_child(area)
+
+	func shot(bullet: Bullet) -> bool:
+		bullet.bounce()
+		return false
+
+
 func _spawn_bullet() -> Bullet:
 	var bullet: Bullet = BulletScene.instantiate()
 	add_child_autoqfree(bullet)
@@ -117,6 +129,17 @@ func test_area_entered_disappears_and_calls_shot() -> void:
 	bullet._on_area_entered(target)
 	assert_false(bullet.visible)
 	assert_eq(target.shot_calls, 1)
+
+
+func test_area_parent_can_bounce_bullet_without_consuming_it() -> void:
+	var bullet: Bullet = _spawn_bullet()
+	bullet.fire(Vector3(1, 0, 0), _first_type())
+	var target: BouncingShotParent = BouncingShotParent.new()
+	add_child_autoqfree(target)
+	bullet._on_area_entered(target.area)
+	assert_true(bullet.visible)
+	assert_false(bullet.consumed)
+	assert_eq(bullet.velocity, Vector3(-1, 0, 0) * bullet.speed)
 
 
 func test_body_entered_without_shot_method_just_disappears() -> void:

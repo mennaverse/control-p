@@ -6,6 +6,7 @@ const GENERAL_LAYER: int = 1
 const ENEMY_LAYER: int = 1 << 1
 const PLAYER_LAYER: int = 1 << 2
 const NAVIGATION_IGNORE_LAYER: int = 1 << 3
+const ACTIVATOR_LAYER: int = 1 << 6
 
 # Collision mask layers
 const ENEMY_MASK: int = 2

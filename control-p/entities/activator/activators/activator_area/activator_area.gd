@@ -13,7 +13,7 @@ var parsed_triggerable_by: Array[String] = []
 
 
 func _func_godot_build_complete() -> void:
-	collision_layer = Consts.NAVIGATION_IGNORE_LAYER + Consts.PLAYER_LAYER + Consts.ENEMY_LAYER
+	collision_layer = Consts.ACTIVATOR_LAYER
 	collision_mask = Consts.NAVIGATION_IGNORE_LAYER + Consts.PLAYER_LAYER + Consts.ENEMY_LAYER
 	activator = Activator.spawn(self)
 
@@ -21,6 +21,8 @@ func _func_godot_build_complete() -> void:
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
+
+	collision_layer = Consts.ACTIVATOR_LAYER
 	
 	if not activator:
 		activator = get_node_or_null("Activator") as Activator
