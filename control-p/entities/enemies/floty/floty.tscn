@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cq3ro8yaha5m1"]
+
+[ext_resource type="Script" uid="uid://c5lclel1ojc4l" path="res://entities/enemies/floty/floty.gd" id="1_okvc6"]
+[ext_resource type="PackedScene" uid="uid://dbgnatoewdrfh" path="res://models/blends/enemies/minions/floty/floty.blend" id="1_tqmgt"]
+
+[node name="Floty" type="Node3D" unique_id=429803841 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("1_okvc6")
+animation_player = NodePath("floty/AnimationPlayer")
+
+[node name="floty" parent="." unique_id=2057389035 instance=ExtResource("1_tqmgt")]
+
+[editable path="floty"]
