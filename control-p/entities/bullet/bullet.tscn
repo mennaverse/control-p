@@ -1,26 +1,46 @@
 [gd_scene format=3 uid="uid://bu1byuyakgcqj"]
 
 [ext_resource type="Script" uid="uid://blhs2c57o2td7" path="res://entities/bullet/bullet.gd" id="1_78c8h"]
+[ext_resource type="PackedScene" uid="uid://c5raco1f5v3w0" path="res://entities/bullet/particles/bullet_particles.tscn" id="2_2kyv7"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_78c8h"]
 size = Vector3(0.575, 0.05, 0.965)
 
-[node name="Bullet" type="Node3D" unique_id=1626849158 node_paths=PackedStringArray("area", "collision", "lifetime_timer", "collision_timer", "models_node")]
+[node name="Bullet" type="Node3D" unique_id=1626849158 node_paths=PackedStringArray("front_raycasts", "area", "collision", "lifetime_timer", "collision_timer", "models_node")]
 top_level = true
 script = ExtResource("1_78c8h")
+front_raycasts = [NodePath("FrontRayCast3D"), NodePath("FrontRayCast3D2"), NodePath("FrontRayCast3D3")]
 area = NodePath("Area3D")
 collision = NodePath("Area3D/CollisionShape3D")
 lifetime_timer = NodePath("LifetimeTimer")
 collision_timer = NodePath("CollisionTimer")
 models_node = NodePath("Models")
+particles_scene = ExtResource("2_2kyv7")
 collision_time = 0.1
+
+[node name="FrontRayCast3D" type="RayCast3D" parent="." unique_id=1292825587]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+collision_mask = 11
+collide_with_areas = true
+
+[node name="FrontRayCast3D2" type="RayCast3D" parent="." unique_id=111334782]
+transform = Transform3D(0.70710677, 0.70710677, -3.090862e-08, 0, -4.371139e-08, -1, -0.70710677, 0.70710677, -3.090862e-08, 0, 0, 0)
+target_position = Vector3(0, -0.8, 0)
+collision_mask = 11
+collide_with_areas = true
+
+[node name="FrontRayCast3D3" type="RayCast3D" parent="." unique_id=1059346929]
+transform = Transform3D(0.70710677, -0.70710677, 3.090862e-08, 0, -4.371139e-08, -1, 0.70710677, 0.70710677, -3.090862e-08, 0, 0, 0)
+target_position = Vector3(0, -0.8, 0)
+collision_mask = 11
+collide_with_areas = true
 
 [node name="Models" type="Node3D" parent="." unique_id=568755096]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1071831415]
-collision_layer = 2
-collision_mask = 2
+collision_layer = 16
+collision_mask = 16
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1293357058]
 shape = SubResource("BoxShape3D_78c8h")

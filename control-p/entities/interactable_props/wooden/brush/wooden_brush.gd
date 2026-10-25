@@ -61,9 +61,9 @@ func _ready() -> void:
 			meshes.append(child)
 
 
-func shot(bullet: Node3D) -> void:
+func shot(bullet: Bullet) -> bool:
 	if bullet.current_type not in destroyer_bullet_types:
-		return
+		return false
 	
 	for child in get_children():
 		if child is GPUParticles3D:
@@ -73,7 +73,7 @@ func shot(bullet: Node3D) -> void:
 	
 	hits_to_break -= 1
 	if hits_to_break > 0:
-		return
+		return true
 	
 	collision.disabled = true
 	
@@ -90,6 +90,7 @@ func shot(bullet: Node3D) -> void:
 	await tween.finished
 	
 	queue_free()
+	return true
 
 
 func _on_activator_restored(activator: Activator) -> void:

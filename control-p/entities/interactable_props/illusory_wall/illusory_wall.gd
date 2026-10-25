@@ -47,8 +47,9 @@ func _ready() -> void:
 		queue_free()
 
 
-func shot(_bullet: Node3D) -> void:
+func shot(_bullet: Bullet) -> bool:
 	get_broken()
+	return true
 
 
 func explode(_damage: int) -> void:

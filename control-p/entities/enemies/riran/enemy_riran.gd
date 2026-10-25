@@ -57,7 +57,7 @@ func update_fall() -> void:
 		velocity.y -= gravity
 
 
-func shot(bullet: Bullet) -> void:
+func shot(bullet: Bullet) -> bool:
 	var damage_amount: float = 0.0
 	for rule in base.damage_rules:
 		if not rule.bullet_type or rule.bullet_type == bullet.current_type:
@@ -70,6 +70,7 @@ func shot(bullet: Bullet) -> void:
 
 	AudioManager.play_audio_3d(_hit_sound, global_position)
 	base.show_damage_label(bullet, damage_amount)
+	return true
 
 
 func _on_knockback_player_area_body_entered(body: Node) -> void:

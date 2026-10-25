@@ -63,9 +63,9 @@ func _process(delta: float) -> void:
 			)
 
 
-func shot(bullet: Bullet) -> void:
+func shot(bullet: Bullet) -> bool:
 	if not _vulnerable:
-		return
+		return false
 
 	var damage_amount: float = bullet.current_type.damage_base
 
@@ -83,6 +83,8 @@ func shot(bullet: Bullet) -> void:
 	):
 		enemy.blackboard.set("phase", 2)
 		enemy.change_phase(2)
+
+	return true
 
 
 func enemy_shot(bullet: EnemyBullet) -> void:

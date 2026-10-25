@@ -39,7 +39,7 @@ func _ready() -> void:
 	)
 
 
-func shot(bullet: Bullet) -> void:
+func shot(bullet: Bullet) -> bool:
 	if vulnerable:
 		var damage_amount: float = 0.0
 		for rule in base.damage_rules:
@@ -55,6 +55,9 @@ func shot(bullet: Bullet) -> void:
 		base.show_damage_label(bullet, damage_amount)
 	else:
 		bullet.bounce()
+		return false
+
+	return true
 
 
 func shoot(bullet_type: EnemyBulletType) -> void:
