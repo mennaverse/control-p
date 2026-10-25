@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c5raco1f5v3w0" path="res://entities/bullet/particles/bullet_particles.tscn" id="2_2kyv7"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_78c8h"]
-size = Vector3(0.575, 0.05, 0.965)
+size = Vector3(0.575, 0.08, 1.02)
 
 [node name="Bullet" type="Node3D" unique_id=1626849158 node_paths=PackedStringArray("front_raycasts", "area", "collision", "lifetime_timer", "collision_timer", "models_node")]
 top_level = true

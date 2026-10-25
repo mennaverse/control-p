@@ -150,6 +150,13 @@ func _on_area_entered(_area: Area3D) -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if consumed:
 		return
+
+	_handle_body_collision.call_deferred(body)
+
+
+func _handle_body_collision(body: Node3D) -> void:
+	if consumed or not is_instance_valid(body):
+		return
 	
 	if body.has_method("shot"):
 		var received: bool = body.shot(self)
