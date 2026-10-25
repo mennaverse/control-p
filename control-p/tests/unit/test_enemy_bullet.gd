@@ -27,6 +27,18 @@ class ShotArea extends Area3D:
 		enemy_shot_calls += 1
 
 
+class ShotAreaParent extends Node3D:
+	var enemy_shot_calls: int = 0
+	var area: Area3D
+
+	func _init() -> void:
+		area = Area3D.new()
+		add_child(area)
+
+	func enemy_shot(_bullet: EnemyBullet) -> void:
+		enemy_shot_calls += 1
+
+
 func _spawn_bullet() -> EnemyBullet:
 	var bullet: EnemyBullet = EnemyBulletScene.instantiate()
 	add_child_autoqfree(bullet)
@@ -52,8 +64,13 @@ func test_fire_sets_velocity_and_toggles_masks() -> void:
 	assert_true(bullet.visible)
 	assert_false(bullet.collision.disabled)
 	assert_false(bullet.is_reflected)
-	assert_false(bullet.area.get_collision_mask_value(Consts.ENEMY_LAYER))
-	assert_true(bullet.area.get_collision_mask_value(Consts.PLAYER_LAYER))
+	assert_true(bullet.area.get_collision_layer_value(6))
+	assert_false(bullet.area.get_collision_layer_value(3))
+	assert_true(bullet.area.get_collision_mask_value(1))
+	assert_false(bullet.area.get_collision_mask_value(Consts.ENEMY_MASK))
+	assert_true(bullet.area.get_collision_mask_value(Consts.PLAYER_MASK))
+	assert_true(bullet.area.get_collision_mask_value(4))
+	assert_false(bullet.area.get_collision_mask_value(6))
 
 
 func test_collide_disables_collision_and_hides() -> void:
@@ -72,8 +89,11 @@ func test_reflect_marks_reflected_and_toggles_masks() -> void:
 	bullet.reflect(Vector3(0, -1, 0.5), null)
 	assert_true(bullet.is_reflected)
 	assert_eq(bullet.velocity, Vector3(0, -1, 0.5) * bt.speed * 1.5)
-	assert_true(bullet.area.get_collision_mask_value(Consts.ENEMY_LAYER))
-	assert_false(bullet.area.get_collision_mask_value(Consts.PLAYER_LAYER))
+	assert_true(bullet.area.get_collision_mask_value(1))
+	assert_true(bullet.area.get_collision_mask_value(Consts.ENEMY_MASK))
+	assert_false(bullet.area.get_collision_mask_value(Consts.PLAYER_MASK))
+	assert_true(bullet.area.get_collision_mask_value(4))
+	assert_false(bullet.area.get_collision_mask_value(6))
 
 
 func test_disappear_hides_and_releases_to_pool() -> void:
@@ -120,6 +140,15 @@ func test_area_entered_calls_enemy_shot_on_area() -> void:
 	var target: ShotArea = ShotArea.new()
 	add_child_autoqfree(target)
 	bullet._on_area_entered(target)
+	assert_eq(target.enemy_shot_calls, 1)
+
+
+func test_area_entered_calls_enemy_shot_on_area_parent() -> void:
+	var bullet: EnemyBullet = _spawn_bullet()
+	bullet.fire(Vector3(1, 0, 0), _first_type())
+	var target: ShotAreaParent = ShotAreaParent.new()
+	add_child_autoqfree(target)
+	bullet._on_area_entered(target.area)
 	assert_eq(target.enemy_shot_calls, 1)
 
 

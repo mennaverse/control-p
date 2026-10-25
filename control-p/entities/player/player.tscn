@@ -90,8 +90,8 @@ turbulence_enabled = true
 turbulence_noise_strength = 0.99
 
 [node name="Player" type="CharacterBody3D" unique_id=100168762 node_paths=PackedStringArray("game_ui", "teleport_animator", "health", "movement", "gun", "parry", "grenade_launcher", "death", "use") groups=["player"]]
-collision_layer = 9
-collision_mask = 13
+collision_layer = 13
+collision_mask = 11
 script = ExtResource("1_7thud")
 collectable_wrapper = ExtResource("2_mtric")
 game_ui = NodePath("CanvasLayer/GameUI")

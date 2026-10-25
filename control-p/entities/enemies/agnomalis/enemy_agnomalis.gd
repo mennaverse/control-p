@@ -5,6 +5,7 @@ extends Node3D
 
 const COLLISION_DAMAGE: int = 10
 const COLLISION_KNOCKBACK: float = 8.0
+const PARRIED_DAMAGE: float = 10.0
 
 
 @export var base: EnemyBase
@@ -58,6 +59,17 @@ func shot(bullet: Bullet) -> bool:
 		return false
 
 	return true
+
+
+func enemy_shot(bullet: EnemyBullet) -> void:
+	if not bullet.is_reflected:
+		return
+
+	base.health.take_damage(PARRIED_DAMAGE * bullet.reflected_damage_multiplier)
+
+	if flash_component:
+		flash_component.flash()
+	bullet.confirm_hit()
 
 
 func shoot(bullet_type: EnemyBulletType) -> void:
