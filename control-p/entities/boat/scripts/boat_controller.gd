@@ -1,10 +1,16 @@
+@tool
 class_name BoatController
 extends StaticBody3D
 
-@export var target_name: String = "boat_01"
+@export var receivers: String = "boat_01"
+@export var receivers_array: Array[String] = ["boat_01"]
 @export var path_id: String = "boat_01"
 @export var can_rotate: bool = true
 @export var rotate_speed: float = 5.0
+@export var one_shot: bool = true
+@export var grouped: bool = false
+@export var old_parent: Node
+@export var nav_region: NavigationRegion3D
 
 var carry_area: BoatCarryArea
 var current_point_index: int = 0
@@ -16,8 +22,33 @@ var last_position: Vector3
 var platform_delta: Vector3
 
 
+func _func_godot_apply_properties(properties: Dictionary) -> void:
+	add_to_group(&"activatables", true)
+
+	receivers = properties.get("receivers", "")
+	receivers_array = []
+	receivers_array.append_array(receivers.split(" ", false))
+
+	collision_layer = Consts.NAVIGATION_IGNORE_LAYER
+	collision_mask = Consts.NAVIGATION_IGNORE_LAYER
+
+	old_parent = get_parent()
+	nav_region = NavigationRegion3D.new()
+	nav_region.name = name + "_NavigationRegion3D"
+	old_parent.add_child(nav_region)
+	reparent(nav_region)
+	nav_region.owner = owner
+	nav_region.navigation_mesh = NavigationMesh.new()
+	nav_region.navigation_mesh.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
+	nav_region.navigation_mesh.set_collision_mask_value(Consts.NAVIGATION_IGNORE_LAYER, true)
+	nav_region.bake_navigation_mesh()
+
+	grouped = properties.get("grouped", false)
+
+
 func _ready() -> void:
-	add_to_group(&"activatables")
+	if Engine.is_editor_hint():
+		return
 	
 	last_position = global_position
 	
@@ -36,9 +67,20 @@ func _ready() -> void:
 			return a.order < b.order
 	)
 
+	reparent.call_deferred(old_parent)
+	nav_region.reparent.call_deferred(self)
 
-func _process(delta: float) -> void:
+	if grouped:
+		for child in old_parent.get_children():
+			if not (child is BoatController or child is NavigationRegion3D):
+				child.reparent.call_deferred(self)
+
+
+func _physics_process(delta: float) -> void:
 	var prev_pos: Vector3 = global_position
+
+	if one_shot and not is_moving:
+		return
 	
 	_move_platform(delta)
 	
@@ -74,12 +116,25 @@ func _move_platform(delta: float) -> void:
 			delta * rotate_speed
 		)
 
+		# nav_region.global_rotation = global_rotation
+
+	# nav_region.global_position = global_position
+
+
 
 func _activate(activator: Activator) -> void:
+	_start_from_activator(activator)
+
+
+func _on_activator_restored(activator: Activator) -> void:
+	_start_from_activator(activator)
+
+
+func _start_from_activator(activator: Activator) -> void:
 	if activator.parsed_params.is_empty():
-		start(reverse)
+		start()
 		return
-	
+
 	start(bool(int(activator.parsed_params[0])))
 
 
@@ -96,9 +151,13 @@ func _check_index_is_limit() -> void:
 	if current_point_index < 0:
 		current_point_index = maxi(current_point_index, 0)
 		reverse = false
+		if one_shot:
+			is_moving = false
 	if current_point_index > path_points.size() - 1:
 		current_point_index = path_points.size() - 1
 		reverse = true
+		if one_shot:
+			is_moving = false
 
 
 class BoatPath:

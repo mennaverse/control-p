@@ -3,6 +3,7 @@ extends Node
 
 
 signal health_changed(current_life: float)
+signal took_damage(amount: float)
 signal died
 
 
@@ -20,6 +21,10 @@ var alive: bool = true
 	set(value):
 		current_health = value
 		health_changed.emit(value)
+
+
+func _ready() -> void:
+	set_process(false)
 
 
 func _process(delta: float) -> void:
@@ -46,21 +51,24 @@ func start_take_damage_slowly(amount: float, every_x_seconds: float) -> void:
 	damage_cooldown = every_x_seconds
 	taking_damage_amount = amount
 	taking_damage_cooldown = 0.0
+	set_process(true)
 
 
 func stop_take_damage_slowly() -> void:
 	taking_damage = false
 	taking_damage_amount = 0
 	taking_damage_cooldown = 0.0
+	set_process(false)
 
 
 func take_damage(amount: float) -> void:
 	if infinite_life or not alive:
 		return
 	
-	current_health = maxf(current_health - amount, 0)
-	
-	if current_health <= 0:
+	current_health = maxf(current_health - amount, 0.0)
+	took_damage.emit(amount)
+
+	if current_health <= 0.0:
 		die()
 
 

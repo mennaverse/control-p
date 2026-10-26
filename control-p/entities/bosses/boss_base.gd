@@ -1,31 +1,34 @@
+@tool
 class_name BossBase
-extends CharacterBody3D
+extends Node
 
 
 signal changed_phase(new_phase: int)
+signal disabled
+
+
+const DAMAGE_LABEL_OFFSET: float = 0.2
+const DAMAGE_LABEL_DURATION: float = 0.6
 
 
 @export_category("Properties")
-@export var target_name: StringName = "boss"
+@export var title_name: String = "Boss"
+@export var receivers: String = "boss"
+@export var receivers_array: Array[String] = ["boss"]
 @export var initial_state: StringName = &"idle"
+@export var phases: int = 2
 @export var upgrade_spawn_offset: Vector3 = Vector3(0, 1.5, 0)
 
 @export_category("References")
-@export var boss_type: BossType
+@export var object: Node3D
+@export var upgrade_scene: PackedScene
 @export var model: Node3D
-@export var animation_player: AnimationPlayer
-@export var nav_agent: NavigationAgent3D
 @export var health: HealthComponent
 @export var status_effect: StatusEffectComponent
 @export var state_machine: BossStateMachine
-@export var explosion_player: ExplosionPlayer
-@export var bullet_damage_rules: Array[BossBulletDamageRule] = []
-@export var colliders: Array[CollisionShape3D] = []
-@export var weak_point_areas: Array[WeakPointArea] = []
-@export var vulnerable_particles: Array[GPUParticles3D] = []
+@export var damage_label_scene: PackedScene
 
 var state_map: Dictionary[StringName, BossStateNode] = {}
-var spawn_position: Vector3 = Vector3.ZERO
 var blackboard: Dictionary[String, Variant] = {}
 var player: Player
 var enabled: bool = false:
@@ -33,9 +36,9 @@ var enabled: bool = false:
 		enabled = value
 		if value:
 			_try_acquire_player()
-			show()
+			model.show()
 		else:
-			_disable_collisions()
+			disabled.emit()
 			model.hide()
 
 var _shake_origin: Vector3 = Vector3.ZERO
@@ -44,19 +47,37 @@ var _shake_intensity: float = 0.0
 var _shake_time_left: float = 0.0
 
 
+func _func_godot_apply_properties(properties: Dictionary) -> void:
+	if properties.has("receivers"):
+		receivers = properties["receivers"]
+		receivers_array.clear()
+		receivers_array.append_array(receivers.split(" ", false))
+
+
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
 	for child in state_machine.get_children():
 		if child is BossStateNode:
 			child._setup(state_machine)
 			state_map[child.name.to_snake_case()] = child
-
-	spawn_position = position
 
 	if model:
 		_shake_origin = model.position
 
 	blackboard.set("phase", 1)
 	health.died.connect(_on_death)
+
+	var has_triggered_event: bool = false
+	for receiver in receivers_array:
+		if PlayerManager.triggered_events.has(receiver):
+			has_triggered_event = true
+			break
+
+	if has_triggered_event:
+		queue_free()
+		return
 
 
 func _process(delta: float) -> void:
@@ -80,24 +101,22 @@ func _process(delta: float) -> void:
 
 
 func _activate(_activator: Activator) -> void:
-	enabled = true
-	if animation_player.has_animation(&"appear"):
-		animation_player.play(&"appear")
-	else:
-		change_state(initial_state)
+	var bosses: Array[BossBase] = []
 
+	for boss in get_tree().get_nodes_in_group(&"bosses"):
+		if boss.enabled:
+			continue
 
-func set_vulnerability_particles(active: bool) -> void:
-	for particles in vulnerable_particles:
-		if active:
-			particles.emitting = true
+		boss.enabled = true
+		bosses.append(boss)
+
+	PlayerManager.boss_entered.emit(bosses)
+
+	for boss in bosses:
+		if boss.object.animation_player.has_animation(&"appear"):
+			boss.object.animation_player.play(&"appear")
 		else:
-			particles.emitting = false
-
-
-func set_vulnerable(vulnerable: bool) -> void:
-	for area in weak_point_areas:
-		area.vulnerable = vulnerable
+			boss.change_state(initial_state)
 
 
 func change_phase(new_phase: int) -> void:
@@ -109,14 +128,26 @@ func change_state(state: StringName) -> void:
 	state_machine.change_state(state.to_snake_case())
 
 
-func get_damage_for_bullet(bullet: Bullet) -> float:
-	var total_damage: float = bullet.current_type.get_damage_for_boss(boss_type)
+func show_damage_label(bullet: Bullet, amount: float) -> void:
+	if not damage_label_scene:
+		return
 
-	for rule in bullet_damage_rules:
-		if rule and rule.matches(boss_type, bullet.current_type):
-			total_damage += rule.apply(self, bullet)
+	var label: Label3D = damage_label_scene.instantiate()
+	add_sibling(label)
+	label.global_position = bullet.global_position
+	label.text = str(int(amount))
 
-	return total_damage
+	var tween: Tween = create_tween()
+	tween.tween_property(label, "global_position:y", DAMAGE_LABEL_OFFSET, DAMAGE_LABEL_DURATION) \
+		.set_trans(Tween.TRANS_SINE) \
+		.set_ease(Tween.EASE_OUT) \
+		.as_relative()
+
+	tween.set_parallel(true)
+	tween.tween_property(label, "modulate:a", 0.0, DAMAGE_LABEL_DURATION).from(1.0)
+	tween.tween_property(label, "outline_modulate:a", 0.0, DAMAGE_LABEL_DURATION).from(1.0)
+	tween.tween_callback(label.queue_free) \
+		.set_delay(DAMAGE_LABEL_DURATION * 2.0)
 
 
 func shake(duration: float = 0.12, intensity: float = 0.05) -> void:
@@ -141,11 +172,11 @@ func _try_acquire_player() -> void:
 
 
 func _on_death() -> void:
-	pass
+	PlayerManager.boss_died.emit(self)
 
 
 func spawn_upgrade(pos: Vector3) -> void:
-	if not boss_type or not boss_type.upgrade_scene:
+	if not upgrade_scene:
 		push_warning("Boss upgrade scene is not configured.")
 		return
 
@@ -154,12 +185,12 @@ func spawn_upgrade(pos: Vector3) -> void:
 		push_warning("Invalid spawn position for boss upgrade.")
 		return
 
-	var parent_node: Node = get_parent()
+	var parent_node: Node = object.get_parent()
 	if not parent_node:
 		push_warning("Cannot spawn boss upgrade without a parent node.")
 		return
 
-	var instance: Node = boss_type.upgrade_scene.instantiate()
+	var instance: Node = upgrade_scene.instantiate()
 	if instance is not Node3D:
 		push_error("Boss upgrade scene root must extend Node3D.")
 		instance.queue_free()
@@ -168,8 +199,3 @@ func spawn_upgrade(pos: Vector3) -> void:
 	var upgrade_instance: Node3D = instance as Node3D
 	upgrade_instance.position = spawn_pos
 	parent_node.add_child.call_deferred(upgrade_instance)
-
-
-func _disable_collisions() -> void:
-	for collider in colliders:
-		collider.disabled = true

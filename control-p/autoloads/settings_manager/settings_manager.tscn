@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://lmax30ivwelv"]
+
+[ext_resource type="Script" uid="uid://8unm1mkgnv5k" path="res://autoloads/settings_manager/settings_manager.gd" id="1_miyq8"]
+
+[node name="SettingsManager" type="Node" unique_id=433035237]
+script = ExtResource("1_miyq8")

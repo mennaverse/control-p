@@ -23,5 +23,12 @@ transform = Transform3D(4.371139e-08, -1, 8.742278e-08, -1, -4.371139e-08, 0, 3.
 [node name="CollectablePrinter" parent="ModelWrapper" unique_id=818702519 instance=ExtResource("4_tymeq")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 0.1, 0)
 
+[node name="root" parent="ModelWrapper/CollectablePrinter/blockbench_export/root/Skeleton3D" parent_id_path=PackedInt32Array(818702519, 490226410, 2004375531) index="0" unique_id=245875608]
+layers = 524289
+
 [node name="CollectableLight" type="OmniLight3D" parent="ModelWrapper" unique_id=929945653]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09382429, 0.3419899, -0.08677238)
+layers = 524289
+
+[editable path="ModelWrapper/CollectablePrinter"]
+[editable path="ModelWrapper/CollectablePrinter/blockbench_export"]

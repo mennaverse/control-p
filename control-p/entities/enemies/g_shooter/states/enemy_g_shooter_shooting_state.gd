@@ -6,12 +6,16 @@ extends EnemyStateNode
 @export var shoot_interval: float = 1.0
 
 var _shoot_timer: float = 0.0
+var _enemy: EnemyGShooter
+
+
+func _post_setup() -> void:
+	_enemy = state_machine.enemy
 
 
 func _enter_state() -> void:
-	enemy = state_machine.enemy
-	if enemy.animation_player.has_animation(&"shooting"):
-		enemy.animation_player.play(&"shooting")
+	if _enemy.animation_player.has_animation(&"shooting"):
+		_enemy.animation_player.play(&"shooting")
 
 
 func _exit_state() -> void:
@@ -21,5 +25,11 @@ func _exit_state() -> void:
 func _state_process(delta: float) -> void:
 	_shoot_timer += delta
 	if _shoot_timer >= shoot_interval:
-		enemy.shoot(enemy_bullet_type)
+		_enemy.shoot(enemy_bullet_type)
 		state_machine.change_state(&"jumping")
+
+
+func _state_physics_process(_delta: float) -> void:
+	if _enemy:
+		_enemy.update_fall()
+		_enemy.move_and_slide()

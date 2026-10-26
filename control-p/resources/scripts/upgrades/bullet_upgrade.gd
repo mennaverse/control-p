@@ -6,16 +6,11 @@ extends Upgrade
 
 
 func _apply(_player: Player) -> void:
-	var idx: int = BulletManager.types.find_custom(func(bt: BulletType) -> bool:
-		return bt == bullet_type)
-	
-	BulletManager.types[idx].available = true
+	PlayerManager.unlock_upgrade(self)
 
 
 func _remove(_player: Player) -> void:
-	var idx: int = BulletManager.types.find_custom(func(bt: BulletType) -> bool:
-		return bt.name == bullet_type.name)
-	BulletManager.types[idx].available = false
+	PlayerManager.lock_upgrade(self)
 
 
 func _animation(player: Player) -> void:

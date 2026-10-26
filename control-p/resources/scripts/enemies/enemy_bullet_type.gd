@@ -4,6 +4,7 @@ extends Resource
 
 @export var name: StringName = &"parryable"
 @export var bullet_effects: Array[StatusEffectLogic] = []
+@export var shooting_audio: StringName = &"Enemy/Shot/Parryable"
 
 @export_group("Bullet", "bullet")
 @export var damage: float = 8.0

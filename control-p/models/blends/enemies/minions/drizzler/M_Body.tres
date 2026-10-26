@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://2kfbl23tepb5"]
+
+[ext_resource type="Texture2D" path="res://models/blends/enemies/minions/drizzler/textures/T_Normal.png" id="1_bmsyp"]
+[ext_resource type="Texture2D" path="res://models/blends/enemies/minions/drizzler/textures/T_Normal_Emission.png" id="2_wk61h"]
+
+[resource]
+resource_name = "M_Body"
+cull_mode = 2
+albedo_texture = ExtResource("1_bmsyp")
+roughness = 0.5
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_operator = 1
+emission_texture = ExtResource("2_wk61h")
+texture_filter = 0
+metadata/extras = {
+"pixel_art_studio": {
+"canvas": "T_Normal",
+"version": "1.3.1"
+}
+}
+metadata/_gltf_primary_texture_coord = 0

@@ -52,8 +52,11 @@ func fire(direction: Vector3, type: EnemyBulletType) -> void:
 	collision.disabled = false
 	is_reflected = false
 
-	area.set_collision_mask_value(Consts.ENEMY_LAYER, false)
-	area.set_collision_mask_value(Consts.PLAYER_LAYER, true)
+	area.collision_mask = (
+			Consts.GENERAL_LAYER
+			| Consts.PLAYER_LAYER
+			| Consts.NAVIGATION_IGNORE_LAYER
+	)
 
 	for model: Node3D in model_nodes.values():
 		for child in model.find_children("*", "MeshInstance3D"):
@@ -77,6 +80,7 @@ func collide() -> void:
 	collision.disabled = true
 	velocity = Vector3.ZERO
 	hide()
+	_release_from_pool()
 
 
 func reflect(direction: Vector3, _shooter: Node3D) -> void:
@@ -91,8 +95,11 @@ func reflect(direction: Vector3, _shooter: Node3D) -> void:
 
 	look_at(global_position + velocity)
 
-	area.set_collision_mask_value(Consts.ENEMY_LAYER, true)
-	area.set_collision_mask_value(Consts.PLAYER_LAYER, false)
+	area.collision_mask = (
+			Consts.GENERAL_LAYER
+			| Consts.ENEMY_LAYER
+			| Consts.NAVIGATION_IGNORE_LAYER
+	)
 
 	for model: Node3D in model_nodes.values():
 		for child in model.find_children("*", "MeshInstance3D"):
@@ -104,6 +111,14 @@ func reflect(direction: Vector3, _shooter: Node3D) -> void:
 func _disappear() -> void:
 	area.set_deferred("monitoring", false)
 	hide()
+	_release_from_pool()
+
+
+func _release_from_pool() -> void:
+	if not has_meta(&"bullet_pool"):
+		return
+	var bullet_pool: BulletPool = get_meta(&"bullet_pool")
+	bullet_pool.release_bullet(self)
 
 
 func _find_child_and_get_shot(node: Node3D) -> void:
@@ -111,6 +126,11 @@ func _find_child_and_get_shot(node: Node3D) -> void:
 		if child is Node:
 			if child.has_method("enemy_shot"):
 				child.enemy_shot(self)
+				return
+
+	var parent: Node = node.get_parent()
+	if parent and parent.has_method("enemy_shot"):
+		parent.enemy_shot(self)
 
 
 func _on_area_entered(_area: Area3D) -> void:

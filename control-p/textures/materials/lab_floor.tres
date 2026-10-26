@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://clnequdtq6duk"]
+
+[ext_resource type="Texture2D" uid="uid://bcycrwny72dwo" path="res://textures/lab_floor.png" id="1_nnvud"]
+
+[resource]
+diffuse_mode = 3
+specular_mode = 2
+albedo_texture = ExtResource("1_nnvud")
+metallic = 0.5
+metallic_specular = 0.0
+texture_filter = 2

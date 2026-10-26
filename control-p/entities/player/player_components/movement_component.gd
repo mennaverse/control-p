@@ -9,7 +9,6 @@ extends Node
 @export var body: Player
 @export var stair_ahead_raycast: RayCast3D
 @export var stair_below_raycast: RayCast3D
-@export var use_raycast: RayCast3D
 @export var camera: CameraComponent
 
 @export_category("Jump Assist")
@@ -24,7 +23,7 @@ extends Node
 @export var friction: float = 6.0
 @export var jump_force: float = 5.4
 @export var max_step_height: float = 0.6
-@export var landing_impact_threshold: float = 16.0
+@export var landing_impact_threshold: float = 12.0
 
 var can_double_jump: bool = false
 var jump_triggered: bool = false
@@ -34,7 +33,6 @@ var last_vertical_velocity: float = 0.0
 var was_on_floor: int = 0
 var jump_buffer_until: int = 0
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
-var keys: Array[String] = []
 
 
 func _ready() -> void:
@@ -59,11 +57,6 @@ func _input(event: InputEvent) -> void:
 	
 	if event.is_action_released("jump"):
 		jump_buffer_until = 0
-		
-	if event.is_action_pressed("use") and use_raycast.is_colliding():
-		var collider: Object = use_raycast.get_collider()
-		if collider.has_method("use"):
-			collider.use(body)
 
 
 func move_with_step(delta: float) -> void:

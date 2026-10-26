@@ -12,6 +12,7 @@ var pool: BulletPool
 
 
 func _ready() -> void:
+	LevelManager.level_changed.connect(_on_level_changed)
 	bullets_node = Node.new()
 	add_child(bullets_node)
 	
@@ -20,4 +21,8 @@ func _ready() -> void:
 
 func get_bullet() -> Node3D:
 	return pool.get_bullet()
+
+
+func _on_level_changed(_from_restart: bool) -> void:
+	pool.reset()
 

@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("1_36xcm")
-global_illumination_mode = 2
+shadow_casting_setting = 0
 collision_mask = 0
 script_class = ExtResource("2_fn4qm")
 classname = "func_door"
@@ -15,10 +15,9 @@ base_classes = Array[Resource]([ExtResource("1_wkiov")])
 class_properties = Dictionary[String, Variant]({
 "activatable": false,
 "angles": Vector3(0, 0, 0),
-"can_open": true,
 "height": 10.0,
-"keep_open": false,
-"key": "",
+"one_shot": false,
+"show_cannot_use": false,
 "speed": 10.0,
 "starts_open": false,
 "wait": 3.0
@@ -32,6 +31,5 @@ class_property_descriptions = Dictionary[String, Variant]({
 "starts_open": "Whether it starts open or not",
 "wait": "Wait time to close"
 })
-auto_apply_to_matching_node_properties = true
 node_class = "StaticBody3D"
 metadata/_custom_type_script = "uid://5cow84q03m6a"

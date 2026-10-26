@@ -1,0 +1,355 @@
+# LANGUAGE translation for control-p for the following files:
+# res://entities/interactable_props/door/door.gd
+# res://entities/player/game_ui/game_ui.tscn
+# res://main_scenes/main_menu/main_menu.tscn
+#
+# <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: control-p\n"
+"PO-Revision-Date: 2026-09-30 19:58-0300\n"
+"Last-Translator: <EMAIL@ADDRESS>\n"
+"Language-Team: Language en-US\n"
+"Language: en-US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: entities/interactable_props/door/door.gd:146
+msgid "Missing Activators Colon"
+msgstr "Missing activators:"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Interact"
+msgstr "Interact"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Integrity Colon"
+msgstr "Integrity"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Checkpoint Reached"
+msgstr "Checkpoint Reached"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Look and Shoot"
+msgstr "Look and Shoot"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Walk"
+msgstr "Walk"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Jump"
+msgstr "Jump"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Restart Checkpoint"
+msgstr "Restart Checkpoint"
+
+#: entities/player/game_ui/game_ui.tscn
+msgid "Restart Map"
+msgstr "Restart Map"
+
+#: main_scenes/main_menu/main_menu.tscn
+msgid "CONTROL-P"
+msgstr "CONTROL-P"
+
+#: main_scenes/main_menu/main_menu.tscn
+msgid "Play Tutorial"
+msgstr "Play Tutorial"
+
+#: main_scenes/main_menu/main_menu.tscn
+msgid "Play Demo"
+msgstr "Play Demo"
+
+#: main_scenes/main_menu/main_menu.tscn
+#: autoloads/settings_panel/settings_panel.tscn
+#: entities/player/game_ui/components/pause_container.tscn
+msgid "Settings"
+msgstr "Settings"
+
+#: main_scenes/main_menu/main_menu.tscn
+msgid "Exit"
+msgstr "Exit"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Back"
+msgstr "Back"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Internationalization"
+msgstr "Internationalization"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Language Colon"
+msgstr "Language:"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Graphics"
+msgstr "Graphics"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "3D Resolution"
+msgstr "3D Resolution"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Fullscreen"
+msgstr "Fullscreen"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Audio"
+msgstr "Audio"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Master volume"
+msgstr "Master volume"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Music volume"
+msgstr "Music volume"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Sound volume"
+msgstr "Sound volume"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Controls"
+msgstr "Controls"
+
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Mouse Sensitivity"
+msgstr "Mouse Sensitivity"
+
+#: autoloads/death_screen/death_screen.tscn
+msgid "PRINT FAILURE"
+msgstr "[font_size=36][b]PRINT FAILURE[/b][/font_size]"
+
+#: autoloads/death_screen/death_screen.tscn
+msgid "Press R to restart from checkpoint"
+msgstr "[font_size=24]Press [b]R[/b] to restart from checkpoint[/font_size]"
+
+#: autoloads/death_screen/death_screen.tscn
+msgid "Hold Y to restart the map"
+msgstr "[font_size=24]Hold [b]Y[/b] to restart the map[/font_size]"
+
+#: entities/player/game_ui/components/pause_container.tscn
+msgid "P. Menu"
+msgstr "P. Menu"
+
+#: entities/player/game_ui/components/pause_container.tscn
+msgid "Resume"
+msgstr "Resume"
+
+#: entities/player/game_ui/components/pause_container.tscn
+msgid "Collectables"
+msgstr "Collectables"
+
+#: entities/player/game_ui/components/pause_container.tscn
+#: entities/player/game_ui/components/pause_container.gd:47
+#: entities/player/game_ui/components/pause_container.gd:85
+#: entities/player/game_ui/components/pause_container.gd:96
+msgid "Quit to main menu"
+msgstr "Quit to main menu"
+
+#: entities/player/game_ui/components/pause_container.tscn
+#: entities/player/game_ui/components/pause_container.gd:49
+#: entities/player/game_ui/components/pause_container.gd:81
+#: entities/player/game_ui/components/pause_container.gd:102
+msgid "Quit to desktop"
+msgstr "Quit to desktop"
+
+#: autoloads/player_manager/player_manager.gd:138
+msgid "Entry"
+msgstr "Entry"
+
+#: entities/player/game_ui/components/pause_container.gd:78
+#: entities/player/game_ui/components/pause_container.gd:93
+msgid "Are you sure?"
+msgstr "Are you sure?"
+
+#: autoloads/settings_panel/settings_panel.gd:49
+#: autoloads/settings_panel/settings_panel.gd:138
+msgid "On"
+msgstr "On"
+
+#: autoloads/settings_panel/settings_panel.gd:51
+#: autoloads/settings_panel/settings_panel.gd:140
+msgid "Off"
+msgstr "Off"
+
+msgid "control-p"
+msgstr "Control-P"
+
+msgid "checkpoint_post_boss"
+msgstr ""
+
+msgid "enemy_group01"
+msgstr ""
+
+msgid "boss_furnace"
+msgstr ""
+
+msgid "enemy_door02"
+msgstr ""
+
+msgid "enemy_group100"
+msgstr ""
+
+msgid "enemy_group200"
+msgstr ""
+
+msgid "enemy_group_secret_01"
+msgstr ""
+
+msgid "checkpoint_01"
+msgstr ""
+
+msgid "door_gold"
+msgstr "[color=gold]gold key[/color]"
+
+msgid "enemy_door01"
+msgstr ""
+
+msgid "boat_01"
+msgstr ""
+
+msgid "enemy_group_post_gold_key"
+msgstr ""
+
+msgid "door_post_gold_key"
+msgstr ""
+
+msgid "enemy_group_collectable_01"
+msgstr ""
+
+msgid "enemy_group_entry_01"
+msgstr ""
+
+msgid "enemy_group_entry_02"
+msgstr ""
+
+msgid "door_first_encounter_entry"
+msgstr ""
+
+msgid "door_secret_entry"
+msgstr ""
+
+msgid "enemy_group_first_encounter_02"
+msgstr ""
+
+msgid "door_first_encounter"
+msgstr ""
+
+msgid "enemy_group_first_encounter_01"
+msgstr ""
+
+msgid "enemy_group_second_encounter_02"
+msgstr ""
+
+msgid "checkpoint_bifurcation"
+msgstr ""
+
+msgid "enemy_group_pre_second_encounter"
+msgstr ""
+
+msgid "door_second_encounter"
+msgstr ""
+
+msgid "checkpoint_second_encounter"
+msgstr ""
+
+msgid "enemy_group_second_encounter_03"
+msgstr ""
+
+msgid "enemy_group_second_encounter_01"
+msgstr ""
+
+msgid "door_post_second_encounter"
+msgstr ""
+
+msgid "checkpoint_post_second_encounter"
+msgstr ""
+
+msgid "boat_third_encounter"
+msgstr ""
+
+msgid "third_encounter_enforcer"
+msgstr ""
+
+msgid "enemy_group_third_encounter_01"
+msgstr ""
+
+msgid "door_third_encounter_01"
+msgstr ""
+
+msgid "enemy_group_third_encounter_02"
+msgstr ""
+
+msgid "door_third_encounter_02"
+msgstr ""
+
+msgid "enemy_group_third_encounter_03"
+msgstr ""
+
+msgid "enemy_group_third_encounter_04"
+msgstr ""
+
+msgid "door_third_encounter_04"
+msgstr ""
+
+msgid "door_third_encounter_03"
+msgstr ""
+
+msgid "door_upstairs"
+msgstr ""
+
+msgid "enemy_group_upstairs_01"
+msgstr ""
+
+msgid "door_emerald"
+msgstr "[color=green]emerald key[/color]"
+
+msgid "door_secret_shortcut"
+msgstr ""
+
+#, fuzzy
+msgid "door_upstairs_to_emerald_key"
+msgstr "[color=green]emerald key[/color]"
+
+msgid "enemy_group_upstairs_02"
+msgstr ""
+
+msgid "checkpoint_upstairs"
+msgstr ""
+
+msgid "door_downstairs_entry"
+msgstr ""
+
+msgid "door_downstairs_pre_key"
+msgstr ""
+
+msgid "enemy_group_downstairs_01"
+msgstr ""
+
+msgid "enemy_group_downstairs_02"
+msgstr ""
+
+msgid "checkpoint_downstairs"
+msgstr ""
+
+msgid "checkpoint_main_hall"
+msgstr ""
+
+msgid "checkpoint_castle_entry"
+msgstr ""
+
+msgid "checkpoint_enemy_entry"
+msgstr ""
+
+msgid "door_enemy_entry"
+msgstr ""
+
+msgid "enemy_group_entry"
+msgstr ""

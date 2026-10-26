@@ -1,3 +1,4 @@
+@tool
 class_name IllusoryWall
 extends StaticBody3D
 
@@ -5,6 +6,10 @@ extends StaticBody3D
 signal broken
 
 
+const BROKEN_STATE_KEY: String = "broken"
+
+@export var activatable: bool = false
+@export var emitters: String = ""
 @export var can_break: bool = true
 @export var hits_to_break: int = 1
 @export var transparency_seconds: float = 1.0
@@ -12,19 +17,39 @@ signal broken
 var geometry: GeometryInstance3D
 
 
+func _func_godot_apply_properties(properties: Dictionary) -> void:
+	collision_layer = 1 << 3
+
+	activatable = properties.get("activatable", false)
+	if activatable:
+		emitters = properties.get("emitters", "")
+		var activator: BreakableActivator = BreakableActivator.spawn(self)
+		activator.object = self
+		activator._func_godot_apply_properties(properties)
+
+
+
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
 	for child in get_children():
 		if child is GeometryInstance3D:
 			geometry = child
 			break
 
+	if PlayerManager.has_entity_state(name) and PlayerManager.get_entity_state(name).get(BROKEN_STATE_KEY, false):
+		if geometry:
+			geometry.transparency = 1.0
+		for child in get_children():
+			if child is CollisionShape3D:
+				child.disabled = true
+		queue_free()
 
-func use(_player: Player) -> void:
+
+func shot(_bullet: Bullet) -> bool:
 	get_broken()
-
-
-func shot(_bullet: Node3D) -> void:
-	get_broken()
+	return true
 
 
 func explode(_damage: int) -> void:
@@ -47,6 +72,10 @@ func get_broken() -> void:
 	
 	broken.emit()
 	
+	PlayerManager.set_entity_state(name, {
+		BROKEN_STATE_KEY: true
+	})
+
 	await tween.finished
 	
 	queue_free()

@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dj3qdqsftcxuc" path="res://resources/scripts/bullet_type.gd" id="1_dfi1k"]
 [ext_resource type="PackedScene" uid="uid://d08k6h5qvtso8" path="res://models/blends/bullet_flame/bullet_flame.blend" id="1_s6ubj"]
-[ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="2_s6ubj"]
 [ext_resource type="PackedScene" uid="uid://cvmtl4w1jwqdj" path="res://models/blends/shooting_arm_flame/shooting_arm_flame.blend" id="4_s6ubj"]
 
 [resource]

@@ -2,9 +2,6 @@ class_name ShootingArm
 extends Node3D
 
 
-const GUN_LAYER: int = 1 << 19
-
-
 @export_category("References")
 @export var player: CharacterBody3D
 @export var gun: GunComponent
@@ -29,14 +26,13 @@ func _ready() -> void:
 		var model: Node3D = bt.shooting_arm_model.instantiate()
 		model_node.add_child(model)
 		models.set(bt, model)
-	
-	for model: Node3D in models.values():
-		for mesh in model.find_children("*", "MeshInstance3D"):
-			if mesh is MeshInstance3D:
-				mesh.layers = GUN_LAYER
+
+		for child in model.find_children("*", "MeshInstance3D"):
+			if child is MeshInstance3D:
+				child.layers = Consts.GUN_LAYER
 	
 	base_pos = position
-	change_arm(PlayerManager.current_arm)
+	change_arm(PlayerManager.current_bullet_type)
 	gun.bullet_type_upgraded.connect(change_arm_from_upgraded)
 
 
@@ -89,6 +85,9 @@ func change_arm_from_changed(bullet_type: BulletType) -> void:
 func change_arm(
 		bullet_type: BulletType,
 ) -> void:
+	if not models.has(bullet_type):
+		return
+	
 	for model: Node3D in models.values():
 		model.hide()
 	
@@ -102,12 +101,13 @@ func change_arm(
 	skeleton = current_model.find_child("Skeleton3D")
 	anim = current_model.get_node_or_null("AnimationPlayer")
 	
-	if not anim.animation_finished.is_connected(_on_animation_finished):
+	if anim and not anim.animation_finished.is_connected(_on_animation_finished):
 		anim.animation_finished.connect(_on_animation_finished)
 
 
 func shoot() -> void:
-	anim.play(&"shoot")
+	if anim and anim.has_animation(&"shoot"):
+		anim.play(&"shoot")
 
 
 func hide_arm() -> void:
@@ -126,8 +126,10 @@ func show_arm() -> void:
 
 func _on_animation_finished(anim_name: StringName) -> void:
 	if anim_name == &"shoot":
-		anim.play(&"idle")
+		if anim and anim.has_animation(&"idle"):
+			anim.play(&"idle")
 	elif anim_name == &"picked_up":
 		await hide_arm()
-		anim.play(&"idle")
+		if anim and anim.has_animation(&"idle"):
+			anim.play(&"idle")
 		show_arm()

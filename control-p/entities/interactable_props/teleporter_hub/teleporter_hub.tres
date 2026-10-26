@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://bk5ddrxlfayfl"]
 
 [ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_2y4gb"]
+[ext_resource type="Resource" uid="uid://lvi78ieqmv11" path="res://entities/activator/classes/activatable.tres" id="1_wwnif"]
 [ext_resource type="PackedScene" uid="uid://cncpn066gk7my" path="res://entities/interactable_props/teleporter_hub/teleporter_hub.tscn" id="2_1xg0v"]
 [ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="2_kgk1s"]
 
@@ -11,11 +12,11 @@ models_sub_folder = "models/interactibles"
 scene_file = ExtResource("2_1xg0v")
 classname = "teleporter_hub"
 description = "Teleporter to other level"
+base_classes = Array[Resource]([ExtResource("1_wwnif")])
 class_properties = Dictionary[String, Variant]({
 "activatable": false,
 "active": true,
-"target_level": "level_hub",
-"target_name": "teleporter_level"
+"target_level": "level_hub"
 })
 auto_apply_to_matching_node_properties = true
 meta_properties = Dictionary[String, Variant]({

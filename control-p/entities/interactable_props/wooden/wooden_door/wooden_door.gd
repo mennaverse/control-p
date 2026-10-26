@@ -1,3 +1,5 @@
+@tool
+class_name WoodenDoor
 extends StaticBody3D
 
 
@@ -10,12 +12,25 @@ signal broken
 @export var hits_to_break: int = 2
 @export var transparency_seconds: float = 0.5
 @export var shake: ShakeComponent
+@export var breakable_activator: BreakableActivator
 
 var meshes: Array[MeshInstance3D] = []
 var materials: Array[StandardMaterial3D] = []
 
 
+func _func_godot_apply_properties(properties: Dictionary) -> void:
+	var enabled: bool = properties.get("activator_enabled", false)
+	if enabled:
+		get_parent().set_editable_instance(self, true)
+		breakable_activator.enabled = enabled
+		breakable_activator.emitters = properties.get("emitters", "")
+		breakable_activator._func_godot_apply_properties(properties) 
+
+
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
 	for mesh in find_children("*", "MeshInstance3D"):
 		if mesh is MeshInstance3D:
 			var source_mat: Material = mesh.get_active_material(0)
@@ -26,9 +41,9 @@ func _ready() -> void:
 				materials.append(duplicated_mat)
 
 
-func shot(bullet: Node3D) -> void:
+func shot(bullet: Node3D) -> bool:
 	if bullet.current_type not in destroyer_bullet_types:
-		return
+		return false
 	
 	for child in get_children():
 		if child is GPUParticles3D:
@@ -38,7 +53,7 @@ func shot(bullet: Node3D) -> void:
 	
 	hits_to_break -= 1
 	if hits_to_break > 0:
-		return
+		return true
 	
 	collision.disabled = true
 	
@@ -56,3 +71,9 @@ func shot(bullet: Node3D) -> void:
 	await tween.finished
 	
 	queue_free()
+	return true
+
+
+func _on_activator_restored(activator: Activator) -> void:
+	if activator.already_activated:
+		queue_free()

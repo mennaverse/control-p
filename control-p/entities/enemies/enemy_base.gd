@@ -1,6 +1,10 @@
 @tool
 class_name EnemyBase
-extends CharacterBody3D
+extends Node
+
+
+const DAMAGE_LABEL_OFFSET: float = 0.2
+const DAMAGE_LABEL_DURATION: float = 0.6
 
 
 @export_category("Properties")
@@ -8,22 +12,21 @@ extends CharacterBody3D
 
 @export_category("Settings")
 @export var order: int
+@export var parried_damage: float = 10.0
+@export var damage_rules: Array[BulletDamageRule] = []
+@export var blackboard: Dictionary = {}
 
 @export_category("References")
-@export var enemy_type: EnemyType
+@export var group: Node
 @export var model: Node3D
-@export var animation_player: AnimationPlayer
 @export var collisions: Array[CollisionShape3D] = []
-@export var nav_agent_path: NodePath
-@export var nav_agent: NavigationAgent3D
 @export var health: HealthComponent
-@export var status_effect: StatusEffectComponent
 @export var state_machine: EnemyStateMachine
 @export var appear_particles: GPUParticles3D
 @export var appear_timer: Timer
+@export var damage_label_scene: PackedScene
 
 var state_map: Dictionary[StringName, EnemyStateNode] = {}
-var blackboard: Dictionary = {}
 var player: Player
 var enabled: bool = false:
 	set(value):
@@ -33,29 +36,36 @@ var enabled: bool = false:
 		if value:
 			_try_acquire_player()
 			change_state(initial_state)
-			show()
+			model.show()
 		else:
-			hide()
+			model.hide()
+var appear_audio: AudioReference
 
 
-func _enter_tree() -> void:
+func set_parent_group(group_node: Node) -> void:
 	if not Engine.is_editor_hint():
 		return
-	
-	nav_agent = get_node_or_null(nav_agent_path)
-	
+
 	if (
-			get_parent() is EnemyGroup
-			or get_parent() is FuncGodotMap
-			or get_tree().root == self
+			group_node is EnemyGroup
+			or group_node is FuncGodotMap
+			or group_node == get_tree().root
+			or group_node == get_tree().current_scene
 	):
 		return
 	
-	if get_parent() is Node3D:
-		var parent: Node3D = get_parent()
-		parent.set_script(EnemyGroup)
-		if parent is EnemyGroup:
-			parent._ready()
+	if group_node is Node3D:
+		group_node.set_script(EnemyGroup)
+		if group_node is EnemyGroup:
+			group_node._ready()
+
+
+func set_rotation_from_angles(angles: Vector3) -> void:
+	get_parent().rotation = Vector3(
+			deg_to_rad(angles.x),
+			deg_to_rad(angles.y),
+			deg_to_rad(angles.z)
+	)
 
 
 func _ready() -> void:
@@ -64,38 +74,40 @@ func _ready() -> void:
 
 	for child in state_machine.get_children():
 		if child is EnemyStateNode:
-			state_map[child.name.to_lower()] = child
+			state_map[child.name.to_snake_case()] = child
 
 	appear_timer.timeout.connect(_on_appear_timer_timeout)
-	health.died.connect(_on_death)
+
+	appear_audio = AudioReferences.get_audio(
+		AudioPath.ENEMY,
+		AudioPath.APPEAR
+	)
+
+
+func show_damage_label(bullet: Bullet, amount: float) -> void:
+	if not damage_label_scene:
+		return
+
+	var label: Label3D = damage_label_scene.instantiate()
+	add_sibling(label)
+	label.global_position = bullet.global_position
+	label.text = str(int(amount))
+
+	var tween: Tween = create_tween()
+	tween.tween_property(label, "global_position:y", DAMAGE_LABEL_OFFSET, DAMAGE_LABEL_DURATION) \
+		.set_trans(Tween.TRANS_SINE) \
+		.set_ease(Tween.EASE_OUT) \
+		.as_relative()
+
+	tween.set_parallel(true)
+	tween.tween_property(label, "modulate:a", 0.0, DAMAGE_LABEL_DURATION).from(1.0)
+	tween.tween_property(label, "outline_modulate:a", 0.0, DAMAGE_LABEL_DURATION).from(1.0)
+	tween.tween_callback(label.queue_free) \
+		.set_delay(DAMAGE_LABEL_DURATION * 2.0)
 
 
 func change_state(state: StringName) -> void:
 	state_machine.change_state(state.to_snake_case())
-
-
-func _on_death() -> void:
-	enabled = false
-	queue_free()
-
-
-func enemy_shot(bullet: EnemyBullet) -> void:
-	if not bullet.is_reflected:
-		return
-
-	var damage_rules: Array[BulletDamageRule] = bullet.current_type.damage_rules.filter(
-		func(r: BulletDamageRule) -> bool:
-			return r.enemy_type == null or r.enemy_type == enemy_type
-	)
-
-	for rule in damage_rules:
-		health.take_damage(rule.calculate_damage() * bullet.reflected_damage_multiplier)
-
-	bullet.confirm_hit()
-
-
-func shot(bullet: Bullet) -> void:
-	health.take_damage(bullet.current_type.get_damage_for_enemy(enemy_type))
 
 
 func _try_acquire_player() -> void:
@@ -112,9 +124,13 @@ func _on_appear_timer_timeout() -> void:
 	enabled = true
 	appear_particles.restart()
 
+	var enemy_parent: Node3D = get_parent() as Node3D
+	if not enemy_parent:
+		return
 
-func is_player_nearby() -> bool:
-	if not player:
-		return false
-	var distance: float = global_position.distance_to(player.global_position)
-	return distance <= enemy_type.detection_radius
+	AudioManager.play_audio(appear_audio)
+
+
+func die() -> void:
+	player.shake_camera(0.1, 0.2, false)
+	enabled = false

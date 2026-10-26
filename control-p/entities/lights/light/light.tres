@@ -8,8 +8,8 @@ classname = "light"
 description = "Light"
 class_properties = Dictionary[String, Variant]({
 "angles": Vector3(0, 0, 0),
-"light_color": Color(1, 0.6901961, 0.4, 1),
-"light_energy": 1.0
+"light_color": Color(0.99999994, 0.885085, 0.7877668, 1),
+"light_energy": 2.0
 })
 class_property_descriptions = Dictionary[String, Variant]({
 "angle": "Angle from light to wall",

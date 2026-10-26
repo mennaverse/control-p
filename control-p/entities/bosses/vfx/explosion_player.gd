@@ -9,16 +9,29 @@ signal explosion_finished()
 @export var animation_player: AnimationPlayer
 @export var bounce_player_area: Area3D
 
+var explosion_audio: AudioReference
+
 
 func _ready() -> void:
 	animation_player.animation_finished.connect(_on_animation_finished)
 	bounce_player_area.body_entered.connect(_on_bounce_player_area_body_entered)
 	set_bounce_area_enabled(false)
+	explosion_audio = AudioReferences.get_audio(
+		AudioPath.BOSS,
+		AudioPath.UPGRADE_SPAWNING_EXPLOSION
+	)
 
 
-func play_explosion() -> void:
+func play_explosion(player: Player) -> void:
 	if animation_player.has_animation(&"explosion"):
 		animation_player.play(&"explosion")
+		if player:
+			player.shake_camera(0.8, 1.0, false)
+		if explosion_audio:
+			AudioManager.play_audio_3d(
+				explosion_audio,
+				global_position
+			)
 	else:
 		push_warning("ExplosionPlayer is missing the 'explosion' animation.")
 

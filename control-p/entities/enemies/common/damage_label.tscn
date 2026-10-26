@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dcjc5oelmgkcm"]
+
+[ext_resource type="FontFile" uid="uid://wtvnyydjuk1f" path="res://assets/fonts/BoldPixels.ttf" id="1_181d8"]
+
+[node name="DamageLabel" type="Label3D" unique_id=1005582828]
+top_level = true
+billboard = 1
+double_sided = false
+no_depth_test = true
+texture_filter = 0
+text = "-67"
+font = ExtResource("1_181d8")
+font_size = 48
+outline_size = 8

@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://bqtxxr1uav2h3"]
 
 [ext_resource type="Script" uid="uid://dabtnm2pa0t7u" path="res://entities/explosion/explosion.gd" id="1_nacus"]
-[ext_resource type="PackedScene" uid="uid://dtd2ejo57lkiw" path="res://models/explosion/explosion.gltf" id="1_x74ca"]
+[ext_resource type="PackedScene" uid="uid://bxfromlixld1p" path="res://models/blends/explosion/explosion.blend" id="2_jieuk"]
 [ext_resource type="Script" uid="uid://cgkxrb4pfse0x" path="res://shared_components/rotation_component.gd" id="2_nacus"]
 
 [node name="Explosion" type="Node3D" unique_id=1713497712 node_paths=PackedStringArray("model")]
 script = ExtResource("1_nacus")
-model = NodePath("blockbench_export")
+model = NodePath("explosion")
 
-[node name="blockbench_export" parent="." unique_id=327113127 instance=ExtResource("1_x74ca")]
+[node name="explosion" parent="." unique_id=855738531 instance=ExtResource("2_jieuk")]
 transform = Transform3D(3.333, 0, 0, 0, 3.333, 0, 0, 0, 3.333, 0, 0, 0)
 
 [node name="RotationComponent" type="Node" parent="." unique_id=196388525]

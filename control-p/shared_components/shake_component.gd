@@ -13,6 +13,10 @@ var time_left: float = 0.0
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		set_process(false)
+		return
+
 	original_position = what_to_shake.position
 
 
@@ -20,6 +24,7 @@ func _process(delta: float) -> void:
 	if time_left <= 0.0 or not shake_enabled:
 		if original_position != what_to_shake.position:
 			what_to_shake.position = original_position
+		set_process(false)
 		return
 	
 	time_left -= delta
@@ -41,3 +46,4 @@ func shake() -> void:
 		return
 	
 	time_left = shake_duration
+	set_process(true)

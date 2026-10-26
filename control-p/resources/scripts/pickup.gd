@@ -41,3 +41,7 @@ func _can_pickup(player: Player) -> bool
 
 @abstract
 func _apply(player: Player) -> bool
+
+
+@abstract
+func _get_sound() -> AudioReference

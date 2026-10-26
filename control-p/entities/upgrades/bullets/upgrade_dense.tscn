@@ -8,9 +8,10 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_kv1xi"]
 size = Vector3(1, 1.7, 1)
 
-[node name="UpgradeDense" type="Area3D" unique_id=896917846]
+[node name="UpgradeDense" type="Area3D" unique_id=896917846 node_paths=PackedStringArray("anim")]
 script = ExtResource("1_lf845")
 upgrade = ExtResource("2_5qyhh")
+anim = NodePath("shooting_arm_dense/AnimationPlayer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=355709868]
 shape = SubResource("BoxShape3D_kv1xi")
@@ -21,3 +22,5 @@ transform = Transform3D(1.5, 0, 0, 0, -1.5, 2.2649371e-07, 0, -2.2649371e-07, -1
 [node name="RotationComponent" type="Node" parent="." unique_id=1866127]
 script = ExtResource("3_c6sye")
 metadata/_custom_type_script = "uid://cgkxrb4pfse0x"
+
+[editable path="shooting_arm_dense"]

@@ -1,0 +1,23 @@
+[gd_resource type="Environment" format=3 uid="uid://irjt3da8dynu"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tp60d"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_5yd65"]
+sky_material = SubResource("ProceduralSkyMaterial_tp60d")
+
+[resource]
+background_color = Color(0.45452422, 0.45452428, 0.45452422, 1)
+background_energy_multiplier = 1.5
+sky = SubResource("Sky_5yd65")
+ambient_light_source = 2
+ambient_light_color = Color(0.5689727, 0.56897277, 0.5689727, 1)
+ambient_light_energy = 0.6
+reflected_light_source = 1
+tonemap_mode = 3
+tonemap_exposure = 0.9
+glow_enabled = true
+adjustment_enabled = true
+adjustment_contrast = 1.25
+adjustment_saturation = 1.3

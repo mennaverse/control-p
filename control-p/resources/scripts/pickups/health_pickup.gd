@@ -6,22 +6,29 @@ extends Pickup
 @export var overheal: bool = false
 
 
-func _on_spawn(_node: PickupBase) -> void:
+func _on_spawn(node: PickupBase) -> void:
+	if node.has_already_been_picked_up():
+		node.queue_free()
+
+
+func _on_disable(_node: PickupBase) -> void:
 	pass
-
-
-func _on_disable(node: PickupBase) -> void:
-	node.pulse.start()
-	node.collision.disabled = true
 
 
 func _on_upgraded(_node: PickupBase, _upgrade: Upgrade) -> void:
 	pass
 
 
-func _on_recover(node: PickupBase) -> void:
-	node.pulse.stop()
-	node.collision.disabled = false
+func _on_recover(_node: PickupBase) -> void:
+	pass
+
+
+func _get_sound() -> AudioReference:
+	return AudioReferences.get_audio(
+		AudioPath.PLAYER,
+		AudioPath.PICKUP,
+		AudioPath.LIFE
+	)
 
 
 func _can_pickup(player: Player) -> bool:

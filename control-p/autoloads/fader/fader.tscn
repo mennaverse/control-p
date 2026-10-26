@@ -10,7 +10,7 @@ fader = NodePath("CanvasLayer/Fader")
 progress_bar = NodePath("CanvasLayer/Fader/TextureProgressBar")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=706883813]
-layer = 1000
+layer = 1100
 
 [node name="Fader" type="Control" parent="CanvasLayer" unique_id=131724778]
 z_index = 1000
@@ -30,6 +30,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer/Fader" unique_id=659847114]
@@ -47,20 +48,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_filter = 2
 value = 100.0
 fill_mode = 4
 texture_progress = ExtResource("2_7jbb3")
-
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Fader" unique_id=511863595]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -9.0
-offset_top = -6.0
-offset_right = -9.0
-offset_bottom = -6.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 25
-theme_override_constants/margin_bottom = 25

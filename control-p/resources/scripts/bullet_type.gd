@@ -15,23 +15,5 @@ extends Resource
 
 @export_category("Combat")
 @export var damage_base: float = 7.0
-@export var damage_rules: Array[BulletDamageRule] = []
-@export var boss_damage_rules: Array[BossBulletDamageRule] = []
-@export var damage_multiplier: float = 1.0
 
 var remaining_ammo: int
-
-
-func get_damage_for_enemy(enemy_type: EnemyType) -> float:
-	for rule in damage_rules:
-		if rule.enemy_type == enemy_type:
-			return damage_base * rule.multiplier + rule.damage
-	
-	return damage_base
-
-func get_damage_for_boss(boss_type: BossType) -> float:
-	for rule in boss_damage_rules:
-		if rule.boss_type == boss_type:
-			return damage_base * rule.multiplier + rule.damage
-	
-	return damage_base

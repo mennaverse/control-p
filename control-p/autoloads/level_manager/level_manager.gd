@@ -2,16 +2,22 @@ extends Node
 
 
 signal progress_changed(progress: float)
-signal load_finished()
+signal load_finished
+signal level_changed(from_restart: bool)
+signal level_loaded(from_restart: bool)
 
-@export var use_sub_threads: bool = true
 
+@export var use_sub_threads: bool = false
+
+var scene_id: String = ""
 var scene_path: String = ""
 var progress: Array[float] = [0.0]
-var discovered_secrets: int = 0
 var total_secrets: int = 0
 var total_enemies: int = 0
 var is_loading_scene: bool = false
+var is_level: bool = true
+
+var _from_restart: bool = false
 
 
 func _ready() -> void:
@@ -47,33 +53,36 @@ func _process(_delta: float) -> void:
 			load_finished.emit()
 
 
-func change_level(level: String) -> void:
+func change_level(level: String, _is_level: bool = true) -> void:
+	DeathScreen.close()
 	await Fader.fade_in()
-	_trigger_load_scene("res://levels/" + level + ".tscn")
+	is_level = _is_level
+	_from_restart = false
+	var level_path: String = "res://levels/%s/%s.tscn" % [level, level]
+
+	if is_level:
+		scene_id = level
+		_trigger_load_scene(level_path)
+	else:
+		scene_id = ""
+		_trigger_load_scene(level)
 
 
-func _load_level() -> void:
-	print("Entering level: %s" % scene_path)
-	total_secrets = 0
-
-	var secrets: Array[Node] = get_tree().get_nodes_in_group(&"secrets")
-	for secret in secrets:
-		if secret is SecretTrigger:
-			total_secrets += 1
-			secret.discovered.connect(_on_secret_discovered)
-	
-	total_enemies = get_tree().get_node_count_in_group(&"enemies")
-	
-	_link_activators_to_activatables()
-	
-	PlayerManager.can_move = true
+func reload_level(need_to_close: bool = false) -> void:
+	if need_to_close:
+		await DeathScreen.close()
+	_from_restart = true
+	_trigger_load_scene(scene_path)
 
 
 func _on_load_finished() -> void:
-	_enter_scene(scene_path)
-	await Fader.fade_out()
+	DeathScreen.open()
 
-	_load_level.call_deferred()
+	get_tree().paused = false
+	PlayerManager.can_move = false
+
+	level_changed.emit(_from_restart)
+	_enter_scene(scene_path)
 
 
 func _trigger_load_scene(_scene_path: String) -> void:
@@ -94,43 +103,55 @@ func _trigger_load_scene(_scene_path: String) -> void:
 
 func _enter_scene(_scene_path: String) -> void:
 	var new_scene: PackedScene = ResourceLoader.load_threaded_get(_scene_path)
-	if new_scene:
-		get_tree().change_scene_to_packed(new_scene)
-	else:
+	if not new_scene:
 		push_error("Failed to load scene: %s" % _scene_path)
+		_on_new_scene_ready()
+		return
+
+	get_tree().change_scene_to_packed(new_scene)
+	
+	get_tree().root.child_entered_tree.connect(_on_new_scene_node_ready)
+
+
+func _on_new_scene_node_ready(node: Node) -> void:
+	if node.get_parent() != get_tree().root:
+		return
+
+	get_tree().root.child_entered_tree.disconnect(_on_new_scene_node_ready)
+
+	if not node.is_node_ready():
+		await node.ready
+
+	_on_new_scene_ready()
+
+
+func _on_new_scene_ready() -> void:
+	if is_level:
+		print("Entering level: %s" % scene_path)
+
+		total_secrets = 0
+
+		var secrets: Array[Node] = get_tree().get_nodes_in_group(&"secrets")
+		for secret in secrets:
+			if secret is SecretTrigger:
+				total_secrets += 1
+
+		total_enemies = get_tree().get_node_count_in_group(&"enemies")
+
+		_link_activators_to_activatables()
+
+	await Fader.fade_out()
+	DeathScreen.hide()
+
+	PlayerManager.can_move = true
+	level_loaded.emit(_from_restart)
 
 
 func _link_activators_to_activatables() -> void:
 	var activators: Array[Node] = get_tree().get_nodes_in_group(&"activators")
-	var activatables: Array[Node] = get_tree().get_nodes_in_group(&"activatables")
 	
 	for activator in activators:
 		if activator is Activator:
-			var targets: PackedStringArray = activator.target_names.split(" ")
-			var filtered_activatables: Array[Node] = activatables.filter(
-				func(a: Node) -> bool:
-					if not "target_name" in a:
-						push_error("Activatable node %s does not have a target_name property." % a.name)
-						return false
-
-					var a_target_name: String = a.target_name.strip_edges()
-
-					for target: String in targets:
-						if a_target_name == target.strip_edges():
-							return true
-
-					return (
-						targets.find(a_target_name) > -1
-					)
-			)
-			
-			activator.targets.append_array(filtered_activatables)
-			
-			if activator.targets.is_empty():
-				push_warning("Unused activator: %s" % activator.get_parent().name)
+			activator.restore_state()
 		else:
 			push_error("Non-activator node in activators group: %s" % activator.name)
-
-
-func _on_secret_discovered() -> void:
-	discovered_secrets += 1

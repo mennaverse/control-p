@@ -11,9 +11,11 @@
 [ext_resource type="Resource" uid="uid://bk5ddrxlfayfl" path="res://entities/interactable_props/teleporter_hub/teleporter_hub.tres" id="9_qyu05"]
 [ext_resource type="Resource" uid="uid://dib0k1ryldj6x" path="res://entities/interactable_props/collectable/collectable.tres" id="10_n78af"]
 [ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="11_jlwhr"]
+[ext_resource type="Resource" uid="uid://7fbi5tiertsm" path="res://entities/interactable_props/checkpoint/checkpoint.tres" id="11_w561y"]
+[ext_resource type="Resource" uid="uid://b6k7rspkbuko6" path="res://entities/interactable_props/wooden/brush/wooden_brush.tres" id="12_v5mjf"]
 
 [resource]
 script = ExtResource("11_jlwhr")
 fgd_name = "interactable_props"
-entity_definitions = Array[Resource]([ExtResource("1_bnwf7"), ExtResource("2_w561y"), ExtResource("3_v5mjf"), ExtResource("4_5ny3b"), ExtResource("5_5ccn8"), ExtResource("6_i7xv0"), ExtResource("7_vidbx"), ExtResource("8_v5i6m"), ExtResource("9_qyu05"), ExtResource("10_n78af")])
+entity_definitions = Array[Resource]([ExtResource("1_bnwf7"), ExtResource("2_w561y"), ExtResource("3_v5mjf"), ExtResource("4_5ny3b"), ExtResource("5_5ccn8"), ExtResource("6_i7xv0"), ExtResource("7_vidbx"), ExtResource("8_v5i6m"), ExtResource("9_qyu05"), ExtResource("10_n78af"), ExtResource("11_w561y"), ExtResource("12_v5mjf")])
 metadata/_custom_type_script = "uid://drlmgulwbjwqu"

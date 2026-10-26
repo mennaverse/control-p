@@ -2,7 +2,8 @@ class_name EnemyStateMachine
 extends Node
 
 
-@export var enemy: EnemyBase
+@export var enemy: Node3D
+
 var current_state: EnemyStateNode = null
 
 
@@ -14,8 +15,8 @@ func _ready() -> void:
 
 func change_state(state: StringName) -> void:
 	if current_state:
-		enemy.blackboard.set("last_state", current_state.name.to_snake_case())
+		enemy.base.blackboard.set("last_state", current_state.name.to_snake_case())
 		current_state._exit()
-	current_state = enemy.state_map.get(state.to_snake_case(), null) as EnemyStateNode
+	current_state = enemy.base.state_map.get(state.to_snake_case(), null) as EnemyStateNode
 	if current_state:
 		current_state._enter()

@@ -4,13 +4,15 @@
 [ext_resource type="Material" uid="uid://bsho86ep8hs2v" path="res://entities/interactable_props/key/key_base_material.tres" id="2_3u2ct"]
 [ext_resource type="PackedScene" uid="uid://c3r2o0fiaqsrc" path="res://models/keys/key.gltf" id="2_yymwm"]
 [ext_resource type="Script" uid="uid://cgkxrb4pfse0x" path="res://shared_components/rotation_component.gd" id="4_3u2ct"]
+[ext_resource type="Script" uid="uid://b3depvpbyrqlx" path="res://entities/activator/activators/activator_pickup/activator_pickup.gd" id="5_udrnp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3u2ct"]
 size = Vector3(1.5, 0.667, 1.5)
 
-[node name="Key" type="Area3D" unique_id=60234915]
+[node name="Key" type="Area3D" unique_id=60234915 node_paths=PackedStringArray("activator")]
 script = ExtResource("1_b860a")
 base_material = ExtResource("2_3u2ct")
+activator = NodePath("ActivatorPickup")
 
 [node name="blockbench_export" parent="." unique_id=524456889 instance=ExtResource("2_yymwm")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.19452435, 0)
@@ -19,12 +21,17 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.19452435, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33422244, 0)
 shape = SubResource("BoxShape3D_3u2ct")
 
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1517739580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63890016, 0)
+light_color = Color(0.8474744, 0.84747446, 0.84747446, 1)
+omni_range = 12.43
+
 [node name="RotationComponent" type="Node" parent="." unique_id=9654509]
 script = ExtResource("4_3u2ct")
 metadata/_custom_type_script = "uid://cgkxrb4pfse0x"
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1517739580]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63890016, 0)
-light_color = Color(0.8474744, 0.84747446, 0.84747446, 1)
-light_energy = 7.073
-omni_range = 12.43
+[node name="ActivatorPickup" type="Node" parent="." unique_id=624083381 node_paths=PackedStringArray("object", "activator")]
+script = ExtResource("5_udrnp")
+object = NodePath("..")
+activator = NodePath("")
+metadata/_custom_type_script = "uid://b3depvpbyrqlx"
