@@ -12,6 +12,11 @@
 [ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="9_enmu7"]
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="10_k8ljt"]
 [ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="11_ft5m8"]
+[ext_resource type="Script" uid="uid://b3kiehdxb0twn" path="res://entities/enemies/floty/states/enemy_floty_idle_state.gd" id="13_hasvs"]
+[ext_resource type="Script" uid="uid://uucq0rbjiy1w" path="res://entities/enemies/floty/states/enemy_floty_chasing_state.gd" id="14_ejkga"]
+[ext_resource type="Script" uid="uid://bxqiqa2nxgwd4" path="res://entities/enemies/floty/states/enemy_floty_dodging_state.gd" id="15_n1wwl"]
+[ext_resource type="Script" uid="uid://yusf3g51glgr" path="res://entities/enemies/floty/states/enemy_floty_shooting_state.gd" id="16_rnr38"]
+[ext_resource type="Script" uid="uid://bnl4g0edvval7" path="res://entities/enemies/floty/states/enemy_floty_unblock_path_state.gd" id="17_ejkga"]
 
 [sub_resource type="Resource" id="Resource_wh6rv"]
 script = ExtResource("3_d3j8y")
@@ -20,11 +25,11 @@ metadata/_custom_type_script = "uid://djf3hdrw7kkwk"
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enmu7"]
 radius = 0.5292969
-height = 1.5549011
+height = 1.2122116
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k8ljt"]
 radius = 0.5854492
-height = 1.6122437
+height = 1.3451996
 
 [sub_resource type="Curve" id="Curve_ft5m8"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.75404525, 0), 0.0, 0.0, 0, 0]
@@ -131,7 +136,8 @@ _data = {
 &"appear": SubResource("Animation_md3yn")
 }
 
-[node name="EnemyFloty" type="Node3D" unique_id=429803841 node_paths=PackedStringArray("animation_player")]
+[node name="EnemyFloty" type="CharacterBody3D" unique_id=488464331 node_paths=PackedStringArray("animation_player")]
+motion_mode = 1
 script = ExtResource("1_fi6wn")
 animation_player = NodePath("Model/floty/AnimationPlayer")
 
@@ -139,11 +145,11 @@ animation_player = NodePath("Model/floty/AnimationPlayer")
 script = ExtResource("2_l4dj6")
 damage_rules = Array[ExtResource("3_d3j8y")]([SubResource("Resource_wh6rv")])
 model = NodePath("../Model/floty")
-collisions = [NodePath(""), NodePath("")]
-health = NodePath("")
-state_machine = NodePath("")
-appear_particles = NodePath("")
-appear_timer = NodePath("")
+collisions = [null, null]
+health = NodePath("../HealthComponent")
+state_machine = NodePath("../EnemyStateMachine")
+appear_particles = NodePath("../AppearParticle")
+appear_timer = NodePath("../AppearParticle/AppearTimer")
 damage_label_scene = ExtResource("5_nft0y")
 metadata/_custom_type_script = "uid://dqsh5xco3dg1l"
 
@@ -151,13 +157,13 @@ metadata/_custom_type_script = "uid://dqsh5xco3dg1l"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7197683, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=575538643]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.777, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5307575, 0)
 shape = SubResource("CapsuleShape3D_enmu7")
 
 [node name="KnockbackPlayerArea3D" type="Area3D" parent="." unique_id=1007029157]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="KnockbackPlayerArea3D" unique_id=2103267746]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.824823, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52966464, 0)
 shape = SubResource("CapsuleShape3D_k8ljt")
 
 [node name="Model" type="Node3D" parent="." unique_id=4226699]
@@ -207,5 +213,24 @@ metadata/_custom_type_script = "uid://cnm06yi74ecaa"
 script = ExtResource("11_ft5m8")
 enemy = NodePath("..")
 metadata/_custom_type_script = "uid://b5tpnxq3gns6o"
+
+[node name="Idle" type="Node" parent="EnemyStateMachine" unique_id=8944973]
+script = ExtResource("13_hasvs")
+has_physics_process = false
+metadata/_custom_type_script = "uid://b3kiehdxb0twn"
+
+[node name="Chasing" type="Node" parent="EnemyStateMachine" unique_id=1125346273]
+script = ExtResource("14_ejkga")
+metadata/_custom_type_script = "uid://uucq0rbjiy1w"
+
+[node name="Dodging" type="Node" parent="EnemyStateMachine" unique_id=666196393]
+script = ExtResource("15_n1wwl")
+metadata/_custom_type_script = "uid://bxqiqa2nxgwd4"
+
+[node name="Shooting" type="Node" parent="EnemyStateMachine" unique_id=1474463560]
+script = ExtResource("16_rnr38")
+
+[node name="UnblockPath" type="Node" parent="EnemyStateMachine" unique_id=1110483527]
+script = ExtResource("17_ejkga")
 
 [editable path="Model/floty"]

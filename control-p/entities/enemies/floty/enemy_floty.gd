@@ -1,4 +1,4 @@
-class_name Floty
+class_name EnemyFloty
 extends Node3D
 
 
