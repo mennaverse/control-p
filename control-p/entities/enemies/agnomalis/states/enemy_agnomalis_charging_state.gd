@@ -15,10 +15,10 @@ func _post_setup() -> void:
 			AudioPath.AGNOMALIS,
 			AudioPath.CHARGING
 	)
+	_enemy = state_machine.enemy
 
 
 func _enter_state() -> void:
-	_enemy = state_machine.enemy
 	if _enemy.animation_player.has_animation(&"charging"):
 		_enemy.animation_player.play(&"charging")
 	_enemy.stream = AudioManager.play_audio_3d(_audio, _enemy.global_position)

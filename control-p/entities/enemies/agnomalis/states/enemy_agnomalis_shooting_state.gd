@@ -11,7 +11,7 @@ var _elapsed_time: float = 0.0
 var _shots_fired: int = 0
 
 
-func _enter_state() -> void:
+func _post_setup() -> void:
 	_enemy = state_machine.enemy
 
 

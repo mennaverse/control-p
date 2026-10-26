@@ -8,8 +8,11 @@ var _enemy: EnemyAgnomalis
 var _elapsed_time: float = 0.0
 
 
-func _enter_state() -> void:
+func _post_setup() -> void:
 	_enemy = state_machine.enemy
+
+
+func _enter_state() -> void:
 	if _enemy.animation_player.has_animation(&"idle"):
 		_enemy.animation_player.play(&"idle")
 
