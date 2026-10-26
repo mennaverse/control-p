@@ -4,6 +4,7 @@ extends Node
 
 @export var flash_duration: float = 0.05
 @export var flash_material: StandardMaterial3D
+## List of MeshInstance3D nodes to apply the flash effect to
 @export var models: Array[Node3D] = []
 
 var _original_materials: Array[StandardMaterial3D] = []
