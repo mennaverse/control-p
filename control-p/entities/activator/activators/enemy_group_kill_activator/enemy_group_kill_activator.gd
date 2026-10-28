@@ -32,8 +32,9 @@ func _ready() -> void:
 
 	enemy_group = get_node_or_null(enemy_group_path)
 
-	if enemy_group and enemy_group is EnemyGroup:
-		enemy_group.finished.connect(_on_finished)
+	if enemy_group:
+		if enemy_group is EnemyGroup:
+			enemy_group.finished.connect(_on_finished)
 
 
 func _on_finished() -> void:

@@ -57,6 +57,9 @@ func reset_run() -> void:
 	enemy_groups_defeated.clear()
 	triggered_events.clear()
 	states.clear()
+	for bullet_type in get_bullet_types():
+		if has_bullet_upgrade(bullet_type):
+			bullet_type.remaining_ammo = bullet_type.default_ammo_amount
 
 	for upgrade in default_upgrades:
 		if not upgrades.has(upgrade):

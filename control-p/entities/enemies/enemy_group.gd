@@ -30,7 +30,7 @@ func _ready() -> void:
 	if is_defeated():
 		queue_free()
 		return
-	
+
 	for enemy in get_children():
 		var enemy_base: EnemyBase = enemy.find_child("EnemyBase")
 		if enemy_base is EnemyBase:
@@ -38,6 +38,9 @@ func _ready() -> void:
 			enemy_base.health.died.connect(_on_enemy_dead)
 			enemy_base.enabled = false
 			enemies.append(enemy_base)
+
+	if enemies_left <= 0:
+		_check_defeated()
 
 
 func _group_name_from_node() -> String:
@@ -71,7 +74,10 @@ func appear() -> void:
 
 func _on_enemy_dead() -> void:
 	enemies_left = maxi(enemies_left - 1, 0)
-	
+	_check_defeated()
+
+
+func _check_defeated() -> void:
 	if enemies_left <= 0:
 		for receiver: String in receivers_array:
 			if not receiver.is_empty() and not PlayerManager.enemy_groups_defeated.has(receiver):

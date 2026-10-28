@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://pc6xp5ecraac"]
+
+[ext_resource type="Script" uid="uid://d37o0eqpbt0m7" path="res://main_scenes/main_menu/components/main_control.gd" id="1_16dfn"]
+
+[node name="MainControl" type="MarginContainer" unique_id=1281441139 node_paths=PackedStringArray("play_tutorial_button", "play_demo_button", "settings_button", "exit_button")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -130.0
+offset_right = 245.0
+grow_vertical = 0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("1_16dfn")
+game_scene = "level_hub"
+tutorial_scene = "level_tutorial"
+play_tutorial_button = NodePath("VBoxContainer/PlayTutorialButton")
+play_demo_button = NodePath("VBoxContainer/PlayDemoButton")
+settings_button = NodePath("VBoxContainer/SettingsButton")
+exit_button = NodePath("VBoxContainer/ExitButton")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1042759545]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1321477209]
+layout_mode = 2
+text = "CONTROL-P"
+vertical_alignment = 1
+uppercase = true
+
+[node name="PlayTutorialButton" type="Button" parent="VBoxContainer" unique_id=963058635]
+visible = false
+layout_mode = 2
+offset_transform_enabled = true
+text = "Play Tutorial"
+alignment = 0
+
+[node name="PlayDemoButton" type="Button" parent="VBoxContainer" unique_id=1047327605]
+layout_mode = 2
+offset_transform_enabled = true
+text = "Play Demo"
+alignment = 0
+
+[node name="SettingsButton" type="Button" parent="VBoxContainer" unique_id=227088304]
+layout_mode = 2
+offset_transform_enabled = true
+text = "Settings"
+alignment = 0
+
+[node name="ExitButton" type="Button" parent="VBoxContainer" unique_id=332701274]
+layout_mode = 2
+offset_transform_enabled = true
+text = "Exit"
+alignment = 0

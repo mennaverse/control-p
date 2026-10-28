@@ -1,4 +1,4 @@
-class_name MainMenu
+class_name MainControl
 extends Control
 
 
@@ -36,6 +36,7 @@ func _on_play_tutorial_button_pressed() -> void:
 
 func _on_play_demo_button_pressed() -> void:
 	PlayerManager.reset_run()
+	# TODO: Replace with choose difficulty menu
 	LevelManager.change_level(game_scene)
 
 
