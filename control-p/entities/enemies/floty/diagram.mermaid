@@ -1,0 +1,10 @@
+stateDiagram-v2
+	[*] --> Idle
+	Idle --> Chasing : Time elapsed && Player in sight
+	Chasing --> UnblockPath : Lost sight of player
+	UnblockPath --> Chasing : Path cleared \n&& Player in sight
+	UnblockPath --> UnblockPath : Path still blocked
+	Chasing --> Dead : Health <= 0
+	UnblockPath --> Dead : Health <= 0
+	Idle --> Dead : Health <= 0
+	Dead --> [*]
