@@ -34,6 +34,10 @@ func _ready() -> void:
 	for enemy in get_children():
 		var enemy_base: EnemyBase = enemy.find_child("EnemyBase")
 		if enemy_base is EnemyBase:
+			if DifficultyManager.current_difficulty not in enemy_base.diffs:
+				enemy.queue_free()
+				continue
+
 			enemies_left += 1
 			enemy_base.health.died.connect(_on_enemy_dead)
 			enemy_base.enabled = false
@@ -67,7 +71,8 @@ func appear() -> void:
 	
 	for i in enemies.size():
 		var enemy: EnemyBase = enemies[i]
-		enemy.appear_timer.start(time_to_appear * enemy.order + 0.05)
+		if enemy:
+			enemy.appear_timer.start(time_to_appear * enemy.order + 0.05)
 
 
 func _on_enemy_dead() -> void:

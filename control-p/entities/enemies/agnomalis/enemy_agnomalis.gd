@@ -55,7 +55,7 @@ func shot(bullet: Bullet) -> bool:
 		AudioManager.play_audio_3d(_hit_sound, global_position)
 		base.show_damage_label(bullet, damage_amount)
 	else:
-		bullet.bounce()
+		bullet.bounce(self)
 		return false
 
 	return true

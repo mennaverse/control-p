@@ -148,7 +148,7 @@ top_level = true
 cull_mask = 524287
 
 [node name="GunMarker3D" type="Marker3D" parent="Head/Camera3D" unique_id=409502245]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.354, -0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21437818, -0.5)
 
 [node name="GrenadeMarker3D" type="Marker3D" parent="Head/Camera3D" unique_id=2013460303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3671139, 0.26797342, -0.93542814)
@@ -287,8 +287,9 @@ camera = NodePath("../Head/Camera3D")
 pcam = NodePath("../Head/MainPhantomCamera3D")
 metadata/_custom_type_script = "uid://beglcrjgmeth"
 
-[node name="GunComponent" type="Node" parent="." unique_id=1531585540 node_paths=PackedStringArray("camera", "muzzle", "bullets_node", "sub_viewport_camera", "shooting_arm")]
+[node name="GunComponent" type="Node" parent="." unique_id=1531585540 node_paths=PackedStringArray("player", "camera", "muzzle", "bullets_node", "sub_viewport_camera", "shooting_arm")]
 script = ExtResource("4_bls4j")
+player = NodePath("..")
 bullet_scene = ExtResource("5_fkugw")
 camera = NodePath("../Head/Camera3D")
 muzzle = NodePath("../Head/Camera3D/GunMarker3D")

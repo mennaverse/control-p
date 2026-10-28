@@ -12,6 +12,7 @@ const DAMAGE_LABEL_DURATION: float = 0.6
 
 @export_category("Settings")
 @export var order: int
+@export var diffs: Array[String] = []
 @export var parried_damage: float = 10.0
 @export var damage_rules: Array[BulletDamageRule] = []
 @export var blackboard: Dictionary = {}

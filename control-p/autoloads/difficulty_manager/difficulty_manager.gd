@@ -6,6 +6,10 @@ const DIFFICULTY_NORMAL = &"normal"
 const DIFFICULTY_HARD = &"hard"
 const DIFFICULTY_NIGHTMARE = &"nightmare"
 const DIFFICULTIES = [DIFFICULTY_EASY, DIFFICULTY_NORMAL, DIFFICULTY_HARD, DIFFICULTY_NIGHTMARE]
+const FIRE_RATE = "fire_rate"
+const ENEMY_HEALTH = "enemy_health"
+const ENEMY_BULLET_SPEED = "enemy_bullet_speed"
+const HEALTH_PICKUP_MULTIPLIER = "health_pickup_multiplier"
 
 var current_difficulty: String = DIFFICULTY_NORMAL
 var difficulty_info: Dictionary = {}
@@ -24,40 +28,40 @@ func get_difficulty_info(difficulty: String) -> Dictionary:
 				"texture": "res://sprites/difficulties/easy.png",
 				"name": tr("Easy"),
 				"description": tr("For a relaxed experience."),
-				"fire_rate": 0.75,
-				"enemy_health": 0.75,
-				"enemy_bullet_speed": 0.75,
-				"health_pickup_multiplier": 1.5
+				FIRE_RATE: 0.75,
+				ENEMY_HEALTH: 0.75,
+				ENEMY_BULLET_SPEED: 0.75,
+				HEALTH_PICKUP_MULTIPLIER: 1.5
 			}
 		DIFFICULTY_NORMAL:
 			return {
 				"texture": "res://sprites/difficulties/normal.png",
 				"name": tr("Normal"),
 				"description": tr("A balanced challenge."),
-				"fire_rate": 1.0,
-				"enemy_health": 1.0,
-				"enemy_bullet_speed": 1.0,
-				"health_pickup_multiplier": 1.0
+				FIRE_RATE: 1.0,
+				ENEMY_HEALTH: 1.0,
+				ENEMY_BULLET_SPEED: 1.0,
+				HEALTH_PICKUP_MULTIPLIER: 1.0
 			}
 		DIFFICULTY_HARD:
 			return {
 				"texture": "res://sprites/difficulties/hard.png",
 				"name": tr("Hard"),
 				"description": tr("For experienced players."),
-				"fire_rate": 1.3,
-				"enemy_health": 1.1,
-				"enemy_bullet_speed": 1.3,
-				"health_pickup_multiplier": 0.8
+				FIRE_RATE: 1.3,
+				ENEMY_HEALTH: 1.1,
+				ENEMY_BULLET_SPEED: 1.3,
+				HEALTH_PICKUP_MULTIPLIER: 0.8
 			}
 		DIFFICULTY_NIGHTMARE:
 			return {
 				"texture": "res://sprites/difficulties/nightmare.png",
 				"name": tr("Nightmare"),
 				"description": tr("The worst one."),
-				"fire_rate": 1.6,
-				"enemy_health": 1.2,
-				"enemy_bullet_speed": 1.6,
-				"health_pickup_multiplier": 0.6
+				FIRE_RATE: 1.6,
+				ENEMY_HEALTH: 1.2,
+				ENEMY_BULLET_SPEED: 1.6,
+				HEALTH_PICKUP_MULTIPLIER: 0.6
 			}
 		_:
 			return {
