@@ -1,14 +1,16 @@
 [gd_scene format=3 uid="uid://2b164d6shjqk"]
 
+[ext_resource type="Script" uid="uid://b7bpujy77i2pg" path="res://main_scenes/main_menu/main_menu.gd" id="1_l1xvi"]
 [ext_resource type="Shader" uid="uid://b78cbb0bkd6w1" path="res://shaders/led_dot_matrix.gdshader" id="2_y8l6a"]
 [ext_resource type="PackedScene" uid="uid://pc6xp5ecraac" path="res://main_scenes/main_menu/components/main_control.tscn" id="3_q7aam"]
+[ext_resource type="PackedScene" uid="uid://qehqvwhx63fp" path="res://main_scenes/main_menu/components/difficulty_control.tscn" id="4_l1xvi"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wh6rv"]
 shader = ExtResource("2_y8l6a")
 shader_parameter/size = 128.0
 shader_parameter/color = Color(0.7708395, 0.77083945, 0.77083945, 1)
 
-[node name="Control" type="Control" unique_id=161386810]
+[node name="MainMenu" type="Control" unique_id=161386810 node_paths=PackedStringArray("main_control", "difficulty_control")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,6 +19,10 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+script = ExtResource("1_l1xvi")
+main_control = NodePath("MainControl")
+difficulty_control = NodePath("DifficultyControl")
+game_scene = "level_hub"
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1667130692]
 z_index = -100
@@ -57,3 +63,7 @@ grow_vertical = 2
 [node name="MainControl" parent="." unique_id=1281441139 instance=ExtResource("3_q7aam")]
 layout_mode = 1
 offset_top = -148.0
+
+[node name="DifficultyControl" parent="." unique_id=1275186344 instance=ExtResource("4_l1xvi")]
+visible = false
+layout_mode = 1

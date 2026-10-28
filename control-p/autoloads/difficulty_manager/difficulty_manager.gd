@@ -21,6 +21,7 @@ func get_difficulty_info(difficulty: String) -> Dictionary:
 	match difficulty:
 		DIFFICULTY_EASY:
 			return {
+				"texture": "res://sprites/difficulties/easy.png",
 				"name": tr("Easy"),
 				"description": tr("For a relaxed experience."),
 				"fire_rate": 0.75,
@@ -30,6 +31,7 @@ func get_difficulty_info(difficulty: String) -> Dictionary:
 			}
 		DIFFICULTY_NORMAL:
 			return {
+				"texture": "res://sprites/difficulties/normal.png",
 				"name": tr("Normal"),
 				"description": tr("A balanced challenge."),
 				"fire_rate": 1.0,
@@ -39,6 +41,7 @@ func get_difficulty_info(difficulty: String) -> Dictionary:
 			}
 		DIFFICULTY_HARD:
 			return {
+				"texture": "res://sprites/difficulties/hard.png",
 				"name": tr("Hard"),
 				"description": tr("For experienced players."),
 				"fire_rate": 1.3,
@@ -48,8 +51,9 @@ func get_difficulty_info(difficulty: String) -> Dictionary:
 			}
 		DIFFICULTY_NIGHTMARE:
 			return {
+				"texture": "res://sprites/difficulties/nightmare.png",
 				"name": tr("Nightmare"),
-				"description": tr("Only the brave survive."),
+				"description": tr("The worst one."),
 				"fire_rate": 1.6,
 				"enemy_health": 1.2,
 				"enemy_bullet_speed": 1.6,

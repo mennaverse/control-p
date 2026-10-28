@@ -2,10 +2,15 @@ class_name MainControl
 extends Control
 
 
-@export var game_scene: String
+signal play_pressed()
+
+
+const TWEEN_DURATION: float = 0.5
+
+
 @export var tutorial_scene: String
 @export var play_tutorial_button: Button
-@export var play_demo_button: Button
+@export var play_button: Button
 @export var settings_button: Button
 @export var exit_button: Button
 
@@ -15,9 +20,9 @@ func _ready() -> void:
 	play_tutorial_button.mouse_entered.connect(_on_button_mouse_entered.bind(play_tutorial_button))
 	play_tutorial_button.mouse_exited.connect(_on_button_mouse_exited.bind(play_tutorial_button))
 
-	play_demo_button.pressed.connect(_on_play_demo_button_pressed)
-	play_demo_button.mouse_entered.connect(_on_button_mouse_entered.bind(play_demo_button))
-	play_demo_button.mouse_exited.connect(_on_button_mouse_exited.bind(play_demo_button))
+	play_button.pressed.connect(_on_play_button_pressed)
+	play_button.mouse_entered.connect(_on_button_mouse_entered.bind(play_button))
+	play_button.mouse_exited.connect(_on_button_mouse_exited.bind(play_button))
 
 	settings_button.pressed.connect(_on_settings_button_pressed)
 	settings_button.mouse_entered.connect(_on_button_mouse_entered.bind(settings_button))
@@ -28,16 +33,31 @@ func _ready() -> void:
 	exit_button.mouse_exited.connect(_on_button_mouse_exited.bind(exit_button))
 
 
+func appear() -> void:
+	show()
+	var tween: Tween = create_tween()
+	tween.tween_property(self, "offset_transform_position_ratio:x", 0.0, TWEEN_DURATION) \
+		.set_ease(Tween.EASE_OUT) \
+		.set_trans(Tween.TRANS_CIRC)
+
+
+func disappear() -> void:
+	var tween: Tween = create_tween()
+	tween.tween_property(self, "offset_transform_position_ratio:x", -1.0, TWEEN_DURATION) \
+		.set_ease(Tween.EASE_OUT) \
+		.set_trans(Tween.TRANS_CIRC)
+	tween.tween_callback(hide)
+
 
 func _on_play_tutorial_button_pressed() -> void:
 	PlayerManager.reset_run()
+	DifficultyManager.set_difficulty(&"normal")
 	LevelManager.change_level(tutorial_scene)
 
 
-func _on_play_demo_button_pressed() -> void:
-	PlayerManager.reset_run()
-	# TODO: Replace with choose difficulty menu
-	LevelManager.change_level(game_scene)
+func _on_play_button_pressed() -> void:
+	play_pressed.emit()
+	disappear()
 
 
 func _on_settings_button_pressed() -> void:

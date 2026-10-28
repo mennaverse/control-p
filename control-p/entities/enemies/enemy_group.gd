@@ -39,9 +39,6 @@ func _ready() -> void:
 			enemy_base.enabled = false
 			enemies.append(enemy_base)
 
-	if enemies_left <= 0:
-		_check_defeated()
-
 
 func _group_name_from_node() -> String:
 	return "_".join(name.split("_").slice(2))
@@ -65,6 +62,7 @@ func _activate(_activator: Activator = null) -> void:
 
 func appear() -> void:
 	if enemies.is_empty():
+		_check_defeated()
 		return
 	
 	for i in enemies.size():

@@ -28,6 +28,7 @@ AudioManager="*uid://dbcrm83skuwbm"
 AudioReferences="*uid://cegwjr2ohpp3f"
 AudioPath="*uid://ccohms1vuhv4"
 Fader="*uid://c33itk3k5rghg"
+DifficultyManager="*uid://xecnrpy1oi3a"
 LevelManager="*uid://b7qfkgvwpodgx"
 CollectableManager="*uid://bjaxrb1a3e3ft"
 BulletManager="*uid://b542s4hw56m3v"
@@ -226,7 +227,7 @@ pause={
 [internationalization]
 
 locale/translations=PackedStringArray("res://i18n/en_US.po", "res://i18n/pt_BR.po")
-locale/translations_pot_files=PackedStringArray("res://entities/interactable_props/door/door.gd", "res://entities/player/game_ui/game_ui.tscn", "res://main_scenes/main_menu/main_menu.tscn", "res://autoloads/settings_panel/settings_panel.tscn", "res://autoloads/death_screen/death_screen.tscn", "res://entities/player/game_ui/components/pause_container.tscn", "res://autoloads/player_manager/player_manager.gd", "res://entities/player/game_ui/components/pause_container.gd", "res://autoloads/settings_panel/settings_panel.gd")
+locale/translations_pot_files=PackedStringArray("res://entities/interactable_props/door/door.gd", "res://entities/player/game_ui/game_ui.tscn", "res://main_scenes/main_menu/main_menu.tscn", "res://autoloads/settings_panel/settings_panel.tscn", "res://autoloads/death_screen/death_screen.tscn", "res://entities/player/game_ui/components/pause_container.tscn", "res://autoloads/player_manager/player_manager.gd", "res://entities/player/game_ui/components/pause_container.gd", "res://autoloads/settings_panel/settings_panel.gd", "res://autoloads/difficulty_manager/difficulty_manager.gd")
 locale/locale_filter_mode=0
 
 [layer_names]
