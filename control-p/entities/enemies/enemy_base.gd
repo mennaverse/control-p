@@ -73,6 +73,14 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 
+	if health:
+		var multiplier: float = DifficultyManager.difficulty_info.get(
+				DifficultyManager.ENEMY_HEALTH,
+				1.0
+		)
+		health.max_health = health.max_health * multiplier
+		health.initial_health = health.initial_health * multiplier
+
 	for child in state_machine.get_children():
 		if child is EnemyStateNode:
 			state_map[child.name.to_snake_case()] = child

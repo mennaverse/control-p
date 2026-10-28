@@ -13,6 +13,7 @@ signal finished
 var enemies_left: int = 0
 var enemies: Array[EnemyBase] = []
 var activated: bool = false
+var summoned: bool = false
 
 
 func _ready() -> void:
@@ -34,7 +35,7 @@ func _ready() -> void:
 	for enemy in get_children():
 		var enemy_base: EnemyBase = enemy.find_child("EnemyBase")
 		if enemy_base is EnemyBase:
-			if DifficultyManager.current_difficulty not in enemy_base.diffs:
+			if not summoned and DifficultyManager.current_difficulty not in enemy_base.diffs:
 				enemy.queue_free()
 				continue
 

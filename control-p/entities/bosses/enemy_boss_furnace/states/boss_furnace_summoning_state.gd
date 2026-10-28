@@ -44,8 +44,11 @@ func _state_process(delta: float) -> void:
 
 func _summon() -> void:
 	print("Summoning minions...")
+
 	var enemy_group: EnemyGroup = EnemyGroup.new()
+	enemy_group.summoned = true
 	enemy_group.position = Vector3.ZERO
+
 	for i in summon_count:
 		var angle: float = (i / float(summon_count)) * TAU
 		var spawn_distance: float = summon_distance

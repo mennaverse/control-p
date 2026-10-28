@@ -12,7 +12,8 @@ rotation_offset = Vector3(0, 180, 0)
 scene_file = ExtResource("2_t8bh4")
 classname = "pickup_life"
 class_properties = Dictionary[String, Variant]({
-"angles": Vector3(0, 0, 0)
+"angles": Vector3(0, 0, 0),
+"diff": "easy normal hard nightmare"
 })
 auto_apply_to_matching_node_properties = true
 meta_properties = Dictionary[String, Variant]({
