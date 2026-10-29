@@ -23,7 +23,11 @@ extends Node
 
 @export_category("Settings")
 @export var max_ground_speed: float = 7.0
+@export var max_ground_side_speed: float = 5.0
+@export var max_ground_back_speed: float = 4.0
 @export var max_air_speed: float = 1.7
+@export var max_air_side_speed: float = 1.2
+@export var max_air_back_speed: float = 1.0
 @export var ground_accel: float = 50.0
 @export var air_accel: float = 15.0
 @export var friction: float = 6.0
@@ -84,12 +88,33 @@ func move_with_step(delta: float) -> void:
 
 
 func move(delta: float) -> void:
-	var wish_dir: Vector3 = _get_wish_dir()
+	var input_dir: Vector2 = Input.get_vector(
+		"move_left",
+		"move_right",
+		"move_forward",
+		"move_back"
+	)
+
+	var wish_dir: Vector3 = _get_wish_dir(input_dir)
 	var has_double_jump_upgrade: bool = PlayerManager.has_upgrade(double_jump_required_upgrade)
 	
 	var on_floor: bool = body.is_on_floor()
 	var frames_since_floor: int = Engine.get_physics_frames() - was_on_floor
 	var can_coyote_jump: bool = frames_since_floor <= coyote_frames
+
+	var ground_speed: float = _get_directional_speed(
+		input_dir,
+		max_ground_speed,
+		max_ground_side_speed,
+		max_ground_back_speed
+	)
+
+	var air_speed: float = _get_directional_speed(
+		input_dir,
+		max_air_speed,
+		max_air_side_speed,
+		max_air_back_speed
+	)
 	
 	if not on_floor:
 		body.velocity.y -= gravity * delta
@@ -112,9 +137,9 @@ func move(delta: float) -> void:
 		dash_time_left = maxf(0.0, dash_time_left - delta)
 	elif not Input.is_action_pressed("jump") and on_floor:
 		_apply_friction(delta)
-		_accelerate(wish_dir, ground_accel, max_ground_speed, delta)
+		_accelerate(wish_dir, ground_accel, ground_speed, delta)
 	else:
-		_air_accelerate(wish_dir, air_accel, max_air_speed, delta)
+		_air_accelerate(wish_dir, air_accel, air_speed, delta)
 	
 	last_vertical_velocity = body.velocity.y
 	
@@ -150,7 +175,14 @@ func _try_start_dash() -> void:
 		# TODO: Play dash cooldown sound and ui thing
 		return
 
-	var direction: Vector3 = _get_wish_dir()
+	var input_dir: Vector2 = Input.get_vector(
+		"move_left",
+		"move_right",
+		"move_forward",
+		"move_back"
+	)
+
+	var direction: Vector3 = _get_wish_dir(input_dir)
 	direction.y = 0.0
 
 	if direction.length_squared() < 0.001:
@@ -164,14 +196,28 @@ func _try_start_dash() -> void:
 	dash_cooldown_left = dash_cooldown
 
 
-func _get_wish_dir() -> Vector3:
-	var input_dir: Vector2 = Input.get_vector(
-		"move_left",
-		"move_right",
-		"move_forward",
-		"move_back"
-	)
+func _get_directional_speed(
+		input_dir: Vector2,
+		forward_speed: float,
+		side_speed: float,
+		backward_speed: float
+) -> float:
+	var forward_weight: float = maxf(-input_dir.y, 0.0)
+	var backward_weight: float = maxf(input_dir.y, 0.0)
+	var side_weight: float = absf(input_dir.x)
+	var total_weight: float = forward_weight + backward_weight + side_weight
 
+	if total_weight == 0.0:
+		return forward_speed
+
+	return (
+		forward_weight * forward_speed
+		+ side_weight * side_speed
+		+ backward_weight * backward_speed
+	) / total_weight
+
+
+func _get_wish_dir(input_dir: Vector2) -> Vector3:
 	var basis: Basis = body.global_basis
 	var forward: Vector3 = -basis.z
 	var right: Vector3 = basis.x
