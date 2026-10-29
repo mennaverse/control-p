@@ -13,6 +13,7 @@ extends Control
 @export var cannot_use_reason_container: Control
 @export var pause_container: PauseContainer
 @export var checkpoint_reached_container: CheckpointReachedContainer
+@export var dash_indicator_bar: TextureProgressBar
 
 var max_health: float
 var shader_health: float = 1.0:
@@ -50,6 +51,10 @@ func _input(event: InputEvent) -> void:
 			pause_container.disappear()
 		else:
 			pause_container.appear()
+
+
+func set_dash_indicator(value: float) -> void:
+	dash_indicator_bar.value = value
 
 
 func set_health(health: float) -> void:

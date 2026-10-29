@@ -16,6 +16,7 @@ extends Node
 @export var jump_buffer_frames: int = 6
 
 @export_category("Dash")
+@export var dash_amount: int = 2
 @export var dash_speed: float = 18.0
 @export var dash_duration: float = 0.2
 @export var dash_cooldown: float = 0.7
@@ -35,6 +36,7 @@ extends Node
 @export var max_step_height: float = 0.6
 @export var landing_impact_threshold: float = 12.0
 
+var dash_count: int = 0
 var dash_jump_pressed: bool = false
 var dash_original_horizontal_velocity: Vector2 = Vector2.ZERO
 var dash_time_left: float = 0.0
@@ -52,13 +54,19 @@ var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _ready() -> void:
 	camera.ground_speed = max_ground_speed
+	_update_dash_indicator()
 
 
 func _physics_process(delta: float) -> void:
 	if not PlayerManager.can_move:
 		return
 
-	dash_cooldown_left = maxf(0.0, dash_cooldown_left - delta)
+	if dash_count > 0:
+		dash_cooldown_left -= delta
+		if dash_cooldown_left <= 0.0:
+			dash_count -= 1
+			dash_cooldown_left = dash_cooldown if dash_count > 0 else 0.0
+		_update_dash_indicator()
 
 	move_with_step(delta)
 	
@@ -171,7 +179,7 @@ func move(delta: float) -> void:
 
 
 func _try_start_dash() -> void:
-	if dash_cooldown_left > 0.0:
+	if dash_time_left > 0.0 or dash_count >= dash_amount:
 		# TODO: Play dash cooldown sound and ui thing
 		return
 
@@ -193,7 +201,30 @@ func _try_start_dash() -> void:
 	dash_original_horizontal_velocity = Vector2(direction.x, direction.z)
 	dash_direction = direction
 	dash_time_left = dash_duration
-	dash_cooldown_left = dash_cooldown
+
+	var start_recharge: bool = dash_count == 0
+
+	dash_count += 1
+	if start_recharge:
+		dash_cooldown_left = dash_cooldown
+
+	_update_dash_indicator()
+
+
+func _update_dash_indicator() -> void:
+	var recharge_progress: float = 0.0
+	if dash_count > 0 and dash_cooldown > 0.0:
+		recharge_progress = 1.0 - clampf(
+			dash_cooldown_left / dash_cooldown,
+			0.0,
+			1.0
+		)
+
+	var charge_fraction: float = (
+		float(dash_amount - dash_count) + recharge_progress
+	) / float(dash_amount)
+
+	body.game_ui.set_dash_indicator(charge_fraction * 100.0)
 
 
 func _get_directional_speed(
