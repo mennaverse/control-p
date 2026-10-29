@@ -15,6 +15,12 @@ extends Node
 @export var coyote_frames: int = 6
 @export var jump_buffer_frames: int = 6
 
+@export_category("Dash")
+@export var dash_speed: float = 18.0
+@export var dash_duration: float = 0.2
+@export var dash_cooldown: float = 0.7
+@export var dash_inertia: float = 5.0
+
 @export_category("Settings")
 @export var max_ground_speed: float = 7.0
 @export var max_air_speed: float = 1.7
@@ -25,6 +31,11 @@ extends Node
 @export var max_step_height: float = 0.6
 @export var landing_impact_threshold: float = 12.0
 
+var dash_jump_pressed: bool = false
+var dash_original_horizontal_velocity: Vector2 = Vector2.ZERO
+var dash_time_left: float = 0.0
+var dash_cooldown_left: float = 0.0
+var dash_direction: Vector3 = Vector3.ZERO
 var can_double_jump: bool = false
 var jump_triggered: bool = false
 var snapped_to_stairs: bool = false
@@ -42,7 +53,9 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not PlayerManager.can_move:
 		return
-	
+
+	dash_cooldown_left = maxf(0.0, dash_cooldown_left - delta)
+
 	move_with_step(delta)
 	
 	if body.is_on_floor() and not was_on_floor_last_frame:
@@ -57,6 +70,9 @@ func _input(event: InputEvent) -> void:
 	
 	if event.is_action_released("jump"):
 		jump_buffer_until = 0
+
+	if event.is_action_pressed("dash"):
+		_try_start_dash()
 
 
 func move_with_step(delta: float) -> void:
@@ -80,7 +96,21 @@ func move(delta: float) -> void:
 	elif has_double_jump_upgrade:
 		can_double_jump = true
 	
-	if not Input.is_action_pressed("jump") and on_floor:
+	var dashing: bool = dash_time_left > 0.0
+	if dashing:
+		body.velocity.x = dash_direction.x * dash_speed
+		body.velocity.z = dash_direction.z * dash_speed
+
+		if not dash_jump_pressed:
+			body.velocity.y = 0.0
+			if on_floor and Input.is_action_just_pressed("jump"):
+				dash_jump_pressed = true
+				jump_buffer_until = 0
+				body.velocity.y = jump_force
+				jump_triggered = true
+
+		dash_time_left = maxf(0.0, dash_time_left - delta)
+	elif not Input.is_action_pressed("jump") and on_floor:
 		_apply_friction(delta)
 		_accelerate(wish_dir, ground_accel, max_ground_speed, delta)
 	else:
@@ -90,7 +120,7 @@ func move(delta: float) -> void:
 	
 	var buffered: bool = Engine.get_physics_frames() <= jump_buffer_until
 	
-	if buffered or Input.is_action_pressed("jump"):
+	if not dashing and (buffered or Input.is_action_pressed("jump")):
 		if on_floor or can_coyote_jump:
 			body.velocity.y = jump_force
 			jump_triggered = true
@@ -101,10 +131,56 @@ func move(delta: float) -> void:
 		):
 			body.velocity.y = jump_force
 			can_double_jump = false
+			dash_jump_pressed = false
 	
 	if not _check_snap_up_stairs(delta):
 		body.move_and_slide()
 		_check_snap_down_to_stairs()
+
+	if dashing and dash_time_left == 0.0:
+		if not dash_jump_pressed:
+			body.velocity.x = dash_original_horizontal_velocity.x * dash_inertia
+			body.velocity.z = dash_original_horizontal_velocity.y * dash_inertia
+
+		dash_jump_pressed = false
+
+
+func _try_start_dash() -> void:
+	if dash_cooldown_left > 0.0:
+		# TODO: Play dash cooldown sound and ui thing
+		return
+
+	var direction: Vector3 = _get_wish_dir()
+	direction.y = 0.0
+
+	if direction.length_squared() < 0.001:
+		direction = -body.global_basis.z
+		direction.y = 0.0
+
+	direction = direction.normalized()
+	dash_original_horizontal_velocity = Vector2(direction.x, direction.z)
+	dash_direction = direction
+	dash_time_left = dash_duration
+	dash_cooldown_left = dash_cooldown
+
+
+func _get_wish_dir() -> Vector3:
+	var input_dir: Vector2 = Input.get_vector(
+		"move_left",
+		"move_right",
+		"move_forward",
+		"move_back"
+	)
+
+	var basis: Basis = body.global_basis
+	var forward: Vector3 = -basis.z
+	var right: Vector3 = basis.x
+
+	forward.y = 0.0
+	right.y = 0.0
+
+	var direction: Vector3 = right * input_dir.x + forward * -input_dir.y
+	return direction.normalized()
 
 
 func _on_landed() -> void:
@@ -214,17 +290,6 @@ func _check_snap_up_stairs(delta: float) -> bool:
 			return true
 	
 	return false
-
-
-func _get_wish_dir() -> Vector3:
-	var forward: Vector3 = -body.transform.basis.z
-	var right: Vector3 = body.transform.basis.x
-	
-	var dir: Vector3 = Vector3.ZERO
-	dir += forward * Input.get_axis("move_back", "move_forward")
-	dir += right * Input.get_axis("move_left", "move_right")
-	
-	return dir.normalized()
 
 
 func _accelerate(wish_dir: Vector3, accel: float, max_speed: float, delta: float) -> void:
