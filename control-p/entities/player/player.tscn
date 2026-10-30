@@ -277,6 +277,7 @@ stair_ahead_raycast = NodePath("../StairAheadRayCast3D")
 stair_below_raycast = NodePath("../StairBelowRayCast3D")
 camera = NodePath("../CameraComponent")
 max_ground_speed = 8.0
+max_ground_back_speed = 8.0
 metadata/_custom_type_script = "uid://dhn74bi1v71hq"
 
 [node name="CameraComponent" type="Node" parent="." unique_id=1226102313 node_paths=PackedStringArray("movement", "player", "camera", "pcam")]

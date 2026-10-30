@@ -143,7 +143,7 @@ mouse_behavior_recursive = 1
 [node name="DashIndicatorBar" type="TextureProgressBar" parent="DashIndicatorContainer" unique_id=1482083279]
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_scale = Vector2(1.2, 1.2)
+offset_transform_scale = Vector2(0.256, 0.256)
 value = 100.0
 fill_mode = 5
 radial_initial_angle = 270.0

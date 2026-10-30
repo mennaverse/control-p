@@ -25,10 +25,10 @@ extends Node
 @export_category("Settings")
 @export var max_ground_speed: float = 7.0
 @export var max_ground_side_speed: float = 5.0
-@export var max_ground_back_speed: float = 4.0
+@export var max_ground_back_speed: float = 7.0
 @export var max_air_speed: float = 1.7
 @export var max_air_side_speed: float = 1.2
-@export var max_air_back_speed: float = 1.0
+@export var max_air_back_speed: float = 1.7
 @export var ground_accel: float = 50.0
 @export var air_accel: float = 15.0
 @export var friction: float = 6.0
