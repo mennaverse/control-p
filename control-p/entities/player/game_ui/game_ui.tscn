@@ -73,6 +73,10 @@ region = Rect2(92, 12, 24, 25)
 atlas = ExtResource("4_s8jlr")
 region = Rect2(281, 72, 78, 25)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_8lj0q"]
+atlas = ExtResource("4_s8jlr")
+region = Rect2(254, 105, 33, 25)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_vsuna"]
 atlas = ExtResource("4_s8jlr")
 region = Rect2(119, 12, 24, 25)
@@ -485,6 +489,20 @@ texture = SubResource("AtlasTexture_1uqcr")
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Jump"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HBoxContainer7" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=655264463]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer7" unique_id=767482038]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8lj0q")
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer7" unique_id=2071843770]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Dash"
 horizontal_alignment = 2
 vertical_alignment = 1
 

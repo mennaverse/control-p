@@ -16,6 +16,8 @@ extends Node
 @export var jump_buffer_frames: int = 6
 
 @export_category("Dash")
+@export var dash_particles_pivot: Node3D
+@export var dash_particles: GPUParticles3D
 @export var dash_amount: int = 2
 @export var dash_speed: float = 18.0
 @export var dash_duration: float = 0.2
@@ -131,6 +133,7 @@ func move(delta: float) -> void:
 	
 	var dashing: bool = dash_time_left > 0.0
 	if dashing:
+		dash_particles_pivot.global_position = camera.camera.global_position
 		body.velocity.x = dash_direction.x * dash_speed
 		body.velocity.z = dash_direction.z * dash_speed
 
@@ -203,6 +206,13 @@ func _try_start_dash() -> void:
 	dash_time_left = dash_duration
 
 	var start_recharge: bool = dash_count == 0
+
+	if dash_particles:
+		if dash_particles_pivot:
+			# dash_particles_pivot.rotation.y = atan2(direction.x, direction.z)
+			var particle_yaw: float = atan2(-direction.x, -direction.z)
+			dash_particles_pivot.global_rotation = Vector3(0.0, particle_yaw, 0.0)
+		dash_particles.restart()
 
 	dash_count += 1
 	if start_recharge:

@@ -901,11 +901,38 @@
 "classname" "enemy_agnomalis"
 "origin" "-1728 3008 40"
 "angles" "0 0 0"
-"order" "4"
+"order" "7"
 "diff" "normal hard nightmare"
 "_tb_group" "35"
 }
 // entity 12
+{
+"classname" "enemy_agnomalis"
+"origin" "-576 3008 40"
+"angles" "0 0 0"
+"order" "6"
+"diff" "nightmare"
+"_tb_group" "35"
+}
+// entity 13
+{
+"classname" "enemy_g_shooter"
+"origin" "-256 2688 40"
+"angles" "0 180 0"
+"order" "5"
+"diff" "nightmare"
+"_tb_group" "35"
+}
+// entity 14
+{
+"classname" "enemy_g_shooter"
+"origin" "-256 3328 40"
+"angles" "0 180 0"
+"order" "4"
+"diff" "nightmare"
+"_tb_group" "35"
+}
+// entity 15
 {
 "classname" "func_door"
 "angles" "0 0 0"
@@ -923,17 +950,17 @@
 ( 1024 2784 288 ) ( 1024 3248 288 ) ( 1024 3248 32 ) porta 0 0 0 1 1
 }
 }
-// entity 13
+// entity 16
 {
 "classname" "pickup_ammo_normal"
 "origin" "-2600 2944 40"
 }
-// entity 14
+// entity 17
 {
 "classname" "pickup_ammo_normal"
 "origin" "-2600 3072 40"
 }
-// entity 15
+// entity 18
 {
 "classname" "func_illusory_wall"
 // brush 0
@@ -946,12 +973,12 @@
 ( 1744 3904 416 ) ( 1744 4400 416 ) ( 1744 4400 48 ) lab_wall 0 0 0 1 1
 }
 }
-// entity 16
+// entity 19
 {
 "classname" "collectable"
 "origin" "1608 4152 72"
 }
-// entity 17
+// entity 20
 {
 "classname" "func_door"
 "activatable" "1"
@@ -968,7 +995,7 @@
 ( 2432 3904 288 ) ( 2432 4400 288 ) ( 2432 4400 32 ) porta 0 0 0 1 1
 }
 }
-// entity 18
+// entity 21
 {
 "classname" "func_door"
 "activatable" "1"
@@ -985,7 +1012,7 @@
 ( 2320 2560 288 ) ( 2320 2608 288 ) ( 2320 2608 32 ) porta 0 0 0 1 1
 }
 }
-// entity 19
+// entity 22
 {
 "classname" "activator_area"
 "emitters" "enemy_group_entry_01"
@@ -1000,12 +1027,12 @@
 ( 80 688 288 ) ( 80 688 289.1333333333333 ) ( 80 689 288 ) __TB_empty 0 0 0 1 1
 }
 }
-// entity 20
+// entity 23
 {
 "classname" "pickup_ammo_normal"
 "origin" "0 512 40"
 }
-// entity 21
+// entity 24
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -1014,21 +1041,21 @@
 "_tb_linked_group_id" "b2283992-9987-45b8-814c-b540b1e30c4d"
 "_tb_transformation" "1 0 0 64 0 1 0 0 0 0 1 0 0 0 0 1"
 }
-// entity 22
+// entity 25
 {
 "classname" "enemy_g_shooter"
 "origin" "704 912 40"
 "angles" "0 180 0"
 "_tb_group" "37"
 }
-// entity 23
+// entity 26
 {
 "classname" "activator_enemy_group_kill"
 "origin" "600 912 40"
 "emitters" "enemy_group_entry_02"
 "_tb_group" "37"
 }
-// entity 24
+// entity 27
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -1037,21 +1064,21 @@
 "_tb_linked_group_id" "c67d02f2-f34a-4075-b851-2b41e907eae2"
 "_tb_transformation" "1 0 0 144 0 1 0 0 0 0 1 0 0 0 0 1"
 }
-// entity 25
+// entity 28
 {
 "classname" "enemy_g_shooter"
 "origin" "976 960 40"
 "angles" "0 180 0"
 "_tb_group" "38"
 }
-// entity 26
+// entity 29
 {
 "classname" "activator_enemy_group_kill"
 "origin" "904 912 40"
 "emitters" "door_first_encounter_entry door_secret_entry"
 "_tb_group" "38"
 }
-// entity 27
+// entity 30
 {
 "classname" "enemy_g_shooter"
 "origin" "976 864 40"
@@ -1059,7 +1086,7 @@
 "order" "1"
 "_tb_group" "38"
 }
-// entity 28
+// entity 31
 {
 "classname" "func_door"
 "activatable" "1"
@@ -1076,18 +1103,18 @@
 ( -192 848 192 ) ( -192 976 192 ) ( -192 976 32 ) lab_wall 0 0 0 1 1
 }
 }
-// entity 29
+// entity 32
 {
 "classname" "collectable"
 "origin" "-264 912 64"
 }
-// entity 30
+// entity 33
 {
 "classname" "func_door"
 "activatable" "1"
 "wait" "0"
 "receivers" "door_first_encounter_entry"
-"speed" "15"
+"speed" "25"
 // brush 0
 {
 ( 1120 1024 288 ) ( 1120 800 288 ) ( 1120 800 32 ) porta 0 0 0 1 1
@@ -1098,27 +1125,27 @@
 ( 1152 800 288 ) ( 1152 1024 288 ) ( 1152 1024 32 ) porta 0 0 0 1 1
 }
 }
-// entity 31
+// entity 34
 {
 "classname" "pickup_ammo_normal"
 "origin" "1952 1320 40"
 }
-// entity 32
+// entity 35
 {
 "classname" "pickup_ammo_normal"
 "origin" "2080 1320 40"
 }
-// entity 33
+// entity 36
 {
 "classname" "pickup_ammo_normal"
 "origin" "2080 1976 40"
 }
-// entity 34
+// entity 37
 {
 "classname" "pickup_ammo_normal"
 "origin" "1952 1976 40"
 }
-// entity 35
+// entity 38
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -1126,20 +1153,20 @@
 "_tb_id" "39"
 "_tb_linked_group_id" "66d1fd3d-ae5a-4220-87bf-398a9b575f02"
 }
-// entity 36
+// entity 39
 {
 "classname" "enemy_agnomalis"
 "origin" "2016 1640 152"
 "_tb_group" "39"
 }
-// entity 37
+// entity 40
 {
 "classname" "activator_enemy_group_kill"
 "origin" "2016 1584 152"
 "emitters" "enemy_group_first_encounter_02"
 "_tb_group" "39"
 }
-// entity 38
+// entity 41
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -1147,7 +1174,7 @@
 "_tb_id" "40"
 "_tb_linked_group_id" "03c77e02-2484-49ce-85bf-136f4244ebff"
 }
-// entity 39
+// entity 42
 {
 "classname" "enemy_g_shooter"
 "origin" "1720 1400 88"
@@ -1155,7 +1182,7 @@
 "emitters" "door_first_encounter"
 "_tb_group" "40"
 }
-// entity 40
+// entity 43
 {
 "classname" "enemy_g_shooter"
 "origin" "2312 1400 88"
@@ -1164,7 +1191,7 @@
 "order" "1"
 "_tb_group" "40"
 }
-// entity 41
+// entity 44
 {
 "classname" "enemy_g_shooter"
 "origin" "1720 1896 88"
@@ -1173,7 +1200,7 @@
 "order" "2"
 "_tb_group" "40"
 }
-// entity 42
+// entity 45
 {
 "classname" "enemy_g_shooter"
 "origin" "2312 1896 88"
@@ -1182,14 +1209,14 @@
 "order" "3"
 "_tb_group" "40"
 }
-// entity 43
+// entity 46
 {
 "classname" "activator_enemy_group_kill"
 "origin" "1720 1320 88"
 "emitters" "door_first_encounter"
 "_tb_group" "40"
 }
-// entity 44
+// entity 47
 {
 "classname" "activator_area"
 "emitters" "enemy_group_first_encounter_01 door_first_encounter_entry"
@@ -1203,7 +1230,7 @@
 ( 1360 800 288 ) ( 1360 1024 288 ) ( 1360 1024 32 ) __TB_empty 0 0 0 1 1
 }
 }
-// entity 45
+// entity 48
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -1212,7 +1239,7 @@
 "_tb_linked_group_id" "56729677-1b08-4e49-b757-1240dadff944"
 "_tb_transformation" "-1.8369701987210297e-16 1 0 688.0000000000005 -1 -1.8369701987210297e-16 0 6176 0 0 1 0 0 0 0 1"
 }
-// entity 46
+// entity 49
 {
 "classname" "enemy_riran"
 "origin" "2616 3656 136"
@@ -1221,7 +1248,7 @@
 "order" "7"
 "_tb_group" "41"
 }
-// entity 47
+// entity 50
 {
 "classname" "enemy_riran"
 "origin" "3816 3656 136"
@@ -1230,7 +1257,7 @@
 "order" "8"
 "_tb_group" "41"
 }
-// entity 48
+// entity 51
 {
 "classname" "enemy_riran"
 "origin" "3816 4648 136"
@@ -1239,7 +1266,7 @@
 "order" "7"
 "_tb_group" "41"
 }
-// entity 49
+// entity 52
 {
 "classname" "enemy_riran"
 "origin" "2616 4648 136"
@@ -1248,7 +1275,7 @@
 "order" "8"
 "_tb_group" "41"
 }
-// entity 50
+// entity 53
 {
 "classname" "enemy_g_shooter"
 "origin" "3336 4600 232"
@@ -1258,7 +1285,7 @@
 "order" "1"
 "_tb_group" "41"
 }
-// entity 51
+// entity 54
 {
 "classname" "enemy_g_shooter"
 "origin" "3112 4600 232"
@@ -1267,7 +1294,7 @@
 "should_move" "0"
 "_tb_group" "41"
 }
-// entity 52
+// entity 55
 {
 "classname" "enemy_g_shooter"
 "origin" "3112 4376 168"
@@ -1277,7 +1304,7 @@
 "order" "5"
 "_tb_group" "41"
 }
-// entity 53
+// entity 56
 {
 "classname" "enemy_g_shooter"
 "origin" "3336 3928 168"
@@ -1287,7 +1314,7 @@
 "order" "6"
 "_tb_group" "41"
 }
-// entity 54
+// entity 57
 {
 "classname" "enemy_g_shooter"
 "origin" "3336 3704 232"
@@ -1297,7 +1324,7 @@
 "order" "3"
 "_tb_group" "41"
 }
-// entity 55
+// entity 58
 {
 "classname" "enemy_g_shooter"
 "origin" "3112 3704 232"
@@ -1307,14 +1334,14 @@
 "order" "4"
 "_tb_group" "41"
 }
-// entity 56
+// entity 59
 {
 "classname" "activator_enemy_group_kill"
 "origin" "3288 4232 40"
 "emitters" "enemy_group_second_encounter_02"
 "_tb_group" "41"
 }
-// entity 57
+// entity 60
 {
 "classname" "activator_area"
 "emitters" "checkpoint_bifurcation"
@@ -1328,7 +1355,7 @@
 ( 2320 2704 288 ) ( 2320 2704 289 ) ( 2320 2705 288 ) __TB_empty 0 0 0 1 1
 }
 }
-// entity 58
+// entity 61
 {
 "classname" "checkpoint"
 "origin" "2152 2872 40"
@@ -1336,7 +1363,7 @@
 "checkpoint_name" "Bifurcation"
 "receivers" "checkpoint_bifurcation"
 }
-// entity 59
+// entity 62
 {
 "classname" "activator_area"
 "emitters" "enemy_group_pre_second_encounter"
@@ -1350,7 +1377,7 @@
 ( 2320 3536 288 ) ( 2320 3568 288 ) ( 2320 3568 32 ) __TB_empty 0 0 0 1 1
 }
 }
-// entity 60
+// entity 63
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -1358,21 +1385,21 @@
 "_tb_id" "42"
 "_tb_linked_group_id" "804ac2eb-584d-486d-9fd2-11a05f6a780b"
 }
-// entity 61
+// entity 64
 {
 "classname" "enemy_riran"
 "origin" "2040 4104 40"
 "angles" "0 -90 0"
 "_tb_group" "42"
 }
-// entity 62
+// entity 65
 {
 "classname" "activator_enemy_group_kill"
 "origin" "2040 4040 40"
 "emitters" "door_second_encounter checkpoint_second_encounter"
 "_tb_group" "42"
 }
-// entity 63
+// entity 66
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -1380,26 +1407,26 @@
 "_tb_id" "43"
 "_tb_linked_group_id" "2965b5c3-8703-4e61-8ebc-4b86939c8b2d"
 }
-// entity 64
+// entity 67
 {
 "classname" "activator_enemy_group_kill"
 "origin" "3288 4152 40"
 "emitters" "enemy_group_second_encounter_03"
 "_tb_group" "43"
 }
-// entity 65
+// entity 68
 {
 "classname" "enemy_agnomalis"
 "origin" "3384 4424 40"
 "_tb_group" "43"
 }
-// entity 66
+// entity 69
 {
 "classname" "enemy_agnomalis"
 "origin" "3080 3896 40"
 "_tb_group" "43"
 }
-// entity 67
+// entity 70
 {
 "classname" "enemy_g_shooter"
 "origin" "3416 3704 232"
@@ -1408,7 +1435,7 @@
 "should_move" "0"
 "_tb_group" "43"
 }
-// entity 68
+// entity 71
 {
 "classname" "enemy_g_shooter"
 "origin" "3320 3704 232"
@@ -1418,7 +1445,7 @@
 "diff" "hard nightmare"
 "_tb_group" "43"
 }
-// entity 69
+// entity 72
 {
 "classname" "enemy_g_shooter"
 "origin" "3224 3704 232"
@@ -1427,7 +1454,7 @@
 "should_move" "0"
 "_tb_group" "43"
 }
-// entity 70
+// entity 73
 {
 "classname" "enemy_g_shooter"
 "origin" "3128 3704 232"
@@ -1437,7 +1464,7 @@
 "diff" "hard nightmare"
 "_tb_group" "43"
 }
-// entity 71
+// entity 74
 {
 "classname" "enemy_g_shooter"
 "origin" "3032 3704 232"
@@ -1445,7 +1472,7 @@
 "should_move" "0"
 "_tb_group" "43"
 }
-// entity 72
+// entity 75
 {
 "classname" "enemy_g_shooter"
 "origin" "3032 4600 232"
@@ -1454,7 +1481,7 @@
 "should_move" "0"
 "_tb_group" "43"
 }
-// entity 73
+// entity 76
 {
 "classname" "enemy_g_shooter"
 "origin" "3128 4600 232"
@@ -1464,7 +1491,7 @@
 "diff" "hard nightmare"
 "_tb_group" "43"
 }
-// entity 74
+// entity 77
 {
 "classname" "enemy_g_shooter"
 "origin" "3224 4600 232"
@@ -1473,7 +1500,7 @@
 "should_move" "0"
 "_tb_group" "43"
 }
-// entity 75
+// entity 78
 {
 "classname" "enemy_g_shooter"
 "origin" "3320 4600 232"
@@ -1483,7 +1510,7 @@
 "diff" "hard nightmare"
 "_tb_group" "43"
 }
-// entity 76
+// entity 79
 {
 "classname" "enemy_g_shooter"
 "origin" "3416 4600 232"
@@ -1491,14 +1518,14 @@
 "should_move" "0"
 "_tb_group" "43"
 }
-// entity 77
+// entity 80
 {
 "classname" "enemy_riran"
 "origin" "3384 4152 40"
 "order" "6"
 "_tb_group" "43"
 }
-// entity 78
+// entity 81
 {
 "classname" "enemy_riran"
 "origin" "3064 4152 40"
@@ -1506,7 +1533,7 @@
 "order" "6"
 "_tb_group" "43"
 }
-// entity 79
+// entity 82
 {
 "classname" "func_door"
 "activatable" "1"
@@ -1523,7 +1550,7 @@
 ( 3936 4096 288 ) ( 3936 4224 288 ) ( 3936 4224 32 ) porta 0 0 0 1 1
 }
 }
-// entity 80
+// entity 83
 {
 "classname" "activator_area"
 "emitters" "door_second_encounter enemy_group_second_encounter_01 door_post_second_encounter"
@@ -1537,7 +1564,7 @@
 ( 2768 3600 384 ) ( 2768 4704 384 ) ( 2768 4704 32 ) __TB_empty 0 0 0 1 1
 }
 }
-// entity 81
+// entity 84
 {
 "classname" "checkpoint"
 "origin" "2040 3816 40"
@@ -1545,72 +1572,72 @@
 "checkpoint_name" "Time to pew pew"
 "receivers" "checkpoint_second_encounter"
 }
-// entity 82
+// entity 85
 {
 "classname" "pickup_ammo_normal"
 "origin" "2568 4680 136"
 }
-// entity 83
+// entity 86
 {
 "classname" "pickup_ammo_normal"
 "origin" "2568 3624 136"
 }
-// entity 84
+// entity 87
 {
 "classname" "pickup_ammo_normal"
 "origin" "3864 3624 136"
 }
-// entity 85
+// entity 88
 {
 "classname" "pickup_ammo_normal"
 "origin" "3864 4680 136"
 }
-// entity 86
+// entity 89
 {
 "classname" "pickup_ammo_normal"
 "origin" "3864 4248 40"
 }
-// entity 87
+// entity 90
 {
 "classname" "pickup_ammo_normal"
 "origin" "3864 4072 40"
 }
-// entity 88
+// entity 91
 {
 "classname" "pickup_life"
 "origin" "3976 4144 40"
 }
-// entity 89
+// entity 92
 {
 "classname" "pickup_ammo_normal"
 "origin" "2248 4376 40"
 }
-// entity 90
+// entity 93
 {
 "classname" "pickup_life"
 "origin" "2184 4376 40"
 }
-// entity 91
+// entity 94
 {
 "classname" "pickup_life"
 "origin" "2120 4376 40"
 }
-// entity 92
+// entity 95
 {
 "classname" "pickup_ammo_normal"
 "origin" "2312 4376 40"
 }
-// entity 93
+// entity 96
 {
 "classname" "pickup_ammo_normal"
 "origin" "2488 3944 40"
 }
-// entity 94
+// entity 97
 {
 "classname" "pickup_ammo_normal"
 "origin" "2488 4360 40"
 }
-// entity 95
+// entity 98
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -1618,7 +1645,7 @@
 "_tb_id" "44"
 "_tb_linked_group_id" "3ce6679e-78f8-4df2-b937-b65c30d58615"
 }
-// entity 96
+// entity 99
 {
 "classname" "enemy_riran"
 "origin" "2648 4296 40"
@@ -1626,7 +1653,7 @@
 "order" "2"
 "_tb_group" "44"
 }
-// entity 97
+// entity 100
 {
 "classname" "enemy_riran"
 "origin" "2616 4168 40"
@@ -1634,21 +1661,21 @@
 "order" "1"
 "_tb_group" "44"
 }
-// entity 98
+// entity 101
 {
 "classname" "enemy_riran"
 "origin" "2648 4040 40"
 "angles" "0 15 0"
 "_tb_group" "44"
 }
-// entity 99
+// entity 102
 {
 "classname" "enemy_riran"
 "origin" "3720 4296 40"
 "angles" "0 -165 0"
 "_tb_group" "44"
 }
-// entity 100
+// entity 103
 {
 "classname" "enemy_riran"
 "origin" "3752 4168 40"
@@ -1656,7 +1683,7 @@
 "order" "1"
 "_tb_group" "44"
 }
-// entity 101
+// entity 104
 {
 "classname" "enemy_riran"
 "origin" "3720 4040 40"
@@ -1664,14 +1691,14 @@
 "order" "2"
 "_tb_group" "44"
 }
-// entity 102
+// entity 105
 {
 "classname" "activator_enemy_group_kill"
 "origin" "3288 4072 40"
 "emitters" "door_post_second_encounter"
 "_tb_group" "44"
 }
-// entity 103
+// entity 106
 {
 "classname" "barrier_death"
 // brush 0
@@ -1684,22 +1711,22 @@
 ( 2656 1424 -400 ) ( 2656 1872 -400 ) ( 2656 1872 -480 ) __TB_empty 0 0 0 1 1
 }
 }
-// entity 104
+// entity 107
 {
 "classname" "pickup_ammo_normal"
 "origin" "-1208 3008 40"
 }
-// entity 105
+// entity 108
 {
 "classname" "pickup_ammo_normal"
 "origin" "328 2760 40"
 }
-// entity 106
+// entity 109
 {
 "classname" "pickup_ammo_normal"
 "origin" "328 3256 40"
 }
-// entity 107
+// entity 110
 {
 "classname" "barrier_death"
 // brush 0
@@ -1712,7 +1739,7 @@
 ( 1040 2272 -400 ) ( 1040 3760 -400 ) ( 1040 3760 -496 ) __TB_empty 0 0 0 1 1
 }
 }
-// entity 108
+// entity 111
 {
 "classname" "barrier_death"
 // brush 0
@@ -1725,19 +1752,19 @@
 ( 5248 3968 160 ) ( 5248 4352 160 ) ( 5248 4352 144 ) __TB_empty 0 0 0 1 1
 }
 }
-// entity 109
+// entity 112
 {
 "classname" "pickup_life"
 "origin" "3976 4176 40"
 }
-// entity 110
+// entity 113
 {
 "classname" "checkpoint"
 "origin" "4104 4160 40"
 "checkpoint_name" "Time to relax"
 "receivers" "checkpoint_post_second_encounter"
 }
-// entity 111
+// entity 114
 {
 "classname" "activator_area"
 "emitters" "checkpoint_post_second_encounter"
@@ -1751,7 +1778,7 @@
 ( 4048 3968 288 ) ( 4048 4352 288 ) ( 4048 4352 32 ) __TB_empty 0 0 0 1 1
 }
 }
-// entity 112
+// entity 115
 {
 "classname" "boat_path_node"
 "origin" "7296 4160 -1792"
@@ -1759,14 +1786,14 @@
 "order" "1"
 "speed" "1.5"
 }
-// entity 113
+// entity 116
 {
 "classname" "boat_path_node"
 "origin" "5856 4160 176"
 "path_id" "boat_third_encounter"
 "speed" "1.5"
 }
-// entity 114
+// entity 117
 {
 "classname" "func_lava"
 "lava_angle" "180"
@@ -1780,13 +1807,13 @@
 ( 7168 4448 -1808 ) ( 7168 4448 -1807 ) ( 7168 4449 -1808 ) floor_lava 0 0 0 1 1
 }
 }
-// entity 115
+// entity 118
 {
 "classname" "activator_lever"
 "origin" "5720 4160 248"
 "emitters" "boat_third_encounter third_encounter_enforcer"
 }
-// entity 116
+// entity 119
 {
 "classname" "func_boat_controller"
 "path_id" "third_encounter_enforcer"
@@ -1801,27 +1828,27 @@
 ( 5280 4448 592 ) ( 5280 4448 593 ) ( 5280 4449 592 ) wall_cave 0 0 0 1 1
 }
 }
-// entity 117
+// entity 120
 {
 "classname" "boat_path_node"
 "origin" "5264 4160 512"
 "path_id" "third_encounter_wall"
 }
-// entity 118
+// entity 121
 {
 "classname" "boat_path_node"
 "origin" "5264 4160 312"
 "path_id" "third_encounter_enforcer"
 "order" "1"
 }
-// entity 119
+// entity 122
 {
 "classname" "boat_path_node"
 "origin" "5736 4160 312"
 "path_id" "third_encounter_enforcer"
 "order" "2"
 }
-// entity 120
+// entity 123
 {
 "classname" "func_door"
 "activatable" "1"
@@ -1837,7 +1864,7 @@
 ( 7856 4096 -1648 ) ( 7856 4224 -1648 ) ( 7856 4224 -1808 ) porta 0 0 0 1 1
 }
 }
-// entity 121
+// entity 124
 {
 "classname" "barrier_death"
 // brush 0
@@ -1850,13 +1877,13 @@
 ( 7840 3872 -1872 ) ( 7840 4448 -1872 ) ( 7840 4448 -1888 ) __TB_empty 0 0 0 1 1
 }
 }
-// entity 122
+// entity 125
 {
 "classname" "teleporter_hub"
 "origin" "8056 4160 -1800"
 "target_level" "level_furnace_02"
 }
-// entity 123
+// entity 126
 {
 "classname" "activator_area"
 "triggerable_by_target_name" "boat_third_encounter"
@@ -1871,7 +1898,7 @@
 ( 6240 4336 -160 ) ( 6240 4336 -159 ) ( 6240 4337 -160 ) __TB_empty 0 0 0 1 1
 }
 }
-// entity 124
+// entity 127
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -1879,7 +1906,7 @@
 "_tb_id" "51"
 "_tb_linked_group_id" "37fe62ee-3d53-4a46-85ef-378f2b7c9894"
 }
-// entity 125
+// entity 128
 {
 "classname" "enemy_g_shooter"
 "origin" "5976 4312 -24"
@@ -1888,7 +1915,7 @@
 "order" "1"
 "_tb_group" "51"
 }
-// entity 126
+// entity 129
 {
 "classname" "enemy_riran"
 "origin" "6216 4160 -24"
@@ -1897,7 +1924,7 @@
 "diff" "hard nightmare"
 "_tb_group" "51"
 }
-// entity 127
+// entity 130
 {
 "classname" "enemy_g_shooter"
 "origin" "5976 4008 -24"
@@ -1906,14 +1933,14 @@
 "order" " 0"
 "_tb_group" "51"
 }
-// entity 128
+// entity 131
 {
 "classname" "activator_enemy_group_kill"
 "origin" "6088 4160 -24"
 "emitters" "door_third_encounter_01"
 "_tb_group" "51"
 }
-// entity 129
+// entity 132
 {
 "classname" "func_lava"
 "lava_angle" "90"
@@ -1927,7 +1954,7 @@
 ( 5248 3968 144 ) ( 5248 4352 144 ) ( 5248 4352 128 ) floor_lava 0 0 0 1 1
 }
 }
-// entity 130
+// entity 133
 {
 "classname" "activator_area"
 "triggerable_by_target_name" "boat_third_encounter"
@@ -1942,7 +1969,7 @@
 ( 6544 4352 -576 ) ( 6544 4352 -575 ) ( 6544 4353 -576 ) __TB_empty 0 0 0 1 1
 }
 }
-// entity 131
+// entity 134
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -1950,7 +1977,7 @@
 "_tb_id" "53"
 "_tb_linked_group_id" "3fe3936e-4224-47ca-88da-56ccaeb092a6"
 }
-// entity 132
+// entity 135
 {
 "classname" "enemy_g_shooter"
 "origin" "6408 4024 -440"
@@ -1958,7 +1985,7 @@
 "should_move" "0"
 "_tb_group" "53"
 }
-// entity 133
+// entity 136
 {
 "classname" "enemy_riran"
 "origin" "6264 4176 -440"
@@ -1966,7 +1993,7 @@
 "diff" "hard nightmare"
 "_tb_group" "53"
 }
-// entity 134
+// entity 137
 {
 "classname" "enemy_g_shooter"
 "origin" "6408 4328 -440"
@@ -1975,14 +2002,14 @@
 "order" "1"
 "_tb_group" "53"
 }
-// entity 135
+// entity 138
 {
 "classname" "activator_enemy_group_kill"
 "origin" "6408 4176 -440"
 "emitters" "door_third_encounter_02"
 "_tb_group" "53"
 }
-// entity 136
+// entity 139
 {
 "classname" "activator_area"
 "triggerable_by_target_name" "boat_third_encounter"
@@ -1997,7 +2024,7 @@
 ( 6880 4352 -1040 ) ( 6880 4352 -1039 ) ( 6880 4353 -1040 ) __TB_empty 0 0 0 1 1
 }
 }
-// entity 137
+// entity 140
 {
 "classname" "activator_area"
 "triggerable_by_target_name" "boat_third_encounter"
@@ -2012,7 +2039,7 @@
 ( 7312 4352 -1632 ) ( 7312 4352 -1631 ) ( 7312 4353 -1632 ) __TB_empty 0 0 0 1 1
 }
 }
-// entity 138
+// entity 141
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -2020,20 +2047,20 @@
 "_tb_id" "55"
 "_tb_linked_group_id" "f0443f62-7688-4ff1-b391-723796adb5b9"
 }
-// entity 139
+// entity 142
 {
 "classname" "enemy_agnomalis"
 "origin" "7560 4160 -1640"
 "order" "5"
 "_tb_group" "55"
 }
-// entity 140
+// entity 143
 {
 "classname" "enemy_g_shooter"
 "origin" "7048 4024 -1496"
 "_tb_group" "55"
 }
-// entity 141
+// entity 144
 {
 "classname" "enemy_riran"
 "origin" "7048 4176 -1496"
@@ -2041,21 +2068,21 @@
 "diff" "hard nightmare"
 "_tb_group" "55"
 }
-// entity 142
+// entity 145
 {
 "classname" "enemy_g_shooter"
 "origin" "7048 4328 -1496"
 "order" "1"
 "_tb_group" "55"
 }
-// entity 143
+// entity 146
 {
 "classname" "activator_enemy_group_kill"
 "origin" "7176 4176 -1496"
 "emitters" "door_third_encounter_04"
 "_tb_group" "55"
 }
-// entity 144
+// entity 147
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -2063,7 +2090,7 @@
 "_tb_id" "54"
 "_tb_linked_group_id" "b0033e2c-2bff-4e45-b850-8d59106d905b"
 }
-// entity 145
+// entity 148
 {
 "classname" "enemy_g_shooter"
 "origin" "6856 4024 -904"
@@ -2072,7 +2099,7 @@
 "order" "1"
 "_tb_group" "54"
 }
-// entity 146
+// entity 149
 {
 "classname" "enemy_g_shooter"
 "origin" "6856 4328 -904"
@@ -2081,7 +2108,7 @@
 "order" "0"
 "_tb_group" "54"
 }
-// entity 147
+// entity 150
 {
 "classname" "enemy_g_shooter"
 "origin" "6616 4328 -904"
@@ -2090,7 +2117,7 @@
 "order" "3"
 "_tb_group" "54"
 }
-// entity 148
+// entity 151
 {
 "classname" "enemy_g_shooter"
 "origin" "6616 4024 -904"
@@ -2099,14 +2126,14 @@
 "order" "2"
 "_tb_group" "54"
 }
-// entity 149
+// entity 152
 {
 "classname" "activator_enemy_group_kill"
 "origin" "6728 4176 -904"
 "emitters" "door_third_encounter_03"
 "_tb_group" "54"
 }
-// entity 150
+// entity 153
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -2114,7 +2141,7 @@
 "_tb_id" "56"
 "_tb_linked_group_id" "2269b32d-7ffa-4330-b833-c86c79674a9e"
 }
-// entity 151
+// entity 154
 {
 "classname" "func_boat_controller"
 "path_id" "boat_third_encounter"
@@ -2133,38 +2160,38 @@
 ( 6032 3984 240 ) ( 6032 4336 240 ) ( 6032 4336 112 ) wooden_fence 0 0 0 1 1
 }
 }
-// entity 152
+// entity 155
 {
 "classname" "pickup_ammo_normal"
 "origin" "5880 4232 248"
 "_tb_group" "56"
 }
-// entity 153
+// entity 156
 {
 "classname" "pickup_ammo_normal"
 "origin" "5880 4088 248"
 "_tb_group" "56"
 }
-// entity 154
+// entity 157
 {
 "classname" "boat_path_node"
 "origin" "7888 4160 -1856"
 "path_id" "boat_finish_level_floor"
 "order" "1"
 }
-// entity 155
+// entity 158
 {
 "classname" "boat_path_node"
 "origin" "8080 4160 -1856"
 "path_id" "boat_finish_level_floor"
 }
-// entity 156
+// entity 159
 {
 "classname" "pickup_life"
 "origin" "-2600 3008 40"
 "diff" "easy"
 }
-// entity 157
+// entity 160
 {
 "classname" "func_group"
 "_tb_type" "_tb_group"
@@ -2172,7 +2199,7 @@
 "_tb_id" "57"
 "_tb_linked_group_id" "c8a2d442-ed01-4421-9d60-9d81bdfe2ba8"
 }
-// entity 158
+// entity 161
 {
 "classname" "func_boat_controller"
 "path_id" "boat_finish_level_floor"
@@ -2189,14 +2216,14 @@
 ( 8336 3872 -1808 ) ( 8336 4448 -1808 ) ( 8336 4448 -1904 ) floor_cave 0 0 0 1 1
 }
 }
-// entity 159
+// entity 162
 {
 "classname" "pickup_ammo_normal"
 "origin" "7928 4160 -1800"
 "angles" "0 90 0"
 "_tb_group" "57"
 }
-// entity 160
+// entity 163
 {
 "classname" "func_group"
 "_tb_type" "_tb_layer"
@@ -2944,7 +2971,7 @@
 ( 7808 3872 -1456 ) ( 7808 3952 -1456 ) ( 7808 3952 -1808 ) wall_cave 0 0 0 1 1
 }
 }
-// entity 161
+// entity 164
 {
 "classname" "func_group"
 "_tb_type" "_tb_layer"
@@ -3177,7 +3204,7 @@
 ( 2448 3904 432 ) ( 2448 4400 432 ) ( 2448 4400 288 ) lab_wall 0 0 0 1 1
 }
 }
-// entity 162
+// entity 165
 {
 "classname" "func_group"
 "_tb_type" "_tb_layer"
@@ -3185,81 +3212,81 @@
 "_tb_id" "47"
 "_tb_layer_sort_index" "2"
 }
-// entity 163
+// entity 166
 {
 "classname" "light_ambient"
 "origin" "3248 4152 152"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }
-// entity 164
+// entity 167
 {
 "classname" "light_ambient"
 "origin" "2048 4104 216"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }
-// entity 165
+// entity 168
 {
 "classname" "light_ambient"
 "origin" "2016 3032 216"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }
-// entity 166
+// entity 169
 {
 "classname" "light_ambient"
 "origin" "2016 1640 216"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }
-// entity 167
+// entity 170
 {
 "classname" "light_ambient"
 "origin" "336 888 152"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }
-// entity 168
+// entity 171
 {
 "classname" "light_ambient"
 "origin" "0 296 152"
 "_tb_layer" "47"
 }
-// entity 169
+// entity 172
 {
 "classname" "light_ambient"
 "origin" "-1728 3008 176"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }
-// entity 170
+// entity 173
 {
 "classname" "light_ambient"
 "origin" "-576 3008 176"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }
-// entity 171
+// entity 174
 {
 "classname" "light_ambient"
 "origin" "336 3008 176"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }
-// entity 172
+// entity 175
 {
 "classname" "light_ambient"
 "origin" "4816 4160 288"
 "_tb_layer" "47"
 }
-// entity 173
+// entity 176
 {
 "classname" "light_ambient"
 "origin" "5632 4160 416"
 "_tb_layer" "47"
 }
-// entity 174
+// entity 177
 {
 "classname" "func_lava"
 "lava_angle" "180"
@@ -3274,7 +3301,7 @@
 ( 5744 4448 144 ) ( 7168 4448 -1808 ) ( 7168 3872 -1808 ) floor_lava 48 -48 0 1 1
 }
 }
-// entity 175
+// entity 178
 {
 "classname" "func_illusionary"
 "_tb_layer" "47"
@@ -3297,38 +3324,38 @@
 ( 7152 4000 -1776 ) ( 7152 4016 -1776 ) ( 7152 4016 -1792 ) floor_cave 0 0 0 1 1
 }
 }
-// entity 176
+// entity 179
 {
 "classname" "light_ambient"
 "origin" "6176 4160 80"
 "_tb_layer" "47"
 }
-// entity 177
+// entity 180
 {
 "classname" "light_ambient"
 "origin" "6592 4160 -384"
 "_tb_layer" "47"
 }
-// entity 178
+// entity 181
 {
 "classname" "light_ambient"
 "origin" "7072 4160 -976"
 "_tb_layer" "47"
 }
-// entity 179
+// entity 182
 {
 "classname" "light_ambient"
 "origin" "7536 4160 -1584"
 "_tb_layer" "47"
 }
-// entity 180
+// entity 183
 {
 "classname" "light_ambient"
 "origin" "0 24 152"
 "light_color" "255 255 255"
 "_tb_layer" "47"
 }
-// entity 181
+// entity 184
 {
 "classname" "func_group"
 "_tb_type" "_tb_layer"
@@ -3337,7 +3364,7 @@
 "_tb_layer_sort_index" "3"
 "_tb_layer_omit_from_export" "1"
 }
-// entity 182
+// entity 185
 {
 "classname" "func_boat_controller"
 "path_id" "boat_third_encounter"
@@ -3355,7 +3382,7 @@
 ( 6240 3984 -32 ) ( 6240 4336 -32 ) ( 6240 4336 -160 ) wooden_fence 0 0 0 1 1
 }
 }
-// entity 183
+// entity 186
 {
 "classname" "func_boat_controller"
 "path_id" "boat_third_encounter"
@@ -3373,7 +3400,7 @@
 ( 6544 4000 -448 ) ( 6544 4352 -448 ) ( 6544 4352 -576 ) wooden_fence 0 0 0 1 1
 }
 }
-// entity 184
+// entity 187
 {
 "classname" "func_boat_controller"
 "path_id" "boat_third_encounter"
@@ -3391,7 +3418,7 @@
 ( 6880 4000 -912 ) ( 6880 4352 -912 ) ( 6880 4352 -1040 ) wooden_fence 0 0 0 1 1
 }
 }
-// entity 185
+// entity 188
 {
 "classname" "func_boat_controller"
 "path_id" "boat_third_encounter"
@@ -3409,7 +3436,7 @@
 ( 7312 4000 -1504 ) ( 7312 4352 -1504 ) ( 7312 4352 -1632 ) wooden_fence 0 0 0 1 1
 }
 }
-// entity 186
+// entity 189
 {
 "classname" "func_group"
 "_tb_type" "_tb_layer"
@@ -3418,13 +3445,13 @@
 "_tb_layer_sort_index" "4"
 "_tb_layer_omit_from_export" "1"
 }
-// entity 187
+// entity 190
 {
 "classname" "player_spawner"
 "origin" "4104 4248 40"
 "_tb_layer" "50"
 }
-// entity 188
+// entity 191
 {
 "classname" "func_group"
 "_tb_type" "_tb_layer"
@@ -3432,7 +3459,7 @@
 "_tb_id" "52"
 "_tb_layer_sort_index" "5"
 }
-// entity 189
+// entity 192
 {
 "classname" "player_spawner"
 "origin" "0 24 40"
