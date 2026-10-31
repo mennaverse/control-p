@@ -2619,12 +2619,12 @@
 }
 // entity 95
 {
-"classname" "pickup_life"
+"classname" "pickup_life_medium"
 "origin" "-152 3384 8"
 }
 // entity 96
 {
-"classname" "pickup_life"
+"classname" "pickup_life_medium"
 "origin" "-152 3448 8"
 }
 // entity 97
@@ -2661,7 +2661,7 @@
 }
 // entity 101
 {
-"classname" "pickup_life"
+"classname" "pickup_life_medium"
 "origin" "-152 3512 8"
 }
 // entity 102
@@ -2817,7 +2817,7 @@
 }
 // entity 117
 {
-"classname" "pickup_life"
+"classname" "pickup_life_medium"
 "origin" "560 4680 -248"
 "diff" "easy normal"
 }
@@ -4040,13 +4040,13 @@
 }
 // entity 121
 {
-"classname" "pickup_life"
+"classname" "pickup_life_medium"
 "origin" "-144 2760 8"
 "_tb_layer" "45"
 }
 // entity 122
 {
-"classname" "pickup_life"
+"classname" "pickup_life_medium"
 "origin" "112 2760 8"
 "_tb_layer" "45"
 }

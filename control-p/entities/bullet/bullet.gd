@@ -46,6 +46,7 @@ func _process(delta: float) -> void:
 func fire(direction: Vector3, type: BulletType, _player: Player) -> void:
 	player = _player
 
+	area.collision_mask = Consts.ENEMY_LAYER | Consts.NAVIGATION_IGNORE_LAYER
 	area.set_deferred("monitoring", true)
 	collision.disabled = false
 	consumed = false

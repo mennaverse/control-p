@@ -6,6 +6,8 @@ extends CharacterBody3D
 const PARRIED_DAMAGE: float = 10.0
 
 @export_category("Properties")
+@export var knockback_force: float = 8.0
+@export var touch_damage: float = 5.0
 @export var gravity: float = 1.0
 
 @export_category("References")
@@ -75,8 +77,16 @@ func shot(bullet: Bullet) -> bool:
 
 func _on_knockback_player_area_body_entered(body: Node) -> void:
 	if body is Player:
-		body.knockback_from(position, 8.0)
-		body.take_damage(5.0)
+		body.knockback_from(position, knockback_force)
+
+		body.take_damage(
+			int(
+				DifficultyManager.multiply(
+					DifficultyManager.ENEMY_TOUCH_DAMAGE,
+					touch_damage
+				)
+			)
+		)
 
 
 func _on_health_died() -> void:

@@ -258,7 +258,7 @@
 }
 // entity 11
 {
-"classname" "pickup_life"
+"classname" "pickup_life_medium"
 "origin" "0 2400 104"
 }
 // entity 12

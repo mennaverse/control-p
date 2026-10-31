@@ -38,13 +38,6 @@ func _process(delta: float) -> void:
 
 
 func heal(amount: float, overheal: bool = false) -> void:
-	var new_amount: float = amount
-	var multiplier: float = DifficultyManager.difficulty_info.get(
-			DifficultyManager.HEALTH_PICKUP_MULTIPLIER,
-			1.0
-	)
-	amount = new_amount * multiplier
-
 	if overheal:
 		current_health += amount
 		return

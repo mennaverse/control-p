@@ -3,11 +3,13 @@ class_name EnemyAgnomalis
 extends Node3D
 
 
-const COLLISION_DAMAGE: int = 10
-const COLLISION_KNOCKBACK: float = 8.0
 const PARRIED_DAMAGE: float = 10.0
 
+@export_category("Properties")
+@export var knockback_force: float = 8.0
+@export var touch_damage: float = 5.0
 
+@export_category("References")
 @export var base: EnemyBase
 @export var animation_player: AnimationPlayer
 @export var area: Area3D
@@ -95,8 +97,16 @@ func shoot(bullet_type: EnemyBulletType) -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player:
-		body.take_damage(COLLISION_DAMAGE)
-		body.knockback_from(global_position, COLLISION_KNOCKBACK)
+		body.take_damage(
+			int(
+				DifficultyManager.multiply(
+					DifficultyManager.ENEMY_TOUCH_DAMAGE,
+					touch_damage
+				)
+			)
+		)
+
+		body.knockback_from(global_position, knockback_force)
 
 
 func _on_health_died() -> void:

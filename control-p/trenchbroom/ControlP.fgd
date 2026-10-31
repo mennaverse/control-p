@@ -75,7 +75,19 @@
 	]
 ]
 
-@PointClass color(204 204 204) model({"path": "models/pickup_life.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = pickup_life : "pickup_life" 
+@PointClass color(204 204 204) model({"path": "models/pickup_life_small.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = pickup_life_small : "Recovers 10%" 
+[
+	angles(string) : "" : "0.0 0.0 0.0"
+	diff(string) : "" : "easy normal hard nightmare"
+]
+
+@PointClass color(204 204 204) model({"path": "models/pickup_life_medium.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = pickup_life_medium : "Recovers 25%" 
+[
+	angles(string) : "" : "0.0 0.0 0.0"
+	diff(string) : "" : "easy normal hard nightmare"
+]
+
+@PointClass color(204 204 204) model({"path": "models/pickup_life_big.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = pickup_life_big : "Recovers 50%" 
 [
 	angles(string) : "" : "0.0 0.0 0.0"
 	diff(string) : "" : "easy normal hard nightmare"
@@ -318,8 +330,8 @@
 @BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = enemy_base
 [
 	angles(string) : "" : "0.0 0.0 0.0"
-	order(integer) : "" : 0
 	diff(string) : "" : "easy normal hard nightmare"
+	order(integer) : "" : 0
 ]
 
 @PointClass color(204 204 204) model({"path": "models/enemy_riran.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) base(enemy_base) = enemy_riran : "Riran" []

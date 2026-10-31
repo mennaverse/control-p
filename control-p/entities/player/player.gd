@@ -147,16 +147,23 @@ func _on_took_damage(_amount: float) -> void:
 func enemy_shot(bullet: EnemyBullet) -> void:
 	bullet.collide()
 
+	var damage: float = int(
+		DifficultyManager.multiply(
+			DifficultyManager.ENEMY_BULLET_DAMAGE,
+			bullet.current_type.damage
+		)
+	)
+
 	if can_parry and parry and parry.can_parry:
 		parry.coyote_timer = parry.parry_window
 
 		await get_tree().create_timer(parry.parry_window).timeout
 
 		if bullet and not bullet.is_reflected:
-			take_damage(bullet.current_type.damage)
+			take_damage(damage)
 			bullet.confirm_hit()
 	else:
-		take_damage(bullet.current_type.damage)
+		take_damage(damage)
 		bullet.confirm_hit()
 
 

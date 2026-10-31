@@ -2683,7 +2683,7 @@
 }
 // entity 92
 {
-"classname" "pickup_life"
+"classname" "pickup_life_medium"
 "origin" "-1192 -1832 -1144"
 }
 // entity 93
@@ -2787,12 +2787,12 @@
 }
 // entity 104
 {
-"classname" "pickup_life"
+"classname" "pickup_life_medium"
 "origin" "680 -3352 -2104"
 }
 // entity 105
 {
-"classname" "pickup_life"
+"classname" "pickup_life_medium"
 "origin" "648 -3368 -2104"
 }
 // entity 106
