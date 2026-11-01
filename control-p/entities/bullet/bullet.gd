@@ -157,6 +157,7 @@ func _find_parent_and_get_shot(node: Node3D) -> bool:
 	if parent.has_method(&"shot"):
 		var received: bool = parent.shot(self)
 		if received:
+			PlayerManager.enemy_hit.emit()
 			_disappear()
 		return true
 	return false
@@ -175,6 +176,7 @@ func _on_area_entered(_area: Area3D) -> void:
 	if _area.has_method("shot"):
 		var received: bool = _area.shot(self)
 		if received:
+			PlayerManager.enemy_hit.emit()
 			_disappear()
 	else:
 		if _find_parent_and_get_shot(_area):
@@ -196,6 +198,7 @@ func _handle_body_collision(body: Node3D) -> void:
 	if body.has_method("shot"):
 		var received: bool = body.shot(self)
 		if received:
+			PlayerManager.enemy_hit.emit()
 			_disappear()
 	else:
 		if _find_parent_and_get_shot(body):

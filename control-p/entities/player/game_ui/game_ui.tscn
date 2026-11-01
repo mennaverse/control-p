@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://6c7ag1ttjvoj" path="res://entities/player/game_ui/game_ui.gd" id="1_k7047"]
 [ext_resource type="Texture2D" uid="uid://dnhg6bmp5pg56" path="res://sprites/crosshair.png" id="2_t7pis"]
+[ext_resource type="Texture2D" uid="uid://cqmwb3wegedkx" path="res://sprites/crossed_crosshair.png" id="4_j4ryo"]
 [ext_resource type="Texture2D" uid="uid://maq0rr0pn6tf" path="res://assets/images/keyboard.png" id="4_s8jlr"]
 [ext_resource type="Texture2D" uid="uid://b36ixmn6lyjex" path="res://sprites/dash_indicator.png" id="4_tnvon"]
 [ext_resource type="Texture2D" uid="uid://bu4rk6aoqhe0" path="res://sprites/dash_indicator_over.png" id="4_vsuna"]
@@ -89,7 +90,7 @@ region = Rect2(119, 40, 24, 25)
 atlas = ExtResource("4_s8jlr")
 region = Rect2(308, 40, 24, 25)
 
-[node name="GameUI" type="Control" unique_id=1180999203 node_paths=PackedStringArray("ammo_containers", "bosses_health_container", "integrity_label", "health_bar_fill", "health_bar_ghost", "interaction_container", "cannot_use_reason_container", "pause_container", "checkpoint_reached_container", "dash_indicator_bar")]
+[node name="GameUI" type="Control" unique_id=1180999203 node_paths=PackedStringArray("ammo_containers", "crossed_crosshair_rect", "bosses_health_container", "integrity_label", "health_bar_fill", "health_bar_ghost", "interaction_container", "cannot_use_reason_container", "pause_container", "checkpoint_reached_container", "dash_indicator_bar")]
 process_mode = 3
 z_index = 10
 layout_mode = 3
@@ -103,6 +104,7 @@ mouse_behavior_recursive = 2
 script = ExtResource("1_k7047")
 boss_health_container_scene = ExtResource("11_s8jlr")
 ammo_containers = [NodePath("AmmoPanelContainer/AmmoContainers/Normal"), NodePath("AmmoPanelContainer/AmmoContainers/Flame"), NodePath("AmmoPanelContainer/AmmoContainers/Dense"), NodePath("AmmoPanelContainer/AmmoContainers/Electric")]
+crossed_crosshair_rect = NodePath("CrosshairContainer/CrossedCrosshairRect")
 bosses_health_container = NodePath("BossesHealthContainer")
 integrity_label = NodePath("HealthPanel/VBoxContainer/HBoxContainer/IntegrityLabel")
 health_bar_fill = NodePath("HealthPanel/VBoxContainer/PanelContainer/Control/HealthBarFill")
@@ -123,10 +125,15 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+mouse_behavior_recursive = 1
 
-[node name="TextureRect" type="TextureRect" parent="CrosshairContainer" unique_id=615287078]
+[node name="CrosshairRect" type="TextureRect" parent="CrosshairContainer" unique_id=615287078]
 layout_mode = 2
 texture = ExtResource("2_t7pis")
+
+[node name="CrossedCrosshairRect" type="TextureRect" parent="CrosshairContainer" unique_id=1382902852]
+layout_mode = 2
+texture = ExtResource("4_j4ryo")
 
 [node name="DashIndicatorContainer" type="CenterContainer" parent="." unique_id=718103335]
 layout_mode = 1

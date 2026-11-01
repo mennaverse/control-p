@@ -1,6 +1,8 @@
 extends Node
 
 
+@warning_ignore("unused_signal")
+signal enemy_hit()
 signal upgraded(upgrade: Upgrade)
 @warning_ignore("unused_signal")
 signal alive_changed(alive: bool)
