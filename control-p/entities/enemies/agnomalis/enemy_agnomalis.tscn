@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="3_8xdix"]
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="3_qx58t"]
 [ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="4_53myp"]
+[ext_resource type="Resource" uid="uid://cwnsvggi4ug0d" path="res://resources/res/bullet_types/flame.tres" id="5_7jw1o"]
 [ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="5_dkmv6"]
 [ext_resource type="PackedScene" uid="uid://dcjc5oelmgkcm" path="res://entities/enemies/common/damage_label.tscn" id="5_s2uvh"]
 [ext_resource type="PackedScene" uid="uid://ceekfc3gw3f2i" path="res://entities/enemies/common/die_particle.tscn" id="5_x4d62"]
@@ -17,6 +18,7 @@
 [ext_resource type="Resource" uid="uid://beo5d2c2hw3hm" path="res://resources/res/enemy_bullets/parryable.tres" id="9_d0y73"]
 [ext_resource type="Script" uid="uid://c6v357ag4bkm5" path="res://entities/enemies/agnomalis/states/enemy_agnomalis_expanding_state.gd" id="9_i6cnk"]
 [ext_resource type="Script" uid="uid://ba11bugmen40f" path="res://entities/enemies/agnomalis/states/enemy_agnomalis_shooting_charged_state.gd" id="10_d0y73"]
+[ext_resource type="Script" uid="uid://b2ytg241eti8e" path="res://shared_components/shake_component.gd" id="10_fylly"]
 [ext_resource type="Script" uid="uid://cixlvepfouuiu" path="res://entities/enemies/agnomalis/states/enemy_agnomalis_charging_state.gd" id="11_5uypb"]
 [ext_resource type="Script" uid="uid://blqy6lylqrqg" path="res://entities/enemies/agnomalis/states/enemy_agnomalis_retracting_state.gd" id="11_e0om5"]
 [ext_resource type="Resource" uid="uid://drqklad4gktus" path="res://resources/res/enemy_bullets/unparryable.tres" id="12_e0om5"]
@@ -24,6 +26,11 @@
 [sub_resource type="Resource" id="Resource_5uypb"]
 script = ExtResource("3_8xdix")
 bullet_type = ExtResource("4_53myp")
+metadata/_custom_type_script = "uid://djf3hdrw7kkwk"
+
+[sub_resource type="Resource" id="Resource_fyn15"]
+script = ExtResource("3_8xdix")
+bullet_type = ExtResource("5_7jw1o")
 metadata/_custom_type_script = "uid://djf3hdrw7kkwk"
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_wh6rv"]
@@ -135,18 +142,19 @@ _data = {
 &"appear": SubResource("Animation_dkmv6")
 }
 
-[node name="EnemyAgnomalis" type="Node3D" unique_id=1698405661 node_paths=PackedStringArray("base", "animation_player", "area", "shooting_muzzle", "flash_component", "die_particle")]
+[node name="EnemyAgnomalis" type="Node3D" unique_id=1698405661 node_paths=PackedStringArray("base", "animation_player", "area", "shooting_muzzle", "flash_component", "shake_component", "die_particle")]
 script = ExtResource("1_klcxb")
 base = NodePath("EnemyBase")
 animation_player = NodePath("Model/agnomalis/AnimationPlayer")
 area = NodePath("Area3D")
 shooting_muzzle = NodePath("ShootingMuzzle")
 flash_component = NodePath("FlashComponent")
+shake_component = NodePath("ShakeComponent")
 die_particle = NodePath("DieParticle")
 
 [node name="EnemyBase" type="Node" parent="." unique_id=1615884910 node_paths=PackedStringArray("model", "collisions", "health", "state_machine", "appear_particles", "appear_timer")]
 script = ExtResource("2_wscvr")
-damage_rules = Array[ExtResource("3_8xdix")]([SubResource("Resource_5uypb")])
+damage_rules = Array[ExtResource("3_8xdix")]([SubResource("Resource_5uypb"), SubResource("Resource_fyn15")])
 model = NodePath("../Model")
 collisions = [NodePath("../Area3D/CollisionShape3D")]
 health = NodePath("../HealthComponent")
@@ -203,6 +211,13 @@ script = ExtResource("6_htl7t")
 flash_material = ExtResource("7_x4d62")
 models = [NodePath("../Model/agnomalis/Empty/Sphere")]
 metadata/_custom_type_script = "uid://dc6wpj6psoe24"
+
+[node name="ShakeComponent" type="Node" parent="." unique_id=1958113087 node_paths=PackedStringArray("what_to_shake")]
+script = ExtResource("10_fylly")
+shake_enabled = true
+shake_intensity = 0.2
+what_to_shake = NodePath("../Model")
+metadata/_custom_type_script = "uid://b2ytg241eti8e"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1005077508]
 script = ExtResource("3_qx58t")

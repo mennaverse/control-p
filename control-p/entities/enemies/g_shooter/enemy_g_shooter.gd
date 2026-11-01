@@ -19,6 +19,7 @@ const PARRIED_DAMAGE: float = 10.0
 @export var shooting_muzzle: Marker3D
 @export var knockback_player_area: Area3D
 @export var flash_component: FlashComponent
+@export var shake_component: ShakeComponent
 @export var die_particle: DieParticle
 
 var _hit_sound: AudioReference
@@ -98,6 +99,9 @@ func shot(bullet: Bullet) -> bool:
 
 	if flash_component:
 		flash_component.flash()
+
+	if shake_component:
+		shake_component.shake()
 
 	AudioManager.play_audio_3d(_hit_sound, global_position)
 	base.show_damage_label(bullet, damage_amount)

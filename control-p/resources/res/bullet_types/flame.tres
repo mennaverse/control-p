@@ -11,4 +11,5 @@ max_ammo_amount = 25
 default_ammo_amount = 25
 shooting_arm_model = ExtResource("4_s6ubj")
 bullet_model = ExtResource("1_s6ubj")
+damage_base = 12.0
 metadata/_custom_type_script = "uid://dj3qdqsftcxuc"
