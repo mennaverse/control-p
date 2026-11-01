@@ -136,9 +136,10 @@ _data = {
 &"appear": SubResource("Animation_md3yn")
 }
 
-[node name="EnemyFloty" type="CharacterBody3D" unique_id=488464331 node_paths=PackedStringArray("animation_player")]
+[node name="EnemyFloty" type="CharacterBody3D" unique_id=488464331 node_paths=PackedStringArray("base", "animation_player")]
 motion_mode = 1
 script = ExtResource("1_fi6wn")
+base = NodePath("EnemyBase")
 animation_player = NodePath("Model/floty/AnimationPlayer")
 
 [node name="EnemyBase" type="Node" parent="." unique_id=1240713066 node_paths=PackedStringArray("model", "collisions", "health", "state_machine", "appear_particles", "appear_timer")]
@@ -170,13 +171,6 @@ shape = SubResource("CapsuleShape3D_k8ljt")
 
 [node name="floty" parent="Model" unique_id=2057389035 instance=ExtResource("2_ww72x")]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
-
-[node name="NavMuzzle" type="Node3D" parent="." unique_id=372271338]
-
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="NavMuzzle" unique_id=44961059]
-path_desired_distance = 0.5
-avoidance_enabled = true
-radius = 0.8
 
 [node name="AppearParticle" type="GPUParticles3D" parent="." unique_id=51207212]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5338361, 0)

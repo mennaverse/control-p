@@ -102,8 +102,7 @@ func shot(bullet: Bullet) -> bool:
 		var type: StatusEffectType = PlayerManager.status_effects[bullet.current_type]
 		status_effect.apply(type.name)
 
-	base.health.take_damage(damage_amount)
-	base.show_damage_label(bullet.global_position, damage_amount)
+	base.health.take_damage(damage_amount, {"bullet": bullet})
 
 	return true
 
@@ -137,12 +136,18 @@ func _on_health_died() -> void:
 	queue_free()
 
 
-func _on_health_took_damage(_amount: float) -> void:
+func _on_health_took_damage(amount: float, meta: Dictionary) -> void:
 	if flash_component:
 		flash_component.flash()
 
 	if shake_component:
 		shake_component.shake()
+
+	if meta.has("bullet"):
+		var bullet: Bullet = meta["bullet"]
+		base.show_damage_label(bullet.global_position, amount)
+	else:
+		base.show_damage_label(global_position, amount)
 
 	AudioManager.play_audio_3d(_hit_sound, global_position)
 

@@ -139,7 +139,7 @@ func stop_taking_damage() -> void:
 	health.stop_take_damage_slowly()
 
 
-func _on_took_damage(_amount: float) -> void:
+func _on_took_damage(_amount: float, _meta: Dictionary) -> void:
 	shake_camera(0.1, 0.2, false)
 	AudioManager.play_audio(player_damage_audio)
 
