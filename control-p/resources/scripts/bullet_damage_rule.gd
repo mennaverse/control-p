@@ -7,4 +7,4 @@ extends Resource
 
 
 func calculate_damage() -> float:
-	return bullet_type.damage_base * multiplier
+	return int(bullet_type.damage_base * multiplier)

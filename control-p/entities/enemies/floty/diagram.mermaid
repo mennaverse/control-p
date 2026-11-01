@@ -5,9 +5,7 @@ stateDiagram-v2
 	Chasing --> UnblockPath : Lost sight of player
 	UnblockPath --> Chasing : Path cleared && Player in sight
 	UnblockPath --> UnblockPath : Path still blocked
+	Dodging --> Chasing : Dodge complete && Player in sight && Player out of range
+	Dodging --> Shooting : Dodge complete && Player in sight && Player in range
 	Shooting --> Chasing : Player out of sight || Player out of range
 	Chasing --> Shooting : Player in sight && Player in range
-	Chasing --> Dead : Health <= 0
-	UnblockPath --> Dead : Health <= 0
-	Idle --> Dead : Health <= 0
-	Dead --> [*]
