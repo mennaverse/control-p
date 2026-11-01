@@ -148,7 +148,7 @@ _data = {
 [sub_resource type="Resource" id="Resource_u84me"]
 script = ExtResource("14_qrlif")
 type = ExtResource("15_el4pp")
-duration = 1.5
+duration = 2.0
 tick_rate = 0.5
 metadata/_custom_type_script = "uid://ch118xfpvg7hx"
 
