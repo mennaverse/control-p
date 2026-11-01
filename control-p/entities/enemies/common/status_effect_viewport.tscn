@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dx187tdyyxh6p"]
+
+[ext_resource type="Script" uid="uid://qlkqbka8xrya" path="res://entities/enemies/common/status_effect_viewport.gd" id="1_f3gas"]
+[ext_resource type="PackedScene" uid="uid://c105sygi7vsmd" path="res://entities/enemies/common/status_effect_indicator.tscn" id="2_urf2l"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_wh6rv"]
+viewport_path = NodePath("SubViewport")
+
+[node name="StatusEffectViewport" type="Node3D" unique_id=528582203 node_paths=PackedStringArray("indicator_parent")]
+script = ExtResource("1_f3gas")
+indicator_parent = NodePath("SubViewport/Control/VBoxContainer/HBoxContainer")
+indicator_scene = ExtResource("2_urf2l")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1708108118]
+billboard = 1
+no_depth_test = true
+texture_filter = 0
+texture = SubResource("ViewportTexture_wh6rv")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=138873821]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(512, 63)
+render_target_update_mode = 4
+
+[node name="Control" type="Control" parent="SubViewport" unique_id=1050350938]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewport/Control" unique_id=1502880815]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SubViewport/Control/VBoxContainer" unique_id=1381911899]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1

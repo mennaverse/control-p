@@ -18,6 +18,7 @@ const PARRIED_DAMAGE: float = 10.0
 @export var flash_component: FlashComponent
 @export var shake_component: ShakeComponent
 @export var die_particle: DieParticle
+@export var status_effect: StatusEffectComponent
 
 var _hit_sound: AudioReference
 
@@ -36,6 +37,7 @@ func _ready() -> void:
 
 	knockback_player_area.body_entered.connect(_on_knockback_player_area_body_entered)
 	base.health.died.connect(_on_health_died)
+	base.health.took_damage.connect(_on_health_took_damage)
 	_hit_sound = AudioReferences.get_audio(
 		AudioPath.ENEMY,
 		AudioPath.HIT
@@ -66,16 +68,13 @@ func shot(bullet: Bullet) -> bool:
 		if not rule.bullet_type or rule.bullet_type == bullet.current_type:
 			damage_amount += rule.calculate_damage()
 
+	if status_effect and bullet.current_type in PlayerManager.status_effects.keys():
+		var type: StatusEffectType = PlayerManager.status_effects[bullet.current_type]
+		status_effect.apply(type.name)
+
 	base.health.take_damage(damage_amount)
+	base.show_damage_label(bullet.global_position, damage_amount)
 
-	if flash_component:
-		flash_component.flash()
-
-	if shake_component:
-		shake_component.shake()
-
-	AudioManager.play_audio_3d(_hit_sound, global_position)
-	base.show_damage_label(bullet, damage_amount)
 	return true
 
 
@@ -106,3 +105,13 @@ func _get_die_particle_parent() -> Node:
 	if parent is EnemyGroup and parent.get_parent():
 		return parent.get_parent()
 	return parent
+
+
+func _on_health_took_damage(_amount: float) -> void:
+	if flash_component:
+		flash_component.flash()
+
+	if shake_component:
+		shake_component.shake()
+
+	AudioManager.play_audio_3d(_hit_sound, global_position)

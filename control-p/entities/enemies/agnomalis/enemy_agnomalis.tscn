@@ -16,12 +16,15 @@
 [ext_resource type="Material" uid="uid://dijyc4fodstm" path="res://entities/enemies/common/flash_material.tres" id="7_x4d62"]
 [ext_resource type="Script" uid="uid://dcv35pn22yeq" path="res://entities/enemies/agnomalis/states/enemy_agnomalis_shooting_state.gd" id="8_q0ft2"]
 [ext_resource type="Resource" uid="uid://beo5d2c2hw3hm" path="res://resources/res/enemy_bullets/parryable.tres" id="9_d0y73"]
+[ext_resource type="PackedScene" uid="uid://dx187tdyyxh6p" path="res://entities/enemies/common/status_effect_viewport.tscn" id="9_el4pp"]
 [ext_resource type="Script" uid="uid://c6v357ag4bkm5" path="res://entities/enemies/agnomalis/states/enemy_agnomalis_expanding_state.gd" id="9_i6cnk"]
 [ext_resource type="Script" uid="uid://ba11bugmen40f" path="res://entities/enemies/agnomalis/states/enemy_agnomalis_shooting_charged_state.gd" id="10_d0y73"]
 [ext_resource type="Script" uid="uid://b2ytg241eti8e" path="res://shared_components/shake_component.gd" id="10_fylly"]
 [ext_resource type="Script" uid="uid://cixlvepfouuiu" path="res://entities/enemies/agnomalis/states/enemy_agnomalis_charging_state.gd" id="11_5uypb"]
 [ext_resource type="Script" uid="uid://blqy6lylqrqg" path="res://entities/enemies/agnomalis/states/enemy_agnomalis_retracting_state.gd" id="11_e0om5"]
 [ext_resource type="Resource" uid="uid://drqklad4gktus" path="res://resources/res/enemy_bullets/unparryable.tres" id="12_e0om5"]
+[ext_resource type="Script" uid="uid://ch118xfpvg7hx" path="res://resources/scripts/bullet_effects/status_effect.gd" id="14_qrlif"]
+[ext_resource type="Resource" uid="uid://bnpujjhjmskwq" path="res://resources/res/bullet_effects/type_in_flames.tres" id="15_el4pp"]
 
 [sub_resource type="Resource" id="Resource_5uypb"]
 script = ExtResource("3_8xdix")
@@ -142,7 +145,14 @@ _data = {
 &"appear": SubResource("Animation_dkmv6")
 }
 
-[node name="EnemyAgnomalis" type="Node3D" unique_id=1698405661 node_paths=PackedStringArray("base", "animation_player", "area", "shooting_muzzle", "flash_component", "shake_component", "die_particle")]
+[sub_resource type="Resource" id="Resource_u84me"]
+script = ExtResource("14_qrlif")
+type = ExtResource("15_el4pp")
+duration = 2.0
+tick_rate = 0.5
+metadata/_custom_type_script = "uid://ch118xfpvg7hx"
+
+[node name="EnemyAgnomalis" type="Node3D" unique_id=1698405661 node_paths=PackedStringArray("base", "animation_player", "area", "shooting_muzzle", "flash_component", "shake_component", "die_particle", "status_effect")]
 script = ExtResource("1_klcxb")
 base = NodePath("EnemyBase")
 animation_player = NodePath("Model/agnomalis/AnimationPlayer")
@@ -151,6 +161,7 @@ shooting_muzzle = NodePath("ShootingMuzzle")
 flash_component = NodePath("FlashComponent")
 shake_component = NodePath("ShakeComponent")
 die_particle = NodePath("DieParticle")
+status_effect = NodePath("StatusEffectComponent")
 
 [node name="EnemyBase" type="Node" parent="." unique_id=1615884910 node_paths=PackedStringArray("model", "collisions", "health", "state_machine", "appear_particles", "appear_timer")]
 script = ExtResource("2_wscvr")
@@ -206,6 +217,10 @@ one_shot = true
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_q0ft2")
 
+[node name="StatusEffectViewport" parent="." unique_id=528582203 node_paths=PackedStringArray("status_effect_component") instance=ExtResource("9_el4pp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5607746, 0)
+status_effect_component = NodePath("../StatusEffectComponent")
+
 [node name="FlashComponent" type="Node" parent="." unique_id=637920162 node_paths=PackedStringArray("models")]
 script = ExtResource("6_htl7t")
 flash_material = ExtResource("7_x4d62")
@@ -225,8 +240,10 @@ max_health = 100.0
 initial_health = 100.0
 metadata/_custom_type_script = "uid://cnm06yi74ecaa"
 
-[node name="StatusEffectComponent" type="Node" parent="." unique_id=1644788398]
+[node name="StatusEffectComponent" type="Node" parent="." unique_id=1644788398 node_paths=PackedStringArray("base")]
 script = ExtResource("5_dkmv6")
+base = NodePath("../EnemyBase")
+can_have_effects = Array[ExtResource("14_qrlif")]([SubResource("Resource_u84me")])
 metadata/_custom_type_script = "uid://cbwt64fsu8ewr"
 
 [node name="EnemyStateMachine" type="Node" parent="." unique_id=758170573 node_paths=PackedStringArray("enemy")]
