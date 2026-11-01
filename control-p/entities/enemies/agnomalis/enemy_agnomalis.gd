@@ -17,6 +17,7 @@ const PARRIED_DAMAGE: float = 10.0
 @export var flash_component: FlashComponent
 @export var shake_component: ShakeComponent
 @export var die_particle: DieParticle
+@export var status_effect: StatusEffectComponent
 
 var vulnerable: bool = false
 var stream: AudioStreamPlayer3D
@@ -50,6 +51,10 @@ func shot(bullet: Bullet) -> bool:
 		for rule in base.damage_rules:
 			if not rule.bullet_type or rule.bullet_type == bullet.current_type:
 				damage_amount += rule.calculate_damage()
+
+		if status_effect and bullet.current_type in PlayerManager.status_effects.keys():
+			var type: StatusEffectType = PlayerManager.status_effects[bullet.current_type]
+			status_effect.apply(type.name)
 
 		base.health.take_damage(damage_amount)
 	else:

@@ -42,12 +42,12 @@ func _process(delta: float) -> void:
 
 
 func _stack(effect: StatusEffect) -> void:
-	match effect.stack_mode:
+	match effect.type.stack_mode:
 		StatusEffectType.StackMode.REFRESH_DURATION:
 			active[effect].elapsed = 0.0
 		
 		StatusEffectType.StackMode.STACK_INTENSITY:
-			active[effect].stacks = mini(active[effect].stacks + 1, effect.max_stacks)
+			active[effect].stacks = mini(active[effect].stacks + 1, effect.type.max_stacks)
 		
 		StatusEffectType.StackMode.STACK_COUNT:
 			active[effect].stacks += 1
