@@ -2,8 +2,14 @@ class_name StatusEffectComponent
 extends Node
 
 
+signal effect_applied(effect_name: StringName)
+signal effect_stacked(effect_name: StringName)
+signal effect_removed(effect_name: StringName)
+signal effect_progress(effect_name: StringName, progress: float)
+
+
 ## Put the base component here (EnemyBase, BossBase, etc.)
-@export var object: Node
+@export var base: Node
 @export var can_have_effects: Array[StatusEffect] = []
 
 
@@ -19,10 +25,12 @@ func apply(effect_name: StringName) -> void:
 
 	if active_names.has(effect_name):
 		_stack(_get_effect(effect_name))
+		effect_stacked.emit(effect_name)
 	else:
 		effect.type.logic._on_apply(self)
 		active_names.append(effect_name)
-		active[effect] = StatusEffectInstance.new(effect, object)
+		active[effect] = StatusEffectInstance.new(effect, base)
+		effect_applied.emit(effect_name)
 
 
 func _process(delta: float) -> void:
@@ -31,6 +39,7 @@ func _process(delta: float) -> void:
 		
 		inst.elapsed += delta
 		inst.tick_timer += delta
+		effect_progress.emit(inst.effect.type.name, inst.elapsed / inst.effect.duration)
 		
 		if inst.tick_timer >= inst.effect.tick_rate:
 			inst.tick_timer = 0.0
@@ -39,6 +48,7 @@ func _process(delta: float) -> void:
 		if inst.elapsed >= inst.effect.duration:
 			inst.elapsed = 0.0
 			_remove(effect)
+			effect_removed.emit(effect.type.name)
 
 
 func _stack(effect: StatusEffect) -> void:

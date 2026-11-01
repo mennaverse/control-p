@@ -103,7 +103,7 @@ func shot(bullet: Bullet) -> bool:
 		status_effect.apply(type.name)
 
 	base.health.take_damage(damage_amount)
-	
+	base.show_damage_label(bullet.global_position, damage_amount)
 
 	return true
 
@@ -137,7 +137,7 @@ func _on_health_died() -> void:
 	queue_free()
 
 
-func _on_health_took_damage(amount: float) -> void:
+func _on_health_took_damage(_amount: float) -> void:
 	if flash_component:
 		flash_component.flash()
 
@@ -145,7 +145,6 @@ func _on_health_took_damage(amount: float) -> void:
 		shake_component.shake()
 
 	AudioManager.play_audio_3d(_hit_sound, global_position)
-	base.show_damage_label(global_position, amount)
 
 
 func _get_die_particle_parent() -> Node:

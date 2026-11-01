@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://7osx8sxm57dw" path="res://models/blends/enemies/minions/riran/riran.blend" id="6_niror"]
 [ext_resource type="Script" uid="uid://dc6wpj6psoe24" path="res://shared_components/flash_component.gd" id="7_dkygt"]
 [ext_resource type="Material" uid="uid://dijyc4fodstm" path="res://entities/enemies/common/flash_material.tres" id="8_rf208"]
+[ext_resource type="PackedScene" uid="uid://dx187tdyyxh6p" path="res://entities/enemies/common/status_effect_viewport.tscn" id="9_2kwhh"]
 [ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="9_87n4r"]
 [ext_resource type="Script" uid="uid://b2ytg241eti8e" path="res://shared_components/shake_component.gd" id="10_vx4lf"]
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="10_yt6qi"]
@@ -17,6 +18,8 @@
 [ext_resource type="Script" uid="uid://cx2x4fd72rumy" path="res://entities/enemies/riran/states/enemy_riran_idle_state.gd" id="12_73egn"]
 [ext_resource type="Script" uid="uid://kg0ynw6mnpqp" path="res://entities/enemies/riran/states/enemy_riran_running_state.gd" id="13_vx4lf"]
 [ext_resource type="Script" uid="uid://d2tw7y3xh50wh" path="res://entities/enemies/riran/states/enemy_riran_stopping_state.gd" id="14_3vyl4"]
+[ext_resource type="Script" uid="uid://ch118xfpvg7hx" path="res://resources/scripts/bullet_effects/status_effect.gd" id="14_niror"]
+[ext_resource type="Resource" uid="uid://bnpujjhjmskwq" path="res://resources/res/bullet_effects/type_in_flames.tres" id="15_dkygt"]
 
 [sub_resource type="Resource" id="Resource_wh6rv"]
 script = ExtResource("3_vx4lf")
@@ -141,7 +144,14 @@ _data = {
 &"appear": SubResource("Animation_md3yn")
 }
 
-[node name="EnemyRiran" type="CharacterBody3D" unique_id=1274110418 node_paths=PackedStringArray("base", "animation_player", "nav_agent", "knockback_player_area", "flash_component", "shake_component", "die_particle")]
+[sub_resource type="Resource" id="Resource_dkygt"]
+script = ExtResource("14_niror")
+type = ExtResource("15_dkygt")
+duration = 2.0
+tick_rate = 0.5
+metadata/_custom_type_script = "uid://ch118xfpvg7hx"
+
+[node name="EnemyRiran" type="CharacterBody3D" unique_id=1274110418 node_paths=PackedStringArray("base", "animation_player", "nav_agent", "knockback_player_area", "flash_component", "shake_component", "die_particle", "status_effect")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0, 0)
 collision_layer = 11
 collision_mask = 15
@@ -153,6 +163,7 @@ knockback_player_area = NodePath("KnockbackPlayerArea3D")
 flash_component = NodePath("FlashComponent")
 shake_component = NodePath("ShakeComponent")
 die_particle = NodePath("DieParticle")
+status_effect = NodePath("StatusEffectComponent")
 
 [node name="EnemyBase" type="Node" parent="." unique_id=2065456445 node_paths=PackedStringArray("model", "collisions", "health", "state_machine", "appear_particles", "appear_timer")]
 script = ExtResource("2_73egn")
@@ -211,6 +222,10 @@ one_shot = true
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_1owch")
 
+[node name="StatusEffectViewport" parent="." unique_id=528582203 node_paths=PackedStringArray("status_effect_component") instance=ExtResource("9_2kwhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.539119, 0)
+status_effect_component = NodePath("../StatusEffectComponent")
+
 [node name="FlashComponent" type="Node" parent="." unique_id=1981101195 node_paths=PackedStringArray("models")]
 script = ExtResource("7_dkygt")
 flash_material = ExtResource("8_rf208")
@@ -224,8 +239,10 @@ shake_intensity = 0.2
 what_to_shake = NodePath("../Model")
 metadata/_custom_type_script = "uid://b2ytg241eti8e"
 
-[node name="StatusEffectComponent" type="Node" parent="." unique_id=1021595185]
+[node name="StatusEffectComponent" type="Node" parent="." unique_id=1021595185 node_paths=PackedStringArray("base")]
 script = ExtResource("9_87n4r")
+base = NodePath("../EnemyBase")
+can_have_effects = Array[ExtResource("14_niror")]([SubResource("Resource_dkygt")])
 metadata/_custom_type_script = "uid://cbwt64fsu8ewr"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=88798190]

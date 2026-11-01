@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://dc6wpj6psoe24" path="res://shared_components/flash_component.gd" id="6_w0j43"]
 [ext_resource type="Material" uid="uid://dijyc4fodstm" path="res://entities/enemies/common/flash_material.tres" id="7_5nqab"]
 [ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="8_wy4t3"]
+[ext_resource type="PackedScene" uid="uid://dx187tdyyxh6p" path="res://entities/enemies/common/status_effect_viewport.tscn" id="9_1u4ua"]
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="9_uiby6"]
 [ext_resource type="Resource" uid="uid://beo5d2c2hw3hm" path="res://resources/res/enemy_bullets/parryable.tres" id="10_parry"]
 [ext_resource type="Script" uid="uid://b2ytg241eti8e" path="res://shared_components/shake_component.gd" id="10_ys07v"]
@@ -223,6 +224,10 @@ one_shot = true
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_1owch")
 
+[node name="StatusEffectViewport" parent="." unique_id=528582203 node_paths=PackedStringArray("status_effect_component") instance=ExtResource("9_1u4ua")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8167083, 0)
+status_effect_component = NodePath("../StatusEffectComponent")
+
 [node name="FlashComponent" type="Node" parent="." unique_id=1981101195 node_paths=PackedStringArray("models")]
 script = ExtResource("6_w0j43")
 flash_material = ExtResource("7_5nqab")
@@ -236,9 +241,9 @@ shake_intensity = 0.2
 what_to_shake = NodePath("../Model")
 metadata/_custom_type_script = "uid://b2ytg241eti8e"
 
-[node name="StatusEffectComponent" type="Node" parent="." unique_id=1021595185 node_paths=PackedStringArray("object")]
+[node name="StatusEffectComponent" type="Node" parent="." unique_id=1021595185 node_paths=PackedStringArray("base")]
 script = ExtResource("8_wy4t3")
-object = NodePath("../EnemyBase")
+base = NodePath("../EnemyBase")
 can_have_effects = Array[ExtResource("13_or3ux")]([SubResource("Resource_33egf")])
 metadata/_custom_type_script = "uid://cbwt64fsu8ewr"
 

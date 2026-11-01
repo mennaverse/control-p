@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c105sygi7vsmd"]
+
+[ext_resource type="Shader" uid="uid://bsnmurere7jdf" path="res://shaders/height_darken.gdshader" id="1_pvsak"]
+[ext_resource type="Texture2D" uid="uid://cicax56a43brh" path="res://sprites/fire.png" id="2_d1by2"]
+[ext_resource type="Script" uid="uid://c2ke625xhle1v" path="res://entities/enemies/common/status_effect_indicator.gd" id="3_d1by2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nx6nn"]
+resource_local_to_scene = true
+shader = ExtResource("1_pvsak")
+shader_parameter/dark_color = Color(1, 1, 1, 0)
+shader_parameter/height = 0.499999988824
+
+[node name="StatusEffectIndicator" type="TextureRect" unique_id=1539350703]
+texture_filter = 1
+material = SubResource("ShaderMaterial_nx6nn")
+size_flags_horizontal = 3
+texture = ExtResource("2_d1by2")
+stretch_mode = 5
+script = ExtResource("3_d1by2")
