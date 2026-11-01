@@ -2,20 +2,18 @@ class_name InFlamesBulletEffectLogic
 extends StatusEffectLogic
 
 
-@export var damage_per_tick: float = 1.0
+@export var damage_per_tick: float = 5.0
 
 
-func _on_apply(inst: StatusEffectInstance) -> void:
-    var target: Node = inst.target
-    if target and target.status_effect:
-        target.status_effect.apply(inst.effect)
+func _on_apply(_se: StatusEffectComponent) -> void:
+	pass
 
 
-func _on_tick(inst: StatusEffectInstance) -> void:
-    var target: Node = inst.target
-    if target and target.health:
-        target.health.take_damage(damage_per_tick * inst.stacks)
+func _on_tick(se: StatusEffectComponent, inst: StatusEffectInstance) -> void:
+	var target: Node = se.object
+	if target is EnemyBase:
+		target.health.take_damage(damage_per_tick * inst.effect.multiplier)
 
 
-func _on_remove(_inst: StatusEffectInstance) -> void:
-    pass
+func _on_remove(_se: StatusEffectComponent) -> void:
+	pass

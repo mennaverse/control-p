@@ -36,6 +36,7 @@ func _ready() -> void:
 
 	knockback_player_area.body_entered.connect(_on_knockback_player_area_body_entered)
 	base.health.died.connect(_on_health_died)
+	base.health.took_damage.connect(_on_health_took_damage)
 	_hit_sound = AudioReferences.get_audio(
 		AudioPath.ENEMY,
 		AudioPath.HIT
@@ -67,15 +68,6 @@ func shot(bullet: Bullet) -> bool:
 			damage_amount += rule.calculate_damage()
 
 	base.health.take_damage(damage_amount)
-
-	if flash_component:
-		flash_component.flash()
-
-	if shake_component:
-		shake_component.shake()
-
-	AudioManager.play_audio_3d(_hit_sound, global_position)
-	base.show_damage_label(bullet, damage_amount)
 	return true
 
 
@@ -106,3 +98,14 @@ func _get_die_particle_parent() -> Node:
 	if parent is EnemyGroup and parent.get_parent():
 		return parent.get_parent()
 	return parent
+
+
+func _on_health_took_damage(amount: float) -> void:
+	if flash_component:
+		flash_component.flash()
+
+	if shake_component:
+		shake_component.shake()
+
+	AudioManager.play_audio_3d(_hit_sound, global_position)
+	base.show_damage_label(global_position, amount)

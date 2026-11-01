@@ -17,6 +17,8 @@
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="9_uiby6"]
 [ext_resource type="Resource" uid="uid://beo5d2c2hw3hm" path="res://resources/res/enemy_bullets/parryable.tres" id="10_parry"]
 [ext_resource type="Script" uid="uid://b2ytg241eti8e" path="res://shared_components/shake_component.gd" id="10_ys07v"]
+[ext_resource type="Script" uid="uid://ch118xfpvg7hx" path="res://resources/scripts/bullet_effects/status_effect.gd" id="13_or3ux"]
+[ext_resource type="Resource" uid="uid://bnpujjhjmskwq" path="res://resources/res/bullet_effects/type_in_flames.tres" id="14_u84me"]
 
 [sub_resource type="Resource" id="Resource_wh6rv"]
 script = ExtResource("3_yv1e4")
@@ -141,7 +143,14 @@ _data = {
 &"appear": SubResource("Animation_md3yn")
 }
 
-[node name="EnemyGShooter" type="CharacterBody3D" unique_id=1274110418 node_paths=PackedStringArray("base", "animation_player", "nav_agent", "shooting_muzzle", "knockback_player_area", "flash_component", "shake_component", "die_particle")]
+[sub_resource type="Resource" id="Resource_33egf"]
+script = ExtResource("13_or3ux")
+type = ExtResource("14_u84me")
+duration = 2.0
+tick_rate = 0.5
+metadata/_custom_type_script = "uid://ch118xfpvg7hx"
+
+[node name="EnemyGShooter" type="CharacterBody3D" unique_id=1274110418 node_paths=PackedStringArray("base", "animation_player", "nav_agent", "shooting_muzzle", "knockback_player_area", "flash_component", "shake_component", "die_particle", "status_effect")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0, 0)
 collision_layer = 11
 collision_mask = 15
@@ -154,6 +163,7 @@ knockback_player_area = NodePath("KnockbackPlayerArea3D")
 flash_component = NodePath("FlashComponent")
 shake_component = NodePath("ShakeComponent")
 die_particle = NodePath("DieParticle")
+status_effect = NodePath("StatusEffectComponent")
 
 [node name="EnemyBase" type="Node" parent="." unique_id=2065456445 node_paths=PackedStringArray("model", "collisions", "health", "state_machine", "appear_particles", "appear_timer")]
 script = ExtResource("2_qppkh")
@@ -226,8 +236,10 @@ shake_intensity = 0.2
 what_to_shake = NodePath("../Model")
 metadata/_custom_type_script = "uid://b2ytg241eti8e"
 
-[node name="StatusEffectComponent" type="Node" parent="." unique_id=1021595185]
+[node name="StatusEffectComponent" type="Node" parent="." unique_id=1021595185 node_paths=PackedStringArray("object")]
 script = ExtResource("8_wy4t3")
+object = NodePath("../EnemyBase")
+can_have_effects = Array[ExtResource("13_or3ux")]([SubResource("Resource_33egf")])
 metadata/_custom_type_script = "uid://cbwt64fsu8ewr"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=88798190]

@@ -1,13 +1,17 @@
 [gd_scene format=3 uid="uid://pmjs2wfpl3a0"]
 
 [ext_resource type="Script" uid="uid://gkt54olk57vu" path="res://autoloads/player_manager/player_manager.gd" id="1_1w5cn"]
+[ext_resource type="Script" uid="uid://dj3qdqsftcxuc" path="res://resources/scripts/bullet_type.gd" id="2_6aaum"]
 [ext_resource type="Script" uid="uid://b0xr2n1tqdry1" path="res://resources/scripts/upgrade.gd" id="2_f1e5x"]
 [ext_resource type="Script" uid="uid://b8i2tdqvoi3yk" path="res://resources/scripts/door_key.gd" id="2_fx4hn"]
+[ext_resource type="Script" uid="uid://dkor41t2jd1g1" path="res://resources/scripts/bullet_effects/status_effect_type.gd" id="3_6tgri"]
 [ext_resource type="Resource" uid="uid://dnqcbwu45eion" path="res://resources/res/door_keys/gold.tres" id="3_g3pgr"]
 [ext_resource type="Resource" uid="uid://dlj1wk8vjjl8v" path="res://resources/res/upgrades/double_jump_upgrade.tres" id="3_s056d"]
 [ext_resource type="Resource" uid="uid://b78v13tn66e1q" path="res://resources/res/upgrades/bullet_normal_upgrade.tres" id="3_xcabx"]
 [ext_resource type="Resource" uid="uid://nowjgr1x7mi6" path="res://resources/res/door_keys/emerald.tres" id="4_csptt"]
+[ext_resource type="Resource" uid="uid://cwnsvggi4ug0d" path="res://resources/res/bullet_types/flame.tres" id="4_j38gj"]
 [ext_resource type="Resource" uid="uid://hxe5wwk0ewhi" path="res://resources/res/upgrades/parry_upgrade.tres" id="4_xcabx"]
+[ext_resource type="Resource" uid="uid://bnpujjhjmskwq" path="res://resources/res/bullet_effects/type_in_flames.tres" id="5_7pbav"]
 [ext_resource type="Resource" uid="uid://cf7u3gxjd0rum" path="res://resources/res/upgrades/grenade_launcher_upgrade.tres" id="5_tuxag"]
 [ext_resource type="Resource" uid="uid://hagqctumlqvr" path="res://resources/res/upgrades/bullet_dense_upgrade.tres" id="6_fx4hn"]
 [ext_resource type="Resource" uid="uid://c1c338kynof2n" path="res://resources/res/upgrades/bullet_flame_upgrade.tres" id="7_g3pgr"]
@@ -15,6 +19,9 @@
 
 [node name="PlayerManager" type="Node" unique_id=386364802]
 script = ExtResource("1_1w5cn")
+status_effects = Dictionary[ExtResource("2_6aaum"), ExtResource("3_6tgri")]({
+ExtResource("4_j38gj"): ExtResource("5_7pbav")
+})
 possible_keys = Array[ExtResource("2_fx4hn")]([ExtResource("3_g3pgr"), ExtResource("4_csptt")])
 existing_upgrades = Array[ExtResource("2_f1e5x")]([ExtResource("3_xcabx"), ExtResource("7_g3pgr"), ExtResource("6_fx4hn"), ExtResource("8_csptt"), ExtResource("3_s056d"), ExtResource("5_tuxag"), ExtResource("4_xcabx")])
-default_upgrades = Array[ExtResource("2_f1e5x")]([ExtResource("3_xcabx")])
+default_upgrades = Array[ExtResource("2_f1e5x")]([ExtResource("3_xcabx"), ExtResource("7_g3pgr")])

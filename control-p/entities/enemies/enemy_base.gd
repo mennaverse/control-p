@@ -85,13 +85,13 @@ func _ready() -> void:
 	)
 
 
-func show_damage_label(bullet: Bullet, amount: float) -> void:
+func show_damage_label(global_position: Vector3, amount: float) -> void:
 	if not damage_label_scene:
 		return
 
 	var label: Label3D = damage_label_scene.instantiate()
 	add_sibling(label)
-	label.global_position = bullet.global_position
+	label.global_position = global_position
 	label.text = str(int(amount))
 
 	var tween: Tween = create_tween()

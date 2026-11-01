@@ -15,6 +15,7 @@ signal boss_died(boss: BossBase)
 signal checkpoint_reached(checkpoint: Checkpoint)
 
 
+@export var status_effects: Dictionary[BulletType, StatusEffectType] = {}
 @export var possible_keys: Array[DoorKey] = []
 @export var existing_upgrades: Array[Upgrade] = []
 @export var default_upgrades: Array[Upgrade] = []
