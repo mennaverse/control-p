@@ -35,7 +35,7 @@ func _state_process(delta: float) -> void:
 			_enemy.rotate_towards_player(true, true)
 			_shots_fired += 1
 			_enemy.shoot(bullet_type)
-			_fire_timer = fire_rate
+			_fire_timer = fire_rate / DifficultyManager.multiply(DifficultyManager.FIRE_RATE)
 		elif not (_enemy.is_player_in_range() or _enemy.is_player_in_sight()):
 			state_machine.change_state(&"chasing")
 		else:
