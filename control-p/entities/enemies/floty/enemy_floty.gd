@@ -10,6 +10,9 @@ const PARRIED_DAMAGE: float = 10.0
 @export var range_distance: float = 25.0
 @export var knockback_force: float = 8.0
 @export var touch_damage: float = 5.0
+@export var max_move_pitch: float = deg_to_rad(8.0)
+@export var max_move_roll: float = deg_to_rad(12.0)
+@export var tilt_response: float = 10.0
 
 @export_category("References")
 @export var shooting_muzzle: Marker3D
@@ -23,7 +26,9 @@ const PARRIED_DAMAGE: float = 10.0
 
 var _hit_sound: AudioReference
 var _need_to_rotate: bool = false
+var _return_rotation: bool = false
 var _target_rot_y: float = 0.0
+var _target_rot_x: float = 0.0
 
 
 func _func_godot_apply_properties(entity_properties: Dictionary) -> void:
@@ -49,9 +54,15 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if _need_to_rotate:
-		rotation.y = lerp_angle(rotation.y, _target_rot_y, 0.2)
-		if absf(rotation.y - _target_rot_y) < 0.01:
-			_need_to_rotate = false
+		base.model.rotation.x = lerp_angle(base.model.rotation.x, _target_rot_x, 0.2)
+		base.model.rotation.y = lerp_angle(base.model.rotation.y, _target_rot_y, 0.2)
+		if absf(base.model.rotation.x - _target_rot_x) < 0.01 and absf(base.model.rotation.y - _target_rot_y) < 0.01:
+			if _return_rotation:
+				_target_rot_x = 0.0
+				_return_rotation = false
+			else:
+				_need_to_rotate = false
+				_return_rotation = false
 
 
 func enemy_shot(bullet: EnemyBullet) -> void:
@@ -119,12 +130,32 @@ func is_player_in_sight() -> bool:
 	return not result.is_empty() and result["collider"] is Player
 
 
-func rotate_towards_player() -> void:
+func rotate_towards_player(with_pitch: bool = false, return_rotation: bool = false) -> void:
 	var player: Player = base.player
 	var direction: Vector3 = global_position.direction_to(player.global_position)
-	var target_rotation: Vector3 = Vector3(0, atan2(-direction.x, -direction.z), 0)
+	var horizontal_distance: float = Vector2(direction.x, direction.z).length()
+	var target_rotation: Vector3 = Vector3(
+		atan2(direction.y, horizontal_distance),
+		atan2(direction.x, direction.z),
+		0
+	)
+	if with_pitch:
+		_target_rot_x = target_rotation.x
 	_target_rot_y = target_rotation.y
 	_need_to_rotate = true
+	_return_rotation = return_rotation
+
+
+func tilt_towards_velocity(delta: float) -> void:
+	var local_velocity: Vector3 = velocity
+	var move_direction: Vector2 = Vector2(local_velocity.x, local_velocity.z).normalized()
+
+	var target_pitch: float = -move_direction.y * max_move_pitch
+	var target_roll: float = -move_direction.x * max_move_roll
+	var weight: float = 1.0 - exp(-tilt_response * delta)
+
+	base.model.rotation.x = lerp_angle(base.model.rotation.x, target_pitch, weight)
+	base.model.rotation.z = lerp_angle(base.model.rotation.z, target_roll, weight)
 
 
 func _on_knockback_player_area_body_entered(body: Node) -> void:

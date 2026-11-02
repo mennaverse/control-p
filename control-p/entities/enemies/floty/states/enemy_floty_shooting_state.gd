@@ -28,17 +28,17 @@ func _exit_state() -> void:
 	_fire_timer = 0.0
 
 
-func _state_process(_delta: float) -> void:
+func _state_process(delta: float) -> void:
 	if _fire_timer > 0.0:
-		_fire_timer -= _delta
+		_fire_timer -= delta
 
 	if _fire_timer <= 0.0:
-		_enemy.rotate_towards_player()
 		if _shots_fired < shots:
+			_enemy.rotate_towards_player(true, true)
 			_shots_fired += 1
 			_enemy.shoot(bullet_type)
 			_fire_timer = fire_rate
-		elif not _enemy.is_player_in_range() or not _enemy.is_player_in_sight():
+		elif not (_enemy.is_player_in_range() or _enemy.is_player_in_sight()):
 			state_machine.change_state(&"chasing")
 		else:
 			state_machine.change_state(&"idle")

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dbgnatoewdrfh" path="res://models/blends/enemies/minions/floty/floty.blend" id="2_ww72x"]
 [ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="3_d3j8y"]
 [ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="4_0dxnh"]
+[ext_resource type="Resource" uid="uid://cwnsvggi4ug0d" path="res://resources/res/bullet_types/flame.tres" id="5_bo0mq"]
 [ext_resource type="PackedScene" uid="uid://dcjc5oelmgkcm" path="res://entities/enemies/common/damage_label.tscn" id="5_nft0y"]
 [ext_resource type="PackedScene" uid="uid://ceekfc3gw3f2i" path="res://entities/enemies/common/die_particle.tscn" id="6_mdy5t"]
 [ext_resource type="Script" uid="uid://dc6wpj6psoe24" path="res://shared_components/flash_component.gd" id="7_o5cld"]
@@ -25,6 +26,11 @@
 [sub_resource type="Resource" id="Resource_wh6rv"]
 script = ExtResource("3_d3j8y")
 bullet_type = ExtResource("4_0dxnh")
+metadata/_custom_type_script = "uid://djf3hdrw7kkwk"
+
+[sub_resource type="Resource" id="Resource_nuf2n"]
+script = ExtResource("3_d3j8y")
+bullet_type = ExtResource("5_bo0mq")
 metadata/_custom_type_script = "uid://djf3hdrw7kkwk"
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enmu7"]
@@ -152,7 +158,7 @@ collision_layer = 11
 collision_mask = 15
 motion_mode = 1
 script = ExtResource("1_fi6wn")
-shooting_muzzle = NodePath("ShootingMuzzle")
+shooting_muzzle = NodePath("Model/ShootingMuzzle")
 base = NodePath("EnemyBase")
 animation_player = NodePath("Model/floty/AnimationPlayer")
 knockback_player_area = NodePath("KnockbackPlayerArea3D")
@@ -163,8 +169,8 @@ status_effect = NodePath("StatusEffectComponent")
 
 [node name="EnemyBase" type="Node" parent="." unique_id=1240713066 node_paths=PackedStringArray("model", "collisions", "health", "state_machine", "appear_particles", "appear_timer")]
 script = ExtResource("2_l4dj6")
-damage_rules = Array[ExtResource("3_d3j8y")]([SubResource("Resource_wh6rv")])
-model = NodePath("../Model/floty")
+damage_rules = Array[ExtResource("3_d3j8y")]([SubResource("Resource_wh6rv"), SubResource("Resource_nuf2n")])
+model = NodePath("../Model")
 collisions = [NodePath("../CollisionShape3D"), NodePath("../KnockbackPlayerArea3D/CollisionShape3D")]
 health = NodePath("../HealthComponent")
 state_machine = NodePath("../EnemyStateMachine")
@@ -172,9 +178,6 @@ appear_particles = NodePath("../AppearParticle")
 appear_timer = NodePath("../AppearParticle/AppearTimer")
 damage_label_scene = ExtResource("5_nft0y")
 metadata/_custom_type_script = "uid://dqsh5xco3dg1l"
-
-[node name="ShootingMuzzle" type="Marker3D" parent="." unique_id=1925568288]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53089535, -0.73110116)
 
 [node name="DieParticle" parent="." unique_id=421904193 instance=ExtResource("6_mdy5t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7197683, 0)
@@ -190,9 +193,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6226822, 0)
 shape = SubResource("CapsuleShape3D_k8ljt")
 
 [node name="Model" type="Node3D" parent="." unique_id=4226699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="floty" parent="Model" unique_id=2057389035 instance=ExtResource("2_ww72x")]
-transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, -0.5, 0)
+
+[node name="ShootingMuzzle" type="Marker3D" parent="Model" unique_id=1925568288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.030895352, -0.73110116)
 
 [node name="AppearParticle" type="GPUParticles3D" parent="." unique_id=51207212]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5338361, 0)

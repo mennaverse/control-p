@@ -34,12 +34,13 @@ func _exit_state() -> void:
 	_unblock_timer = 0.0
 
 
-func _state_physics_process(_delta: float) -> void:
-	_unblock_timer += _delta
+func _state_physics_process(delta: float) -> void:
+	_unblock_timer += delta
 	if _unblock_timer >= unblock_duration:
 		state_machine.change_state(&"chasing")
 		return
 
+	_enemy.tilt_towards_velocity(delta)
 	_enemy.velocity = _enemy.velocity.move_toward(Vector3.ZERO, 0.05)
 	_enemy.move_and_slide()
 

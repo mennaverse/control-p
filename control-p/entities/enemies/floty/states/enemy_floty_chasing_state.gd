@@ -21,6 +21,7 @@ func _enter_state() -> void:
 		state_machine.change_state(&"unblock_path")
 		return
 
+	_enemy.rotate_towards_player()
 	var direction: Vector3 = _enemy.global_position.direction_to(_enemy.base.player.global_position)
 	direction.y = 0
 	_enemy.velocity = direction * chase_speed
@@ -33,6 +34,7 @@ func _state_process(delta: float) -> void:
 		return
 
 
-func _state_physics_process(_delta: float) -> void:
+func _state_physics_process(delta: float) -> void:
+	_enemy.tilt_towards_velocity(delta)
 	_enemy.velocity = _enemy.velocity.move_toward(Vector3.ZERO, 0.05)
 	_enemy.move_and_slide()
