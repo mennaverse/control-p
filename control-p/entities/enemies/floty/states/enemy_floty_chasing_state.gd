@@ -16,6 +16,7 @@ func _post_setup() -> void:
 
 func _enter_state() -> void:
 	_chase_timer = 0.0
+
 	if not _enemy.is_player_in_sight():
 		state_machine.change_state(&"unblock_path")
 		return

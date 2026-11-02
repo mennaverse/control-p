@@ -97,7 +97,7 @@
 {
 "classname" "enemy_floty"
 "origin" "920 0 216"
-"angles" "0 180 0"
+"angles" "0 -135 0"
 "_tb_group" "7"
 }
 // entity 4

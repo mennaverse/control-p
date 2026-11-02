@@ -39,8 +39,8 @@ var _target_rot_y: float = 0.0
 var _target_rot_z: float = 0.0
 
 
-func _func_godot_apply_properties(entity_properties: Dictionary) -> void:
-	FuncGodotUtils.apply_properties(entity_properties, base)
+func _func_godot_apply_properties(properties: Dictionary) -> void:
+	FuncGodotUtils.apply_properties(properties, base)
 
 
 func _func_godot_build_complete() -> void:
@@ -141,12 +141,12 @@ func is_player_in_sight() -> bool:
 		base.model.global_position,
 		player.global_position,
 		Consts.PLAYER_LAYER | Consts.GENERAL_LAYER | Consts.NAVIGATION_IGNORE_LAYER,
-		[get_rid(), knockback_player_area.get_rid(), bullet_dodge_area.get_rid()]
+		[self, knockback_player_area, bullet_dodge_area]
 	)
+
 	var result: Dictionary = space_state.intersect_ray(query)
-	if result:
-		print(result["collider"].name)
-	return not result.is_empty() and result["collider"] is Player
+
+	return result.is_empty() or (not result.is_empty() and result["collider"] is Player)
 
 
 func rotate_towards_player(with_pitch: bool = false, return_rotation: bool = false) -> void:

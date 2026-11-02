@@ -6,7 +6,8 @@ static func apply_properties(properties: Dictionary, base: Node) -> void:
 	group_node.set_editable_instance(base.get_parent(), true)
 	if properties.has("angles"):
 		var angles: Vector3 = properties["angles"]
-		base.set_rotation_from_angles(angles)
+		var only_model: bool = properties.get("only_model", false)
+		base.set_rotation_from_angles(angles, only_model)
 	if properties.has("receivers"):
 		var receivers: String = properties["receivers"]
 		var receivers_list: Array[String] = []
