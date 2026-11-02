@@ -160,10 +160,15 @@ func _on_level_changed(from_restart: bool) -> void:
 		triggered_events = checkpoint.triggered_events.duplicate_deep()
 		states = checkpoint.states.duplicate_deep()
 
+		current_bullet_type = null
 		for bullet_type: BulletType in BulletManager.types:
 			if has_bullet_upgrade(bullet_type):
 				bullet_type.remaining_ammo = checkpoint.bullet_types_ammo[bullet_type.type]
-				current_bullet_type = bullet_type
+				if checkpoint.current_bullet_type == bullet_type.type:
+					current_bullet_type = bullet_type
+
+		if not current_bullet_type:
+			current_bullet_type = BulletManager.types[0] if not BulletManager.types.is_empty() else null
 	else:
 		for upgrade in default_upgrades:
 			if not upgrades.has(upgrade):
