@@ -16,14 +16,12 @@ func _post_setup() -> void:
 
 
 func _enter_state() -> void:
-	print("Entering shooting state")
 	_shots_fired = 0
 	_fire_timer = 0.0
 	_enemy.velocity = Vector3.ZERO
 
 
 func _exit_state() -> void:
-	print("Exiting shooting state")
 	_shots_fired = 0
 	_fire_timer = 0.0
 

@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://dc6wpj6psoe24" path="res://shared_components/flash_component.gd" id="7_o5cld"]
 [ext_resource type="Material" uid="uid://dijyc4fodstm" path="res://entities/enemies/common/flash_material.tres" id="8_mdy5t"]
 [ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="9_enmu7"]
+[ext_resource type="PackedScene" uid="uid://dx187tdyyxh6p" path="res://entities/enemies/common/status_effect_viewport.tscn" id="9_nuf2n"]
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="10_k8ljt"]
 [ext_resource type="Script" uid="uid://b2ytg241eti8e" path="res://shared_components/shake_component.gd" id="10_n1wwl"]
 [ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="11_ft5m8"]
@@ -18,7 +19,6 @@
 [ext_resource type="Resource" uid="uid://bnpujjhjmskwq" path="res://resources/res/bullet_effects/type_in_flames.tres" id="13_f1o4y"]
 [ext_resource type="Script" uid="uid://b3kiehdxb0twn" path="res://entities/enemies/floty/states/enemy_floty_idle_state.gd" id="13_hasvs"]
 [ext_resource type="Script" uid="uid://uucq0rbjiy1w" path="res://entities/enemies/floty/states/enemy_floty_chasing_state.gd" id="14_ejkga"]
-[ext_resource type="Script" uid="uid://bxqiqa2nxgwd4" path="res://entities/enemies/floty/states/enemy_floty_dodging_state.gd" id="15_n1wwl"]
 [ext_resource type="Script" uid="uid://yusf3g51glgr" path="res://entities/enemies/floty/states/enemy_floty_shooting_state.gd" id="16_rnr38"]
 [ext_resource type="Script" uid="uid://bnl4g0edvval7" path="res://entities/enemies/floty/states/enemy_floty_unblock_path_state.gd" id="17_ejkga"]
 [ext_resource type="Resource" uid="uid://beo5d2c2hw3hm" path="res://resources/res/enemy_bullets/parryable.tres" id="20_f1o4y"]
@@ -40,6 +40,9 @@ height = 1.2743292
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k8ljt"]
 radius = 0.6899414
 height = 1.434082
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wh6rv"]
+radius = 3.5
 
 [sub_resource type="Curve" id="Curve_ft5m8"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.75404525, 0), 0.0, 0.0, 0, 0]
@@ -153,12 +156,13 @@ duration = 2.0
 tick_rate = 0.5
 metadata/_custom_type_script = "uid://ch118xfpvg7hx"
 
-[node name="EnemyFloty" type="CharacterBody3D" unique_id=488464331 node_paths=PackedStringArray("shooting_muzzle", "base", "animation_player", "knockback_player_area", "flash_component", "shake_component", "die_particle", "status_effect")]
+[node name="EnemyFloty" type="CharacterBody3D" unique_id=488464331 node_paths=PackedStringArray("shooting_muzzle", "bullet_dodge_area", "base", "animation_player", "knockback_player_area", "flash_component", "shake_component", "die_particle", "status_effect")]
 collision_layer = 11
 collision_mask = 15
 motion_mode = 1
 script = ExtResource("1_fi6wn")
 shooting_muzzle = NodePath("Model/ShootingMuzzle")
+bullet_dodge_area = NodePath("Model/BulletDodgeArea")
 base = NodePath("EnemyBase")
 animation_player = NodePath("Model/floty/AnimationPlayer")
 knockback_player_area = NodePath("KnockbackPlayerArea3D")
@@ -201,6 +205,16 @@ transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, -0.5, 0)
 [node name="ShootingMuzzle" type="Marker3D" parent="Model" unique_id=1925568288]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.030895352, -0.73110116)
 
+[node name="BulletDodgeArea" type="Area3D" parent="Model" unique_id=1652624914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/BulletDodgeArea" unique_id=2088130812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_wh6rv")
+
 [node name="AppearParticle" type="GPUParticles3D" parent="." unique_id=51207212]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5338361, 0)
 emitting = false
@@ -215,6 +229,10 @@ one_shot = true
 [node name="EntityAnimationPlayer" type="AnimationPlayer" parent="AppearParticle" unique_id=1493992032]
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_f1o4y")
+
+[node name="StatusEffectViewport" parent="." unique_id=528582203 node_paths=PackedStringArray("status_effect_component") instance=ExtResource("9_nuf2n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4912938, 0)
+status_effect_component = NodePath("../StatusEffectComponent")
 
 [node name="FlashComponent" type="Node" parent="." unique_id=2041484719 node_paths=PackedStringArray("models")]
 script = ExtResource("7_o5cld")
@@ -254,10 +272,6 @@ metadata/_custom_type_script = "uid://b3kiehdxb0twn"
 [node name="Chasing" type="Node" parent="EnemyStateMachine" unique_id=1125346273]
 script = ExtResource("14_ejkga")
 metadata/_custom_type_script = "uid://uucq0rbjiy1w"
-
-[node name="Dodging" type="Node" parent="EnemyStateMachine" unique_id=666196393]
-script = ExtResource("15_n1wwl")
-metadata/_custom_type_script = "uid://bxqiqa2nxgwd4"
 
 [node name="Shooting" type="Node" parent="EnemyStateMachine" unique_id=1474463560]
 script = ExtResource("16_rnr38")
