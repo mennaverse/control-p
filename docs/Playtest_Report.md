@@ -1,9 +1,5 @@
 # Relatório de Playtest
 
-Modelo do relatório de playtest da [linha de Jogos Digitais](https://github.com/CatolicaSC-Portfolio/The-Portfolio-Playbook/blob/main/directions/portfolio-directions-jogosdigitais.md), previsto nas [Diretrizes de Playtest](https://github.com/CatolicaSC-Portfolio/The-Portfolio-Playbook/blob/main/documentation/games/Diretrizes-Playtest.md). Os dados vêm do [Formulário de Playtest](https://github.com/CatolicaSC-Portfolio/The-Portfolio-Playbook/blob/main/documentation/games/Formulario-Playtest.md): cada seção indica de quais perguntas.
-
----
-
 ## 0. Identificação
 
 | Campo                          | Preenchimento                                                       |
@@ -121,8 +117,6 @@ _Gravidade: **impede** (não dá para continuar jogando) · **atrapalha** (dá p
 O B1 se trata de um problema de posição de mira em tela, onde o projétil não segue corretamente a trajetória esperada ao atirar de baixo para cima. A solução é aumentar a posição do ponto de origem do projétil.
 
 ## 6. Melhorias selecionadas
-
-_Escolha pelos critérios da §5 das Diretrizes: impacto, recorrência do feedback e viabilidade até a entrega final de 30/11/2026 (segunda-feira). As sugestões da pergunta 18 são fonte de ideias, não lista obrigatória._
 
 | Problema | Mudança planejada                                                                                                                                                                            | Por que esta (impacto · recorrência · viabilidade)       |
 | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
