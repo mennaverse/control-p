@@ -13,7 +13,7 @@
 
 - **Modalidade:** noite oficial de 26/10/2026 (segunda-feira).
 - **Local, plataforma e dispositivo:** Católica SC Joinville, desktop, computador pessoal.
-- **O que o tester ouviu antes de jogar:** Nenhuma.
+- **O que o tester ouviu antes de jogar:** Nada.
 - **Durante a partida:** O tester jogou de forma independente, sem ajuda.
 
 ## 2. Participantes
