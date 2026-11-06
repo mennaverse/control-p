@@ -9,8 +9,8 @@
 script = ExtResource("4_qkqjl")
 target_map_editor = 1
 models_sub_folder = "models/"
-rotation_offset = Vector3(0, 180, 0)
 scene_file = ExtResource("3_fmvnj")
+apply_rotation_on_map_build = false
 classname = "enemy_floty"
 description = "Floty"
 base_classes = Array[Resource]([ExtResource("1_4al38")])

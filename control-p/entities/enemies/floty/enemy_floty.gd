@@ -40,6 +40,7 @@ var _target_rot_z: float = 0.0
 
 
 func _func_godot_apply_properties(properties: Dictionary) -> void:
+	properties.set("only_model", true)
 	FuncGodotUtils.apply_properties(properties, base)
 
 
@@ -70,7 +71,8 @@ func _process(_delta: float) -> void:
 		base.model.rotation.y = lerp_angle(base.model.rotation.y, _target_rot_y, 0.2)
 		base.model.rotation.z = lerp_angle(base.model.rotation.z, _target_rot_z, 0.2)
 		if (
-				absf(base.model.rotation.x - _target_rot_x) < 0.01
+				_need_to_rotate
+				and absf(base.model.rotation.x - _target_rot_x) < 0.01
 				and absf(base.model.rotation.y - _target_rot_y) < 0.01
 				and absf(base.model.rotation.z - _target_rot_z) < 0.01
 		):
@@ -154,7 +156,7 @@ func rotate_towards_player(with_pitch: bool = false, return_rotation: bool = fal
 	var direction: Vector3 = global_position.direction_to(player.global_position)
 	var horizontal_distance: float = Vector2(direction.x, direction.z).length()
 	var target_rotation: Vector3 = Vector3(
-		atan2(direction.y, horizontal_distance),
+		-atan2(direction.y, horizontal_distance),
 		atan2(direction.x, direction.z),
 		0
 	)

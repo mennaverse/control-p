@@ -63,11 +63,12 @@ func set_parent_group(group_node: Node) -> void:
 
 func set_rotation_from_angles(angles: Vector3, only_model: bool = false) -> void:
 	if only_model:
-		model.rotation = Vector3(
+		model.global_rotation = Vector3(
 			deg_to_rad(angles.x),
 			deg_to_rad(angles.y),
 			deg_to_rad(angles.z)
 		)
+
 		return
 
 	get_parent().rotation = Vector3(

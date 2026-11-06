@@ -143,65 +143,68 @@ local_map_file = "uid://bgjx75atldadn"
 map_settings = ExtResource("4_81n6k")
 metadata/_custom_type_script = "uid://cwu5cf7a0awcd"
 
-[node name="entity_0_worldspawn" type="StaticBody3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=216563875]
+[node name="entity_0_worldspawn" type="StaticBody3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=1338204639]
 collision_mask = 0
 
-[node name="entity_0_mesh_instance" type="MeshInstance3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1869771528]
+[node name="entity_0_mesh_instance" type="MeshInstance3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=246734806]
 mesh = SubResource("ArrayMesh_mvis8")
 
-[node name="entity_0_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1017283660]
+[node name="entity_0_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1660362280]
 shape = SubResource("ConvexPolygonShape3D_fgqn6")
 
-[node name="entity_0_brush_1_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=447701787]
+[node name="entity_0_brush_1_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=284868697]
 shape = SubResource("ConvexPolygonShape3D_nh14k")
 
-[node name="entity_0_brush_2_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=801876028]
+[node name="entity_0_brush_2_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=806608708]
 shape = SubResource("ConvexPolygonShape3D_xbdh3")
 
-[node name="entity_0_brush_3_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=833190968]
+[node name="entity_0_brush_3_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1527276482]
 shape = SubResource("ConvexPolygonShape3D_lcix5")
 
-[node name="entity_0_brush_4_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1062122891]
+[node name="entity_0_brush_4_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1970675151]
 shape = SubResource("ConvexPolygonShape3D_gj0l3")
 
-[node name="entity_0_brush_5_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1933918414]
+[node name="entity_0_brush_5_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1624582454]
 shape = SubResource("ConvexPolygonShape3D_ixf76")
 
-[node name="entity_0_brush_6_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=823453957]
+[node name="entity_0_brush_6_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=453927048]
 shape = SubResource("ConvexPolygonShape3D_mjlof")
 
-[node name="entity_0_brush_7_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1968634747]
+[node name="entity_0_brush_7_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=856910680]
 shape = SubResource("ConvexPolygonShape3D_mah4r")
 
-[node name="entity_0_brush_8_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1451791022]
+[node name="entity_0_brush_8_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=732127370]
 shape = SubResource("ConvexPolygonShape3D_nho8y")
 
-[node name="entity_0_brush_9_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=1573615009]
+[node name="entity_0_brush_9_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_0_worldspawn" unique_id=866337067]
 shape = SubResource("ConvexPolygonShape3D_dqafc")
 
-[node name="group_7_enemy_group_test" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=785612979 groups=["activatables"]]
+[node name="group_7_enemy_group_test" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=44099299 groups=["activatables"]]
 script = ExtResource("9_i8eon")
 receivers = "enemy_group_test"
 receivers_array = Array[String](["enemy_group_test"])
 
 [node name="entity_2_enemy_floty" parent="NavigationRegion3D/FuncGodotMap/group_7_enemy_group_test" unique_id=488464331 instance=ExtResource("9_vkyox")]
-transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 0, 6.75, 28.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.75, 28.75)
 
 [node name="EnemyBase" parent="NavigationRegion3D/FuncGodotMap/group_7_enemy_group_test/entity_2_enemy_floty" index="0" unique_id=1240713066]
 diffs = Array[String](["easy", "normal", "hard", "nightmare"])
 
-[node name="entity_3_activator_enemy_group_kill" type="Node3D" parent="NavigationRegion3D/FuncGodotMap/group_7_enemy_group_test" unique_id=243426722]
+[node name="Model" parent="NavigationRegion3D/FuncGodotMap/group_7_enemy_group_test/entity_2_enemy_floty" index="4" unique_id=4226699]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 0, 0.5, 0)
+
+[node name="entity_3_activator_enemy_group_kill" type="Node3D" parent="NavigationRegion3D/FuncGodotMap/group_7_enemy_group_test" unique_id=708852767]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.25, 28.75)
 script = ExtResource("10_i8eon")
 
 [node name="Activator" type="Node" parent="NavigationRegion3D/FuncGodotMap/group_7_enemy_group_test/entity_3_activator_enemy_group_kill" unique_id=467665989 groups=["activators"] instance=ExtResource("11_y5pei")]
 script = ExtResource("12_mvis8")
 
-[node name="layer_1_Walls" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=776645354]
+[node name="layer_1_Walls" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=1719314433]
 
-[node name="layer_2_Ceiling" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=1606972593]
+[node name="layer_2_Ceiling" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=1011142202]
 
-[node name="layer_3_Lights" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=1611616433]
+[node name="layer_3_Lights" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=512158168]
 
 [node name="entity_4_light_ambient" parent="NavigationRegion3D/FuncGodotMap/layer_3_Lights" unique_id=1152933881 instance=ExtResource("9_cmmew")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 4.75, 29.75)
@@ -209,12 +212,12 @@ light_color = Color(0.99999994, 0.885085, 0.7877668, 1)
 light_energy = 5.0
 omni_range = 160.0
 
-[node name="layer_6_Spawner" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=2101930603]
+[node name="layer_6_Spawner" type="Node3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=995199979]
 
 [node name="entity_5_player_spawner" parent="NavigationRegion3D/FuncGodotMap/layer_6_Spawner" unique_id=671572523 instance=ExtResource("10_7mgy1")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.25, 0)
 
-[node name="entity_1_activator_area" type="Area3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=666655294 node_paths=PackedStringArray("activator")]
+[node name="entity_1_activator_area" type="Area3D" parent="NavigationRegion3D/FuncGodotMap" unique_id=755624886 node_paths=PackedStringArray("activator")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 4.25)
 collision_layer = 64
 collision_mask = 14
@@ -223,10 +226,10 @@ triggerable_by_target_name = "player"
 emitters = "enemy_group_test"
 activator = NodePath("Activator")
 
-[node name="entity_1_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_1_activator_area" unique_id=1409590625]
+[node name="entity_1_brush_0_collision_shape" type="CollisionShape3D" parent="NavigationRegion3D/FuncGodotMap/entity_1_activator_area" unique_id=64632896]
 shape = SubResource("ConvexPolygonShape3D_3r6w4")
 
-[node name="Activator" type="Node" parent="NavigationRegion3D/FuncGodotMap/entity_1_activator_area" unique_id=425432206 node_paths=PackedStringArray("targets") groups=["activators"] instance=ExtResource("11_y5pei")]
+[node name="Activator" type="Node" parent="NavigationRegion3D/FuncGodotMap/entity_1_activator_area" unique_id=653400629 node_paths=PackedStringArray("targets") groups=["activators"] instance=ExtResource("11_y5pei")]
 script = ExtResource("12_mvis8")
 emitters = "enemy_group_test"
 targets = [NodePath("../../group_7_enemy_group_test")]
