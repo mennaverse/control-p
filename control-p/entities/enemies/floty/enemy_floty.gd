@@ -72,9 +72,9 @@ func _process(_delta: float) -> void:
 		base.model.rotation.z = lerp_angle(base.model.rotation.z, _target_rot_z, 0.2)
 		if (
 				_need_to_rotate
-				and absf(base.model.rotation.x - _target_rot_x) < 0.01
-				and absf(base.model.rotation.y - _target_rot_y) < 0.01
-				and absf(base.model.rotation.z - _target_rot_z) < 0.01
+				and absf(angle_difference(base.model.rotation.x, _target_rot_x)) < 0.01
+				and absf(angle_difference(base.model.rotation.y, _target_rot_y)) < 0.01
+				and absf(angle_difference(base.model.rotation.z, _target_rot_z)) < 0.01
 		):
 			if _return_rotation:
 				_target_rot_x = 0.0
@@ -139,6 +139,9 @@ func is_player_in_range() -> bool:
 func is_player_in_sight() -> bool:
 	var space_state: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
 	var player: Player = base.player
+	if not player:
+		return false
+
 	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
 		base.model.global_position,
 		player.global_position,
