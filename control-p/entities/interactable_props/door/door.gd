@@ -4,8 +4,9 @@ extends StaticBody3D
 
 const OPEN_STATE_KEY: String = "open"
 
+@export var mesh_instance: MeshInstance3D
 @export var activatable: bool = false
-@export var height: float = 10.0
+@export var height_offset: float = 10.0
 @export var speed: float = 10.0
 @export var starts_open: bool = false
 @export var wait: float = 3.0
@@ -42,7 +43,7 @@ func _func_godot_apply_properties(properties: Dictionary) -> void:
 
 	show_cannot_use = properties.get("show_cannot_use", false)
 
-	height = properties.get("height", 10.0)
+	height_offset = properties.get("height_offset", -1.0)
 	speed = properties.get("speed", 10.0)
 	starts_open = properties.get("starts_open", false)
 	wait = properties.get("wait", 3.0)
@@ -50,6 +51,10 @@ func _func_godot_apply_properties(properties: Dictionary) -> void:
 	one_shot = properties.get("one_shot", false)
 
 	collision_layer = 1 << 3
+	for child in get_children():
+		if child is MeshInstance3D:
+			mesh_instance = child
+			break
 
 
 func _ready() -> void:
@@ -78,8 +83,12 @@ func _ready() -> void:
 	_closed_pos = global_position
 	
 	var dir: Vector3 = Vector3.UP
-	
-	_open_pos = _closed_pos + dir * height
+	_open_pos = (
+			_closed_pos
+			+ mesh_instance.get_aabb().size.y
+			* dir
+			+ (Vector3.UP * height_offset)
+	)
 
 	var entity_name: String = name
 	if PlayerManager.has_entity_state(entity_name):
