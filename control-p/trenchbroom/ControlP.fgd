@@ -190,7 +190,6 @@
 		1 : "Yes"
 	]
 	angles(string) : "" : "0.0 0.0 0.0"
-	height(float) : "Movement height" : "10.0"
 	one_shot(choices) : "" : 0 = 
 	[
 		0 : "No"
@@ -208,6 +207,7 @@
 		1 : "Yes"
 	]
 	wait(float) : "Wait time to close" : "3.0"
+	height_offset(float) : "" : "-1.0"
 ]
 
 @PointClass color(204 204 204) model({"path": "models/height_booster/height_booster.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = height_booster : "Height booster, a jump pad with another name." 

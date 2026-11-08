@@ -812,7 +812,6 @@
 // entity 2
 {
 "classname" "func_door"
-"height" "12"
 "speed" "9"
 "angles" "0 -90 0"
 "_tb_group" "33"
@@ -2179,7 +2178,7 @@
 {
 "classname" "pickup_life_medium"
 "origin" "-2600 3008 40"
-"diff" "easy"
+"diff" "easy normal"
 }
 // entity 158
 {

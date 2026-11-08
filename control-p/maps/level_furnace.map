@@ -6127,7 +6127,6 @@
 // entity 169
 {
 "classname" "func_door"
-"height" "9"
 "activatable" "1"
 "one_shot" "1"
 "receivers" "door_gold"
@@ -6515,7 +6514,6 @@
 "classname" "func_door"
 "activatable" "1"
 "keep_open" "1"
-"height" "29"
 "receivers" "enemy_door01"
 "speed" "15"
 "interactable" "0"
@@ -6533,7 +6531,6 @@
 // entity 204
 {
 "classname" "func_door"
-"height" "15"
 "speed" "7"
 "receivers" "enemy_door02"
 "activatable" "1"

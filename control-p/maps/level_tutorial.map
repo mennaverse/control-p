@@ -281,7 +281,6 @@
 // entity 13
 {
 "classname" "func_door"
-"height" "12"
 "speed" "9"
 "angles" "0 -90 0"
 // brush 0
