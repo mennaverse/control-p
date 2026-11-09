@@ -155,6 +155,10 @@ func is_player_in_sight() -> bool:
 
 
 func rotate_towards_player(with_pitch: bool = false, return_rotation: bool = false) -> void:
+	if not base.player:
+		base._try_acquire_player()
+		if not base.player:
+			return
 	var player: Player = base.player
 	var direction: Vector3 = global_position.direction_to(player.global_position)
 	var horizontal_distance: float = Vector2(direction.x, direction.z).length()

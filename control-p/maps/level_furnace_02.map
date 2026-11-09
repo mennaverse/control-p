@@ -2694,6 +2694,7 @@
 {
 "classname" "teleporter_hub"
 "origin" "-2224 1608 -72"
+"target_level" "level_furnace_03"
 }
 // entity 106
 {

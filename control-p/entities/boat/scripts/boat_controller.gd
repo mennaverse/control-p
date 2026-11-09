@@ -153,11 +153,13 @@ func _check_index_is_limit() -> void:
 		reverse = false
 		if one_shot:
 			is_moving = false
+			global_position = path_points[current_point_index].position
 	if current_point_index > path_points.size() - 1:
 		current_point_index = path_points.size() - 1
 		reverse = true
 		if one_shot:
 			is_moving = false
+			global_position = path_points[current_point_index].position
 
 
 class BoatPath:
