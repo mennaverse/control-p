@@ -190,6 +190,7 @@
 		1 : "Yes"
 	]
 	angles(string) : "" : "0.0 0.0 0.0"
+	height_offset(float) : "" : "-0.5"
 	one_shot(choices) : "" : 0 = 
 	[
 		0 : "No"
@@ -207,7 +208,6 @@
 		1 : "Yes"
 	]
 	wait(float) : "Wait time to close" : "3.0"
-	height_offset(float) : "" : "-1.0"
 ]
 
 @PointClass color(204 204 204) model({"path": "models/height_booster/height_booster.glb", "scale": 32.0 }) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = height_booster : "Height booster, a jump pad with another name." 
@@ -344,3 +344,13 @@
 @SolidClass color(204 204 204) = barrier_death : "Death barrier, kills the entity if touched" []
 
 @SolidClass color(204 204 204) = barrier_light_passer : "Barrier for walls/ceilings that need light to pass" []
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) base(activatable) = effect_screen_shaker : "Screen Shaker Effect, to use with activators" 
+[
+	shake_duration(float) : "" : "0.2"
+	shake_intensity(float) : "" : "0.2"
+	shake_needs_floor(choices) : "" : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]

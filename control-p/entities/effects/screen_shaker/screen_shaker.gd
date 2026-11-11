@@ -32,9 +32,6 @@ func _ready() -> void:
 		return
 
 	player = get_tree().get_first_node_in_group("player") as Player
-	if not player:
-		push_error("Player node not found in the scene tree.")
-		return
 
 
 func _activate(_activator: Activator = null) -> void:
