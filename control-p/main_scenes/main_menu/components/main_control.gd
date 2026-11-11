@@ -8,10 +8,12 @@ signal play_pressed()
 const TWEEN_DURATION: float = 0.5
 
 
+@export_file("*.tscn") var credits_scene: String
 @export var tutorial_scene: String
 @export var play_tutorial_button: Button
 @export var play_button: Button
 @export var settings_button: Button
+@export var credits_button: Button
 @export var exit_button: Button
 
 
@@ -27,6 +29,10 @@ func _ready() -> void:
 	settings_button.pressed.connect(_on_settings_button_pressed)
 	settings_button.mouse_entered.connect(_on_button_mouse_entered.bind(settings_button))
 	settings_button.mouse_exited.connect(_on_button_mouse_exited.bind(settings_button))
+
+	credits_button.pressed.connect(_on_credits_button_pressed)
+	credits_button.mouse_entered.connect(_on_button_mouse_entered.bind(credits_button))
+	credits_button.mouse_exited.connect(_on_button_mouse_exited.bind(credits_button))
 
 	exit_button.pressed.connect(_on_exit_button_pressed)
 	exit_button.mouse_entered.connect(_on_button_mouse_entered.bind(exit_button))
@@ -62,6 +68,9 @@ func _on_play_button_pressed() -> void:
 
 func _on_settings_button_pressed() -> void:
 	SettingsPanel.appear.call_deferred()
+
+func _on_credits_button_pressed() -> void:
+	get_tree().change_scene_to_file(credits_scene)
 
 
 func _on_exit_button_pressed() -> void:
