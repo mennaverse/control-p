@@ -22,7 +22,7 @@ size_flags_vertical = 3
 script = ExtResource("1_l1xvi")
 main_control = NodePath("MainControl")
 difficulty_control = NodePath("DifficultyControl")
-game_scene = "level_furnace_03"
+game_scene = "level_hub"
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1667130692]
 z_index = -100
