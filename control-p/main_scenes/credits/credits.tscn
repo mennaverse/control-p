@@ -57,22 +57,28 @@ size_flags_vertical = 3
 bbcode_enabled = true
 text = "[font_size=32][b]Team[/b][/font_size]
 
-Programmer: João Menna
+Programmer: [color=gray]João Menna[/color]
 
 [font_size=32][b]Assets[/b][/font_size]
 
-[font_size=24][b]Images[/b][/font_size]
+[font_size=24][b]Models[/b][/font_size]
 
+Printer (Edson): [color=gray]Ricardo Santos[/color]
+
+[font_size=24][b]Images[/b][/font_size]
+[color=gray]
 Controllers n Buttons by justfredrik -- https://justfredrik.itch.io/controllers-n-buttons -- License: Creative Commons 0 -- assets/images/keyboard.png
 
 Flags by dafluffypotato -- https://dafluffypotato.itch.io/pixel-country-flags -- License: Creative Commons 0 -- assets/images/flags
+[/color]
 
 [font_size=24][b]Fonts[/b][/font_size]
-
+[color=gray]
 BoldPixels by yukipixels -- https://yukipixels.itch.io/boldpixels -- License: Creative Commons 0 -- assets/fonts/BoldPixels.ttf
+[/color]
 
 [font_size=24][b]Sounds[/b][/font_size]
-
+[color=gray]
 Grenade_Fire_Eplosion_04.wav by xFromarge1 -- https://freesound.org/s/520053/ -- License: Creative Commons 0 -- assets/sounds/explosion/explosion.wav -- full
 
 printer inkjet print.flac by kyles -- https://freesound.org/s/637766/ -- License: Creative Commons 0 -- assets/sounds/player/player_shoot.wav -- part
@@ -117,4 +123,7 @@ Wet Spell shoot by Bertsz -- https://freesound.org/s/524305/ -- License: Creativ
 
 Jumppad by zivs -- https://freesound.org/s/725734/ -- License: Creative Commons 0 -- assets/sounds/environment/jump_pad.mp3 -- part (treated)
 
-220729_Helium_tube_hits.wav by CasualSoundExplorer -- https://freesound.org/s/648403/ -- License: Creative Commons 0 -- assets/sounds/enemies/enemy_hit.mp3 -- part (treated)"
+220729_Helium_tube_hits.wav by CasualSoundExplorer -- https://freesound.org/s/648403/ -- License: Creative Commons 0 -- assets/sounds/enemies/enemy_hit.mp3 -- part (treated)
+
+[/color]
+"
