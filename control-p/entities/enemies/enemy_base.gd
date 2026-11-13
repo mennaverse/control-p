@@ -38,8 +38,6 @@ var enabled: bool = false:
 			_try_acquire_player()
 			change_state(initial_state)
 			model.show()
-		else:
-			model.hide()
 var appear_audio: AudioReference
 
 
@@ -93,6 +91,8 @@ func _ready() -> void:
 		AudioPath.APPEAR
 	)
 
+	model.hide()
+
 
 func show_damage_label(global_position: Vector3, amount: float) -> void:
 	if not damage_label_scene:
@@ -144,3 +144,4 @@ func _on_appear_timer_timeout() -> void:
 func die() -> void:
 	player.shake_camera(0.1, 0.2, false)
 	enabled = false
+	get_parent().queue_free()

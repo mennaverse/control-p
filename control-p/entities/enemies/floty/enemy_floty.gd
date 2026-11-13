@@ -217,7 +217,6 @@ func _on_health_died() -> void:
 		die_particle.reparent(_get_die_particle_parent())
 		die_particle.play()
 	base.die()
-	queue_free()
 
 
 func _get_die_particle_parent() -> Node:
