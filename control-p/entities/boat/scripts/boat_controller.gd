@@ -41,6 +41,9 @@ func _func_godot_apply_properties(properties: Dictionary) -> void:
 	nav_region.navigation_mesh = NavigationMesh.new()
 	nav_region.navigation_mesh.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
 	nav_region.navigation_mesh.set_collision_mask_value(Consts.NAVIGATION_IGNORE_LAYER, true)
+	nav_region.navigation_mesh.agent_radius = 0.2
+	nav_region.navigation_mesh.agent_max_climb = 0.6
+	nav_region.navigation_mesh.agent_max_slope = 46.0
 	nav_region.bake_navigation_mesh()
 
 	grouped = properties.get("grouped", false)
