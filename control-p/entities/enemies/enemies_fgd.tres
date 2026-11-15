@@ -5,8 +5,9 @@
 [ext_resource type="Resource" uid="uid://db8ld41lsfx40" path="res://entities/enemies/agnomalis/enemy_agnomalis.tres" id="2_pv0lb"]
 [ext_resource type="Resource" uid="uid://tuyeaio1s7fu" path="res://entities/enemies/common/enemy_base.tres" id="3_pv0lb"]
 [ext_resource type="Resource" uid="uid://dqq7fhh001uao" path="res://entities/enemies/riran/enemy_riran.tres" id="4_et642"]
+[ext_resource type="Resource" uid="uid://mcmc0uxyl4ay" path="res://entities/enemies/floty/enemy_floty.tres" id="5_nj1t8"]
 
 [resource]
 script = ExtResource("2_4nxrn")
 fgd_name = "Enemies"
-entity_definitions = Array[Resource]([ExtResource("1_e2ddr"), ExtResource("2_pv0lb"), ExtResource("3_pv0lb"), ExtResource("4_et642")])
+entity_definitions = Array[Resource]([ExtResource("3_pv0lb"), ExtResource("1_e2ddr"), ExtResource("2_pv0lb"), ExtResource("4_et642"), ExtResource("5_nj1t8")])

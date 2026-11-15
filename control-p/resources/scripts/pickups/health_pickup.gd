@@ -36,5 +36,11 @@ func _can_pickup(player: Player) -> bool:
 
 
 func _apply(player: Player) -> bool:
-	player.health.heal(heal_amount, overheal)
+	var amount: float = int(
+		DifficultyManager.multiply(
+			DifficultyManager.HEALTH_PICKUP_MULTIPLIER,
+			heal_amount
+		)
+	)
+	player.health.heal(amount, overheal)
 	return true

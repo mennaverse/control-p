@@ -40,13 +40,12 @@ Jogadores casuais e competitivos entre 12 e 40 anos (nostálgicos) dispostos a j
 
 - PC
 
-
 ---
 
 # 2. Acesso ao Projeto
 
 | Item                      | Link                                              |
-|---------------------------|---------------------------------------------------|
+| ------------------------- | ------------------------------------------------- |
 | Build jogável             | Ainda Indisponível                                |
 | Repositório (privado)     | [GitHub](https://github.com/mennaverse/control-p) |
 | Vídeo gameplay (opcional) | [Youtube](https://youtu.be/Im8hPrAoleY)           |
@@ -58,7 +57,7 @@ Jogadores casuais e competitivos entre 12 e 40 anos (nostálgicos) dispostos a j
 
 ## Jogos de Referência
 
-para cada jogo descreva  brevemente o jogo, os aspectos que inpiram. Adicione imagens para ilustrar.
+para cada jogo descreva brevemente o jogo, os aspectos que inpiram. Adicione imagens para ilustrar.
 
 **Quake**: A velocidade de Quake me fascina, além dos seus mapas muito bem trabalhados. É um jogo fácil de pegar a lógica e jogar.
 
@@ -88,12 +87,16 @@ Megaman é um jogo de plataforma. A progressão é na vontade do player, ele dec
 
 Liste hipóteses que serão testadas durante o desenvolvimento.
 
-| Hipótese                                     | Como será testada                                                   |
-|----------------------------------------------|---------------------------------------------------------------------|
-| Jogadores gostam de progressão rápida        | Playtest com fases curtas                                           |
-| A fraqueza elemental é intuitiva pelo visual | O jogador alterna para munição inflamável baseado em pistas visuais |
-| O Parry é viável em alta velocidade          | Testar janela de parry generosa que retorna o projétil inimigo      |
-| Mudança de tom pós-bosses gera impacto emocional | Medir o tempo que o jogador leva para perceber que os inimigos estão fugindo e anotar se isso causa desconforto ou sensação de poder |
+| Hipótese                                              | Como será testada                                                                                                                    |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Jogadores gostam de progressão rápida                 | Playtest com fases curtas                                                                                                            |
+| A fraqueza elemental é intuitiva pelo visual          | O jogador alterna para munição inflamável baseado em pistas visuais                                                                  |
+| O Parry é viável em alta velocidade                   | Testar janela de parry generosa que retorna o projétil inimigo                                                                       |
+| Mudança de tom pós-bosses gera impacto emocional      | Medir o tempo que o jogador leva para perceber que os inimigos estão fugindo e anotar se isso causa desconforto ou sensação de poder |
+| Os jogadores se divertem com a experiência de jogo    | Avaliar as respostas à pergunta sobre diversão no formulário de playtest.                                                            |
+| As mecânicas do jogo são interessantes                | Avaliar as respostas à pergunta sobre interesse nas mecânicas no formulário de playtest.                                             |
+| Os controles respondem como esperado                  | Avaliar as respostas à pergunta sobre os controles no formulário de playtest.                                                        |
+| A luta contra o chefe é um ponto forte da experiência | Agrupar e contabilizar os feedbacks abertos sobre o que funcionou no jogo.                                                           |
 
 ## Pilares do jogo
 
@@ -122,16 +125,15 @@ Ir para nível -> procurar segredos -> passar nível
 
 ## Mecânicas Principais
 
-| Tipo                    | Mecânica                | Descrição                                                          |
-|-------------------------|-------------------------|--------------------------------------------------------------------|
-| Combate                 | Disparo de papel        | Ataque básico                                                      |
-| Combate                 | Modificações de munição | O jogador pode alternar entre tipos de munição especializados      |
-| Mobilidade              | Suspensão               | Pulo duplo                                                         |
-| Mobilidade              | Dispersão               | Lança granadas                                                     |
-| Mobilidade              | Devolução               | Segundo braço giratório (parry)                                    |
-| Ciclo de progressão     | Sistema de chefes       | Cada chefe derrotado libera uma melhoria (fraqueza de outro chefe) |
-| Ciclo de progressão     | Hub Evolutivo           | Cada chefe derrotado quebra a estátua dele no hub                  |
-
+| Tipo                | Mecânica                | Descrição                                                          |
+| ------------------- | ----------------------- | ------------------------------------------------------------------ |
+| Combate             | Disparo de papel        | Ataque básico                                                      |
+| Combate             | Modificações de munição | O jogador pode alternar entre tipos de munição especializados      |
+| Mobilidade          | Suspensão               | Pulo duplo                                                         |
+| Mobilidade          | Dispersão               | Lança granadas                                                     |
+| Mobilidade          | Devolução               | Segundo braço giratório (parry)                                    |
+| Ciclo de progressão | Sistema de chefes       | Cada chefe derrotado libera uma melhoria (fraqueza de outro chefe) |
+| Ciclo de progressão | Hub Evolutivo           | Cada chefe derrotado quebra a estátua dele no hub                  |
 
 ## Câmera
 
@@ -176,7 +178,7 @@ Cada boss derrotado na escolha do jogador libera um upgrade, após isso são 3 n
 Descreva os protótipos realizados durante o desenvolvimento.
 
 | Protótipo        | Objetivo            | Resultado |
-|------------------|---------------------|-----------|
+| ---------------- | ------------------- | --------- |
 | movimento básico | validar controle    | aprovado  |
 | combate          | testar ritmo        | aprovado  |
 | upgrades         | testar jogabilidade | aprovado  |
@@ -217,24 +219,23 @@ Descreva os protótipos realizados durante o desenvolvimento.
 
 ## Controles
 
-| Acao | Teclado/Mouse | Controle |
-|------|----------------|----------|
-| Movimento | W, A, S, D | Analógico esquerdo |
-| Olhar | Mouse | Analógico direito |
-| Pular | Espaco | A |
-| Usar/Interagir | E | X |
-| Atirar | Mouse esquerdo e mouse direito | Trigger direito |
-| Parry | F | Trigger esquerdo |
-| Granada | G | B |
-| Municao anterior | Scroll para baixo | LB |
-| Proxima municao | Scroll para cima | RB |
-| Municao normal | 1 | - |
-| Municao flame | 2 | - |
-| Municao dense | 3 | - |
-| Municao electric | 4 | - |
+| Acao             | Teclado/Mouse                  | Controle           |
+| ---------------- | ------------------------------ | ------------------ |
+| Movimento        | W, A, S, D                     | Analógico esquerdo |
+| Olhar            | Mouse                          | Analógico direito  |
+| Pular            | Espaco                         | A                  |
+| Usar/Interagir   | E                              | X                  |
+| Atirar           | Mouse esquerdo e mouse direito | Trigger direito    |
+| Parry            | F                              | Trigger esquerdo   |
+| Granada          | G                              | B                  |
+| Municao anterior | Scroll para baixo              | LB                 |
+| Proxima municao  | Scroll para cima               | RB                 |
+| Municao normal   | 1                              | -                  |
+| Municao flame    | 2                              | -                  |
+| Municao dense    | 3                              | -                  |
+| Municao electric | 4                              | -                  |
 
 ![controller](images/controller.png)
-
 
 ---
 

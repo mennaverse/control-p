@@ -1,3 +1,4 @@
+@tool
 class_name PickupBase
 extends Area3D
 
@@ -8,13 +9,25 @@ extends Area3D
 @export var transparency: TransparencyComponent
 @export var collision: CollisionShape3D
 @export var recover_timer: Timer
+@export var diffs: Array[String] = []
 
 var recovering: bool = false
+
+
+func _func_godot_apply_properties(properties: Dictionary) -> void:
+	diffs.clear()
+	for diff: String in properties.get("diff", "easy normal hard nightmare").split(" "):
+		diffs.append(diff)
 
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
+
+	if not diffs.is_empty():
+		if DifficultyManager.current_difficulty not in diffs:
+			queue_free()
+			return
 	
 	pickup._on_spawn(self)
 	body_entered.connect(_on_body_entered)

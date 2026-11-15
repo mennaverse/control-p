@@ -70,7 +70,8 @@ func fire(direction: Vector3, type: EnemyBulletType) -> void:
 	model_nodes[type].show()
 	current_type = type
 
-	velocity = direction * type.speed
+	var diff_multiplier: float = DifficultyManager.multiply(DifficultyManager.ENEMY_BULLET_SPEED)
+	velocity = direction * type.speed * diff_multiplier
 	lifetime_timer.start(type.lifetime)
 	show()
 

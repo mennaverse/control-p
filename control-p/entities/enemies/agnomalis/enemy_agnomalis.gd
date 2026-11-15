@@ -3,17 +3,21 @@ class_name EnemyAgnomalis
 extends Node3D
 
 
-const COLLISION_DAMAGE: int = 10
-const COLLISION_KNOCKBACK: float = 8.0
 const PARRIED_DAMAGE: float = 10.0
 
+@export_category("Properties")
+@export var knockback_force: float = 8.0
+@export var touch_damage: float = 5.0
 
+@export_category("References")
 @export var base: EnemyBase
 @export var animation_player: AnimationPlayer
 @export var area: Area3D
 @export var shooting_muzzle: Marker3D
 @export var flash_component: FlashComponent
+@export var shake_component: ShakeComponent
 @export var die_particle: DieParticle
+@export var status_effect: StatusEffectComponent
 
 var vulnerable: bool = false
 var stream: AudioStreamPlayer3D
@@ -34,6 +38,7 @@ func _ready() -> void:
 
 	area.body_entered.connect(_on_body_entered)
 	base.health.died.connect(_on_health_died)
+	base.health.took_damage.connect(_on_health_took_damage)
 	_hit_sound = AudioReferences.get_audio(
 		AudioPath.ENEMY,
 		AudioPath.HIT
@@ -47,15 +52,13 @@ func shot(bullet: Bullet) -> bool:
 			if not rule.bullet_type or rule.bullet_type == bullet.current_type:
 				damage_amount += rule.calculate_damage()
 
-		base.health.take_damage(damage_amount)
+		if status_effect and bullet.current_type in PlayerManager.status_effects.keys():
+			var type: StatusEffectType = PlayerManager.status_effects[bullet.current_type]
+			status_effect.apply(type.name)
 
-		if flash_component:
-			flash_component.flash()
-
-		AudioManager.play_audio_3d(_hit_sound, global_position)
-		base.show_damage_label(bullet, damage_amount)
+		base.health.take_damage(damage_amount, {"bullet": bullet})
 	else:
-		bullet.bounce()
+		bullet.bounce(self)
 		return false
 
 	return true
@@ -67,8 +70,6 @@ func enemy_shot(bullet: EnemyBullet) -> void:
 
 	base.health.take_damage(PARRIED_DAMAGE * bullet.reflected_damage_multiplier)
 
-	if flash_component:
-		flash_component.flash()
 	bullet.confirm_hit()
 
 
@@ -95,8 +96,32 @@ func shoot(bullet_type: EnemyBulletType) -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player:
-		body.take_damage(COLLISION_DAMAGE)
-		body.knockback_from(global_position, COLLISION_KNOCKBACK)
+		body.take_damage(
+			int(
+				DifficultyManager.multiply(
+					DifficultyManager.ENEMY_TOUCH_DAMAGE,
+					touch_damage
+				)
+			)
+		)
+
+		body.knockback_from(global_position, knockback_force)
+
+
+func _on_health_took_damage(amount: float, meta: Dictionary) -> void:
+	if flash_component:
+		flash_component.flash()
+
+	if shake_component:
+		shake_component.shake()
+
+	if meta.has("bullet"):
+		var bullet: Bullet = meta["bullet"]
+		base.show_damage_label(bullet.global_position, amount)
+	else:
+		base.show_damage_label(global_position, amount)
+
+	AudioManager.play_audio_3d(_hit_sound, global_position)
 
 
 func _on_health_died() -> void:

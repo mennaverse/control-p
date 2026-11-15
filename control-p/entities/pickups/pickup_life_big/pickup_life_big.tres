@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://burw6jt2308of"]
+
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_0qxno"]
+[ext_resource type="PackedScene" uid="uid://b8ftnvoolejru" path="res://entities/pickups/pickup_life_big/pickup_life_big.tscn" id="2_wo7jn"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="3_kl0e4"]
+
+[resource]
+script = ExtResource("3_kl0e4")
+target_map_editor = 1
+models_sub_folder = "models/"
+rotation_offset = Vector3(0, 180, 0)
+scene_file = ExtResource("2_wo7jn")
+classname = "pickup_life_big"
+description = "Recovers 50%"
+class_properties = Dictionary[String, Variant]({
+"angles": Vector3(0, 0, 0),
+"diff": "easy normal hard nightmare"
+})
+auto_apply_to_matching_node_properties = true
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{\"path\": \"models/pickup_life_big.glb\", \"scale\": 32.0 }",
+"size": AABB(-8, -8, -8, 8, 8, 8)
+})
+metadata/_custom_type_script = "uid://ldfqjtq0br35"

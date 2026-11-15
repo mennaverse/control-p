@@ -258,7 +258,7 @@
 }
 // entity 11
 {
-"classname" "pickup_life"
+"classname" "pickup_life_medium"
 "origin" "0 2400 104"
 }
 // entity 12
@@ -281,7 +281,6 @@
 // entity 13
 {
 "classname" "func_door"
-"height" "12"
 "speed" "9"
 "angles" "0 -90 0"
 // brush 0

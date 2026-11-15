@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="StatusEffectType" format=3 uid="uid://bnpujjhjmskwq"]
+
+[ext_resource type="Texture2D" uid="uid://cicax56a43brh" path="res://sprites/fire.png" id="1_27xu5"]
+[ext_resource type="Script" uid="uid://dkor41t2jd1g1" path="res://resources/scripts/bullet_effects/status_effect_type.gd" id="1_peaao"]
+[ext_resource type="Script" uid="uid://va2yefvdu7uq" path="res://resources/scripts/bullet_effects/logic/in_flames_bullet_effect_logic.gd" id="2_v01b3"]
+
+[sub_resource type="Resource" id="Resource_qe2xm"]
+script = ExtResource("2_v01b3")
+metadata/_custom_type_script = "uid://va2yefvdu7uq"
+
+[resource]
+script = ExtResource("1_peaao")
+name = "in_flames"
+display_name = "In Flames"
+icon = ExtResource("1_27xu5")
+logic = SubResource("Resource_qe2xm")
+metadata/_custom_type_script = "uid://dkor41t2jd1g1"

@@ -1,0 +1,283 @@
+[gd_scene format=3 uid="uid://cq3ro8yaha5m1"]
+
+[ext_resource type="Script" uid="uid://c5lclel1ojc4l" path="res://entities/enemies/floty/enemy_floty.gd" id="1_fi6wn"]
+[ext_resource type="Script" uid="uid://dqsh5xco3dg1l" path="res://entities/enemies/enemy_base.gd" id="2_l4dj6"]
+[ext_resource type="PackedScene" uid="uid://dbgnatoewdrfh" path="res://models/blends/enemies/minions/floty/floty.blend" id="2_ww72x"]
+[ext_resource type="Script" uid="uid://djf3hdrw7kkwk" path="res://resources/scripts/bullet_damage_rule.gd" id="3_d3j8y"]
+[ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="4_0dxnh"]
+[ext_resource type="Resource" uid="uid://cwnsvggi4ug0d" path="res://resources/res/bullet_types/flame.tres" id="5_bo0mq"]
+[ext_resource type="PackedScene" uid="uid://dcjc5oelmgkcm" path="res://entities/enemies/common/damage_label.tscn" id="5_nft0y"]
+[ext_resource type="PackedScene" uid="uid://ceekfc3gw3f2i" path="res://entities/enemies/common/die_particle.tscn" id="6_mdy5t"]
+[ext_resource type="Script" uid="uid://dc6wpj6psoe24" path="res://shared_components/flash_component.gd" id="7_o5cld"]
+[ext_resource type="Material" uid="uid://dijyc4fodstm" path="res://entities/enemies/common/flash_material.tres" id="8_mdy5t"]
+[ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="9_enmu7"]
+[ext_resource type="PackedScene" uid="uid://dx187tdyyxh6p" path="res://entities/enemies/common/status_effect_viewport.tscn" id="9_nuf2n"]
+[ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="10_k8ljt"]
+[ext_resource type="Script" uid="uid://b2ytg241eti8e" path="res://shared_components/shake_component.gd" id="10_n1wwl"]
+[ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="11_ft5m8"]
+[ext_resource type="Script" uid="uid://ch118xfpvg7hx" path="res://resources/scripts/bullet_effects/status_effect.gd" id="12_m0fah"]
+[ext_resource type="Resource" uid="uid://bnpujjhjmskwq" path="res://resources/res/bullet_effects/type_in_flames.tres" id="13_f1o4y"]
+[ext_resource type="Script" uid="uid://b3kiehdxb0twn" path="res://entities/enemies/floty/states/enemy_floty_idle_state.gd" id="13_hasvs"]
+[ext_resource type="Script" uid="uid://uucq0rbjiy1w" path="res://entities/enemies/floty/states/enemy_floty_chasing_state.gd" id="14_ejkga"]
+[ext_resource type="Script" uid="uid://yusf3g51glgr" path="res://entities/enemies/floty/states/enemy_floty_shooting_state.gd" id="16_rnr38"]
+[ext_resource type="Script" uid="uid://bnl4g0edvval7" path="res://entities/enemies/floty/states/enemy_floty_unblock_path_state.gd" id="17_ejkga"]
+[ext_resource type="Resource" uid="uid://beo5d2c2hw3hm" path="res://resources/res/enemy_bullets/parryable.tres" id="20_f1o4y"]
+
+[sub_resource type="Resource" id="Resource_wh6rv"]
+script = ExtResource("3_d3j8y")
+bullet_type = ExtResource("4_0dxnh")
+metadata/_custom_type_script = "uid://djf3hdrw7kkwk"
+
+[sub_resource type="Resource" id="Resource_nuf2n"]
+script = ExtResource("3_d3j8y")
+bullet_type = ExtResource("5_bo0mq")
+metadata/_custom_type_script = "uid://djf3hdrw7kkwk"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enmu7"]
+radius = 0.62979794
+height = 1.2743292
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k8ljt"]
+radius = 0.6899414
+height = 1.434082
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wh6rv"]
+radius = 3.5
+
+[sub_resource type="Curve" id="Curve_ft5m8"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.75404525, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_w28g0"]
+curve = SubResource("Curve_ft5m8")
+
+[sub_resource type="Curve" id="Curve_hasvs"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ejkga"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.2528302, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_n1wwl"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_v1r2g"]
+curve_x = SubResource("Curve_hasvs")
+curve_y = SubResource("Curve_ejkga")
+curve_z = SubResource("Curve_n1wwl")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rnr38"]
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveXYZTexture_v1r2g")
+alpha_curve = SubResource("CurveTexture_w28g0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p3lsr"]
+render_priority = 10
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+specular_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.44492796, 0.44154894, 1)
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_m0fah"]
+material = SubResource("StandardMaterial3D_p3lsr")
+size = Vector2(1.2, 2)
+
+[sub_resource type="Animation" id="Animation_lp7wp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AppearParticle:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AppearParticle:draw_pass_1:size:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(2, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_md3yn"]
+resource_name = "appear"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AppearParticle:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AppearParticle:draw_pass_1:size:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.1, -2, 1.2, -0.02777778, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.2)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f1o4y"]
+_data = {
+&"RESET": SubResource("Animation_lp7wp"),
+&"appear": SubResource("Animation_md3yn")
+}
+
+[sub_resource type="Resource" id="Resource_rnr38"]
+script = ExtResource("12_m0fah")
+type = ExtResource("13_f1o4y")
+duration = 2.0
+tick_rate = 0.5
+metadata/_custom_type_script = "uid://ch118xfpvg7hx"
+
+[node name="EnemyFloty" type="CharacterBody3D" unique_id=488464331 node_paths=PackedStringArray("shooting_muzzle", "bullet_dodge_area", "base", "animation_player", "knockback_player_area", "flash_component", "shake_component", "die_particle", "status_effect")]
+collision_layer = 11
+collision_mask = 15
+motion_mode = 1
+script = ExtResource("1_fi6wn")
+shooting_muzzle = NodePath("Model/ShootingMuzzle")
+bullet_dodge_area = NodePath("Model/BulletDodgeArea")
+base = NodePath("EnemyBase")
+animation_player = NodePath("Model/floty/AnimationPlayer")
+knockback_player_area = NodePath("KnockbackPlayerArea3D")
+flash_component = NodePath("FlashComponent")
+shake_component = NodePath("ShakeComponent")
+die_particle = NodePath("DieParticle")
+status_effect = NodePath("StatusEffectComponent")
+
+[node name="EnemyBase" type="Node" parent="." unique_id=1240713066 node_paths=PackedStringArray("model", "collisions", "health", "state_machine", "appear_particles", "appear_timer")]
+script = ExtResource("2_l4dj6")
+damage_rules = Array[ExtResource("3_d3j8y")]([SubResource("Resource_wh6rv"), SubResource("Resource_nuf2n")])
+model = NodePath("../Model")
+collisions = [NodePath("../CollisionShape3D"), NodePath("../KnockbackPlayerArea3D/CollisionShape3D")]
+health = NodePath("../HealthComponent")
+state_machine = NodePath("../EnemyStateMachine")
+appear_particles = NodePath("../AppearParticle")
+appear_timer = NodePath("../AppearParticle/AppearTimer")
+damage_label_scene = ExtResource("5_nft0y")
+metadata/_custom_type_script = "uid://dqsh5xco3dg1l"
+
+[node name="DieParticle" parent="." unique_id=421904193 instance=ExtResource("6_mdy5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7197683, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=575538643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6280528, 0)
+shape = SubResource("CapsuleShape3D_enmu7")
+
+[node name="KnockbackPlayerArea3D" type="Area3D" parent="." unique_id=1007029157]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KnockbackPlayerArea3D" unique_id=2103267746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6226822, 0)
+shape = SubResource("CapsuleShape3D_k8ljt")
+
+[node name="Model" type="Node3D" parent="." unique_id=4226699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="floty" parent="Model" unique_id=2057389035 instance=ExtResource("2_ww72x")]
+transform = Transform3D(-0.9, 0, -7.86805e-08, 0, 0.9, 0, 7.86805e-08, 0, -0.9, 0, -0.5, 0)
+
+[node name="ShootingMuzzle" type="Marker3D" parent="Model" unique_id=1925568288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.031, 0.731)
+
+[node name="BulletDodgeArea" type="Area3D" parent="Model" unique_id=1652624914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/BulletDodgeArea" unique_id=2088130812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_wh6rv")
+
+[node name="AppearParticle" type="GPUParticles3D" parent="." unique_id=51207212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5338361, 0)
+emitting = false
+amount = 1
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_rnr38")
+draw_pass_1 = SubResource("QuadMesh_m0fah")
+
+[node name="AppearTimer" type="Timer" parent="AppearParticle" unique_id=59882535]
+one_shot = true
+
+[node name="EntityAnimationPlayer" type="AnimationPlayer" parent="AppearParticle" unique_id=1493992032]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_f1o4y")
+
+[node name="StatusEffectViewport" parent="." unique_id=528582203 node_paths=PackedStringArray("status_effect_component") instance=ExtResource("9_nuf2n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4912938, 0)
+status_effect_component = NodePath("../StatusEffectComponent")
+
+[node name="FlashComponent" type="Node" parent="." unique_id=2041484719 node_paths=PackedStringArray("models")]
+script = ExtResource("7_o5cld")
+flash_material = ExtResource("8_mdy5t")
+models = [NodePath("../Model/floty/Armature/Skeleton3D/PixelCube")]
+metadata/_custom_type_script = "uid://dc6wpj6psoe24"
+
+[node name="ShakeComponent" type="Node" parent="." unique_id=140860022 node_paths=PackedStringArray("what_to_shake")]
+script = ExtResource("10_n1wwl")
+shake_enabled = true
+shake_intensity = 0.2
+what_to_shake = NodePath("../Model")
+metadata/_custom_type_script = "uid://b2ytg241eti8e"
+
+[node name="StatusEffectComponent" type="Node" parent="." unique_id=362441786 node_paths=PackedStringArray("base")]
+script = ExtResource("9_enmu7")
+base = NodePath("../EnemyBase")
+can_have_effects = Array[ExtResource("12_m0fah")]([SubResource("Resource_rnr38")])
+metadata/_custom_type_script = "uid://cbwt64fsu8ewr"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=422448082]
+script = ExtResource("10_k8ljt")
+max_health = 24.0
+initial_health = 24.0
+metadata/_custom_type_script = "uid://cnm06yi74ecaa"
+
+[node name="EnemyStateMachine" type="Node" parent="." unique_id=908134841 node_paths=PackedStringArray("enemy")]
+script = ExtResource("11_ft5m8")
+enemy = NodePath("..")
+metadata/_custom_type_script = "uid://b5tpnxq3gns6o"
+
+[node name="Idle" type="Node" parent="EnemyStateMachine" unique_id=8944973]
+script = ExtResource("13_hasvs")
+has_physics_process = false
+metadata/_custom_type_script = "uid://b3kiehdxb0twn"
+
+[node name="Chasing" type="Node" parent="EnemyStateMachine" unique_id=1125346273]
+script = ExtResource("14_ejkga")
+metadata/_custom_type_script = "uid://uucq0rbjiy1w"
+
+[node name="Shooting" type="Node" parent="EnemyStateMachine" unique_id=1474463560]
+script = ExtResource("16_rnr38")
+bullet_type = ExtResource("20_f1o4y")
+
+[node name="UnblockPath" type="Node" parent="EnemyStateMachine" unique_id=1110483527]
+script = ExtResource("17_ejkga")
+
+[editable path="Model/floty"]

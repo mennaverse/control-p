@@ -1715,7 +1715,7 @@
 "activatable" "1"
 "receivers" "door_upstairs"
 "starts_open" "1"
-"speed" "16"
+"speed" "25"
 "wait" "0"
 "angles" "0 90 0"
 // brush 0
@@ -2338,7 +2338,7 @@
 "classname" "func_door"
 "activatable" "1"
 "wait" "0"
-"speed" "16"
+"speed" "25"
 "starts_open" "1"
 "receivers" "door_downstairs_entry"
 // brush 0
@@ -2421,6 +2421,7 @@
 {
 "classname" "enemy_riran"
 "origin" "272 3288 -248"
+"diff" "normal hard nightmare"
 "_tb_group" "62"
 }
 // entity 71
@@ -2428,6 +2429,7 @@
 "classname" "enemy_riran"
 "origin" "272 3424 -248"
 "order" "1"
+"diff" "normal hard nightmare"
 "_tb_group" "62"
 }
 // entity 72
@@ -2489,6 +2491,7 @@
 "classname" "enemy_riran"
 "origin" "312 4360 -248"
 "order" "5"
+"diff" "normal hard nightmare"
 "_tb_group" "63"
 }
 // entity 80
@@ -2504,6 +2507,7 @@
 "origin" "808 4360 -248"
 "angles" "0 180 0"
 "order" "5"
+"diff" "normal hard nightmare"
 "_tb_group" "63"
 }
 // entity 82
@@ -2518,6 +2522,7 @@
 {
 "classname" "enemy_agnomalis"
 "origin" "312 3352 -248"
+"diff" "hard nightmare"
 "_tb_group" "63"
 }
 // entity 84
@@ -2541,6 +2546,7 @@
 "origin" "728 3784 -248"
 "angles" "0 120 0"
 "order" "3"
+"diff" "hard nightmare"
 "_tb_group" "63"
 }
 // entity 87
@@ -2549,6 +2555,7 @@
 "origin" "392 3784 -248"
 "angles" "0 60 0"
 "order" "3"
+"diff" "hard nightmare"
 "_tb_group" "63"
 }
 // entity 88
@@ -2612,12 +2619,12 @@
 }
 // entity 95
 {
-"classname" "pickup_life"
+"classname" "pickup_life_medium"
 "origin" "-152 3384 8"
 }
 // entity 96
 {
-"classname" "pickup_life"
+"classname" "pickup_life_medium"
 "origin" "-152 3448 8"
 }
 // entity 97
@@ -2654,7 +2661,7 @@
 }
 // entity 101
 {
-"classname" "pickup_life"
+"classname" "pickup_life_medium"
 "origin" "-152 3512 8"
 }
 // entity 102
@@ -2687,6 +2694,7 @@
 {
 "classname" "teleporter_hub"
 "origin" "-2224 1608 -72"
+"target_level" "level_furnace_03"
 }
 // entity 106
 {
@@ -2810,8 +2818,9 @@
 }
 // entity 117
 {
-"classname" "pickup_life"
+"classname" "pickup_life_medium"
 "origin" "560 4680 -248"
+"diff" "easy normal"
 }
 // entity 118
 {
@@ -4032,13 +4041,13 @@
 }
 // entity 121
 {
-"classname" "pickup_life"
+"classname" "pickup_life_medium"
 "origin" "-144 2760 8"
 "_tb_layer" "45"
 }
 // entity 122
 {
-"classname" "pickup_life"
+"classname" "pickup_life_medium"
 "origin" "112 2760 8"
 "_tb_layer" "45"
 }

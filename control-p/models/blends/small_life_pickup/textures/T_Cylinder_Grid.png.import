@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8hadyt7sfvko"
-path="res://.godot/imported/loading_under.png-da20968b91c4c3da91cea322186f1c43.ctex"
+uid="uid://ck0ymn2oo1pt7"
+path="res://.godot/imported/T_Cylinder_Grid.png-a36be5b00a10babffb113cf560b5189e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/loading_under.png"
-dest_files=["res://.godot/imported/loading_under.png-da20968b91c4c3da91cea322186f1c43.ctex"]
+source_file="res://models/blends/small_life_pickup/textures/T_Cylinder_Grid.png"
+dest_files=["res://.godot/imported/T_Cylinder_Grid.png-a36be5b00a10babffb113cf560b5189e.ctex"]
 
 [params]
 

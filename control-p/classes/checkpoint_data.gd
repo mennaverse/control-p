@@ -6,6 +6,7 @@ var position: Vector3 = Vector3.ZERO
 var rotation: Vector3 = Vector3.ZERO
 var scene_id: String = ""
 var checkpoint_name: String = ""
+var current_bullet_type: String = ""
 var bullet_types_ammo: Dictionary = {} # Dictionary[StringName, int]
 var keys_collected: Array = [] # Array[String]
 var upgrades: Array = [] # Array[String]
@@ -41,6 +42,7 @@ func to_dict() -> Dictionary:
 		"rotation": rotation,
 		"scene_id": scene_id,
 		"checkpoint_name": checkpoint_name,
+		"current_bullet_type": current_bullet_type,
 		"bullet_types_ammo": bullet_types_ammo.duplicate_deep(),
 		"keys_collected": keys_collected.duplicate(),
 		"upgrades": upgrades.duplicate(),
@@ -59,6 +61,7 @@ static func from_dict(data: Dictionary) -> CheckpointData:
 		data.get("checkpoint_name", "")
 	)
 
+	checkpoint.current_bullet_type = data.get("current_bullet_type", "")
 	checkpoint.bullet_types_ammo = data.get("bullet_types_ammo", {})
 	checkpoint.keys_collected = data.get("keys_collected", [])
 	checkpoint.upgrades = data.get("upgrades", [])

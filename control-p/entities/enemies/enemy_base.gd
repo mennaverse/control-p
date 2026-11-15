@@ -12,6 +12,7 @@ const DAMAGE_LABEL_DURATION: float = 0.6
 
 @export_category("Settings")
 @export var order: int
+@export var diffs: Array[String] = []
 @export var parried_damage: float = 10.0
 @export var damage_rules: Array[BulletDamageRule] = []
 @export var blackboard: Dictionary = {}
@@ -37,8 +38,6 @@ var enabled: bool = false:
 			_try_acquire_player()
 			change_state(initial_state)
 			model.show()
-		else:
-			model.hide()
 var appear_audio: AudioReference
 
 
@@ -60,7 +59,16 @@ func set_parent_group(group_node: Node) -> void:
 			group_node._ready()
 
 
-func set_rotation_from_angles(angles: Vector3) -> void:
+func set_rotation_from_angles(angles: Vector3, only_model: bool = false) -> void:
+	if only_model:
+		model.global_rotation = Vector3(
+			deg_to_rad(angles.x),
+			deg_to_rad(angles.y),
+			deg_to_rad(angles.z)
+		)
+
+		return
+
 	get_parent().rotation = Vector3(
 			deg_to_rad(angles.x),
 			deg_to_rad(angles.y),
@@ -83,14 +91,16 @@ func _ready() -> void:
 		AudioPath.APPEAR
 	)
 
+	model.hide()
 
-func show_damage_label(bullet: Bullet, amount: float) -> void:
+
+func show_damage_label(global_position: Vector3, amount: float) -> void:
 	if not damage_label_scene:
 		return
 
 	var label: Label3D = damage_label_scene.instantiate()
 	add_sibling(label)
-	label.global_position = bullet.global_position
+	label.global_position = global_position
 	label.text = str(int(amount))
 
 	var tween: Tween = create_tween()
@@ -134,3 +144,4 @@ func _on_appear_timer_timeout() -> void:
 func die() -> void:
 	player.shake_camera(0.1, 0.2, false)
 	enabled = false
+	get_parent().queue_free()

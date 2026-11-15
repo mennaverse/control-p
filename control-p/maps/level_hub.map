@@ -326,7 +326,6 @@
 // entity 3
 {
 "classname" "func_door"
-"height" "12"
 "speed" "9"
 "_tb_group" "33"
 // brush 0
@@ -396,7 +395,6 @@
 // entity 5
 {
 "classname" "func_door"
-"height" "12"
 "speed" "9"
 "can_open" "0"
 "_tb_group" "34"
@@ -467,7 +465,6 @@
 // entity 7
 {
 "classname" "func_door"
-"height" "12"
 "speed" "9"
 "can_open" "0"
 "_tb_group" "35"
@@ -538,7 +535,6 @@
 // entity 9
 {
 "classname" "func_door"
-"height" "12"
 "speed" "9"
 "can_open" "0"
 "_tb_group" "36"
@@ -609,7 +605,6 @@
 // entity 11
 {
 "classname" "func_door"
-"height" "12"
 "speed" "9"
 "can_open" "0"
 "_tb_group" "37"
@@ -680,7 +675,6 @@
 // entity 13
 {
 "classname" "func_door"
-"height" "12"
 "speed" "9"
 "can_open" "0"
 "_tb_group" "38"

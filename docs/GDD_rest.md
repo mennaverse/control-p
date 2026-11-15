@@ -1,5 +1,3 @@
-
-
 ## Referências Visuais
 
 Links ou imagens que inspiram o estilo do jogo.
@@ -37,7 +35,7 @@ Exemplo:
 ## Tecnologias Utilizadas
 
 | Categoria     | Ferramenta   |
-|---------------|--------------|
+| ------------- | ------------ |
 | Engine        | Godot        |
 | Linguagem     | GDScript     |
 | Versionamento | Git + GitHub |
@@ -49,8 +47,9 @@ Exemplo:
 
 ## Playtests
 
-| Data  | Participantes | Principais problemas |
-|-------|---------------|----------------------|
+| Data | Participantes | Principais problemas |
+| ---- | ------------- | -------------------- |
+| 26/10/2026 | 10 | Movimentação rápida demais e imprecisa |
 
 ---
 
@@ -63,17 +62,20 @@ Exemplo:
 Jogadores não entendiam o objetivo inicial → tutorial adicionado.
 
 ---
+
 # 13. Cronograma
 
-detalhe os principais milestones do projeto.
-
+| Data       | Milestone           |
+| ---------- | ------------------- |
+| 25/10/2026 | Entrega da build de playtest |
+| 30/10/2026 | Entrega da build de playtest |
 
 # 14. Riscos do Projeto
 
-| Risco | Impacto | Mitigação |
-|-----|-----|-----|
-| IA muito complexa | atraso no projeto | simplificar comportamento |
-| performance baixa | experiência ruim | otimizar ou reduzir inimigos |
+| Risco             | Impacto           | Mitigação                    |
+| ----------------- | ----------------- | ---------------------------- |
+| IA muito complexa | atraso no projeto | simplificar comportamento    |
+| performance baixa | experiência ruim  | otimizar ou reduzir inimigos |
 
 ---
 
@@ -93,10 +95,10 @@ Exemplo:
 
 Registro de mudanças relevantes durante o projeto.
 
-| Data | Decisão | Motivo |
-|-----|-----|-----|
+| Data  | Decisão                     | Motivo              |
+| ----- | --------------------------- | ------------------- |
 | março | remover sistema de crafting | escopo muito grande |
-| abril | adicionar dash | melhorar mobilidade |
+| abril | adicionar dash              | melhorar mobilidade |
 
 ---
 
@@ -104,10 +106,10 @@ Registro de mudanças relevantes durante o projeto.
 
 Liste assets externos utilizados.
 
-| Recurso | Fonte | Licença |
-|-----|-----|-----|
-| sprites | OpenGameArt | CC0 |
-| música | compositor X | CC-BY |
+| Recurso | Fonte        | Licença |
+| ------- | ------------ | ------- |
+| sprites | OpenGameArt  | CC0     |
+| música  | compositor X | CC-BY   |
 
 ---
 
@@ -120,4 +122,3 @@ Explique brevemente:
 - o que faria diferente
 
 1–3 parágrafos são suficientes.
-

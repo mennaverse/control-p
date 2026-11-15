@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDFile" format=3 uid="uid://boks7tlx0tuis"]
+
+[ext_resource type="Resource" uid="uid://bf3vaesxvi3xy" path="res://entities/effects/screen_shaker/screen_shaker.tres" id="1_1bbd1"]
+[ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="1_jpm5x"]
+
+[resource]
+script = ExtResource("1_jpm5x")
+fgd_name = "Effects"
+entity_definitions = Array[Resource]([ExtResource("1_1bbd1")])
+metadata/_custom_type_script = "uid://drlmgulwbjwqu"

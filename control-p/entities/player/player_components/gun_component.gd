@@ -8,6 +8,7 @@ signal bullet_type_changed(new_bullet_type: BulletType)
 
 
 @export_category("References")
+@export var player: Player
 @export var bullet_scene: PackedScene
 @export var camera: Camera3D
 @export var muzzle: Marker3D
@@ -17,6 +18,7 @@ signal bullet_type_changed(new_bullet_type: BulletType)
 
 @export_category("Settings")
 @export var shoot_frequency: float = 0.2
+@export var max_aim_distance: float = 1000.0
 
 var is_shooting: bool = false
 var shoot_timer: float = 0.0
@@ -108,7 +110,7 @@ func shoot() -> void:
 	
 	shooting_arm.shoot()
 	bullet_shot.emit(PlayerManager.current_bullet_type, PlayerManager.current_bullet_type.remaining_ammo)
-	bullet.fire(target, PlayerManager.current_bullet_type)
+	bullet.fire(target, PlayerManager.current_bullet_type, player)
 
 
 func set_bullet_type(type: BulletType, from_upgrade: bool = false) -> void:
@@ -127,7 +129,19 @@ func get_aim_direction() -> Vector3:
 	var viewport: Viewport = get_viewport()
 	var center: Vector2 = viewport.get_visible_rect().size * 0.5
 	
-	var dir: Vector3 = camera.project_ray_normal(center)
+	var ray_origin: Vector3 = camera.project_ray_origin(center)
+	var ray_direction: Vector3 = camera.project_ray_normal(center)
+	var ray_end: Vector3 = ray_origin + ray_direction * max_aim_distance
+
+	var space_state: PhysicsDirectSpaceState3D = camera.get_world_3d().direct_space_state
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(ray_origin, ray_end)
+	query.exclude = [player.get_rid()]
+
+	var result: Dictionary = space_state.intersect_ray(query)
+
+	var target_point: Vector3 = result.get("position", ray_end)
+
+	var dir: Vector3 = (target_point - ray_origin).normalized()
 	
 	return dir.normalized()
 

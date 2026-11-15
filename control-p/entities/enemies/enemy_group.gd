@@ -13,6 +13,7 @@ signal finished
 var enemies_left: int = 0
 var enemies: Array[EnemyBase] = []
 var activated: bool = false
+var summoned: bool = false
 
 
 func _ready() -> void:
@@ -30,10 +31,14 @@ func _ready() -> void:
 	if is_defeated():
 		queue_free()
 		return
-	
+
 	for enemy in get_children():
 		var enemy_base: EnemyBase = enemy.find_child("EnemyBase")
 		if enemy_base is EnemyBase:
+			if not summoned and DifficultyManager.current_difficulty not in enemy_base.diffs:
+				enemy.queue_free()
+				continue
+
 			enemies_left += 1
 			enemy_base.health.died.connect(_on_enemy_dead)
 			enemy_base.enabled = false
@@ -62,16 +67,21 @@ func _activate(_activator: Activator = null) -> void:
 
 func appear() -> void:
 	if enemies.is_empty():
+		_check_defeated()
 		return
 	
 	for i in enemies.size():
 		var enemy: EnemyBase = enemies[i]
-		enemy.appear_timer.start(time_to_appear * enemy.order + 0.05)
+		if enemy:
+			enemy.appear_timer.start(time_to_appear * enemy.order + 0.05)
 
 
 func _on_enemy_dead() -> void:
 	enemies_left = maxi(enemies_left - 1, 0)
-	
+	_check_defeated()
+
+
+func _check_defeated() -> void:
 	if enemies_left <= 0:
 		for receiver: String in receivers_array:
 			if not receiver.is_empty() and not PlayerManager.enemy_groups_defeated.has(receiver):

@@ -28,6 +28,35 @@
 [ext_resource type="Script" uid="uid://cw3kr5ub6s68y" path="res://entities/player/player_components/death_component.gd" id="23_ghoj8"]
 [ext_resource type="Script" uid="uid://chxespdudric4" path="res://entities/player/player_components/use_component.gd" id="24_t1t22"]
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_t5r01"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.2
+emission_ring_radius = 0.7
+emission_ring_inner_radius = 0.6
+emission_ring_cone_angle = 90.0
+use_rotation_3d = true
+rotation_3d_min = Vector3(-90, 0, 90)
+rotation_3d_max = Vector3(-90, 0, 90)
+direction = Vector3(0, 0, 1)
+spread = 0.0
+initial_velocity_min = 5.7999997
+initial_velocity_max = 5.7999997
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_els5k"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(1, 1, 1, 0.0627451)
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_ybbji"]
+material = SubResource("StandardMaterial3D_els5k")
+size = Vector2(0.1, 0.5)
+
 [sub_resource type="Resource" id="Resource_t1t22"]
 script = ExtResource("4_ghoj8")
 transition = 9
@@ -104,6 +133,19 @@ grenade_launcher = NodePath("GrenadeLauncherComponent")
 death = NodePath("DeathComponent")
 use = NodePath("UseComponent")
 
+[node name="DashParticlesPivot" type="Node3D" parent="." unique_id=64266371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91736627, 0)
+top_level = true
+
+[node name="DashParticles" type="GPUParticles3D" parent="DashParticlesPivot" unique_id=1193719851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9859794e-08, 0, -0.7280142)
+emitting = false
+amount = 12
+lifetime = 0.18000000000000002
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_t5r01")
+draw_pass_1 = SubResource("QuadMesh_ybbji")
+
 [node name="Decal" type="Decal" parent="." unique_id=2088534494]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7, 0)
 size = Vector3(0.7, 15, 0.7)
@@ -148,7 +190,7 @@ top_level = true
 cull_mask = 524287
 
 [node name="GunMarker3D" type="Marker3D" parent="Head/Camera3D" unique_id=409502245]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.354, -0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21437818, -0.5)
 
 [node name="GrenadeMarker3D" type="Marker3D" parent="Head/Camera3D" unique_id=2013460303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3671139, 0.26797342, -0.93542814)
@@ -269,14 +311,18 @@ process_material = SubResource("ParticleProcessMaterial_wh6rv")
 [node name="GrenadeTimer" type="Timer" parent="." unique_id=390920303]
 one_shot = true
 
-[node name="MovementComponent" type="Node" parent="." unique_id=737484975 node_paths=PackedStringArray("body", "stair_ahead_raycast", "stair_below_raycast", "camera")]
+[node name="MovementComponent" type="Node" parent="." unique_id=737484975 node_paths=PackedStringArray("body", "stair_ahead_raycast", "stair_below_raycast", "camera", "dash_particles_pivot", "dash_particles")]
 script = ExtResource("7_j3ovn")
 double_jump_required_upgrade = ExtResource("14_eyb6c")
 body = NodePath("..")
 stair_ahead_raycast = NodePath("../StairAheadRayCast3D")
 stair_below_raycast = NodePath("../StairBelowRayCast3D")
 camera = NodePath("../CameraComponent")
+dash_particles_pivot = NodePath("../DashParticlesPivot")
+dash_particles = NodePath("../DashParticlesPivot/DashParticles")
+dash_cooldown = 1.8
 max_ground_speed = 8.0
+max_ground_back_speed = 8.0
 metadata/_custom_type_script = "uid://dhn74bi1v71hq"
 
 [node name="CameraComponent" type="Node" parent="." unique_id=1226102313 node_paths=PackedStringArray("movement", "player", "camera", "pcam")]
@@ -287,8 +333,9 @@ camera = NodePath("../Head/Camera3D")
 pcam = NodePath("../Head/MainPhantomCamera3D")
 metadata/_custom_type_script = "uid://beglcrjgmeth"
 
-[node name="GunComponent" type="Node" parent="." unique_id=1531585540 node_paths=PackedStringArray("camera", "muzzle", "bullets_node", "sub_viewport_camera", "shooting_arm")]
+[node name="GunComponent" type="Node" parent="." unique_id=1531585540 node_paths=PackedStringArray("player", "camera", "muzzle", "bullets_node", "sub_viewport_camera", "shooting_arm")]
 script = ExtResource("4_bls4j")
+player = NodePath("..")
 bullet_scene = ExtResource("5_fkugw")
 camera = NodePath("../Head/Camera3D")
 muzzle = NodePath("../Head/Camera3D/GunMarker3D")
