@@ -18,8 +18,9 @@
 [ext_resource type="PackedScene" uid="uid://da7nyvo7jfica" path="res://entities/pickups/pickup_ammo_normal/pickup_ammo_normal.tscn" id="28_bkiu5"]
 [ext_resource type="Script" uid="uid://dvrbs85x64yv8" path="res://entities/activator/activators/activator_area/activator_area.gd" id="29_yht1u"]
 [ext_resource type="PackedScene" uid="uid://c13bxokk0rbsg" path="res://entities/interactable_props/player_spawner/player_spawner.tscn" id="34_2mhc6"]
-[ext_resource type="PackedScene" uid="uid://r2xp0djyxc60" path="res://entities/pickups/pickup_life/pickup_life.tscn" id="41_x8n70"]
+[ext_resource type="PackedScene" uid="uid://r2xp0djyxc60" path="res://entities/pickups/pickup_life_medium/pickup_life_medium.tscn" id="41_x8n70"]
 [ext_resource type="PackedScene" uid="uid://611snmfmwtcu" path="res://entities/interactable_props/checkpoint/checkpoint.tscn" id="42_l14sv"]
+
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_gr0sw"]
 vertices = PackedVector3Array(17, 2.5, 2, 17, 2.5, -2, 16.25, 2, -2, 16.5, 2.25, 2.25, 16.25, 1.5, -3, 5, 1.5, -8, 15, 1.5, -2.6666665, 20, 1.5, 8, 20, 1.5, 3.25, 16.75, 1.5, 3.25, 5, 1.5, 8, 20, 1.5, -3, 20, 1.5, -8, 15.222221, 1.5, 2.8888893, 68, 3.5, 1.75, 68.5, 3.5, 1.5, 68.5, 3.5, -1.5, 68, 3.5, -1.75, 52, 3.5, -8, 52, 3.5, 8, 68, 3.5, -8, 68, 3.5, 8, -2.5, 1.5, -2, -2.5, 1.5, 2, 3.5, 1.5, 2, 3.5, 1.5, -2, 29.75, 3.5, 2, 30, 3.5, 5.5, 32.5, 3.5, 5.5, 32.5, 3.5, -2, 19.833334, 3.5, 2, 19.818182, 3.5, -2, 34.25, 3.5, -2, 34.25, 3.5, 2, 41, 3.5, 2, 41, 3.5, -2, 42, 9.5, -2, 42, 9.5, 2, 51.25, 9.5, 2, 51.25, 9.5, -2, 70.25, 3.5, -1.5, 70.25, 3.5, 1.5, 76.5, 3.5, 1.5, 76.5, 3.5, -1.5)

@@ -2,9 +2,13 @@ class_name GameUI
 extends Control
 
 
+const CROSSED_CROSSHAIR_DURATION: float = 0.3
+
+
 @export var boss_health_container_scene: PackedScene
 @export var restart_threshold: float = 1.0
 @export var ammo_containers: Array[AmmoContainer] = []
+@export var crossed_crosshair_rect: Control
 @export var bosses_health_container: Control
 @export var integrity_label: Label
 @export var health_bar_fill: ColorRect
@@ -13,6 +17,7 @@ extends Control
 @export var cannot_use_reason_container: Control
 @export var pause_container: PauseContainer
 @export var checkpoint_reached_container: CheckpointReachedContainer
+@export var dash_indicator_bar: TextureProgressBar
 
 var max_health: float
 var shader_health: float = 1.0:
@@ -27,13 +32,16 @@ var shader_damage: float = 1.0:
 var _last_health: float = 0.0
 var _current_boss_containers: Array[BossHealthContainer] = []
 var _cannot_use_reason_label: RichTextLabel
+var _crossed_crosshair_tween: Tween
 
 
 func _ready() -> void:
+	PlayerManager.enemy_hit.connect(_on_enemy_hit)
 	PlayerManager.checkpoint_reached.connect(_on_checkpoint_reached)
 	PlayerManager.boss_entered.connect(_on_boss_entered)
 	PlayerManager.boss_died.connect(_on_boss_died)
 	PlayerManager.upgraded.connect(_on_upgraded)
+	crossed_crosshair_rect.visible = false
 	interaction_container.visible = false
 	pause_container.disappear()
 	_last_health = max_health
@@ -50,6 +58,10 @@ func _input(event: InputEvent) -> void:
 			pause_container.disappear()
 		else:
 			pause_container.appear()
+
+
+func set_dash_indicator(value: float) -> void:
+	dash_indicator_bar.value = value
 
 
 func set_health(health: float) -> void:
@@ -111,6 +123,27 @@ func set_bullet_type(bullet_type: BulletType) -> void:
 			ammo_container.set_selected(false)	
 
 
+func hit_enemy() -> void:
+	if _crossed_crosshair_tween:
+		_crossed_crosshair_tween.kill()
+
+	crossed_crosshair_rect.visible = true
+	crossed_crosshair_rect.modulate.a = 1.0
+
+	_crossed_crosshair_tween = create_tween()
+
+	_crossed_crosshair_tween.tween_property(
+		crossed_crosshair_rect,
+		"modulate:a",
+		0.0,
+		CROSSED_CROSSHAIR_DURATION #* 0.5
+	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_delay(CROSSED_CROSSHAIR_DURATION * 0.5)
+
+	_crossed_crosshair_tween \
+		.tween_callback(crossed_crosshair_rect.hide) \
+		.set_delay(CROSSED_CROSSHAIR_DURATION + (CROSSED_CROSSHAIR_DURATION * 0.5))
+
+
 func show_death_screen() -> void:
 	if DeathScreen.pressed_restart_early:
 		return
@@ -134,6 +167,10 @@ func set_interaction_visible(_collider: Node3D, _visible: bool) -> void:
 
 func _update_integrity_label(percentage: float) -> void:
 	integrity_label.text = str(round(percentage * 100)) + "%"
+
+
+func _on_enemy_hit() -> void:
+	hit_enemy()
 
 
 func _on_checkpoint_reached(_checkpoint: Checkpoint) -> void:

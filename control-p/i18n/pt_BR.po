@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: entities/interactable_props/door/door.gd:146
+#: entities/interactable_props/door/door.gd:153
 msgid "Missing Activators Colon"
 msgstr "Faltando ativadores:"
 
@@ -45,6 +45,10 @@ msgid "Jump"
 msgstr "Pular"
 
 #: entities/player/game_ui/game_ui.tscn
+msgid "Dash"
+msgstr "Arrancada"
+
+#: entities/player/game_ui/game_ui.tscn
 msgid "Restart Checkpoint"
 msgstr "Reiniciar Checkpoint"
 
@@ -52,31 +56,14 @@ msgstr "Reiniciar Checkpoint"
 msgid "Restart Map"
 msgstr "Reiniciar Mapa"
 
-#: main_scenes/main_menu/main_menu.tscn
-msgid "CONTROL-P"
-msgstr "CONTROL-P"
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Back"
+msgstr "Voltar"
 
-#: main_scenes/main_menu/main_menu.tscn
-msgid "Play Tutorial"
-msgstr "Jogar Tutorial"
-
-#: main_scenes/main_menu/main_menu.tscn
-msgid "Play Demo"
-msgstr "Jogar Demonstração"
-
-#: main_scenes/main_menu/main_menu.tscn
 #: autoloads/settings_panel/settings_panel.tscn
 #: entities/player/game_ui/components/pause_container.tscn
 msgid "Settings"
 msgstr "Opções"
-
-#: main_scenes/main_menu/main_menu.tscn
-msgid "Exit"
-msgstr "Sair"
-
-#: autoloads/settings_panel/settings_panel.tscn
-msgid "Back"
-msgstr "Voltar"
 
 #: autoloads/settings_panel/settings_panel.tscn
 msgid "Internationalization"
@@ -160,7 +147,7 @@ msgstr "Sair para menu principal"
 msgid "Quit to desktop"
 msgstr "Sair para desktop"
 
-#: autoloads/player_manager/player_manager.gd:138
+#: autoloads/player_manager/player_manager.gd:141
 msgid "Entry"
 msgstr "Entrada"
 
@@ -178,6 +165,46 @@ msgstr "Lig."
 #: autoloads/settings_panel/settings_panel.gd:140
 msgid "Off"
 msgstr "Desl."
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:29
+msgid "Easy"
+msgstr "[font_size=32]Fácil[/font_size]"
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:30
+msgid "For a relaxed experience."
+msgstr "[font_size=18]Para uma experiência relaxante.[/font_size]"
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:39
+msgid "Normal"
+msgstr "[font_size=32]Normal[font_size]"
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:40
+msgid "A balanced challenge."
+msgstr "[font_size=18]Um desafio balanceado.[/font_size]"
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:49
+msgid "Hard"
+msgstr "[font_size=32]Difícil[/font_size]"
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:50
+msgid "For experienced players."
+msgstr "[font_size=18]Para jogadores experientes.[/font_size]"
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:59
+msgid "Nightmare"
+msgstr "[font_size=32]Pesadelo[/font_size]"
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:60
+msgid "The worst one."
+msgstr "[font_size=18]O pior deles.[/font_size]"
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:68
+msgid "Unknown"
+msgstr "[font_size=32]Desconhecido[/font_size]"
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:69
+msgid "Unknown difficulty."
+msgstr "[font_size=18]Dificuldade desconhecida.[/font_size]"
 
 msgid "control-p"
 msgstr "Control-P"
@@ -219,9 +246,6 @@ msgid "enemy_group_post_gold_key"
 msgstr ""
 
 msgid "door_post_gold_key"
-msgstr ""
-
-msgid "enemy_group_collectable_01"
 msgstr ""
 
 msgid "enemy_group_entry_01"
@@ -296,6 +320,9 @@ msgstr ""
 msgid "enemy_group_third_encounter_04"
 msgstr ""
 
+msgid "boat_finish_level_floor"
+msgstr ""
+
 msgid "door_third_encounter_04"
 msgstr ""
 
@@ -357,3 +384,15 @@ msgstr ""
 
 msgid "enemy_group_entry"
 msgstr ""
+
+msgid "CONTROL-P"
+msgstr "CONTROL-P"
+
+msgid "Play Tutorial"
+msgstr "Jogar Tutorial"
+
+msgid "Play Demo"
+msgstr "Jogar Demonstração"
+
+msgid "Exit"
+msgstr "Sair"

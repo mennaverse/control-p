@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://c33itk3k5rghg"]
 
 [ext_resource type="Script" uid="uid://cagngtmtfm6gg" path="res://autoloads/fader/fader.gd" id="1_vj3iq"]
-[ext_resource type="Texture2D" uid="uid://b7r4rpp8fuc8w" path="res://textures/loading_progress.png" id="2_7jbb3"]
+[ext_resource type="Texture2D" uid="uid://b7r4rpp8fuc8w" path="res://sprites/loading_progress.png" id="2_7jbb3"]
+
 
 [node name="Fader" type="Node" unique_id=136088615 node_paths=PackedStringArray("fader", "progress_bar")]
 process_mode = 3

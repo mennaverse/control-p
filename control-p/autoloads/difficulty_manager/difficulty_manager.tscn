@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://xecnrpy1oi3a"]
+
+[ext_resource type="Script" uid="uid://b6pa8xtet7gga" path="res://autoloads/difficulty_manager/difficulty_manager.gd" id="1_1v2to"]
+
+[node name="DifficultyManager" type="Node" unique_id=496198937]
+script = ExtResource("1_1v2to")

@@ -12,11 +12,13 @@ var _enemy: EnemyGShooter
 var _jumped: bool = false
 var _elapsed_time: float = 0.0
 var _requested_rotation: float = 0.0
+var _fire_rate: float = 1.0
 
 
 func _post_setup() -> void:
 	_enemy = state_machine.enemy
 	should_move = _enemy.base.blackboard.get("should_move", true)
+	_fire_rate = DifficultyManager.difficulty_info.get(DifficultyManager.FIRE_RATE, 1.0)
 
 
 func _enter_state() -> void:
@@ -46,7 +48,7 @@ func _state_process(_delta: float) -> void:
 func _state_physics_process(delta: float) -> void:
 	_elapsed_time += delta
 
-	if _jumped and _elapsed_time >= time_to_shoot:
+	if _jumped and _elapsed_time >= time_to_shoot / _fire_rate:
 		state_machine.change_state(&"shooting")
 		return
 

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://mcmc0uxyl4ay"]
+
+[ext_resource type="Resource" uid="uid://tuyeaio1s7fu" path="res://entities/enemies/common/enemy_base.tres" id="1_4al38"]
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="2_t5u2t"]
+[ext_resource type="PackedScene" uid="uid://cq3ro8yaha5m1" path="res://entities/enemies/floty/enemy_floty.tscn" id="3_fmvnj"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="4_qkqjl"]
+
+[resource]
+script = ExtResource("4_qkqjl")
+target_map_editor = 1
+models_sub_folder = "models/"
+scene_file = ExtResource("3_fmvnj")
+apply_rotation_on_map_build = false
+classname = "enemy_floty"
+description = "Floty"
+base_classes = Array[Resource]([ExtResource("1_4al38")])
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{\"path\": \"models/enemy_floty.glb\", \"scale\": 32.0 }",
+"size": AABB(-8, -8, -8, 8, 8, 8)
+})
+metadata/_custom_type_script = "uid://ldfqjtq0br35"

@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: entities/interactable_props/door/door.gd:146
+#: entities/interactable_props/door/door.gd:153
 msgid "Missing Activators Colon"
 msgstr "Missing activators:"
 
@@ -45,6 +45,10 @@ msgid "Jump"
 msgstr "Jump"
 
 #: entities/player/game_ui/game_ui.tscn
+msgid "Dash"
+msgstr "Dash"
+
+#: entities/player/game_ui/game_ui.tscn
 msgid "Restart Checkpoint"
 msgstr "Restart Checkpoint"
 
@@ -52,31 +56,14 @@ msgstr "Restart Checkpoint"
 msgid "Restart Map"
 msgstr "Restart Map"
 
-#: main_scenes/main_menu/main_menu.tscn
-msgid "CONTROL-P"
-msgstr "CONTROL-P"
+#: autoloads/settings_panel/settings_panel.tscn
+msgid "Back"
+msgstr "Back"
 
-#: main_scenes/main_menu/main_menu.tscn
-msgid "Play Tutorial"
-msgstr "Play Tutorial"
-
-#: main_scenes/main_menu/main_menu.tscn
-msgid "Play Demo"
-msgstr "Play Demo"
-
-#: main_scenes/main_menu/main_menu.tscn
 #: autoloads/settings_panel/settings_panel.tscn
 #: entities/player/game_ui/components/pause_container.tscn
 msgid "Settings"
 msgstr "Settings"
-
-#: main_scenes/main_menu/main_menu.tscn
-msgid "Exit"
-msgstr "Exit"
-
-#: autoloads/settings_panel/settings_panel.tscn
-msgid "Back"
-msgstr "Back"
 
 #: autoloads/settings_panel/settings_panel.tscn
 msgid "Internationalization"
@@ -160,7 +147,7 @@ msgstr "Quit to main menu"
 msgid "Quit to desktop"
 msgstr "Quit to desktop"
 
-#: autoloads/player_manager/player_manager.gd:138
+#: autoloads/player_manager/player_manager.gd:141
 msgid "Entry"
 msgstr "Entry"
 
@@ -178,6 +165,46 @@ msgstr "On"
 #: autoloads/settings_panel/settings_panel.gd:140
 msgid "Off"
 msgstr "Off"
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:29
+msgid "Easy"
+msgstr "[font_size=32]Easy[/font_size]"
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:30
+msgid "For a relaxed experience."
+msgstr "[font_size=18]For a relaxed experience.[/font_size]"
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:39
+msgid "Normal"
+msgstr "[font_size=32]Normal[font_size]"
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:40
+msgid "A balanced challenge."
+msgstr "[font_size=18]A balanced challenge.[/font_size]"
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:49
+msgid "Hard"
+msgstr "[font_size=32]Hard[/font_size]"
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:50
+msgid "For experienced players."
+msgstr "[font_size=18]For experienced players.[/font_size]"
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:59
+msgid "Nightmare"
+msgstr "[font_size=32]Nightmare[/font_size]"
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:60
+msgid "The worst one."
+msgstr "[font_size=18]The worst one.[/font_size]"
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:68
+msgid "Unknown"
+msgstr "[font_size=32]Unknown[/font_size]"
+
+#: autoloads/difficulty_manager/difficulty_manager.gd:69
+msgid "Unknown difficulty."
+msgstr "[font_size=18]Unknown difficulty.[/font_size]"
 
 msgid "control-p"
 msgstr "Control-P"
@@ -219,9 +246,6 @@ msgid "enemy_group_post_gold_key"
 msgstr ""
 
 msgid "door_post_gold_key"
-msgstr ""
-
-msgid "enemy_group_collectable_01"
 msgstr ""
 
 msgid "enemy_group_entry_01"
@@ -296,6 +320,9 @@ msgstr ""
 msgid "enemy_group_third_encounter_04"
 msgstr ""
 
+msgid "boat_finish_level_floor"
+msgstr ""
+
 msgid "door_third_encounter_04"
 msgstr ""
 
@@ -353,3 +380,15 @@ msgstr ""
 
 msgid "enemy_group_entry"
 msgstr ""
+
+#~ msgid "CONTROL-P"
+#~ msgstr "CONTROL-P"
+
+#~ msgid "Play Tutorial"
+#~ msgstr "Play Tutorial"
+
+#~ msgid "Play Demo"
+#~ msgstr "Play Demo"
+
+#~ msgid "Exit"
+#~ msgstr "Exit"

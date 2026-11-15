@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://qehqvwhx63fp"]
+
+[ext_resource type="Script" uid="uid://5e8ac6no1nsv" path="res://main_scenes/main_menu/components/difficulty_control.gd" id="1_7gnrd"]
+[ext_resource type="PackedScene" uid="uid://n0556a3dal74" path="res://main_scenes/main_menu/components/difficulty_panel.tscn" id="1_8nrhn"]
+
+[node name="DifficultyControl" type="MarginContainer" unique_id=1275186344 node_paths=PackedStringArray("panels", "back_button")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 128
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 128
+script = ExtResource("1_7gnrd")
+panels = [NodePath("ScrollContainer/VBoxContainer/HBoxContainer/DifficultyPanel"), NodePath("ScrollContainer/VBoxContainer/HBoxContainer/DifficultyPanel2"), NodePath("ScrollContainer/VBoxContainer/HBoxContainer/DifficultyPanel3"), NodePath("ScrollContainer/VBoxContainer/HBoxContainer/DifficultyPanel4")]
+back_button = NodePath("ScrollContainer/VBoxContainer/BackButton")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=302102443]
+layout_mode = 2
+vertical_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=2123713520]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="BackButton" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=419068551]
+layout_mode = 2
+text = "Back"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer/VBoxContainer" unique_id=1031593124]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="DifficultyPanel" parent="ScrollContainer/VBoxContainer/HBoxContainer" unique_id=1190167779 instance=ExtResource("1_8nrhn")]
+layout_mode = 2
+difficulty_name = &"easy"
+
+[node name="DifficultyPanel2" parent="ScrollContainer/VBoxContainer/HBoxContainer" unique_id=1402082010 instance=ExtResource("1_8nrhn")]
+layout_mode = 2
+difficulty_name = &"normal"
+
+[node name="DifficultyPanel3" parent="ScrollContainer/VBoxContainer/HBoxContainer" unique_id=692391065 instance=ExtResource("1_8nrhn")]
+layout_mode = 2
+difficulty_name = &"hard"
+
+[node name="DifficultyPanel4" parent="ScrollContainer/VBoxContainer/HBoxContainer" unique_id=117700899 instance=ExtResource("1_8nrhn")]
+layout_mode = 2
+difficulty_name = &"nightmare"

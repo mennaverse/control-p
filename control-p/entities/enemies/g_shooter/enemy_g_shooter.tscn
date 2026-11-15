@@ -7,18 +7,28 @@
 [ext_resource type="Resource" uid="uid://blloy51yh074f" path="res://resources/res/bullet_types/normal.tres" id="4_2gil3"]
 [ext_resource type="Script" uid="uid://b5tpnxq3gns6o" path="res://entities/enemies/enemy_state_machine.gd" id="4_d43x7"]
 [ext_resource type="PackedScene" uid="uid://ceekfc3gw3f2i" path="res://entities/enemies/common/die_particle.tscn" id="5_5nqab"]
+[ext_resource type="Resource" uid="uid://cwnsvggi4ug0d" path="res://resources/res/bullet_types/flame.tres" id="5_33egf"]
 [ext_resource type="PackedScene" uid="uid://dcjc5oelmgkcm" path="res://entities/enemies/common/damage_label.tscn" id="5_cml80"]
 [ext_resource type="Script" uid="uid://bml5b6c0et6f4" path="res://entities/enemies/g_shooter/states/enemy_g_shooter_jumping_state.gd" id="5_jmpst"]
 [ext_resource type="Script" uid="uid://gxrb6j1dceo1" path="res://entities/enemies/g_shooter/states/enemy_g_shooter_shooting_state.gd" id="6_shpst"]
 [ext_resource type="Script" uid="uid://dc6wpj6psoe24" path="res://shared_components/flash_component.gd" id="6_w0j43"]
 [ext_resource type="Material" uid="uid://dijyc4fodstm" path="res://entities/enemies/common/flash_material.tres" id="7_5nqab"]
 [ext_resource type="Script" uid="uid://cbwt64fsu8ewr" path="res://shared_components/status_effect_component.gd" id="8_wy4t3"]
+[ext_resource type="PackedScene" uid="uid://dx187tdyyxh6p" path="res://entities/enemies/common/status_effect_viewport.tscn" id="9_1u4ua"]
 [ext_resource type="Script" uid="uid://cnm06yi74ecaa" path="res://shared_components/health_component.gd" id="9_uiby6"]
 [ext_resource type="Resource" uid="uid://beo5d2c2hw3hm" path="res://resources/res/enemy_bullets/parryable.tres" id="10_parry"]
+[ext_resource type="Script" uid="uid://b2ytg241eti8e" path="res://shared_components/shake_component.gd" id="10_ys07v"]
+[ext_resource type="Script" uid="uid://ch118xfpvg7hx" path="res://resources/scripts/bullet_effects/status_effect.gd" id="13_or3ux"]
+[ext_resource type="Resource" uid="uid://bnpujjhjmskwq" path="res://resources/res/bullet_effects/type_in_flames.tres" id="14_u84me"]
 
 [sub_resource type="Resource" id="Resource_wh6rv"]
 script = ExtResource("3_yv1e4")
 bullet_type = ExtResource("4_2gil3")
+metadata/_custom_type_script = "uid://djf3hdrw7kkwk"
+
+[sub_resource type="Resource" id="Resource_or3ux"]
+script = ExtResource("3_yv1e4")
+bullet_type = ExtResource("5_33egf")
 metadata/_custom_type_script = "uid://djf3hdrw7kkwk"
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tcc2e"]
@@ -134,7 +144,14 @@ _data = {
 &"appear": SubResource("Animation_md3yn")
 }
 
-[node name="EnemyGShooter" type="CharacterBody3D" unique_id=1274110418 node_paths=PackedStringArray("base", "animation_player", "nav_agent", "shooting_muzzle", "knockback_player_area", "flash_component", "die_particle")]
+[sub_resource type="Resource" id="Resource_33egf"]
+script = ExtResource("13_or3ux")
+type = ExtResource("14_u84me")
+duration = 2.0
+tick_rate = 0.5
+metadata/_custom_type_script = "uid://ch118xfpvg7hx"
+
+[node name="EnemyGShooter" type="CharacterBody3D" unique_id=1274110418 node_paths=PackedStringArray("base", "animation_player", "nav_agent", "shooting_muzzle", "knockback_player_area", "flash_component", "shake_component", "die_particle", "status_effect")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0, 0)
 collision_layer = 11
 collision_mask = 15
@@ -145,12 +162,14 @@ nav_agent = NodePath("NavMuzzle/NavigationAgent3D")
 shooting_muzzle = NodePath("ShootingMuzzles/Muzzle1")
 knockback_player_area = NodePath("KnockbackPlayerArea3D")
 flash_component = NodePath("FlashComponent")
+shake_component = NodePath("ShakeComponent")
 die_particle = NodePath("DieParticle")
+status_effect = NodePath("StatusEffectComponent")
 
 [node name="EnemyBase" type="Node" parent="." unique_id=2065456445 node_paths=PackedStringArray("model", "collisions", "health", "state_machine", "appear_particles", "appear_timer")]
 script = ExtResource("2_qppkh")
 initial_state = &"jumping"
-damage_rules = Array[ExtResource("3_yv1e4")]([SubResource("Resource_wh6rv")])
+damage_rules = Array[ExtResource("3_yv1e4")]([SubResource("Resource_wh6rv"), SubResource("Resource_or3ux")])
 model = NodePath("../Model/gshooter")
 collisions = [NodePath("../CollisionShape3D"), NodePath("../KnockbackPlayerArea3D/CollisionShape3D")]
 health = NodePath("../HealthComponent")
@@ -205,14 +224,27 @@ one_shot = true
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_1owch")
 
+[node name="StatusEffectViewport" parent="." unique_id=528582203 node_paths=PackedStringArray("status_effect_component") instance=ExtResource("9_1u4ua")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8167083, 0)
+status_effect_component = NodePath("../StatusEffectComponent")
+
 [node name="FlashComponent" type="Node" parent="." unique_id=1981101195 node_paths=PackedStringArray("models")]
 script = ExtResource("6_w0j43")
 flash_material = ExtResource("7_5nqab")
 models = [NodePath("../Model/gshooter/gshooter/root/Skeleton3D/Mesh_0")]
 metadata/_custom_type_script = "uid://dc6wpj6psoe24"
 
-[node name="StatusEffectComponent" type="Node" parent="." unique_id=1021595185]
+[node name="ShakeComponent" type="Node" parent="." unique_id=157809923 node_paths=PackedStringArray("what_to_shake")]
+script = ExtResource("10_ys07v")
+shake_enabled = true
+shake_intensity = 0.2
+what_to_shake = NodePath("../Model")
+metadata/_custom_type_script = "uid://b2ytg241eti8e"
+
+[node name="StatusEffectComponent" type="Node" parent="." unique_id=1021595185 node_paths=PackedStringArray("base")]
 script = ExtResource("8_wy4t3")
+base = NodePath("../EnemyBase")
+can_have_effects = Array[ExtResource("13_or3ux")]([SubResource("Resource_33egf")])
 metadata/_custom_type_script = "uid://cbwt64fsu8ewr"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=88798190]

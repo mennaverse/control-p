@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="HealthPickup" format=3 uid="uid://7cy02j16ef2p"]
+
+[ext_resource type="Script" uid="uid://cxx42swwtopv2" path="res://resources/scripts/pickups/health_pickup.gd" id="1_alfuy"]
+
+[resource]
+script = ExtResource("1_alfuy")
+heal_amount = 50.0
+metadata/_custom_type_script = "uid://cxx42swwtopv2"

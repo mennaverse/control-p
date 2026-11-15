@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://d2gegq2pgyn57"]
+
+[ext_resource type="Script" uid="uid://bvsdhc3jv2vo1" path="res://entities/pickups/pickup_base.gd" id="1_13gtb"]
+[ext_resource type="Resource" uid="uid://bddk57wypflb" path="res://resources/res/pickups/life_small.tres" id="2_vfrg6"]
+[ext_resource type="PackedScene" uid="uid://d2rps54gsmfof" path="res://models/blends/small_life_pickup/small_life_pickup.blend" id="3_qllft"]
+[ext_resource type="Script" uid="uid://cgkxrb4pfse0x" path="res://shared_components/rotation_component.gd" id="4_4h82n"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wh6rv"]
+size = Vector3(0.5998535, 0.5, 0.5996094)
+
+[node name="PickupLifeSmall" type="Area3D" unique_id=1013604224 node_paths=PackedStringArray("model", "collision")]
+script = ExtResource("1_13gtb")
+model = NodePath("small_life_pickup")
+pickup = ExtResource("2_vfrg6")
+collision = NodePath("CollisionShape3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1332955504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_wh6rv")
+
+[node name="small_life_pickup" parent="." unique_id=1329285474 instance=ExtResource("3_qllft")]
+transform = Transform3D(0.4829629, 0.12940952, 0, -0.12940952, 0.4829629, 0, 0, 0, 0.5, -0.1, 0.2, 0)
+
+[node name="RotationComponent" type="Node" parent="." unique_id=982962403]
+script = ExtResource("4_4h82n")
+floating_amplitude = 0.2
+metadata/_custom_type_script = "uid://cgkxrb4pfse0x"

@@ -3,7 +3,6 @@ extends Node3D
 
 
 @export_category("References")
-@export var front_raycasts: Array[RayCast3D]
 @export var area: Area3D
 @export var collision: CollisionShape3D
 @export var lifetime_timer: Timer
@@ -17,6 +16,7 @@ extends Node3D
 @export var collision_time: float = 0.2
 
 
+var player: Player
 var model_nodes: Dictionary[BulletType, Node3D] = {}
 var current_type: BulletType
 var velocity: Vector3
@@ -31,9 +31,6 @@ func _ready() -> void:
 		add_child(instance)
 		model_nodes.set(bt, instance)
 
-	for front_raycast in front_raycasts:
-		front_raycast.enabled = false
-	
 	area.area_entered.connect(_on_area_entered)
 	area.body_entered.connect(_on_body_entered)
 	lifetime_timer.timeout.connect(_on_timeout)
@@ -42,15 +39,19 @@ func _ready() -> void:
 	hide()
 
 
-func fire(direction: Vector3, type: BulletType) -> void:
+func _process(delta: float) -> void:
+	global_position += velocity * delta
+
+
+func fire(direction: Vector3, type: BulletType, _player: Player) -> void:
+	player = _player
+
+	area.collision_mask = Consts.ENEMY_LAYER
 	area.set_deferred("monitoring", true)
 	collision.disabled = false
 	consumed = false
 	current_type = type
 	
-	for front_raycast in front_raycasts:
-		front_raycast.enabled = true
-
 	for t: BulletType in BulletManager.types:
 		model_nodes[t].hide()
 	
@@ -67,18 +68,39 @@ func collide() -> void:
 	_disappear()
 
 
-func bounce() -> void:
-	for front_raycast in front_raycasts:
-		if front_raycast.is_colliding():
-			var collision_normal: Vector3 = front_raycast.get_collision_normal()
-			velocity = velocity.bounce(collision_normal)
-			velocity *= 0.8
-			look_at(global_position + velocity, Vector3.UP)
-			break
+func bounce(target: Node3D) -> void:
+	var space_state: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	var ray_origin: Vector3 = global_position + global_transform.basis.z * 1.0
+	var ray_end: Vector3 = global_position - global_transform.basis.z * 1.0
 
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(ray_origin, ray_end)
+	query.collision_mask = Consts.GENERAL_LAYER | Consts.ENEMY_LAYER | Consts.NAVIGATION_IGNORE_LAYER
+	query.collide_with_areas = true
+	query.exclude = [area.get_rid(), player.get_rid()]
 
-func _physics_process(delta: float) -> void:
-	global_position += velocity * delta
+	var hit_position: Vector3 = global_position
+	var hit_normal: Vector3
+	var result: Dictionary = space_state.intersect_ray(query)
+
+	if result:
+		hit_position = result.position
+		hit_normal = result.normal
+	else:
+		var target_normal: Vector3 = global_position - target.global_position
+		hit_normal = (
+				-velocity.normalized()
+				if target_normal.is_zero_approx()
+				else target_normal.normalized()
+		)
+
+	var particles: GPUParticles3D = particles_scene.instantiate()
+	add_sibling(particles)
+	particles.global_position = hit_position
+	_align_impact_to_normal(particles, hit_normal)
+
+	velocity = velocity.bounce(hit_normal)
+	velocity *= 0.8
+	look_at(global_position + velocity, Vector3.UP)
 
 
 func _disappear() -> void:
@@ -87,28 +109,35 @@ func _disappear() -> void:
 	area.collision_mask = Consts.ENEMY_LAYER | Consts.NAVIGATION_IGNORE_LAYER
 	area.set_deferred("monitoring", false)
 
-	for front_raycast in front_raycasts:
-		if front_raycast.is_colliding():
-			var collision_point: Vector3 = front_raycast.get_collision_point()
-			var collision_normal: Vector3 = front_raycast.get_collision_normal()
-			var particles: GPUParticles3D = particles_scene.instantiate()
+	if player:
+		var space_state: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+		var ray_origin: Vector3 = global_position + global_transform.basis.z * 1.0
+		var ray_end: Vector3 = global_position - global_transform.basis.z * 1.0
 
-			add_sibling(particles)
-			particles.global_position = collision_point
-			if collision_normal != Vector3.ZERO:
-				particles.rotation = Quaternion(
-						Vector3.FORWARD,
-						collision_normal.normalized()
-				).get_euler()
+		var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(ray_origin, ray_end)
+		query.collision_mask = Consts.GENERAL_LAYER | Consts.ENEMY_LAYER | Consts.NAVIGATION_IGNORE_LAYER
+		query.exclude = [area.get_rid(), player.get_rid()]
 
-			particles.restart()
+		var result: Dictionary = space_state.intersect_ray(query)
 
-			var tween: Tween = create_tween()
-			tween.tween_callback(particles.queue_free).set_delay(particles.lifetime)
-			break
+		var hit_position: Vector3 = global_position
+		var hit_normal: Vector3 = -velocity.normalized()
 
-	for front_raycast in front_raycasts:
-		front_raycast.enabled = false
+		if result:
+			hit_position = result.position
+			hit_normal = result.normal
+
+		var particles: GPUParticles3D = particles_scene.instantiate()
+		add_sibling(particles)
+		particles.global_position = hit_position
+
+		particles.restart()
+
+		var tween: Tween = create_tween()
+		tween.tween_callback(particles.queue_free).set_delay(particles.lifetime)
+
+		if result:
+			_align_impact_to_normal(particles, hit_normal)
 
 	hide()
 	_release_from_pool()
@@ -128,18 +157,26 @@ func _find_parent_and_get_shot(node: Node3D) -> bool:
 	if parent.has_method(&"shot"):
 		var received: bool = parent.shot(self)
 		if received:
+			PlayerManager.enemy_hit.emit()
 			_disappear()
 		return true
 	return false
 
 
+func _is_player_or_child(node: Node) -> bool:
+	return is_instance_valid(player) and (
+		node == player or player.is_ancestor_of(node)
+	)
+
+
 func _on_area_entered(_area: Area3D) -> void:
-	if consumed:
+	if consumed or _is_player_or_child(_area):
 		return
 	
 	if _area.has_method("shot"):
 		var received: bool = _area.shot(self)
 		if received:
+			PlayerManager.enemy_hit.emit()
 			_disappear()
 	else:
 		if _find_parent_and_get_shot(_area):
@@ -148,19 +185,20 @@ func _on_area_entered(_area: Area3D) -> void:
 
 
 func _on_body_entered(body: Node3D) -> void:
-	if consumed:
+	if consumed or _is_player_or_child(body):
 		return
 
 	_handle_body_collision.call_deferred(body)
 
 
 func _handle_body_collision(body: Node3D) -> void:
-	if consumed or not is_instance_valid(body):
+	if consumed or _is_player_or_child(body) or not is_instance_valid(body):
 		return
 	
 	if body.has_method("shot"):
 		var received: bool = body.shot(self)
 		if received:
+			PlayerManager.enemy_hit.emit()
 			_disappear()
 	else:
 		if _find_parent_and_get_shot(body):
@@ -178,3 +216,11 @@ func _on_timeout() -> void:
 
 func _on_collision_timeout() -> void:
 	area.collision_mask = Consts.GENERAL_LAYER | Consts.ENEMY_LAYER | Consts.NAVIGATION_IGNORE_LAYER
+
+
+func _align_impact_to_normal(particles: GPUParticles3D, normal: Vector3) -> void:
+	var up_vector: Vector3 = Vector3.UP
+	if abs(normal.dot(up_vector)) > 0.99:
+		up_vector = Vector3.FORWARD
+
+	particles.look_at(particles.global_position + normal, up_vector)

@@ -2,10 +2,16 @@
 
 [ext_resource type="Script" uid="uid://ch118xfpvg7hx" path="res://resources/scripts/bullet_effects/status_effect.gd" id="1_c00y2"]
 [ext_resource type="Texture2D" uid="uid://cicax56a43brh" path="res://sprites/fire.png" id="1_wthva"]
+[ext_resource type="Script" uid="uid://va2yefvdu7uq" path="res://resources/scripts/bullet_effects/logic/in_flames_bullet_effect_logic.gd" id="2_nxowh"]
+
+[sub_resource type="Resource" id="Resource_niror"]
+script = ExtResource("2_nxowh")
+metadata/_custom_type_script = "uid://va2yefvdu7uq"
 
 [resource]
 script = ExtResource("1_c00y2")
 name = &"in_flames"
 display_name = &"In Flames"
 icon = ExtResource("1_wthva")
+logic = SubResource("Resource_niror")
 metadata/_custom_type_script = "uid://ch118xfpvg7hx"
