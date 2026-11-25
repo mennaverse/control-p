@@ -1,0 +1,13 @@
+flowchart LR
+    A["Entradas do jogador"] --> B["Componentes do jogador"]
+    B --> C["Combate e movimentação"]
+    C --> D["Gerenciadores"]
+    D --> E["Fases, inimigos e progresso"]
+
+    classDef input fill:#D9F3FF,stroke:#1679A3,color:#123;
+    classDef player fill:#FFF0B3,stroke:#C58A00,color:#321;
+    classDef systems fill:#DDF5DF,stroke:#32824A,color:#123;
+
+    class A input;
+    class B,C player;
+    class D,E systems;
