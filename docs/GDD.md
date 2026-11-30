@@ -11,7 +11,7 @@ Pesquisa / Prototipagem / **Produção** / Beta / Finalizado
 
 **Versão do Documento:** v0.1
 
-**Última atualização:** 13/05/2026
+**Última atualização:** 30/11/2026
 
 ---
 
@@ -46,10 +46,10 @@ Jogadores casuais e competitivos entre 12 e 40 anos (nostálgicos) dispostos a j
 
 | Item                      | Link                                              |
 | ------------------------- | ------------------------------------------------- |
-| Build jogável             | Ainda Indisponível                                |
+| Build jogável             | [itch.io](https://nomikuh8.itch.io/control-p) (senha: controlpthebest) |
 | Repositório (privado)     | [GitHub](https://github.com/mennaverse/control-p) |
 | Vídeo gameplay (opcional) | [Youtube](https://youtu.be/Im8hPrAoleY)           |
-| Instruções de execução    | Ainda Indisponível                                |
+| Instruções de execução    | Acessar a página da build no itch.io              |
 
 ---
 
@@ -57,7 +57,7 @@ Jogadores casuais e competitivos entre 12 e 40 anos (nostálgicos) dispostos a j
 
 ## Jogos de Referência
 
-para cada jogo descreva brevemente o jogo, os aspectos que inpiram. Adicione imagens para ilustrar.
+As referências abaixo orientam o ritmo, a movimentação e a progressão do jogo.
 
 **Quake**: A velocidade de Quake me fascina, além dos seus mapas muito bem trabalhados. É um jogo fácil de pegar a lógica e jogar.
 
@@ -85,18 +85,18 @@ Megaman é um jogo de plataforma. A progressão é na vontade do player, ele dec
 
 # 4. Hipóteses de Design
 
-Liste hipóteses que serão testadas durante o desenvolvimento.
+As hipóteses foram avaliadas no playtest descrito na seção 13.
 
-| Hipótese                                              | Como será testada                                                                                                                    |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Jogadores gostam de progressão rápida                 | Playtest com fases curtas                                                                                                            |
-| A fraqueza elemental é intuitiva pelo visual          | O jogador alterna para munição inflamável baseado em pistas visuais                                                                  |
-| O Parry é viável em alta velocidade                   | Testar janela de parry generosa que retorna o projétil inimigo                                                                       |
-| Mudança de tom pós-bosses gera impacto emocional      | Medir o tempo que o jogador leva para perceber que os inimigos estão fugindo e anotar se isso causa desconforto ou sensação de poder |
-| Os jogadores se divertem com a experiência de jogo    | Avaliar as respostas à pergunta sobre diversão no formulário de playtest.                                                            |
-| As mecânicas do jogo são interessantes                | Avaliar as respostas à pergunta sobre interesse nas mecânicas no formulário de playtest.                                             |
-| Os controles respondem como esperado                  | Avaliar as respostas à pergunta sobre os controles no formulário de playtest.                                                        |
-| A luta contra o chefe é um ponto forte da experiência | Agrupar e contabilizar os feedbacks abertos sobre o que funcionou no jogo.                                                           |
+| Hipótese                                              | Avaliação no playtest |
+| ----------------------------------------------------- | --------------------- |
+| Jogadores gostam de progressão rápida                 | Confirmada; 6 de 10 participantes terminaram a build e 3 completaram uma fase ou ciclo. |
+| A fraqueza elemental é intuitiva pelo visual          | Confirmada no relatório; houve alternância para munição inflamável a partir de pistas visuais. |
+| O parry é viável em alta velocidade                   | Inconclusiva; a mecânica não foi testada nesta build. |
+| A mudança de tom pós-chefes gera impacto emocional    | Inconclusiva; a história e essa transição não estavam implementadas na build testada. |
+| Os jogadores se divertem com a experiência            | Confirmada; 10 de 10 deram nota 4 ou 5, sendo 8 notas 5. |
+| As mecânicas do jogo são interessantes                | Confirmada; 9 de 10 deram nota 4 ou 5. |
+| Os controles respondem como esperado                  | Confirmada; 10 de 10 deram nota 4 ou 5. |
+| A luta contra o chefe é um ponto forte                | Confirmada; 6 de 10 a citaram positivamente nos comentários abertos. |
 
 ## Pilares do jogo
 
@@ -161,10 +161,9 @@ Cada boss derrotado na escolha do jogador libera um upgrade, após isso são 3 n
 
 ## O jogo inclui
 
-- 9 fases (6 de chefes, 3 níveis normais)
-- 2 tipos de inimigos diferentes para cada chefe, mais uns 3 inimigos comuns
-- 7 mecânicas principais
-- suporte a mouse, teclado e controle
+- **Escopo planejado:** 9 fases (6 de chefes e 3 níveis normais), além dos inimigos e mecânicas descritos neste documento.
+- **Protótipo atual:** 3 fases jogáveis e 1 chefe implementado.
+- Controles para teclado/mouse e controle.
 
 ## O jogo não inclui
 
@@ -175,7 +174,7 @@ Cada boss derrotado na escolha do jogador libera um upgrade, após isso são 3 n
 
 # 7. Prototipagem
 
-Descreva os protótipos realizados durante o desenvolvimento.
+Os protótipos foram usados para validar os sistemas centrais antes da expansão do conteúdo.
 
 | Protótipo        | Objetivo            | Resultado |
 | ---------------- | ------------------- | --------- |
@@ -188,8 +187,6 @@ Descreva os protótipos realizados durante o desenvolvimento.
 # 8. Interface (UI/UX)
 
 ## HUD
-
-(Temporário)
 
 ![hud](images/hud_1.png)
 
@@ -248,3 +245,108 @@ Low Poly
 ![furnace](images/furnace_1.png)
 
 ---
+
+# 10. Áudio
+
+O protótipo utiliza efeitos sonoros para ações do jogador, inimigos, interações do cenário e encontros com o chefe. Os sons são recursos de terceiros sob licença CC0; as fontes e atribuições registradas estão em [CREDITS.md](../CREDITS.md). A lista de créditos consultada não identifica uma trilha musical.
+
+---
+
+# 11. Animação
+
+Todas as animações utilizadas no protótipo são recursos produzidos internamente pela equipe de desenvolvimento.
+
+---
+
+# 12. Arquitetura de Software
+
+O jogo é organizado em cenas reutilizáveis e scripts GDScript separados por responsabilidade. O jogador é composto por componentes de movimentação, câmera, arma, parry, lançador de granadas, vida, interação e morte. Inimigos e o chefe utilizam máquinas de estados para organizar seus comportamentos.
+
+Gerenciadores globais (autoloads) coordenam sistemas compartilhados, como carregamento de fases, jogador, munição, colecionáveis, dificuldade, configurações e salvamento. As fases são montadas como cenas Godot; mapas `.map` são importados com o plugin FuncGodot.
+
+---
+
+## Tecnologias Utilizadas
+
+| Categoria | Ferramenta / uso |
+| --------- | ---------------- |
+| Engine | Godot 4.7 |
+| Linguagem | GDScript |
+| Mapas | Arquivos `.map`, importados pelo FuncGodot |
+| Testes | GUT para testes unitários |
+| Versionamento | Git e GitHub; branches `main`, `dev` e branches de funcionalidades, como `dash` e `difficulty_system` |
+| Modelos e artes | Produção própria e contribuição de Ricardo; recursos de terceiros são creditados em [CREDITS.md](../CREDITS.md) |
+
+---
+
+# 13. Testes e Playtests
+
+## Testes unitários
+
+O projeto contém 30 arquivos de testes unitários, executados com o framework GUT. Eles cobrem componentes e sistemas como movimentação, armas e projéteis, vida, inimigos, upgrades, salvamento e configurações. A existência desses testes não significa necessariamente que foi adotado TDD.
+
+## Playtest
+
+| Data | Participantes | Procedimento | Resultados e pontos de atenção |
+| ---- | ------------- | ------------ | ------------------------------ |
+| 26/10/2026 | 10 | Jogaram individualmente, sem instruções prévias, em computadores desktop. | 10/10 avaliaram controles e diversão com notas 4 ou 5; 9/10 avaliaram as mecânicas com notas 4 ou 5. Seis participantes elogiaram a luta contra o chefe. Foram apontadas dificuldade elevada, velocidade do personagem, locais de recuperação de vida e legibilidade da munição. |
+
+## Melhorias implementadas após o playtest
+
+- Ajustes de dificuldade.
+- Mais locais para recuperar vida.
+- Mais feedback visual ao acertar inimigos.
+- Ajustes na velocidade do personagem.
+- Implementação do dash.
+- Melhor visibilidade da quantidade de munição.
+
+---
+
+# 14. Cronograma
+
+| Data       | Milestone           |
+| ---------- | ------------------- |
+| 25/10/2026 | Entrega da build de playtest |
+| 26/10/2026 | Realização do playtest com 10 participantes |
+
+## Processo de desenvolvimento e versionamento
+
+O código é versionado com Git e hospedado em um repositório privado no GitHub. O fluxo informado utiliza as branches `main`, `dev` e branches de funcionalidades, como `dash` e `difficulty_system`. Não foi utilizado um quadro Kanban; a organização e o acompanhamento diário das tarefas foram identificados como pontos a melhorar.
+
+---
+
+# 15. Riscos do Projeto
+
+| Risco             | Impacto           | Mitigação                    |
+| ----------------- | ----------------- | ---------------------------- |
+| IA muito complexa | atraso no projeto | simplificar comportamento    |
+| performance baixa | experiência ruim  | otimizar ou reduzir inimigos |
+
+---
+
+# 16. Limitações Conhecidas
+
+- O protótipo atual possui 3 fases jogáveis e 1 chefe; as demais fases e chefes previstos ainda estão planejados.
+- O jogo não inclui suporte a workshop de níveis customizados.
+
+---
+
+# 17. Decisões Importantes
+
+| Momento | Decisão | Motivo |
+| ------- | ------- | ------ |
+| Após o playtest de 26/10/2026 | Implementar ajustes de dificuldade, vida, feedback de acerto, velocidade, dash e leitura da munição. | Responder aos pontos levantados pelos participantes; as melhorias estão disponíveis na build atual. |
+
+---
+
+# 18. Créditos
+
+Ricardo contribuiu com alguns modelos e artes criados para o projeto. Os recursos de terceiros utilizados são licenciados sob CC0; suas fontes e atribuições estão registradas em [CREDITS.md](../CREDITS.md).
+
+---
+
+# 19. Reflexão Final
+
+Um dos principais desafios foi encontrar formas de tornar o jogo divertido e trabalhar com inteligência artificial para jogos, uma área nova para mim. Durante o desenvolvimento, aprendi sobre máquinas de estados finitos (FSM) e árvores de comportamento (BT), que são úteis para estruturar os comportamentos do projeto.
+
+O processo de desenvolvimento ocorreu como esperado. Para um próximo projeto, eu melhoraria a documentação e a organização das tarefas. A falta de um quadro Kanban ou de outro recurso de acompanhamento dificultou visualizar o que havia sido feito em cada dia e acompanhar o progresso.
