@@ -18,8 +18,6 @@ var geometry: GeometryInstance3D
 
 
 func _func_godot_apply_properties(properties: Dictionary) -> void:
-	collision_layer = 1 << 3
-
 	activatable = properties.get("activatable", false)
 	if activatable:
 		emitters = properties.get("emitters", "")
