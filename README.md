@@ -1,5 +1,7 @@
 # control-p
 
+[GDD](/docs/GDD.md)
+
 Quake-like game with Megaman progression
 
 Gênero: FPS rápido (estilo Quake)
